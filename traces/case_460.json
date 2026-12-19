@@ -1,0 +1,292 @@
+{
+ "case_id": "case_460",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_460"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-20",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_460"
+   },
+   "result": [
+    {
+     "scope_id": "scope_935",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Bose shoppers who saved a Coastal Collection color",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_936",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Bose shoppers who saved a Coastal Collection color",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_937",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Bose shoppers who saved a Coastal Collection color",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, counted after returns (retained_eligible_coastal_collection_order).",
+     "Client objective is net_value (net contribution from retained orders).",
+     "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+     "Request asks which breakdown matters for allocating the next spend; it does not specify a breakdown, minimum outcomes, unit values, caps, test terms, review date, required creative, or exclusions.",
+     "Decision cutoff is 2026-06-20."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_935",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_1745"
+     ],
+     "spend": 1253.98,
+     "outcomes": 286,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      1092,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1746"
+     ],
+     "spend": 1253.98,
+     "outcomes": 182,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      816,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_936",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_1747"
+     ],
+     "spend": 1253.98,
+     "outcomes": 169,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      834,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1748"
+     ],
+     "spend": 1253.98,
+     "outcomes": 338,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      480,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_937",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_1749"
+     ],
+     "spend": 3344.25,
+     "outcomes": 325,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      1050,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1750"
+     ],
+     "spend": 2368.73,
+     "outcomes": 442,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      572,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "notes": [
+      "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, counted after returns (retained_eligible_coastal_collection_order).",
+      "Client objective is net_value (net contribution from retained orders).",
+      "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+      "Request asks which breakdown matters for allocating the next spend; it does not specify a breakdown, minimum outcomes, unit values, caps, test terms, review date, required creative, or exclusions.",
+      "Decision cutoff is 2026-06-20."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_935"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "coastal-sport-open-earbuds-2400310990780695.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

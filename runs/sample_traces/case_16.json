@@ -1,0 +1,672 @@
+{
+ "case_id": "case_16",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_16"
+   },
+   "result": {
+    "budget": 200.0,
+    "as_of": "2026-12-17",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "multipack_stock_cancellation_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_16"
+   },
+   "result": [
+    {
+     "scope_id": "scope_121",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 89.0,
+     "audience": "adults in eligible retailer delivery areas",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_30",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "adults in eligible retailer delivery areas",
+     "os": "web",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_77",
+     "region": "Greater London",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "adults in eligible retailer delivery areas",
+     "os": "web",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_93",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 75.0,
+     "audience": "adults in eligible retailer delivery areas",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Red Bull retailer will take part of the London booking for the cheapest qualifying multipack ad and offers additiona..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_121",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_261"
+     ],
+     "spend": 59.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 89.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_264"
+     ],
+     "spend": 76.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      13,
+      "confirmed"
+     ],
+     "cap": 89.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_69",
+     "deliveries": [
+      "delivery_263"
+     ],
+     "spend": 61.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      15,
+      "pending"
+     ],
+     "cap": 89.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_70",
+     "deliveries": [
+      "delivery_262"
+     ],
+     "spend": 82.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      19,
+      "confirmed"
+     ],
+     "cap": 89.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_30",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_265"
+     ],
+     "spend": 70.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.44% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_268"
+     ],
+     "spend": 57.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_69",
+     "deliveries": [
+      "delivery_266"
+     ],
+     "spend": 80.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_70",
+     "deliveries": [
+      "delivery_267"
+     ],
+     "spend": 77.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_77",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_260"
+     ],
+     "spend": 59.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_259"
+     ],
+     "spend": 52.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_69",
+     "deliveries": [
+      "delivery_257"
+     ],
+     "spend": 52.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.44% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_70",
+     "deliveries": [
+      "delivery_258"
+     ],
+     "spend": 72.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_93",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_255"
+     ],
+     "spend": 52.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      14,
+      "pending"
+     ],
+     "cap": 75.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_253"
+     ],
+     "spend": 67.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_69",
+     "deliveries": [
+      "delivery_254"
+     ],
+     "spend": 58.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      17,
+      "confirmed"
+     ],
+     "cap": 30.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_70",
+     "deliveries": [
+      "delivery_256"
+     ],
+     "spend": 73.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      12,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_93"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_05",
+     "ad_id": "ad_69",
+     "max_spend_usd": 30.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-17",
+     "reported_on": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 200.0,
+    "constraints": {}
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_69",
+      "scope": {
+       "scope_id": "scope_93"
+      },
+      "allocation_usd": 30
+     },
+     {
+      "ad_variant_id": "ad_70",
+      "scope": {
+       "scope_id": "scope_121"
+      },
+      "allocation_usd": 89
+     },
+     {
+      "ad_variant_id": "ad_70",
+      "scope": {
+       "scope_id": "scope_93"
+      },
+      "allocation_usd": 45
+     }
+    ],
+    "unallocated": 36
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_261"
+   },
+   "result": [
+    {
+     "id": "video-segment_187",
+     "window": "00:00\u201300:02.68",
+     "cta_per_100": 0.72,
+     "retention": 76.95
+    },
+    {
+     "id": "video-segment_188",
+     "window": "00:02.68\u201300:04.26",
+     "cta_per_100": 0.37,
+     "retention": 85.21
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_264"
+   },
+   "result": [
+    {
+     "id": "video-segment_193",
+     "window": "00:00\u201300:02.68",
+     "cta_per_100": 3.63,
+     "retention": 76.47
+    },
+    {
+     "id": "video-segment_194",
+     "window": "00:02.68\u201300:04.26",
+     "cta_per_100": 4.98,
+     "retention": 85.97
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_263"
+   },
+   "result": [
+    {
+     "id": "video-segment_191",
+     "window": "00:00\u201300:02.68",
+     "cta_per_100": 0.44,
+     "retention": 69.36
+    },
+    {
+     "id": "video-segment_192",
+     "window": "00:02.68\u201300:04.26",
+     "cta_per_100": 0.64,
+     "retention": 79.39
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_262"
+   },
+   "result": [
+    {
+     "id": "video-segment_189",
+     "window": "00:00\u201300:02.68",
+     "cta_per_100": 0.57,
+     "retention": 71.78
+    },
+    {
+     "id": "video-segment_190",
+     "window": "00:02.68\u201300:04.26",
+     "cta_per_100": 1.06,
+     "retention": 82.59
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_255"
+   },
+   "result": [
+    {
+     "id": "video-segment_175",
+     "window": "00:00\u201300:02.68",
+     "cta_per_100": 2.38,
+     "retention": 63.33
+    },
+    {
+     "id": "video-segment_176",
+     "window": "00:02.68\u201300:04.26",
+     "cta_per_100": 6.02,
+     "retention": 83.08
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_253"
+   },
+   "result": [
+    {
+     "id": "video-segment_171",
+     "window": "00:00\u201300:02.68",
+     "cta_per_100": 0.32,
+     "retention": 75.72
+    },
+    {
+     "id": "video-segment_172",
+     "window": "00:02.68\u201300:04.26",
+     "cta_per_100": 4.22,
+     "retention": 87.76
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_254"
+   },
+   "result": [
+    {
+     "id": "video-segment_173",
+     "window": "00:00\u201300:02.68",
+     "cta_per_100": 2.62,
+     "retention": 76.31
+    },
+    {
+     "id": "video-segment_174",
+     "window": "00:02.68\u201300:04.26",
+     "cta_per_100": 2.89,
+     "retention": 83.39
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_256"
+   },
+   "result": [
+    {
+     "id": "video-segment_177",
+     "window": "00:00\u201300:02.68",
+     "cta_per_100": 0.24,
+     "retention": 62.62
+    },
+    {
+     "id": "video-segment_178",
+     "window": "00:02.68\u201300:04.26",
+     "cta_per_100": 0.38,
+     "retention": 82.13
+    }
+   ]
+  },
+  {
+   "step": 20,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7f5f8374f6_0.jpg",
+     "7f5f8374f6_2680.jpg",
+     "a93d2c835c_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 21,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

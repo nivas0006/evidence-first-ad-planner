@@ -1,0 +1,294 @@
+{
+ "case_id": "case_347",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_347"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-11-07",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary": "invalid_estimate_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "chars": 701,
+    "title": "# Apple \u00b7 Get more shoppers to price a phone trade-in"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_347"
+   },
+   "result": [
+    {
+     "scope_id": "scope_158",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Phone owners checking an upgrade trade-in estimate",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_159",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Phone owners checking an upgrade trade-in estimate",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Counting rule: only the first completed trade-in estimate for a supported device and condition counts as an outcome.",
+     "The account team attributes the improvement in outcomes to a single creative edit. The request does not say which ad was edited or give any control or test evidence, so the claim is unverified.",
+     "The request asks what can be claimed and where the result could be repeated, but it sets no budget, cap, test or creative requirement."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_158",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_155",
+     "deliveries": [
+      "delivery_571"
+     ],
+     "spend": 475.92,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      515,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_570"
+     ],
+     "spend": 475.92,
+     "outcomes": 66,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      399,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_159",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_572"
+     ],
+     "spend": 404.52,
+     "outcomes": 180,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      522,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Counting rule: only the first completed trade-in estimate for a supported device and condition counts as an outcome.",
+      "The account team attributes the improvement in outcomes to a single creative edit. The request does not say which ad was edited or give any control or test evidence, so the claim is unverified.",
+      "The request asks what can be claimed and where the result could be repeated, but it sets no budget, cap, test or creative requirement."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_155",
+      "scope": {
+       "scope_id": "scope_158"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_347"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_37"
+     ],
+     "delivery_ids": [
+      "delivery_570"
+     ],
+     "spend_usd": 475.92,
+     "qualifying_outcomes": 66,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.21,
+     "secondary_numerator": 28,
+     "secondary_denominator": 399,
+     "secondary_rate_pct": 7.02,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_155"
+     ],
+     "delivery_ids": [
+      "delivery_571"
+     ],
+     "spend_usd": 475.92,
+     "qualifying_outcomes": 150,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.17,
+     "secondary_numerator": 35,
+     "secondary_denominator": 515,
+     "secondary_rate_pct": 6.8,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "android-trade-in-1059952120380116.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_155 in scope_158 (California). It is eligible and fundable, with 150 confirmed outcomes at $3.17 per outcome and an invalid-estimate rate of 6.8%, inside the 8% limit. ad_37 in the same scope also meets the limit but costs $7.21 per outcome, so it gets nothing. ad_38 in scope_159 (New York) has the lowest cost per outcome at $2.25 but is rejected because the scope is not eligible. The single-edit claim cannot be made, because the only completed test changed more than one element. A test that varies only one element would be needed before crediting it or repeating it elsewhere.",
+    "findings": {
+     "ab-test_347": "ad_155 (arm_02) had 150 confirmed outcomes at $3.17 per outcome and a 6.8% invalid rate (35/515). ad_37 (arm_01) had 66 outcomes at $7.21 and 7.02% (28/399). Both arms met the 8% limit and spend was equal at $475.92. The test is flagged as not isolating a single element. The CTA changed from 'Check trade-in value' to 'Learn More', and ad_155 also carries an extra body line, 'Check whether your Android model qualifies before starting an estimate.' So the improvement belongs to the combined CTA and copy change. It cannot be credited to the CTA edit alone, and no repeat in other scopes can be promised."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_155",
+      "action": "keep",
+      "element": "Combined CTA and body copy (as run)",
+      "reference": "Copy line: 'Check whether your Android model qualifies before starting an estimate.' with CTA 'Learn More'",
+      "proposed_change": "Keep the ad as run in scope_158 and describe the result as coming from the combined variant, not from one edit.",
+      "reason": "It has the best eligible cost per outcome and meets the invalid-rate limit, but the test changed two things at once.",
+      "source_id": "ab-test_347"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "CTA label only",
+      "reference": "ad_155 body line 'Check whether your Android model qualifies before starting an estimate.' paired with the CTA 'Check trade-in value' used by ad_37",
+      "proposed_change": "Build a variant of ad_155 that keeps the qualifying-check body line and the same android-trade-in image, and restores the 'Check trade-in value' CTA. Compare it against ad_155 in an eligible scope so CTA and body copy can be separated.",
+      "reason": "This would show whether the CTA or the added qualifying line drove the gain, and so what could be repeated.",
+      "source_id": "ab-test_347"
+     },
+     {
+      "ad_variant_id": "ad_38",
+      "action": "keep",
+      "element": "Scope targeting",
+      "reference": "ad_38 copy: 'Check the trade-in estimate for your current iPhone based on its model and condition.'",
+      "proposed_change": "Do not fund it. Revisit only if scope_159 becomes eligible.",
+      "reason": "Its results look strong, but the scope is not eligible, so no budget can go there."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "case_id": "case_155",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_155"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-19",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_155"
+   },
+   "result": [
+    {
+     "scope_id": "scope_398",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Audio shoppers comparing available Coastal Collection colors",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_399",
+     "region": "Osaka",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Audio shoppers comparing available Coastal Collection colors",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying orders must be paid, fulfilled orders for a featured Coastal Collection product, counted after accounting for returns.",
+     "Client objective is net_value, with a secondary limit of coastal_collection_return_rate <= 8.0%.",
+     "Budget to allocate is $155; the request does not state per-unit values, caps, minimum outcomes, test terms, or required creative."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_398",
+    "as_of": "2026-06-19"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_920"
+     ],
+     "spend": 856.88,
+     "outcomes": 160,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      488,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_921"
+     ],
+     "spend": 856.88,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      190,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_399",
+    "as_of": "2026-06-19"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_922"
+     ],
+     "spend": 856.88,
+     "outcomes": 200,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      384,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "notes": [
+      "Qualifying orders must be paid, fulfilled orders for a featured Coastal Collection product, counted after accounting for returns.",
+      "Client objective is net_value, with a secondary limit of coastal_collection_return_rate <= 8.0%.",
+      "Budget to allocate is $155; the request does not state per-unit values, caps, minimum outcomes, test terms, or required creative."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_398"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "coastal-sport-open-earbuds-2400310990780695.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_123 in New York (scope_398), the only fundable candidate with the lowest cost per order (5.36 vs 7.65 for ad_124 in the same scope). Its Coastal Collection return rate is 5.74% (28/488), within the 8% limit, and the $155 is exactly its cap. ad_124 is fundable (6.32% return rate, within the limit) but costs more per retained order, so it gets nothing. ad_123 in Osaka (scope_399) looks cheaper (4.28) but is rejected because the scope is not eligible. The plan would change if a completed randomized comparison showed a different winner, or if ad_123's return rate approached 8% once more orders settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "action": "edit",
+      "element": "Primary copy",
+      "reference": "exact copy line: \"Limited-edition Coastal Collection. Limited-edition Coastal Collection\"",
+      "proposed_change": "Remove the duplicated sentence and use the space for one concrete product or benefit line, keeping the Coastal Collection mention once.",
+      "reason": "The repeated line wastes copy space. This is a clean-up, not a claim that the change will lift results, since no completed comparison isolated any creative element.",
+      "source_id": "ad_124"
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "action": "keep",
+      "element": "Image and headline pairing",
+      "reference": "image headline \"Flex a cool hue\" with the blue Sport Open Earbuds close-up; copy line \"Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"",
+      "proposed_change": "Keep the creative as is while it receives the $155. Optionally, later test whether the \"Shop Now\" CTA beats \"Check availability\" in a randomized comparison.",
+      "reason": "It is the lowest-cost fundable ad and the image names the featured Coastal product. Its performance cannot be credited to any single element because no comparison isolated one.",
+      "source_id": "ad_123"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

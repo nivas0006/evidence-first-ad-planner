@@ -1,0 +1,295 @@
+{
+ "case_id": "case_94",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_94"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-22",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_94"
+   },
+   "result": [
+    {
+     "scope_id": "scope_689",
+     "region": "Parbhani",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_690",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "web",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_691",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_692",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "web",
+     "language": "en-IN",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store pur..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: count one eligible paid parlour purchase per campaign code, verified by the store receipt (deduplicate by campaign code).",
+     "Request asks which breakdown matters for efficient qualified delivery of receipt-verified eligible in-store purchases (cost_per_outcome); no specific breakdown is named.",
+     "Client secondary limit: invalid_campaign_code_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_689",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_1370"
+     ],
+     "spend": 492.75,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      395,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_690",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_1371"
+     ],
+     "spend": 492.75,
+     "outcomes": 40,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      430,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_691",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_1372"
+     ],
+     "spend": 492.75,
+     "outcomes": 55,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      370,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_692",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_1373"
+     ],
+     "spend": 492.75,
+     "outcomes": 70,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      765,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "notes": [
+      "Outcome counting rule: count one eligible paid parlour purchase per campaign code, verified by the store receipt (deduplicate by campaign code).",
+      "Request asks which breakdown matters for efficient qualified delivery of receipt-verified eligible in-store purchases (cost_per_outcome); no specific breakdown is named.",
+      "Client secondary limit: invalid_campaign_code_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_71",
+      "scope": {
+       "scope_id": "scope_692"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "nashik-scooping-parlour-1931441694681199.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_71 in Nashik (scope_692), which is eligible and has a $150 cap. It has 70 confirmed verified purchases at $7.04 per outcome, and its invalid-code rate is 7.84% (60/765), inside the 10% limit. ad_72 in Parbhani (scope_690) is also eligible and within the limit at 8.14%, but its cost per outcome is $12.32, so it is less efficient. scope_689 (Parbhani, $6.16) and scope_691 (Nashik, $8.96) look cheaper or comparable, but both are ineligible and were rejected for that reason. Nothing is pending. The plan would change if scope_689 or scope_691 become eligible, or if a completed comparison shows a different result. The breakdown that matters here is eligible location scope. Because the ads also differ by city, no creative element can be credited from this data.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_71",
+      "action": "keep",
+      "element": "Copy with local landmark and counter action",
+      "reference": "\"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\"",
+      "proposed_change": "Keep as is while it is funded. Any change to the landmark or counter line should be run as a separate controlled test, not credited to the current result.",
+      "reason": "It is the funded ad with the lowest eligible cost per outcome (outcome-report_2891, $7.04) and a secondary rate within the limit (secondary-report_1442). Because no comparison has isolated any element, the copy cannot be credited for the result.",
+      "source_id": "outcome-report_2891"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "edit",
+      "element": "Copy specificity and purchase prompt",
+      "reference": "\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"",
+      "proposed_change": "Name a specific Parbhani location and add a purchase action, such as picking a flavour at the counter, in place of the generic \"drop in to see\" line. Do not fund this until it is tested.",
+      "reason": "The copy is less specific than ad_71's and asks for a visit rather than a purchase. Its eligible scope costs $12.32 per outcome (outcome-report_2887). This is a hypothesis only, because no completed comparison isolates the copy.",
+      "source_id": "outcome-report_2887"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

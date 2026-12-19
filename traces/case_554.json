@@ -1,0 +1,245 @@
+{
+ "case_id": "case_554",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_554"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-02-06",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "post_publish_verification_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_554"
+   },
+   "result": [
+    {
+     "scope_id": "scope_617",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "New Lovable users with a draft they have yet to publish",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_618",
+     "region": "Singapore",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New Lovable users with a draft they have yet to publish",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one fir..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget to allocate: $145.",
+     "Counting rule: count one first published project per builder, only after its URL and prescribed workflow are verified.",
+     "Client asks why starter projects created and the final result disagree (a reconciliation question)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_617",
+    "as_of": "2026-02-06"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1254"
+     ],
+     "spend": 689.76,
+     "outcomes": 96,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      864,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_1255"
+     ],
+     "spend": 689.76,
+     "outcomes": 144,
+     "outcome_status": "confirmed",
+     "secondary": [
+      84,
+      1200,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_618",
+    "as_of": "2026-02-06"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1256"
+     ],
+     "spend": 689.76,
+     "outcomes": 276,
+     "outcome_status": "confirmed",
+     "secondary": [
+      120,
+      1584,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "notes": [
+      "Budget to allocate: $145.",
+      "Counting rule: count one first published project per builder, only after its URL and prescribed workflow are verified.",
+      "Client asks why starter projects created and the final result disagree (a reconciliation question)."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_617"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_114 in scope_617 (Northeast). It has the lowest confirmed cost per verified first published project among fundable candidates (4.79, against 7.18 for ad_113 in the same scope), and its post-publish verification failure rate of 7.0% (84/1200) is within the 10% limit. ad_113 in scope_618 (Singapore) shows a lower cost (2.5) but is excluded because the scope is not eligible. ad_113 in scope_617 is fundable but costs more per outcome, so it gets nothing. On the client's reconciliation question, starter projects created and the final result differ because only a first published project per builder is counted, and only after its URL and prescribed workflow are verified. Projects that were started but not published or verified are not counted. The plan would change if Singapore became eligible or if a completed randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_114",
+      "action": "keep",
+      "element": "Copy: verification prompt",
+      "reference": "\"Check the starter workflow before you publish.\"",
+      "proposed_change": "Keep this line as written. It restates the counting rule, so builders know a project is only counted once the workflow is verified.",
+      "reason": "ad_114 has the lowest cost per outcome in scope_617 and stays within the failure limit. No completed comparison isolated the copy, so the result cannot be credited to this line.",
+      "source_id": "outcome-report_2632"
+     },
+     {
+      "ad_variant_id": "ad_114",
+      "action": "edit",
+      "element": "CTA",
+      "reference": "cta=None on ad_114; copy line \"Start with the example brief and build a working version in Lovable.\"",
+      "proposed_change": "Add an explicit CTA button that points to the example brief, using the same wording as the copy line.",
+      "reason": "The ad has no CTA, so the path from the brief to a published, verified project relies on the copy alone.",
+      "source_id": "ad_114"
+     },
+     {
+      "ad_variant_id": "ad_114",
+      "action": "edit",
+      "element": "Video end frame: chat-card scenario",
+      "reference": "Chat card \"Damson & Rye crew \u00b7 10\" with messages \"Anyone take my Thu close?\", \"Running 10 late\" and \"Off Fri\u2013Mon?\"; headline fragment \"Still\"",
+      "proposed_change": "Finish the headline so it connects the shift-swap chat to the brief, for example by showing that the chat can become a working shift-swap project built from the example brief.",
+      "reason": "The chat card shows a concrete scheduling problem, but the frame ends on the fragment \"Still\" and never links the problem to building a project. Both ads use the same media file, so this is untested and is not tied to any measured difference.",
+      "source_id": "ad_114"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

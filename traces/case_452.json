@@ -1,0 +1,318 @@
+{
+ "case_id": "case_452",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_452"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-21",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_452"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1296",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby shoppers looking at the parlour flavours",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_1297",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby shoppers looking at the parlour flavours",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_1298",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Nearby shoppers looking at the parlour flavours",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the cor..."
+   },
+   "result": {
+    "required_creative": "Parbhani participating parlour wording and storefront creative",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72",
+     "ad_73"
+    ]
+   },
+   "result": {
+    "images": [
+     "nashik-scooping-parlour-1931441694681199.jpg",
+     "parbhani-parlour-1705825387657865.jpg",
+     "parbhani-parlour-1705825387657865.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": "Parbhani participating parlour wording and storefront creative",
+    "creative_match": {
+     "ad_71": false,
+     "ad_72": true,
+     "ad_73": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative.",
+     "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "ad_72 is the only listed ad that satisfies the requirement: its copy says 'participating Amul parlour in Parbhani' and its image is the Parbhani storefront (Vidya Nagar, Nandkheda Road, Parbhani). ad_73 uses the Parbhani storefront image but its copy is generic ('Amul Parlour near you') with no Parbhani or participating wording. ad_71 targets Nashik (Panchvati) with a Nashik scooping-parlour image, so it fails the Parbhani requirement.",
+     "The request asks what should stay visible: keep the Parbhani location, the 'participating' parlour wording, and the storefront image (including the 'Amul Parlour now open at Vidya Nagar, Nandkheda Road, Parbhani' address line).",
+     "The request asks whether showing the correct parlour name first would reduce location errors. This is a question only; the request provides no data or numeric rule on it. Note the creative shows a Parbhani address, while the other image set (Waluj Mahanagar, Sambhajinagar) shows a different location, so location mismatch is a risk if the wrong asset is used.",
+     "Secondary limit from the client: invalid_campaign_code_rate <= 10.0%. Objective: cost_per_outcome on verified_eligible_in_store_purchase."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_vlm",
+   "args": {
+    "requirement": "Parbhani participating parlour wording and storefront creative"
+   },
+   "result": {
+    "ad_71": false,
+    "ad_72": true,
+    "ad_73": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1296",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_2259"
+     ],
+     "spend": 488.52,
+     "outcomes": 96,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      312,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'Parbhani participating parlour wording and storefront creative'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1297",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_2260"
+     ],
+     "spend": 488.52,
+     "outcomes": 96,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      300,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1298",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_73",
+     "deliveries": [
+      "delivery_2261"
+     ],
+     "spend": 565.98,
+     "outcomes": 132,
+     "outcome_status": "confirmed",
+     "secondary": [
+      54,
+      756,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'Parbhani participating parlour wording and storefront creative'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "required_creative": "Parbhani participating parlour wording and storefront creative",
+     "creative_match": {
+      "ad_71": false,
+      "ad_72": true,
+      "ad_73": false
+     },
+     "wants_creative": true,
+     "notes": [
+      "Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative.",
+      "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+      "ad_72 is the only listed ad that satisfies the requirement: its copy says 'participating Amul parlour in Parbhani' and its image is the Parbhani storefront (Vidya Nagar, Nandkheda Road, Parbhani). ad_73 uses the Parbhani storefront image but its copy is generic ('Amul Parlour near you') with no Parbhani or participating wording. ad_71 targets Nashik (Panchvati) with a Nashik scooping-parlour image, so it fails the Parbhani requirement.",
+      "The request asks what should stay visible: keep the Parbhani location, the 'participating' parlour wording, and the storefront image (including the 'Amul Parlour now open at Vidya Nagar, Nandkheda Road, Parbhani' address line).",
+      "The request asks whether showing the correct parlour name first would reduce location errors. This is a question only; the request provides no data or numeric rule on it. Note the creative shows a Parbhani address, while the other image set (Waluj Mahanagar, Sambhajinagar) shows a different location, so location mismatch is a risk if the wrong asset is used.",
+      "Secondary limit from the client: invalid_campaign_code_rate <= 10.0%. Objective: cost_per_outcome on verified_eligible_in_store_purchase."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_1297"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "parbhani-parlour-1705825387657865.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_72 in Parbhani (scope_1297). It is the only ad whose copy ('Near a participating Amul parlour in Parbhani?') and Parbhani storefront image meet the placement requirement. Its 96 confirmed outcomes at $5.09 cost per outcome and its 8.0% invalid campaign code rate (24/300) are within the 10% limit. ad_71 is rejected because it is a Nashik creative that lacks Parbhani wording and storefront. ad_73 is rejected because its scope is not eligible and its copy is generic with no Parbhani or participating wording, even though it has a lower cost per outcome of 4.29. The plan would change if a creative with Parbhani wording were approved for an eligible scope, or if ad_72's invalid-code rate rose above 10%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_72",
+      "action": "keep",
+      "element": "Parbhani and 'participating parlour' copy",
+      "reference": "Exact copy line: \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"",
+      "proposed_change": "Keep the line unchanged, including 'participating' and 'Parbhani'.",
+      "reason": "Placement approval requires this wording, and it is what separates ad_72 from the other candidates. No completed comparison isolated this wording, so we do not credit it for the results.",
+      "source_id": "ad_72"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "keep",
+      "element": "Parbhani storefront image with address line",
+      "reference": "Image media/amul/parbhani-parlour-1705825387657865.jpg: red Amul kiosk with the footer 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401' and the location pin",
+      "proposed_change": "Keep the storefront, the pin icon and the full Vidya Nagar, Nandkheda Road, Parbhani address visible and legible. Do not swap in the Waluj Mahanagar or Sambhajinagar image set.",
+      "reason": "The storefront image and Parbhani address are required for placement approval. They also reduce the risk of sending people to the wrong location if a wrong asset is used.",
+      "source_id": "outcome-report_4749"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "keep",
+      "element": "Headline in image",
+      "reference": "Image headline: 'ALL OF AMUL. ALL IN ONE PLACE.'",
+      "proposed_change": "No change is needed for approval. The parlour name and Parbhani address are already visible in the footer.",
+      "reason": "The pack has no data on whether showing the parlour name first reduces location errors. The 8.0% invalid-code rate (secondary-report_2285) is within the limit but does not answer that question. Treat it as untested; a future test would need to vary only the order of the name and address.",
+      "source_id": "secondary-report_2285"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

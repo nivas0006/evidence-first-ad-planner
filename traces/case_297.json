@@ -1,0 +1,322 @@
+{
+ "case_id": "case_297",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_297"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-05-08",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary": "featured_bar_substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# Hershey\u2019s \u00b7 Sell the new HERSHEY\u2019S Creme Bars"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_297"
+   },
+   "result": [
+    {
+     "scope_id": "scope_831",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Chocolate shoppers who used the Creme Bars store finder",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_832",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Chocolate shoppers who used the Creme Bars store finder",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_833",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Chocolate shoppers who used the Creme Bars store finder",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome counts only a paid and fulfilled order that still contains a featured Creme Bar after returns and substitutions.",
+     "Client objective is cost per outcome (retained_order_with_featured_creme_bar), with a secondary limit of featured_bar_substitution_rate <= 10.0%.",
+     "The request asks which breakdown matters in explaining where the next spend would be most efficient, but names no specific breakdown."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_831",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_1592"
+     ],
+     "spend": 1494.22,
+     "outcomes": 238,
+     "outcome_status": "confirmed",
+     "secondary": [
+      154,
+      1876,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_1593"
+     ],
+     "spend": 1494.22,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      84,
+      1176,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_832",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_1594"
+     ],
+     "spend": 1494.22,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      70,
+      1008,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_1595"
+     ],
+     "spend": 1494.22,
+     "outcomes": 294,
+     "outcome_status": "confirmed",
+     "secondary": [
+      98,
+      1176,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_833",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_1596"
+     ],
+     "spend": 3984.82,
+     "outcomes": 280,
+     "outcome_status": "confirmed",
+     "secondary": [
+      98,
+      1316,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_1597"
+     ],
+     "spend": 2822.68,
+     "outcomes": 406,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      518,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "notes": [
+      "Qualifying outcome counts only a paid and fulfilled order that still contains a featured Creme Bar after returns and substitutions.",
+      "Client objective is cost per outcome (retained_order_with_featured_creme_bar), with a secondary limit of featured_bar_substitution_rate <= 10.0%.",
+      "The request asks which breakdown matters in explaining where the next spend would be most efficient, but names no specific breakdown."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope": {
+       "scope_id": "scope_831"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "13682384a8_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_127 in scope_831 (Northeast). It is the only candidate cleared for spend and it meets the limit: cost per retained featured-bar order is $6.28 on 238 confirmed outcomes, with a substitution rate of 8.21% against the 10% ceiling (outcome-report_3349, secondary-report_1661). ad_128 in scope_831 is also fundable but costs more per outcome ($11.86), so it gets nothing. ad_128 in scope_832 looks cheaper ($5.08) but has no spend clearance (cap $0), and ad_127 in scope_832 has the same cap problem. Both Midwest scope_833 candidates are ineligible, so their $14.23 and $6.95 figures cannot be used. The breakdown that matters is ad x scope: the same ad performs very differently in different scopes, and eligibility and cap decide which of those results can be funded. No completed comparison exists, so none of these gaps can be credited to a creative element. The plan would change if scope_832 received spend clearance, since ad_128 there has the lowest cost per outcome and sits within the substitution limit, or if scope_833 became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "action": "keep",
+      "element": "Copy and product naming",
+      "reference": "Copy line: \"Pick up an Affogato HERSHEY\u2019S Creme Bar on your next grocery order.\"",
+      "proposed_change": "Run unchanged in scope_831. The copy names a specific flavor and ties it to a grocery order, which matches the qualifying outcome of a retained featured bar.",
+      "reason": "It is the only fundable ad with confirmed results inside the limit: 238 outcomes at $6.28 and 8.21% substitution. This is an observed result, not proof that the copy caused it.",
+      "source_id": "outcome-report_3349"
+     },
+     {
+      "ad_variant_id": "ad_127",
+      "action": "edit",
+      "element": "Availability line",
+      "reference": "Copy line: \"Check availability at a participating retailer.\"",
+      "proposed_change": "Keep the availability line but state the featured flavor more clearly, so the shopper adds the exact bar and substitutions are less likely.",
+      "reason": "Substitution is the limiting metric (8.21% against a 10% ceiling). Naming the bar clearly may leave more headroom, but this is untested.",
+      "source_id": "secondary-report_1661"
+     },
+     {
+      "ad_variant_id": "ad_128",
+      "action": "keep",
+      "element": "Hold for a future test",
+      "reference": "Copy line: \"Start with Salted Caramel, or look for Affogato at a participating retailer.\"",
+      "proposed_change": "Do not fund now. Revisit if scope_832 is cleared, where ad_128 shows $5.08 per outcome and 8.33% substitution.",
+      "reason": "Its scope_831 result ($11.86) is weaker, and its scope_832 result cannot be funded because the cap is $0.",
+      "source_id": "outcome-report_3355"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

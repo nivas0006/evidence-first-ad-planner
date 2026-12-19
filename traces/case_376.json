@@ -1,0 +1,431 @@
+{
+ "case_id": "case_376",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_376"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-23",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "live_mode_misrouting_rate <= 2.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_376"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1263",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Small merchants trying Payment Links with a test customer",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1264",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small merchants trying Payment Links with a test customer",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearanc..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_204",
+    "scope_id": "scope_1263",
+    "limit_id": "ad-limit_844"
+   },
+   "result": {
+    "limit_id": "ad-limit_844",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     20700,
+     24500
+    ],
+    "frames_ms": [
+     21000,
+     22600,
+     24200
+    ],
+    "verdict": false,
+    "observed": "All three frames from the played window (00:20.7\u201300:24.5) show only the text 'Start selling in minutes with payment links' on a plain purple background, with no example checkout and no list of payment methods. The copy mentions a test-mode checkout, but the visible footage does not show one.",
+    "reference": "00:20.7\u201300:24.5 frames: text-only card 'Start selling in minutes with payment links'"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_205",
+    "scope_id": "scope_1263",
+    "limit_id": "ad-limit_843"
+   },
+   "result": {
+    "limit_id": "ad-limit_843",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     21000,
+     25800
+    ],
+    "frames_ms": [
+     21300,
+     23400,
+     25500
+    ],
+    "verdict": null
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1263",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    {
+     "ad": "ad_204",
+     "deliveries": [
+      "delivery_2213"
+     ],
+     "spend": 362.2,
+     "outcomes": 34,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      275,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_844: All three frames from the played window (00:20.7\u201300:24.5) show only the text 'Start selling in minutes with payment links' on a plain purple background, with no example checkout and no list of payment methods. The copy mentions a test-mode checkout, but the visible footage does not show one."
+     ]
+    },
+    {
+     "ad": "ad_205",
+     "deliveries": [
+      "delivery_2212"
+     ],
+     "spend": 362.2,
+     "outcomes": 46,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      220,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1263"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_839",
+     "ad_id": "ad_205",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-20",
+     "reported_on": "2026-10-20"
+    },
+    {
+     "limit_id": "ad-limit_841",
+     "ad_id": "ad_204",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-20",
+     "reported_on": "2026-10-20"
+    },
+    {
+     "limit_id": "ad-limit_843",
+     "ad_id": "ad_205",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-22",
+     "reported_on": "2026-10-22"
+    },
+    {
+     "limit_id": "ad-limit_844",
+     "ad_id": "ad_204",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-22",
+     "reported_on": "2026-10-22"
+    },
+    {
+     "limit_id": "ad-limit_840",
+     "ad_id": "ad_205",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-24",
+     "reported_on": "2026-10-24"
+    },
+    {
+     "limit_id": "ad-limit_842",
+     "ad_id": "ad_204",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-24",
+     "reported_on": "2026-10-24"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1264",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    {
+     "ad": "ad_178",
+     "deliveries": [
+      "delivery_2214"
+     ],
+     "spend": 419.7,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      475,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "blocked": {
+      "ad_204@scope_1263": "creative fails signed clearance ad-limit_844: All three frames from the played window (00:20.7\u201300:24.5) show only the text 'Start selling in minutes with payment links' on a plain purple background, with no example checkout and no list of payment methods. The copy mentions a test-mode checkout, but the visible footage does not show one."
+     },
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_205",
+      "scope": {
+       "scope_id": "scope_1263"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_376"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_204"
+     ],
+     "delivery_ids": [
+      "delivery_2213"
+     ],
+     "spend_usd": 362.2,
+     "qualifying_outcomes": 34,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 10.65,
+     "secondary_numerator": 0,
+     "secondary_denominator": 275,
+     "secondary_rate_pct": 0.0,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_205"
+     ],
+     "delivery_ids": [
+      "delivery_2212"
+     ],
+     "spend_usd": 362.2,
+     "qualifying_outcomes": 46,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.87,
+     "secondary_numerator": 0,
+     "secondary_denominator": 220,
+     "secondary_rate_pct": 0.0,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2213"
+   },
+   "result": [
+    {
+     "id": "video-segment_579",
+     "window": "00:20.7\u201300:21.915",
+     "cta_per_100": 0.28,
+     "retention": 78.98
+    },
+    {
+     "id": "video-segment_580",
+     "window": "00:21.915\u201300:23.397",
+     "cta_per_100": 0.61,
+     "retention": 78.49
+    },
+    {
+     "id": "video-segment_581",
+     "window": "00:23.397\u201300:24.5",
+     "cta_per_100": 0.59,
+     "retention": 88.69
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2212"
+   },
+   "result": [
+    {
+     "id": "video-segment_582",
+     "window": "00:21\u201300:22.547",
+     "cta_per_100": 0.23,
+     "retention": 78.99
+    },
+    {
+     "id": "video-segment_583",
+     "window": "00:22.547\u201300:24.433",
+     "cta_per_100": 0.5,
+     "retention": 78.49
+    },
+    {
+     "id": "video-segment_584",
+     "window": "00:24.433\u201300:25.8",
+     "cta_per_100": 0.52,
+     "retention": 88.72
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_205"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_205 as approved",
+     "B: ad_205 with the 00:24.433\u201300:25.8 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. After both arms settle, switch to B only if it lowers cost per first completed assigned test mode checkout and live mode misrouting rate stays <= 2%; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "b36b10f9f3_0.jpg",
+     "b36b10f9f3_24433.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

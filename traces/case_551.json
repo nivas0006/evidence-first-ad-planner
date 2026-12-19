@@ -1,0 +1,294 @@
+{
+ "case_id": "case_551",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_551"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-10-10",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "first_exercise_test_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_551"
+   },
+   "result": [
+    {
+     "scope_id": "scope_613",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Developers reviewing how to run the starter repo tests",
+     "os": "Linux",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_614",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Developers reviewing how to run the starter repo tests",
+     "os": "Linux",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes an..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is which creative should receive the next $125 of budget.",
+     "Optimization objective is cost per outcome, where the outcome is a first submitted review of a passing agent change.",
+     "Secondary limit: first exercise test failure rate must be at most 12%.",
+     "Credit one review per eligible developer, only once the assigned change passes the tests and the developer submits the review."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_613",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_1248"
+     ],
+     "spend": 307.74,
+     "outcomes": 66,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      200,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 13.00% fails <= 12%"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_1249"
+     ],
+     "spend": 307.74,
+     "outcomes": 51,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      260,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_614",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_1250"
+     ],
+     "spend": 384.66,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      300,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Decision is which creative should receive the next $125 of budget.",
+      "Optimization objective is cost per outcome, where the outcome is a first submitted review of a passing agent change.",
+      "Secondary limit: first exercise test failure rate must be at most 12%.",
+      "Credit one review per eligible developer, only once the assigned change passes the tests and the developer submits the review."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_136",
+      "scope": {
+       "scope_id": "scope_613"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_136"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_136 as approved",
+     "B: ad_136 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays <= 12% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "85554f548a_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_136 in Northeast (scope_613). It is the only candidate that meets both the objective and the limit: its first exercise test failure rate is 10.0% (26/260), under the 12% cap, with a confirmed cost per outcome of $6.03 across 51 reviews. ad_135 in Northeast is cheaper at $4.66, but its 13.0% failure rate (26/200) breaches the 12% limit. ad_135 in West Coast (scope_614) has a cost per outcome of $4.58 and an 11.0% failure rate, but that scope is not eligible, so it cannot be funded. A completed randomized comparison of ad_136 against a rewritten first line would show whether the plan should change. Until one exists, no creative element can be credited for the gap between the two ads.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_136 as approved",
+      "B: ad_136 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Northeast audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays <= 12% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_136",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\"",
+      "proposed_change": "Rewrite only the opening line so it states the qualifying next step (run the exercise tests on the assigned change, then submit your first review). Leave the rest of the copy, the CTA and the offer unchanged so the test isolates one element.",
+      "reason": "The current opener leads with a generic invitation, and the qualifying step only appears in the second sentence. Because the change is delivered as a randomized test, any effect can be credited to the first line alone.",
+      "source_id": "ad_136"
+     },
+     {
+      "ad_variant_id": "ad_135",
+      "action": "keep",
+      "element": "copy line about reviewing demos",
+      "reference": "\"Review demos, not diffs.\"",
+      "proposed_change": "Do not scale ad_135 in Northeast. Revisit only if its test failure rate falls to 12% or below, or if West Coast becomes eligible.",
+      "reason": "Its 13.0% failure rate (26/200) breaches the 12% cap in Northeast. Its West Coast results look better, but that scope is not eligible.",
+      "source_id": "secondary-report_1317"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

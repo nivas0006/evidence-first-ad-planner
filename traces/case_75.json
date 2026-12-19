@@ -1,0 +1,329 @@
+{
+ "case_id": "case_75",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-01-15",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1102",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Finance teams looking for a demo before their next spend review",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1103",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Finance teams looking for a demo before their next spend review",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Northeast Ramp account has room for another demo push. Which paid unit would you put into the reserved placement onc..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Credit at most one attended Token Spend Management demo per qualifying company (dedupe by company).",
+     "Secondary limit: qualified_demo_no_show_rate must be <= 20.0%.",
+     "The request refers to a signed placement note for the reserved placement, but its contents are not in the request text. No required creative can be extracted, and ad-to-creative matching cannot be judged from the text alone.",
+     "The request asks which paid unit to place in the reserved placement and which visual cue must survive a refresh. This is a recommendation question, not a stated constraint."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_54",
+    "scope_id": "scope_1102",
+    "limit_id": "ad-limit_638"
+   },
+   "result": {
+    "limit_id": "ad-limit_638",
+    "requirement": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": false,
+    "observed": "The artwork headline and subtext mention ownership and spend by team, project or key, but the UI card shows only total weekly spend ($884K), a single model line (Claude Opus 4.6, $598,400), and total tokens (984M). It breaks spend down by model, not by team, project or key, so no ownership breakdown is visible. The Learn More CTA is retained.",
+    "reference": "UI card: '$884K spent this week' with the 'Claude Opus 4.6 $598,400' bar and 'Opus 4.6 Highest spend' tag; the 'See spend by team, project or key where available' line is text only, not a breakdown."
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_55",
+    "scope_id": "scope_1102",
+    "limit_id": "ad-limit_641"
+   },
+   "result": {
+    "limit_id": "ad-limit_641",
+    "requirement": "Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": false,
+    "observed": "The artwork shows an 'AI token spend' Insights dashboard with total spend ($106K), price per million tokens ($9.51), a Cursor $1,090 provider bar, and 2.46B output tokens. The tabs (Overview, Briefing, API keys, People) are only labels, and no team, project or key-level ownership breakdown is displayed. The CTA is 'Request a demo', not the required low-commitment 'Learn More'.",
+    "reference": "Dashboard card shows only aggregate and provider-level figures (Total spend $106K, Cursor $1,090); CTA reads 'Request a demo' and copy says 'Explore it in a demo.'"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1102",
+    "as_of": "2026-01-15"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_1989"
+     ],
+     "spend": 503.2,
+     "outcomes": 40,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      124,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_638: The artwork headline and subtext mention ownership and spend by team, project or key, but the UI card shows only total weekly spend ($884K), a single model line (Claude Opus 4.6, $598,400), and total tokens (984M). It breaks spend down by model, not by team, project or key, so no ownership breakdown is visible. The Learn More CTA is retained."
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_1990"
+     ],
+     "spend": 503.2,
+     "outcomes": 40,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      159,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_641: The artwork shows an 'AI token spend' Insights dashboard with total spend ($106K), price per million tokens ($9.51), a Cursor $1,090 provider bar, and 2.46B output tokens. The tabs (Overview, Briefing, API keys, People) are only labels, and no team, project or key-level ownership breakdown is displayed. The CTA is 'Request a demo', not the required low-commitment 'Learn More'."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1102"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_637",
+     "ad_id": "ad_54",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-11",
+     "reported_on": "2026-01-11"
+    },
+    {
+     "limit_id": "ad-limit_640",
+     "ad_id": "ad_55",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-11",
+     "reported_on": "2026-01-11"
+    },
+    {
+     "limit_id": "ad-limit_638",
+     "ad_id": "ad_54",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-14",
+     "reported_on": "2026-01-14"
+    },
+    {
+     "limit_id": "ad-limit_641",
+     "ad_id": "ad_55",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-14",
+     "reported_on": "2026-01-14"
+    },
+    {
+     "limit_id": "ad-limit_639",
+     "ad_id": "ad_54",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-16",
+     "reported_on": "2026-01-16"
+    },
+    {
+     "limit_id": "ad-limit_642",
+     "ad_id": "ad_55",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-16",
+     "reported_on": "2026-01-16"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1103",
+    "as_of": "2026-01-15"
+   },
+   "result": [
+    {
+     "ad": "ad_161",
+     "deliveries": [
+      "delivery_1991"
+     ],
+     "spend": 543.25,
+     "outcomes": 70,
+     "outcome_status": "confirmed",
+     "secondary": [
+      34,
+      196,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "blocked": {
+      "ad_54@scope_1102": "creative fails signed clearance ad-limit_638: The artwork headline and subtext mention ownership and spend by team, project or key, but the UI card shows only total weekly spend ($884K), a single model line (Claude Opus 4.6, $598,400), and total tokens (984M). It breaks spend down by model, not by team, project or key, so no ownership breakdown is visible. The Learn More CTA is retained.",
+      "ad_55@scope_1102": "creative fails signed clearance ad-limit_641: The artwork shows an 'AI token spend' Insights dashboard with total spend ($106K), price per million tokens ($9.51), a Cursor $1,090 provider bar, and 2.46B output tokens. The tabs (Overview, Briefing, API keys, People) are only labels, and no team, project or key-level ownership breakdown is displayed. The CTA is 'Request a demo', not the required low-commitment 'Learn More'."
+     },
+     "notes": [
+      "Credit at most one attended Token Spend Management demo per qualifying company (dedupe by company).",
+      "Secondary limit: qualified_demo_no_show_rate must be <= 20.0%.",
+      "The request refers to a signed placement note for the reserved placement, but its contents are not in the request text. No required creative can be extracted, and ad-to-creative matching cannot be judged from the text alone.",
+      "The request asks which paid unit to place in the reserved placement and which visual cue must survive a refresh. This is a recommendation question, not a stated constraint."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [],
+    "unallocated": 130
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "Nothing is funded and the full $130 stays unallocated. ad_54 and ad_55 are the only eligible Northeast candidates, and both fail the signed placement clearance. The note (ad-limit_638 / ad-limit_641) requires a team, project or key-level ownership breakdown in the artwork and a Learn More CTA. ad_54 keeps Learn More but its card shows only model-level spend. ad_55 shows no ownership breakdown and uses 'Request a demo'. ad_161 has the best cost per outcome but is in the ineligible West Coast scope, so it cannot be used. Both ad_54 and ad_55 stay within the 20% no-show limit, but passing the limit does not override a failed creative clearance. The plan would change if ad_54's artwork were replaced with a card showing a team, project or key breakdown and re-cleared, which would make it the natural unit for the reserved placement.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_54",
+      "action": "edit",
+      "element": "Artwork UI card: replace the model-level breakdown with an ownership breakdown",
+      "reference": "Image media/ramp/ai-cost-ownership-2699190287187759.jpg: card shows $884K weekly spend, a single Claude Opus 4.6 line at $598,400, and 984M tokens",
+      "proposed_change": "Keep the Learn More CTA and the copy line 'Need to know which teams own your AI spend?'. Swap the Claude Opus 4.6 model line for rows by team, project or API key, so the card shows the ownership the headline promises. This is the cue that must survive any refresh. Resubmit for clearance before spending.",
+      "reason": "The signed note requires a visible team, project or key-level breakdown. The current card breaks spend down by model, so it fails ad-limit_638 even though the copy and CTA match.",
+      "source_id": "ad-limit_638"
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "action": "keep",
+      "element": "Do not place in the reserved placement",
+      "reference": "CTA 'Request a demo'; dashboard tabs Overview, Briefing, API keys, People shown only as labels",
+      "proposed_change": "Leave ad_55 out of the reserved placement. Its provider-visibility dashboard and demo CTA do not fit an ownership-awareness slot.",
+      "reason": "It fails ad-limit_641: no ownership breakdown is shown and the CTA is not Learn More.",
+      "source_id": "ad-limit_641"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

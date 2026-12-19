@@ -1,0 +1,263 @@
+{
+ "case_id": "case_367",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-03",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_367"
+   },
+   "result": [
+    {
+     "scope_id": "scope_879",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Nearby iPhone users who checked store hours before their commute",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_880",
+     "region": "Boston",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Nearby iPhone users who checked store hours before their commute",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff? Count one first ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count one first paid app order per new customer after an ad-attributed install, only once a participating store fulfills it.",
+     "The request asks which additional spend can actually be used before the next operating cutoff, but gives no date or amount for that cutoff.",
+     "Client secondary limit: seven_day_uninstall_rate <= 10.0%.",
+     "The request states no minimum outcome count, unit values, shared caps, test requirements, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_879",
+    "as_of": "2026-06-03"
+   },
+   "result": [
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_1664"
+     ],
+     "spend": 742.91,
+     "outcomes": 133,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      567,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_879"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_300",
+     "ad_id": "ad_13",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-28",
+     "reported_on": "2026-05-28"
+    },
+    {
+     "limit_id": "ad-limit_301",
+     "ad_id": "ad_13",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-06-02",
+     "reported_on": "2026-06-02"
+    },
+    {
+     "limit_id": "ad-limit_302",
+     "ad_id": "ad_13",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-06",
+     "reported_on": "2026-06-03"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_880",
+    "as_of": "2026-06-03"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_1665"
+     ],
+     "spend": 742.91,
+     "outcomes": 91,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      217,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_880"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_303",
+     "ad_id": "ad_12",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-02",
+     "reported_on": "2026-06-02"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count one first paid app order per new customer after an ad-attributed install, only once a participating store fulfills it.",
+      "The request asks which additional spend can actually be used before the next operating cutoff, but gives no date or amount for that cutoff.",
+      "Client secondary limit: seven_day_uninstall_rate <= 10.0%.",
+      "The request states no minimum outcome count, unit values, shared caps, test requirements, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_880"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated": 65
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "Fund $65 on ad_12 in scope_880 (Boston): it is eligible, has a $65 spend cap, and its outcomes (outcome-report_3501) and uninstall rate (secondary-report_1734) are both confirmed, with the uninstall rate within the 10% limit. ad_13 in scope_879 (Seattle) shows a lower cost per outcome and also meets the uninstall limit (outcome-report_3499, secondary-report_1733), but it has no spend clearance (cap $0), so it cannot receive money. The remaining $65 stays unallocated because no other candidate is fundable, and the request gives no date or amount for the next cutoff. Seattle becoming cleared for spend would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_12",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"",
+      "proposed_change": "Keep the copy and CTA unchanged for the funded Boston run so results stay comparable.",
+      "reason": "It is the only fundable candidate and its uninstall rate is within the limit. No completed comparison isolates any creative element, so no creative effect can be credited.",
+      "source_id": "delivery_1665"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

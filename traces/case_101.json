@@ -1,0 +1,247 @@
+{
+ "case_id": "case_101",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_101"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-24",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_101"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1113",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Local tea shoppers checking what they can order for pickup",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1114",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Local tea shoppers checking what they can order for pickup",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "LA store ops has sent the final pickup availability note for CHAGEE. Which image can we put into the placement today, an..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1113",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_2006"
+     ],
+     "spend": 709.17,
+     "outcomes": 161,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      406,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_2005"
+     ],
+     "spend": 709.17,
+     "outcomes": 161,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      357,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1113"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_649",
+     "ad_id": "ad_102",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-20",
+     "reported_on": "2026-07-20"
+    },
+    {
+     "limit_id": "ad-limit_652",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-20",
+     "reported_on": "2026-07-20"
+    },
+    {
+     "limit_id": "ad-limit_650",
+     "ad_id": "ad_102",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    },
+    {
+     "limit_id": "ad-limit_653",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    },
+    {
+     "limit_id": "ad-limit_651",
+     "ad_id": "ad_102",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-25",
+     "reported_on": "2026-07-25"
+    },
+    {
+     "limit_id": "ad-limit_654",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-25",
+     "reported_on": "2026-07-25"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1114",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    {
+     "ad": "ad_106",
+     "deliveries": [
+      "delivery_2007"
+     ],
+     "spend": 842.17,
+     "outcomes": 203,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      896,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope": {
+       "scope_id": "scope_1113"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "tiramisu-teas-1-1714832280077078-02.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

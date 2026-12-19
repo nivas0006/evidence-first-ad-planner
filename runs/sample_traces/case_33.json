@@ -1,0 +1,210 @@
+{
+ "case_id": "case_33",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_33"
+   },
+   "result": {
+    "budget": 50.0,
+    "as_of": "2026-11-18",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_33"
+   },
+   "result": [
+    {
+     "scope_id": "scope_124",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 50.0,
+     "audience": "eligible first-time app shoppers",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borro..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_124",
+    "as_of": "2026-11-18"
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_519"
+     ],
+     "spend": 40.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      2,
+      50,
+      "confirmed"
+     ],
+     "cap": 50.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 50.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope": {
+       "scope_id": "scope_124"
+      },
+      "allocation_usd": 50
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 8,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_85"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_85 as approved: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"",
+     "B: ad_85 with a rewritten first line that leads with delivery to the buyer's PIN code and names the next step (open the app, enter PIN code, place first order). It makes no free-delivery claim, which is not in the approved copy or offer."
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "placement",
+     "offer",
+     "CTA (Shop Now)",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Hyderabad audience at random. Switch to B only if it lowers cost per first paid delivered eligible app order and first-order delivery failure rate stays within 10% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apparel-first-order-2747340085716616.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $50 goes to ad_85 in Hyderabad (scope_124), the only candidate. Its confirmed results at cutoff are 10 first paid, delivered, eligible app orders at $4.0 per order, with first-order delivery failure at 2/50 (4.0%), inside the 10% limit, and the $50 stays within the scope's $50 cap. No candidates were rejected for limit, pending evidence, cap or eligibility, and nothing is left unallocated. The plan would change if the failure rate approached 10%, if the outcome reports were revised, or if the delivery-message test shows a settled winner.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of ad copy (delivery message)",
+     "arms": [
+      "A: ad_85 as approved: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"",
+      "B: ad_85 with a rewritten first line that leads with delivery to the buyer's PIN code and names the next step (open the app, enter PIN code, place first order). It makes no free-delivery claim, which is not in the approved copy or offer."
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Hyderabad audience",
+      "placement",
+      "offer",
+      "CTA (Shop Now)",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Hyderabad audience at random. Switch to B only if it lowers cost per first paid delivered eligible app order and first-order delivery failure rate stays within 10% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_85",
+      "action": "edit",
+      "element": "First line of copy",
+      "reference": "\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"",
+      "proposed_change": "Test Arm B, which puts the PIN-code delivery check first and ends on opening the app to place the first order. Offer, CTA and destination stay unchanged. Do not add free-delivery or other bundled-incentive wording without a signed clearance.",
+      "reason": "The current line combines a first-order offer and a delivery-availability message in one sentence. Splitting the first line out in a randomized test is the only way to credit the delivery message with any change.",
+      "source_id": "ad_85"
+     },
+     {
+      "ad_variant_id": "ad_85",
+      "action": "keep",
+      "element": "Image and CTA",
+      "reference": "Image: model in a black polo with a small white logo on the chest against a plain white background, with no on-image offer or delivery text. CTA: Shop Now.",
+      "proposed_change": "Leave the image and CTA unchanged during the test so only the first line varies. Consider adding on-image delivery text in a later, separate test.",
+      "reason": "Changing the image at the same time would confound the copy comparison.",
+      "source_id": "ad_85"
+     }
+    ],
+    "peer_note": "The pack contains no Meesho creative or peer result, so the free-delivery and bundled-incentive angle cannot be read or benchmarked. Even with data, a peer ad that bundles several incentives would not isolate delivery, so it would not be a fair benchmark for this Hyderabad Flipkart test."
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

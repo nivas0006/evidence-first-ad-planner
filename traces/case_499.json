@@ -1,0 +1,292 @@
+{
+ "case_id": "case_499",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_499"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-03-25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "eligible_fold8_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_499"
+   },
+   "result": [
+    {
+     "scope_id": "scope_970",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Phone switchers checking whether their chats and photos will transfer",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_971",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Phone switchers checking whether their chats and photos will transfer",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count on..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: one paid and fulfilled Fold8 switcher order per eligible household, counted only if the order is kept through the return window.",
+     "Secondary limit: eligible Fold8 return rate must be <= 10.0%.",
+     "Question asks which additional spend is usable before the next operating cutoff; the request gives no specific date, cap, unit value, or minimum outcome count."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_41",
+    "scope_id": "scope_970",
+    "limit_id": "ad-limit_393"
+   },
+   "result": {
+    "limit_id": "ad-limit_393",
+    "requirement": "Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.",
+    "played_window_ms": null,
+    "frames_ms": [
+     0,
+     2500,
+     6000
+    ],
+    "verdict": null,
+    "observed": "The frames show 'Samsung presents' and 'Switcher' title cards with people talking on couches, and the copy promotes group chats carrying over to the Galaxy Z Fold8, but nothing visible or written mentions inventory approval, local availability, or non-transferability, so the requirement cannot be verified either way.",
+    "reference": "Copy: 'See how conversations carry over to the Galaxy Z Fold8' (no availability or inventory language); frames show only title cards and conversation scenes"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_970",
+    "as_of": "2026-03-25"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_1792"
+     ],
+     "spend": 1212.64,
+     "outcomes": 273,
+     "outcome_status": "confirmed",
+     "secondary": [
+      65,
+      819,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_970"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_392",
+     "ad_id": "ad_41",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-19",
+     "reported_on": "2026-03-19"
+    },
+    {
+     "limit_id": "ad-limit_393",
+     "ad_id": "ad_41",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-24",
+     "reported_on": "2026-03-24"
+    },
+    {
+     "limit_id": "ad-limit_394",
+     "ad_id": "ad_41",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-29",
+     "reported_on": "2026-03-25"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_971",
+    "as_of": "2026-03-25"
+   },
+   "result": [
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_1793"
+     ],
+     "spend": 1212.64,
+     "outcomes": 195,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      533,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_971"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_395",
+     "ad_id": "ad_42",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-24",
+     "reported_on": "2026-03-24"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: one paid and fulfilled Fold8 switcher order per eligible household, counted only if the order is kept through the return window.",
+      "Secondary limit: eligible Fold8 return rate must be <= 10.0%.",
+      "Question asks which additional spend is usable before the next operating cutoff; the request gives no specific date, cap, unit value, or minimum outcome count."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_970"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1adf41c724_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_41 in California (scope_970). It has the lower cost per retained eligible order (4.44, from 273 confirmed outcomes) and its return rate is 7.94% (65/819), inside the 10% limit. It also has the cap room ($160) to take the whole amount. ad_42 in Texas (scope_971) also passed its checks (6.22 cost per outcome, 4.88% return rate), but its cap is $80 and ad_41 is cheaper per outcome, so it gets nothing and $0 is left unallocated. The inventory clearance for ad_41 (ad-limit_393) is local and non-transferable, so this spend can't be moved to other regions. The visuals neither confirm nor contradict the clearance, which rests on the signed document. The plan would change if the return rate approaches 10%, if the California inventory approval lapses, or if more budget arrives and ad_42's $80 cap becomes the next usable spend.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_41",
+      "action": "keep",
+      "element": "Group-chat carry-over message",
+      "reference": "Copy line: \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"",
+      "proposed_change": "Run the current creative unchanged on the funded $160.",
+      "reason": "Results are at the ad level and no completed comparison isolated any single element, so none can be credited. The ad meets both the cost and return-rate criteria as it stands.",
+      "source_id": "outcome-report_3765"
+     },
+     {
+      "ad_variant_id": "ad_41",
+      "action": "edit",
+      "element": "Availability disclosure near the opening title card",
+      "reference": "Opening frame: 'Samsung presents' card over the woman talking on the couch",
+      "proposed_change": "Add a short California-only availability line to the end card or caption, so viewers outside the cleared area don't click expecting an order they can't place.",
+      "reason": "The inventory approval is local and non-transferable, and nothing visible in the frames or copy mentions it. A clear disclosure keeps the delivered audience aligned with the approval. Treat this as an untested suggestion, not a proven lift.",
+      "source_id": "ad-limit_393"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

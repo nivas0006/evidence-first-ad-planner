@@ -1,0 +1,297 @@
+{
+ "case_id": "case_123",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_123"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-25",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_123"
+   },
+   "result": [
+    {
+     "scope_id": "scope_217",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Customers near participating shops browsing tiramisu tea",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_218",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Customers near participating shops browsing tiramisu tea",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Count a paid featured tiramisu drink order as an outcome only once it is fulfilled.",
+     "Count each order ID once (deduplicate by order ID).",
+     "The account team attributes the improvement in fulfilled paid featured-drink orders to a single creative edit. The request asks what can be claimed and where it could be repeated, but gives no test design, budget, cap or date.",
+     "Client objective is cost_per_outcome, with a secondary limit of paid_pickup_cancellation_rate <= 8.0%. This comes from the client brief, not the request text."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_217",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_660"
+     ],
+     "spend": 606.06,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      424,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_176",
+     "deliveries": [
+      "delivery_661"
+     ],
+     "spend": 606.06,
+     "outcomes": 162,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      480,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_218",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_662"
+     ],
+     "spend": 515.16,
+     "outcomes": 192,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      606,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Count a paid featured tiramisu drink order as an outcome only once it is fulfilled.",
+      "Count each order ID once (deduplicate by order ID).",
+      "The account team attributes the improvement in fulfilled paid featured-drink orders to a single creative edit. The request asks what can be claimed and where it could be repeated, but gives no test design, budget, cap or date.",
+      "Client objective is cost_per_outcome, with a secondary limit of paid_pickup_cancellation_rate <= 8.0%. This comes from the client brief, not the request text."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_176",
+      "scope": {
+       "scope_id": "scope_217"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_123"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_102"
+     ],
+     "delivery_ids": [
+      "delivery_660"
+     ],
+     "spend_usd": 606.06,
+     "qualifying_outcomes": 78,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.77,
+     "secondary_numerator": 28,
+     "secondary_denominator": 424,
+     "secondary_rate_pct": 6.6,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_176"
+     ],
+     "delivery_ids": [
+      "delivery_661"
+     ],
+     "spend_usd": 606.06,
+     "qualifying_outcomes": 162,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.74,
+     "secondary_numerator": 36,
+     "secondary_denominator": 480,
+     "secondary_rate_pct": 7.5,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "tiramisu-teas-1-1714832280077078-01.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_176 in Los Angeles (scope_217), the only fundable candidate with the lowest cost per outcome: $3.74 across 162 confirmed fulfilled orders, versus $7.77 for ad_102. Its cancellation rate of 7.5% is within the 8% limit. ad_101 in Orange County has the best cost per outcome ($2.68, 6.93% cancellations) but is excluded because scope_218 is not eligible, so it cannot be funded or used as evidence. The plan would change if a clean test isolated one edit, or if scope_218 became eligible.",
+    "findings": {
+     "ab-test_123": "Arm_01 (ad_102, no CTA label) had 78 confirmed outcomes at $7.77 cost per outcome and 28/424 cancellations (6.6%), within the 8% limit. Arm_02 (ad_176, 'Learn More') had 162 confirmed outcomes at $3.74 and 36/480 cancellations (7.5%), also within the limit. Spend was equal at $606.06 per arm. The comparison is not a single-element test: the CTA changed from none to 'Learn More' and ad_176 also added the line 'Picking up one tiramisu tea? Check which drinks your shop has available.' Because the CTA and the extra copy changed together, the improvement cannot be credited to the CTA or to any single edit. What can be claimed is that the combined ad_176 package (CTA plus added copy line) outperformed ad_102 on cost per outcome in Los Angeles while staying within the cancellation limit. Cancellations were higher in arm_02 (7.5% vs 6.6%), leaving less headroom under the 8% cap."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_176",
+      "action": "keep",
+      "element": "Combined package: 'Learn More' CTA plus availability copy line",
+      "reference": "Copy line: 'Picking up one tiramisu tea? Check which drinks your shop has available.'",
+      "proposed_change": "Keep ad_176 as is in scope_217 and describe the win as the combined package, not the CTA alone.",
+      "reason": "It delivered $3.74 cost per outcome vs $7.77 for ad_102, with 7.5% cancellations inside the 8% limit.",
+      "source_id": "ab-test_123"
+     },
+     {
+      "ad_variant_id": "ad_176",
+      "action": "edit",
+      "element": "Availability copy line (cancellation watch)",
+      "reference": "Copy line: 'Check which drinks your shop has available.'",
+      "proposed_change": "Run a later, separate test (CTA held at 'Learn More', media and body copy fixed) with and without this line to see whether it is what lifts orders, and monitor cancellations, which are close to the 8% limit.",
+      "reason": "The line was bundled with the CTA change, so its effect is unknown, and the arm's 7.5% cancellation rate is near the cap.",
+      "source_id": "secondary-report_756"
+     },
+     {
+      "ad_variant_id": "ad_176",
+      "action": "edit",
+      "element": "Image: product shot, handwritten callouts and tiramisu naming",
+      "reference": "Image: the handwritten callouts 'tiramisu Base', 'Da Hong Pao tea' and 'Silky cap & cocoa dusting' around the CHAGEE cup, with the title 'tea'ramisu Da Hong Pao Milk tea with Cap'",
+      "proposed_change": "The asset in the pack shows only the Da Hong Pao drink, while the copy offers 'Da Hong Pao oolong or matcha'. Consider a variant whose visual also names the matcha option, to match the copy.",
+      "reason": "The image and copy offer slightly different choices, which could cause shop-level mismatch and cancellations. This is a hypothesis to test, not a credited effect.",
+      "source_id": "ad_176"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

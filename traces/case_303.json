@@ -1,0 +1,283 @@
+{
+ "case_id": "case_303",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-15",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary": "eligible_case_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "chars": 681,
+    "title": "# DailyObjects \u00b7 Sell the Stack Leatherette case"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1225",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "iPhone owners comparing case sizes for their model",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_1226",
+     "region": "Delhi NCR",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone owners comparing case sizes for their model",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Product wants to show DailyObjects shoppers the color choices before the fit detail. With the Mumbai slot in the current..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_33",
+    "scope_id": "scope_1225",
+    "limit_id": "ad-limit_668"
+   },
+   "result": {
+    "limit_id": "ad-limit_668",
+    "requirement": "Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null,
+    "observed": "No images or frames were actually attached (0 views); only eight filenames and the copy text are available, so I cannot verify that the first card shows several case colors, that a later frame shows a dark-red case in hand, or that the creative is a full gallery rather than a stand-alone tile.",
+    "reference": "Copy line: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" (the copy does not show the required visuals; the filenames only indicate an 8-image sequence)"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_34",
+    "scope_id": "scope_1225",
+    "limit_id": "ad-limit_671"
+   },
+   "result": {
+    "limit_id": "ad-limit_671",
+    "requirement": "Cross-check this unit against the same placement sign-off. Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": false,
+    "observed": "The creative is a single stand-alone image of a woman holding a dark-red case in hand; there is no opening card showing several case colors and no sequence of gallery cards, so it cannot satisfy a full-gallery swipe booking that requires a multi-color start card followed by a later dark-red in-hand frame.",
+    "reference": "Single image (filename ...-03.jpg) showing only the dark-red in-hand shot; no multi-color card visible"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1225",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_2160"
+     ],
+     "spend": 495.46,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      350,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_2161"
+     ],
+     "spend": 495.46,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      371,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_671: The creative is a single stand-alone image of a woman holding a dark-red case in hand; there is no opening card showing several case colors and no sequence of gallery cards, so it cannot satisfy a full-gallery swipe booking that requires a multi-color start card followed by a later dark-red in-hand frame."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1225"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_667",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-11",
+     "reported_on": "2026-05-11"
+    },
+    {
+     "limit_id": "ad-limit_670",
+     "ad_id": "ad_34",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-11",
+     "reported_on": "2026-05-11"
+    },
+    {
+     "limit_id": "ad-limit_668",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-14",
+     "reported_on": "2026-05-14"
+    },
+    {
+     "limit_id": "ad-limit_671",
+     "ad_id": "ad_34",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-14",
+     "reported_on": "2026-05-14"
+    },
+    {
+     "limit_id": "ad-limit_669",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-16",
+     "reported_on": "2026-05-16"
+    },
+    {
+     "limit_id": "ad-limit_672",
+     "ad_id": "ad_34",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-16",
+     "reported_on": "2026-05-16"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1226",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    {
+     "ad": "ad_153",
+     "deliveries": [
+      "delivery_2162"
+     ],
+     "spend": 603.47,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      70,
+      973,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "blocked": {
+      "ad_34@scope_1225": "creative fails signed clearance ad-limit_671: The creative is a single stand-alone image of a woman holding a dark-red case in hand; there is no opening card showing several case colors and no sequence of gallery cards, so it cannot satisfy a full-gallery swipe booking that requires a multi-color start card followed by a later dark-red in-hand frame."
+     }
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_1225"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

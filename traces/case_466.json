@@ -1,0 +1,241 @@
+{
+ "case_id": "case_466",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-20",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result": [
+    {
+     "scope_id": "scope_562",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Gift shoppers checking stock for same-day Apple pickup",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_563",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Gift shoppers checking stock for same-day Apple pickup",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $125 when the client is optimizing for net fulfilled featured Apple units and caps the lat..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective is net fulfilled featured Apple units: count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+     "Secondary limit: late gift fulfillment rate must be at most 6%.",
+     "Budget decision is for the next $125, with a decision cutoff of 2026-12-20."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_562",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_1169"
+     ],
+     "spend": 809.28,
+     "outcomes": 198,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      700,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "secondary 7.00% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_1170"
+     ],
+     "spend": 809.28,
+     "outcomes": 153,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      750,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_563",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_1171"
+     ],
+     "spend": 1011.69,
+     "outcomes": 252,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      900,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Objective is net fulfilled featured Apple units: count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+      "Secondary limit: late gift fulfillment rate must be at most 6%.",
+      "Budget decision is for the next $125, with a decision cutoff of 2026-12-20."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope": {
+       "scope_id": "scope_562"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "airpods-max-sound-waves-3648227128660176.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_11 in Twin Cities (scope_562). It is the only candidate that clears both the objective and the limit: 153 confirmed net fulfilled units at a late gift fulfillment rate of 4.0%, under the 6% cap. ad_09 in scope_562 has more units (198) at a lower cost per outcome, but its 7.0% late rate breaks the 6% cap. ad_09 in scope_563 (Chicago) is not eligible, so its 5.0% rate and 252 units cannot be funded. The plan would change if ad_09's late rate in Twin Cities came back within 6%, or if Chicago became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_11",
+      "action": "keep",
+      "element": "Headline copy and hero image",
+      "reference": "Copy line: \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\" Image: the nested colored headband arcs radiating from the cream AirPods Max 2 above the 'AirPods Max 2' wordmark",
+      "proposed_change": "Run as is with no creative edits for this $125.",
+      "reason": "It is the only fundable candidate, with 153 confirmed units and a 4.0% late rate. No completed comparison isolated any single creative element, so none can be credited for the result.",
+      "source_id": "outcome-report_2445"
+     },
+     {
+      "ad_variant_id": "ad_09",
+      "action": "hold",
+      "element": "Fulfillment risk in Twin Cities",
+      "reference": "Copy line: \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\"",
+      "proposed_change": "Do not fund in Twin Cities until the late gift fulfillment rate is back within 6%.",
+      "reason": "Its 7.0% late rate exceeds the 6% cap, even though it has more units and a lower cost per outcome than ad_11.",
+      "source_id": "secondary-report_1238"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

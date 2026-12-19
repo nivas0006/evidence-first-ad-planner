@@ -1,0 +1,299 @@
+{
+ "case_id": "case_485",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_485"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-23",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_485"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1314",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Data center architects sizing DGX capacity",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1315",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Data center architects sizing DGX capacity",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1316",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Data center architects sizing DGX capacity",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2286"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2286 as the reference extract for this review.",
+     "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click, so each outcome is counted once.",
+     "The qualifying outcome is a unique confirmed AI factory guide download, with failed_guide_delivery_rate <= 8.0% as the secondary limit.",
+     "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no numbers or rules for that report, so none are reported."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1314",
+    "as_of": "2026-08-23"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_2286"
+     ],
+     "spend": 362.44,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1315",
+    "as_of": "2026-08-23"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_2283"
+     ],
+     "spend": 383.76,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      147,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_2284"
+     ],
+     "spend": 383.76,
+     "outcomes": 64,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      196,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1316",
+    "as_of": "2026-08-23"
+   },
+   "result": [
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_2285"
+     ],
+     "spend": 452.0,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      254,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "reference_delivery": "delivery_2286",
+     "notes": [
+      "Use delivery_2286 as the reference extract for this review.",
+      "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click, so each outcome is counted once.",
+      "The qualifying outcome is a unique confirmed AI factory guide download, with failed_guide_delivery_rate <= 8.0% as the secondary limit.",
+      "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no numbers or rules for that report, so none are reported."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_46",
+      "scope": {
+       "scope_id": "scope_1315"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2286"
+   },
+   "result": "delivery_2286 (NVIDIA, campaign, ad_46) ran 2026-07-22 in Northeast: $362.44, 34520 impressions, 776 clicks; reports: outbound_click=776 (Paid outbound clicks. Reporting window 2026-07-16 through 2026-07-22.). Comparable benchmark: no because it reports outbound_click rather than unique confirmed ai factory guide download; its scope (Northeast, Data center architects sizing DGX capacity) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-build-1713723466935127.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_46 in scope_1315 (Northeast), which is the scope's cap. It has the lowest cost per confirmed guide download among fundable options at 4.8, with a failed-delivery rate of 4.08% against the 8% limit. ad_47 in scope_1315 also meets the limit (6.12%) but costs more per outcome at 6.0, so it gets no budget. ad_47 in scope_1316 shows the cheapest cost per outcome at 3.77 but is not eligible, and ad_46 in scope_1314 is not eligible and has no confirmed outcome or secondary data at cutoff. The plan would change if scope_1316 became eligible, or if confirmed results arrived for scope_1314.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_46",
+      "action": "keep",
+      "element": "Primary copy and image on the funded variant",
+      "reference": "Copy line: \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you\u2019ll need to make.\"",
+      "proposed_change": "Run the funded ad as is. Its place in the plan rests on the confirmed cost per outcome and the failed-delivery rate within the limit. It does not rest on any creative element, because no completed comparison isolated one.",
+      "reason": "ad_46 and ad_47 differ in copy, CTA and image at once, and no randomized comparison exists, so no single element can be credited for the cost difference.",
+      "source_id": "ad_46"
+     },
+     {
+      "ad_variant_id": "ad_46",
+      "action": "edit",
+      "element": "CTA label (hypothesis to test, not a credited effect)",
+      "reference": "CTA \"Learn more\" on ad_46, versus \"Download\" on ad_47",
+      "proposed_change": "In a later controlled test, swap \"Learn more\" for \"Download\" with the copy and the image of the person opening the DGX rack panel held fixed. This would show whether a download-specific label affects confirmed downloads.",
+      "reason": "The ask is for confirmed guide downloads, and ad_46's CTA does not name the action. Because the CTA is confounded with copy and image today, this stays a hypothesis until a randomized comparison completes.",
+      "source_id": "ad_46"
+     },
+     {
+      "ad_variant_id": "ad_47",
+      "action": "keep",
+      "element": "Cost and capacity framing, held for future scope availability",
+      "reference": "Copy line: \"Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"",
+      "proposed_change": "Do not fund now in scope_1315. Keep the variant ready in case scope_1316 becomes eligible.",
+      "reason": "Its confirmed cost per outcome is highest in scope_1315 at 6.0, but in scope_1316 it shows 3.77 with the failed-delivery rate within the limit, so it is worth revisiting only if that scope opens.",
+      "source_id": "ad_47"
+     }
+    ],
+    "peer_note": "delivery_2286 is not a fair benchmark: it reports paid outbound clicks rather than unique confirmed AI factory guide downloads, and its Northeast scope is not bookable for this client, so a stronger-looking report there says nothing about cost per confirmed download here."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

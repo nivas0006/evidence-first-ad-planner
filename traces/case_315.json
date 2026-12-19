@@ -1,0 +1,219 @@
+{
+ "case_id": "case_315",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_315"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-07-14",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary": "eligible_soundgear_clips_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "chars": 622,
+    "title": "# JBL \u00b7 Sell Soundgear Clips for everyday plans"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_315"
+   },
+   "result": [
+    {
+     "scope_id": "scope_487",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "JBL shoppers who opened the clips fit guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking ..."
+   },
+   "result": {
+    "min_outcomes": 9
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 9,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether to commit the last $150 today, before the booking deadline.",
+     "Qualifying outcome is a paid, fulfilled Soundgear Clips order that the customer keeps through the return window (retained_eligible_soundgear_clips_order).",
+     "At least 9 confirmed outcomes are required before funding an unproven option.",
+     "Secondary limit: eligible Soundgear Clips return rate must be <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_487",
+    "as_of": "2026-07-14"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_1056"
+     ],
+     "spend": 85.12,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      2,
+      28,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_1057"
+     ],
+     "spend": 85.12,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      50,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_487"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_103",
+     "ad_id": "ad_118",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-13",
+     "reported_on": "2026-07-13"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "min_outcomes": 9,
+     "notes": [
+      "Decision is whether to commit the last $150 today, before the booking deadline.",
+      "Qualifying outcome is a paid, fulfilled Soundgear Clips order that the customer keeps through the return window (retained_eligible_soundgear_clips_order).",
+      "At least 9 confirmed outcomes are required before funding an unproven option.",
+      "Secondary limit: eligible Soundgear Clips return rate must be <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_117",
+      "scope": {
+       "scope_id": "scope_487"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7d79869250_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_117 in scope_487 (California), which is within its $150 cap. It has 20 confirmed retained orders at $4.26 per outcome, well above the 9-outcome minimum. Its return rate is 2 of 28 (7.14%), inside the 10% limit. ad_118 in the same scope also qualified (11 confirmed outcomes, $7.74 per outcome, 4 of 50 returns or 8.0%), but it costs more per outcome and its cap is $75, so it receives nothing. Both ads spent the same $85.12, so ad_117 produced more retained orders for the same spend. This would change if new confirmed outcome or return reports pushed ad_117's return rate above 10% or its cost per outcome above ad_118's.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_117",
+      "action": "keep",
+      "element": "Copy and CTA: fit-focused question with 'Shop now'",
+      "reference": "Copy line: \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"",
+      "proposed_change": "Keep the ad unchanged for the $150 commitment. No edits are needed before the booking deadline.",
+      "reason": "It has the lowest cost per outcome (4.26 vs 7.74) and a return rate within the limit (7.14%). No completed comparison isolated any single element, so the result belongs to the whole ad and not to its copy, media or CTA.",
+      "source_id": "outcome-report_2189"
+     },
+     {
+      "ad_variant_id": "ad_118",
+      "action": "keep",
+      "element": "Whole ad (copy 'Heading out for a walk or a workout?' and training media)",
+      "reference": "Copy line: \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\"",
+      "proposed_change": "Leave it unfunded for now and do not edit it. Revisit it only if ad_117's results weaken.",
+      "reason": "It meets the minimum outcomes and the return limit, but its cost per outcome is higher (7.74) and its return rate is 8.0%, so it is a fallback and not the lead option.",
+      "source_id": "outcome-report_2187"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

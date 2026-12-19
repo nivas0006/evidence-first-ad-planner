@@ -1,0 +1,368 @@
+{
+ "case_id": "case_207",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-25",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_207"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1394",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 105.0,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Linux",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1395",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 85.0,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Linux",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client has $120 left. How many dollars can go into next week\u2019s budget to support verified first sandbox campaigns pu..."
+   },
+   "result": {
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_131",
+       "ad_132"
+      ],
+      "cap": 105.0,
+      "effective_on": "2026-08-24"
+     }
+    ],
+    "wants_test": true,
+    "wants_creative": true,
+    "notes": [
+     "Shared cap for ad_131, ad_132 is $105 (effective 2026-08-24).",
+     "The client has $120 left, but the shared cap of $105 on ad_131 and ad_132 combined (published and effective 2026-08-24) is in force at the cutoff. It replaced the earlier $128 cap from 2026-08-18.",
+     "Count each eligible organization once, when its first campaign is verified as published in the sandbox.",
+     "The creative test (should the draft-to-publish step appear before the high-level benefit?) is awaiting approval. The request gives no minimum per arm, setup fee, market or review date for it.",
+     "The request asks for the current rollout allocation and a comparison only if it addresses the draft creative question."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_131",
+       "ad_132"
+      ],
+      "cap": 105,
+      "effective_on": "2026-08-24"
+     }
+    ],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The client has $120 left, but the shared cap of $105 on ad_131 and ad_132 combined (published and effective 2026-08-24) is in force at the cutoff. It replaced the earlier $128 cap from 2026-08-18.",
+     "Count each eligible organization once, when its first campaign is verified as published in the sandbox.",
+     "The creative test (should the draft-to-publish step appear before the high-level benefit?) is awaiting approval. The request gives no minimum per arm, setup fee, market or review date for it.",
+     "The request asks for the current rollout allocation and a comparison only if it addresses the draft creative question."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1394",
+    "as_of": "2026-08-25"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_2393"
+     ],
+     "spend": 733.8,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      360,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1394"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_513",
+     "ad_id": "ad_131",
+     "max_spend_usd": 82.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-18",
+     "reported_on": "2026-08-18"
+    },
+    {
+     "limit_id": "ad-limit_514",
+     "ad_id": "ad_131",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-24",
+     "reported_on": "2026-08-24"
+    },
+    {
+     "limit_id": "ad-limit_516",
+     "ad_id": "ad_131",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-29",
+     "reported_on": "2026-08-25"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1395",
+    "as_of": "2026-08-25"
+   },
+   "result": [
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_2394"
+     ],
+     "spend": 733.8,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      432,
+      "confirmed"
+     ],
+     "cap": 50.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1395"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_515",
+     "ad_id": "ad_132",
+     "max_spend_usd": 50.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-24",
+     "reported_on": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "shared_caps": [
+      {
+       "ads": [
+        "ad_131",
+        "ad_132"
+       ],
+       "cap": 105.0,
+       "effective_on": "2026-08-24"
+      }
+     ],
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Shared cap for ad_131, ad_132 is $105 (effective 2026-08-24).",
+      "The client has $120 left, but the shared cap of $105 on ad_131 and ad_132 combined (published and effective 2026-08-24) is in force at the cutoff. It replaced the earlier $128 cap from 2026-08-18.",
+      "Count each eligible organization once, when its first campaign is verified as published in the sandbox.",
+      "The creative test (should the draft-to-publish step appear before the high-level benefit?) is awaiting approval. The request gives no minimum per arm, setup fee, market or review date for it.",
+      "The request asks for the current rollout allocation and a comparison only if it addresses the draft creative question."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_1394"
+      },
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_1395"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 15
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_131"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_131 as approved",
+     "B: ad_131 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Texas audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Texas audience at random. After both arms settle, switch to B only if it lowers cost per verified first sandbox campaign published and first sandbox publish failure rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "designed-to-work-1117316390974202.jpg",
+     "views-without-conversions-1132163459198338.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund $70 to ad_131 in Texas (scope_1394) and $35 to ad_132 in New York (scope_1395), $105 in total, which is exactly the shared cap now in force. That cap replaced the earlier $128 cap on 2026-08-24, so the client's $120 balance cannot all be spent and $15 stays unallocated. ad_131 has the lower cost per verified first sandbox campaign ($5.82 vs $8.15) and a publish failure rate of 8.33%. ad_132's rate is 6.94%. Both are within the 10% limit and both are eligible, so neither was rejected. ad_131 is held to its $70 cap and ad_132 gets the remaining $35. The plan would change if the shared cap changes or if the creative test is approved and settles with a clear result.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of ad_131 copy: put the draft-to-publish step before the high-level benefit",
+     "arms": [
+      "A: ad_131 as approved",
+      "B: ad_131 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Texas audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Texas audience at random. After both arms settle, switch to B only if it lowers cost per verified first sandbox campaign published and first sandbox publish failure rate stays <= 10%; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "action": "edit",
+      "element": "First line of copy (test arm B only)",
+      "reference": "\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"",
+      "proposed_change": "For the test arm only, rewrite the first line to open with the draft-to-publish step and keep the rest of the ad unchanged. Keep the current copy as arm A.",
+      "reason": "This directly tests whether the draft-to-publish step should come before the high-level benefit. No completed comparison exists yet, so no creative element can be credited for ad_131's lower cost per outcome.",
+      "source_id": "ad_131"
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\" / CTA \"Try the campaign exercise\"",
+      "proposed_change": "No change while the test is pending.",
+      "reason": "It is within the secondary limit at 6.94% failure and funded at $35. Its CTA already names the exercise, but with no completed comparison we cannot say what drives its higher cost per outcome.",
+      "source_id": "ad_132"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "case_id": "case_587",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_587"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-04-11",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_587"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1350",
+     "region": "US Eastern",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New workspaces preparing a first announcement for two channels",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1351",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "New workspaces preparing a first announcement for two channels",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1352",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New workspaces preparing a first announcement for two channels",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2335"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Use delivery_2335 as the reference extract for this review.",
+     "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client; it does not state any rule or number about that report, and it is not a request for a peer benchmark."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1350",
+    "as_of": "2026-04-11"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_2335"
+     ],
+     "spend": 320.04,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1351",
+    "as_of": "2026-04-11"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_2332"
+     ],
+     "spend": 338.94,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      288,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_2333"
+     ],
+     "spend": 338.94,
+     "outcomes": 66,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      306,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1352",
+    "as_of": "2026-04-11"
+   },
+   "result": [
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_2334"
+     ],
+     "spend": 399.18,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      508,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "reference_delivery": "delivery_2335",
+     "notes": [
+      "Use delivery_2335 as the reference extract for this review.",
+      "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client; it does not state any rule or number about that report, and it is not a request for a peer benchmark."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope": {
+       "scope_id": "scope_1351"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2335"
+   },
+   "result": "delivery_2335 (Fanout, campaign, ad_58) ran 2026-03-10 in US Eastern: $320.04, 32898 impressions, 870 clicks; reports: landing_engaged_session=156 (Engaged sessions. The final day is a partial export. Reporting window 2026-03-04 through 2026-03-10.); landing_page_session=4464 (Session denominator for this dashboard. The final day is incomplete.). Comparable benchmark: no because it reports landing_engaged_session, landing_page_session rather than first confirmed two channel cross post; its scope (US Eastern, New workspaces preparing a first announcement for two channels) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_58 in scope_1351 (US Eastern), the only fundable pairing with the best verified result: cost per outcome of 3.77 on 90 confirmed outcomes, and a two-channel publication failure rate of 10.42% (30/288), inside the 12% limit. ad_61 in scope_1351 also meets the limit (9.8%) but costs more per outcome at 5.14, so it gets no budget. ad_61 in scope_1352 has the lowest cost per outcome (2.66) but is not eligible, so it cannot be funded. ad_58 in scope_1350 is not eligible, and its outcome and secondary metrics are unavailable at cutoff. The plan would change if scope_1352 or scope_1350 became eligible, or if a completed randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "action": "keep",
+      "element": "Copy and CTA: 'Schedule a test post / Open on the calendar'",
+      "reference": "Copy line: \"Open on the calendar\"",
+      "proposed_change": "Run unchanged in scope_1351. No completed comparison isolates any creative element, so nothing should be edited on the strength of the current results.",
+      "reason": "It has the lowest verified cost per outcome among fundable options (3.77) with the failure rate within the limit (10.42%). The difference from ad_61 cannot be credited to any single element, because the two ads differ in more than one line and no randomized comparison exists.",
+      "source_id": "outcome-report_4897"
+     }
+    ],
+    "peer_note": "Not a fair benchmark: delivery_2335 reports engaged landing sessions (156) rather than first confirmed two-channel cross-posts, its final day is a partial export, and its scope is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

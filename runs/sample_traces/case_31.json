@@ -1,0 +1,715 @@
+{
+ "case_id": "case_31",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_31"
+   },
+   "result": {
+    "budget": 151.0,
+    "as_of": "2026-11-26",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary": "workflow_verification_failure_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "chars": 752,
+    "title": "# GitHub \u00b7 Get more teams to complete a first GitHub Copilot app workflow"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_31"
+   },
+   "result": [
+    {
+     "scope_id": "scope_100",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible new Copilot app users",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_61",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 79.0,
+     "audience": "eligible new Copilot app users",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_75",
+     "region": "Yokohama",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "open-source maintainers testing a first practice workflow",
+     "os": "web",
+     "language": "ja-JP",
+     "age_band": "20\u201354"
+    },
+    {
+     "scope_id": "scope_82",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 79.0,
+     "audience": "eligible new Copilot app users",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The GitHub Copilot install chart is being used to justify the next rollout. Rebuild the comparison around first verified..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count the first assigned workflow after an attributed new install only if its output matches the expected result (verified completion).",
+     "Comparison must be rebuilt around first verified workflow completions for the two funded cohorts, not install counts from the Copilot install chart.",
+     "Report cost per verified workflow for each of the two funded cohorts.",
+     "Identify which current booking could still expand if a small amount of new money became available; no amount is specified.",
+     "Secondary limit from client objective: workflow_verification_failure_rate <= 6.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_100",
+    "as_of": "2026-11-26"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_515"
+     ],
+     "spend": 54.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_513"
+     ],
+     "spend": 51.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.92% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_141",
+     "deliveries": [
+      "delivery_514"
+     ],
+     "spend": 52.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_142",
+     "deliveries": [
+      "delivery_516"
+     ],
+     "spend": 55.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_61",
+    "as_of": "2026-11-26"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_510"
+     ],
+     "spend": 60.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      17,
+      "confirmed"
+     ],
+     "cap": 79.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_511"
+     ],
+     "spend": 69.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      14,
+      "pending"
+     ],
+     "cap": 79.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_141",
+     "deliveries": [
+      "delivery_509"
+     ],
+     "spend": 74.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 79.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_142",
+     "deliveries": [
+      "delivery_512"
+     ],
+     "spend": 56.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      10,
+      "confirmed"
+     ],
+     "cap": 79.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 10.00% fails <= 6%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_75",
+    "as_of": "2026-11-26"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_508"
+     ],
+     "spend": 57.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_506"
+     ],
+     "spend": 64.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_141",
+     "deliveries": [
+      "delivery_505"
+     ],
+     "spend": 72.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.92% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_142",
+     "deliveries": [
+      "delivery_507"
+     ],
+     "spend": 74.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_82",
+    "as_of": "2026-11-26"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_502"
+     ],
+     "spend": 52.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": 79.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_504"
+     ],
+     "spend": 74.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      11,
+      "confirmed"
+     ],
+     "cap": 79.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 9.09% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_141",
+     "deliveries": [
+      "delivery_501"
+     ],
+     "spend": 79.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      23,
+      "confirmed"
+     ],
+     "cap": 79.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.39% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_142",
+     "deliveries": [
+      "delivery_503"
+     ],
+     "spend": 52.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      13,
+      "pending"
+     ],
+     "cap": 79.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 151.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count the first assigned workflow after an attributed new install only if its output matches the expected result (verified completion).",
+      "Comparison must be rebuilt around first verified workflow completions for the two funded cohorts, not install counts from the Copilot install chart.",
+      "Report cost per verified workflow for each of the two funded cohorts.",
+      "Identify which current booking could still expand if a small amount of new money became available; no amount is specified.",
+      "Secondary limit from client objective: workflow_verification_failure_rate <= 6.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_82"
+      },
+      "allocation_usd": 79
+     },
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_61"
+      },
+      "allocation_usd": 72
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_510"
+   },
+   "result": [
+    {
+     "id": "video-segment_429",
+     "window": "00:00\u201300:01.25",
+     "cta_per_100": 0.0,
+     "retention": 86.78
+    },
+    {
+     "id": "video-segment_430",
+     "window": "00:01.25\u201300:03.09",
+     "cta_per_100": 0.55,
+     "retention": 81.28
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_511"
+   },
+   "result": [
+    {
+     "id": "video-segment_431",
+     "window": "00:00\u201300:01.17",
+     "cta_per_100": 0.25,
+     "retention": 88.76
+    },
+    {
+     "id": "video-segment_432",
+     "window": "00:01.17\u201300:04.16",
+     "cta_per_100": 0.56,
+     "retention": 74.4
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_509"
+   },
+   "result": [
+    {
+     "id": "video-segment_427",
+     "window": "00:00\u201300:01.17",
+     "cta_per_100": 0.18,
+     "retention": 84.17
+    },
+    {
+     "id": "video-segment_428",
+     "window": "00:01.17\u201300:04.16",
+     "cta_per_100": 0.65,
+     "retention": 69.3
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_512"
+   },
+   "result": [
+    {
+     "id": "video-segment_433",
+     "window": "00:00\u201300:01.25",
+     "cta_per_100": 0.33,
+     "retention": 76.84
+    },
+    {
+     "id": "video-segment_434",
+     "window": "00:01.25\u201300:03.09",
+     "cta_per_100": 0.85,
+     "retention": 68.37
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_502"
+   },
+   "result": [
+    {
+     "id": "video-segment_413",
+     "window": "00:00\u201300:01.25",
+     "cta_per_100": 0.76,
+     "retention": 85.44
+    },
+    {
+     "id": "video-segment_414",
+     "window": "00:01.25\u201300:03.09",
+     "cta_per_100": 1.33,
+     "retention": 79.65
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_504"
+   },
+   "result": [
+    {
+     "id": "video-segment_417",
+     "window": "00:00\u201300:01.17",
+     "cta_per_100": 0.66,
+     "retention": 83.04
+    },
+    {
+     "id": "video-segment_418",
+     "window": "00:01.17\u201300:04.16",
+     "cta_per_100": 1.24,
+     "retention": 68.17
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_501"
+   },
+   "result": [
+    {
+     "id": "video-segment_411",
+     "window": "00:00\u201300:01.17",
+     "cta_per_100": 0.2,
+     "retention": 86.39
+    },
+    {
+     "id": "video-segment_412",
+     "window": "00:01.17\u201300:04.16",
+     "cta_per_100": 0.23,
+     "retention": 71.69
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_503"
+   },
+   "result": [
+    {
+     "id": "video-segment_415",
+     "window": "00:00\u201300:01.25",
+     "cta_per_100": 1.2,
+     "retention": 82.63
+    },
+    {
+     "id": "video-segment_416",
+     "window": "00:01.25\u201300:03.09",
+     "cta_per_100": 2.92,
+     "retention": 75.94
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_139"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_139 as approved",
+     "B: ad_139 with the 00:01.25\u201300:03.09 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "West Coast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible West Coast audience at random. After both arms settle, switch to B only if it lowers cost per first verified assigned workflow after install and workflow verification failure rate stays <= 6%; otherwise keep A."
+   }
+  },
+  {
+   "step": 20,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "95aadc288e_0.jpg",
+     "95aadc288e_1250.jpg",
+     "95aadc288e_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 21,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

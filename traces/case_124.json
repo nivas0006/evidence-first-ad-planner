@@ -1,0 +1,278 @@
+{
+ "case_id": "case_124",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_124"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-02-04",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "post_publish_verification_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_124"
+   },
+   "result": [
+    {
+     "scope_id": "scope_381",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "New builders who opened the starter project",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_382",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New builders who opened the starter project",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working pr..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_113",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero.",
+     "Outcome counting rule: count one first published project per builder, only after its URL and prescribed workflow are verified.",
+     "Secondary limit: post_publish_verification_failure_rate <= 10.0%.",
+     "The request does not state a settled count, so the condition for the ad_113 test recommendation cannot be confirmed from the text."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_381",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_893"
+     ],
+     "spend": 383.05,
+     "outcomes": 0,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      648,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": false,
+     "why_not": [
+      "zero confirmed qualifying outcomes"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_894"
+     ],
+     "spend": 454.85,
+     "outcomes": 50,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      535,
+      "confirmed"
+     ],
+     "cap": 72.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_381"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_83",
+     "ad_id": "ad_114",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-03",
+     "reported_on": "2026-02-03"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_382",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_895"
+     ],
+     "spend": 191.55,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      220,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_113",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Account note: recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero.",
+      "Outcome counting rule: count one first published project per builder, only after its URL and prescribed workflow are verified.",
+      "Secondary limit: post_publish_verification_failure_rate <= 10.0%.",
+      "The request does not state a settled count, so the condition for the ad_113 test recommendation cannot be confirmed from the text."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_381"
+      },
+      "allocation_usd": 72
+     }
+    ],
+    "unallocated": 73
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_113"
+   },
+   "result": {
+    "settled_zero": true
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_113"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_113 as approved",
+     "B: ad_113 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per verified first published working project and post publish verification failure rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

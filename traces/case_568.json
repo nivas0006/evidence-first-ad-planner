@@ -1,0 +1,228 @@
+{
+ "case_id": "case_568",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_568"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-16",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_568"
+   },
+   "result": [
+    {
+     "scope_id": "scope_627",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Target Circle members who saved an Apple item for later",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booki..."
+   },
+   "result": {
+    "min_outcomes": 10
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 10,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is an individual featured Apple unit that was paid for and fulfilled, with canceled or returned units deducted (net fulfilled).",
+     "Request mentions a booking deadline but gives no specific date.",
+     "Budget to commit is the last $125, to be decided today (2026-12-16).",
+     "Secondary client limit: late_gift_fulfillment_rate <= 6.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_627",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_1270"
+     ],
+     "spend": 95.06,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      135,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_1271"
+     ],
+     "spend": 95.06,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      113,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_627"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_122",
+     "ad_id": "ad_11",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-15",
+     "reported_on": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "min_outcomes": 10,
+     "notes": [
+      "Qualifying outcome is an individual featured Apple unit that was paid for and fulfilled, with canceled or returned units deducted (net fulfilled).",
+      "Request mentions a booking deadline but gives no specific date.",
+      "Budget to commit is the last $125, to be decided today (2026-12-16).",
+      "Secondary client limit: late_gift_fulfillment_rate <= 6.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_627"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apple-watch-series-12-1413050974101019.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_09 in Twin Cities (scope_627). It has 21 confirmed net fulfilled featured Apple units at $4.53 per outcome, which clears the 10-outcome threshold. Its late gift fulfillment rate is 4/135 (2.96%), inside the 6% limit, and its $125 cap covers the whole budget. ad_11 is also fundable, with 12 confirmed outcomes at $7.92 and 3.54% late, but it costs more per outcome and its $62 cap could not absorb the full $125, so it gets nothing. No comparison has been completed, so the gap between the two ads cannot be credited to any single creative element. The plan would change if a completed test isolated an element, or if late fulfillment on ad_09 rose toward 6% once its orders settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "action": "keep",
+      "element": "Headline copy and product focus",
+      "reference": "copy line: \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\"",
+      "proposed_change": "Run as is for the funded flight. Do not change the copy, CTA or image mid-flight.",
+      "reason": "It leads on confirmed outcomes (21) and cost per outcome ($4.53) with late fulfillment inside the limit. That result is not an isolated creative effect, because ad_09 and ad_11 differ in product, copy and image, and no comparison has been completed.",
+      "source_id": "outcome-report_2669"
+     },
+     {
+      "ad_variant_id": "ad_09",
+      "action": "new",
+      "element": "Image-led test of the watch visual (future test, not funded now)",
+      "reference": "image media/target/apple-watch-series-12-1413050974101019.jpg",
+      "proposed_change": "In a later flight, randomize this image against a version with the same copy and CTA but a different watch visual. Hold audience, scope and budget fixed.",
+      "reason": "This would give a clean read on whether the image drives results. Today's data cannot show that.",
+      "source_id": "outcome-report_2669"
+     },
+     {
+      "ad_variant_id": "ad_11",
+      "action": "keep",
+      "element": "Reserve option, unfunded",
+      "reference": "copy line: \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\"",
+      "proposed_change": "Leave unfunded this round. Revisit if more budget becomes available and its cap is raised.",
+      "reason": "It has 12 confirmed outcomes and 3.54% late, so it is eligible, but its cost per outcome ($7.92) is higher and its $62 cap is below the budget.",
+      "source_id": "outcome-report_2667"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

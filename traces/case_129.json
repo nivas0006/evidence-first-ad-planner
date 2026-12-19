@@ -1,0 +1,224 @@
+{
+ "case_id": "case_129",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_129"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-18",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_129"
+   },
+   "result": [
+    {
+     "scope_id": "scope_383",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking de..."
+   },
+   "result": {
+    "min_outcomes": 9
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 9,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome is credited as one download per eligible person (unique) only when delivery of the advertised guide is confirmed.",
+     "Request mentions a booking deadline but gives no specific date, so review_date is null.",
+     "Funding of an unproven option requires at least 9 confirmed outcomes.",
+     "Remaining budget to commit today is $140.",
+     "Secondary limit from the client objective: failed_guide_delivery_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_383",
+    "as_of": "2026-02-18"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_896"
+     ],
+     "spend": 108.27,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      7,
+      120,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 9 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_897"
+     ],
+     "spend": 108.27,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      103,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_383"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_84",
+     "ad_id": "ad_25",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-17",
+     "reported_on": "2026-02-17"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "min_outcomes": 9,
+     "notes": [
+      "Outcome is credited as one download per eligible person (unique) only when delivery of the advertised guide is confirmed.",
+      "Request mentions a booking deadline but gives no specific date, so review_date is null.",
+      "Funding of an unproven option requires at least 9 confirmed outcomes.",
+      "Remaining budget to commit today is $140.",
+      "Secondary limit from the client objective: failed_guide_delivery_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_25",
+      "scope": {
+       "scope_id": "scope_383"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated": 70
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-finserv-guide-4126846444292440.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund $70 on ad_25 at scope_383 (United States). It has 11 confirmed unique intended guide downloads, which clears the 9-outcome minimum. Its CPO is $9.84 and its failed-delivery rate is 5.83% (6/103), within the 8% limit. The $70 is the scope cap for this ad. The remaining $70 stays unallocated. ad_24 at scope_383 is rejected because its qualifying outcome is still pending at cutoff and it has fewer than 9 confirmed outcomes. Its 5.83% failed-delivery rate (7/120) is within the limit but doesn't make it fundable. The plan would change if ad_24's outcome report confirms at least 9 downloads, or if a cap is raised so more can go to ad_25. No review date is set because the booking deadline has no specific date.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_25",
+      "action": "keep",
+      "element": "copy and offer",
+      "reference": "\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"",
+      "proposed_change": "Keep the FinServ-specific audience callout and the guide named in the copy, and keep the cover image showing the FinServ edition title.",
+      "reason": "This ad has 11 confirmed outcomes at $9.84 CPO and stays within the failed-delivery limit. No completed comparison isolated any single element, so the result is not credited to the copy or the image.",
+      "source_id": "outcome-report_1819"
+     },
+     {
+      "ad_variant_id": "ad_24",
+      "action": "edit",
+      "element": "copy",
+      "reference": "\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+      "proposed_change": "Hold this ad until its outcome report confirms. If it is revisited, name the guide format and audience more specifically, as ad_25 does. Treat that as an untested idea, not a proven fix.",
+      "reason": "The qualifying outcome is pending and fewer than 9 outcomes are confirmed, so it cannot be funded as an unproven option.",
+      "source_id": "outcome-report_1820"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

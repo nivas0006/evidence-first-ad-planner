@@ -1,0 +1,294 @@
+{
+ "case_id": "case_488",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_488"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-04-23",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary": "dealer_no_show_rate <= 18.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "chars": 661,
+    "title": "# Renault \u00b7 Get small fleets to a Kangoo test drive"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_488"
+   },
+   "result": [
+    {
+     "scope_id": "scope_961",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Owner-operators looking up a participating Renault dealer",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_962",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Owner-operators looking up a participating Renault dealer",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cut..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The request defines the qualifying outcome as one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+     "The request asks which additional spend can actually be used before the next operating cutoff, but it gives no cutoff date, cap, minimum, or unit value.",
+     "The client's secondary limit is a dealer no-show rate of 18.0% or lower."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_75",
+    "scope_id": "scope_961",
+    "limit_id": "ad-limit_383"
+   },
+   "result": {
+    "limit_id": "ad-limit_383",
+    "requirement": "Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null,
+    "observed": "The image shows a white Renault Kangoo Van with Renault branding, and the copy invites viewers to get a closer look before booking a test drive, but nothing visible or in the copy mentions dealer appointment eligibility, trim- or market-specific approval, or local non-transferable availability, so the requirement cannot be confirmed or refuted.",
+    "reference": "Copy: \"Get a closer look at the van before you book a test drive.\" Image shows only the van and Renault logo with no disclaimer text."
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_961",
+    "as_of": "2026-04-23"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_1779"
+     ],
+     "spend": 283.92,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      55,
+      352,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_961"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_382",
+     "ad_id": "ad_75",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-17",
+     "reported_on": "2026-04-17"
+    },
+    {
+     "limit_id": "ad-limit_383",
+     "ad_id": "ad_75",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-22",
+     "reported_on": "2026-04-22"
+    },
+    {
+     "limit_id": "ad-limit_384",
+     "ad_id": "ad_75",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-28",
+     "reported_on": "2026-04-23"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_962",
+    "as_of": "2026-04-23"
+   },
+   "result": [
+    {
+     "ad": "ad_76",
+     "deliveries": [
+      "delivery_1780"
+     ],
+     "spend": 283.92,
+     "outcomes": 64,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      292,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_962"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_385",
+     "ad_id": "ad_76",
+     "max_spend_usd": 77.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-22",
+     "reported_on": "2026-04-22"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "The request defines the qualifying outcome as one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+      "The request asks which additional spend can actually be used before the next operating cutoff, but it gives no cutoff date, cap, minimum, or unit value.",
+      "The client's secondary limit is a dealer no-show rate of 18.0% or lower."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope": {
+       "scope_id": "scope_961"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_75"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_75 as approved",
+     "B: ad_75 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it lowers cost per attended eligible kangoo e tech test drive and dealer no show rate stays <= 18%; otherwise keep A."
+   }
+  },
+  {
+   "step": 13,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "discover-kangoo-28046608111677272.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 14,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

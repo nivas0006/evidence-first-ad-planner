@@ -1,0 +1,261 @@
+{
+ "case_id": "case_601",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_601"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-06",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_601"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1361",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "New iPhone customers checking the Starbucks Rewards offer",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1362",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New iPhone customers checking the Starbucks Rewards offer",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Dunkin\u2019 to set an engagement target for the next creative test? Which client spend still makes sense for firs..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2348",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Outcome counting rule: count one first paid app order per new customer, after an ad-attributed install, and only once a participating store has fulfilled it.",
+     "Use extract delivery_2348 as the reference data for this review.",
+     "The request asks whether Dunkin' can set an engagement target for the next creative test. It does not state a test budget, minimum, fee, or deadline.",
+     "The request asks for one idea from the peer creative, with the inspiring detail cited. It does not ask for a creative edit.",
+     "Client objective, from the brief and not the request text: cost per first fulfilled attributed app order, with a secondary limit of 7-day uninstall rate at or below 10.0%.",
+     "The request states no placement-approval creative requirement, so no creative match was evaluated for ad_12 or ad_13."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1361",
+    "as_of": "2026-06-06"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_2346"
+     ],
+     "spend": 732.72,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      31,
+      403,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_2345"
+     ],
+     "spend": 732.72,
+     "outcomes": 160,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      368,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1362",
+    "as_of": "2026-06-06"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_2347"
+     ],
+     "spend": 862.96,
+     "outcomes": 240,
+     "outcome_status": "confirmed",
+     "secondary": [
+      80,
+      1016,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "reference_delivery": "delivery_2348",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome counting rule: count one first paid app order per new customer, after an ad-attributed install, and only once a participating store has fulfilled it.",
+      "Use extract delivery_2348 as the reference data for this review.",
+      "The request asks whether Dunkin' can set an engagement target for the next creative test. It does not state a test budget, minimum, fee, or deadline.",
+      "The request asks for one idea from the peer creative, with the inspiring detail cited. It does not ask for a creative edit.",
+      "Client objective, from the brief and not the request text: cost per first fulfilled attributed app order, with a secondary limit of 7-day uninstall rate at or below 10.0%.",
+      "The request states no placement-approval creative requirement, so no creative match was evaluated for ad_12 or ad_13."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_1361"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2348"
+   },
+   "result": "delivery_2348 (Dunkin\u2019, peer, ad_17) ran 2026-05-26 in Seattle: $486.43, 32242 impressions, 1134 clicks; reports: outbound_click=1134 (Paid outbound clicks. Reporting window 2026-05-20 through 2026-05-26.); first_fulfilled_attributed_app_order=70 (Dunkin\u2019 campaign outcome. A first fulfilled order within 48 hours of the attributed new app install.). Comparable benchmark: no because it is a Dunkin\u2019 peer ad; its scope (Seattle, New iPhone customers checking the Starbucks Rewards offer) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_13"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_13 as approved",
+     "B: ad_13 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Seattle audience at random. After both arms settle, switch to B only if it lowers cost per first fulfilled attributed app order and seven day uninstall rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "22122b5677_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

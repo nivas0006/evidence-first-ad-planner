@@ -1,0 +1,241 @@
+{
+ "case_id": "case_461",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-10-18",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "chars": 682,
+    "title": "# PUMA \u00b7 Turn early-access interest into a first PUMA app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result": [
+    {
+     "scope_id": "scope_560",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Mobile shoppers checking early access in the PUMA app",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_561",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Mobile shoppers checking early access in the PUMA app",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $130 when the client is optimizing for fulfilled first app orders and caps the seven-day u..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget to allocate: $130 for the next spend decision.",
+     "Optimization objective: cost per fulfilled first app order from a new install.",
+     "Secondary limit: seven-day uninstall rate must be at most 10%.",
+     "Qualifying outcome: the first paid app order after an ad-attributed new install, counted only once the order is fulfilled."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_560",
+    "as_of": "2026-10-18"
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_1166"
+     ],
+     "spend": 775.4,
+     "outcomes": 210,
+     "outcome_status": "confirmed",
+     "secondary": [
+      67,
+      670,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_1167"
+     ],
+     "spend": 775.4,
+     "outcomes": 160,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      500,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_561",
+    "as_of": "2026-10-18"
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_1168"
+     ],
+     "spend": 969.2,
+     "outcomes": 270,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      800,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Budget to allocate: $130 for the next spend decision.",
+      "Optimization objective: cost per fulfilled first app order from a new install.",
+      "Secondary limit: seven-day uninstall rate must be at most 10%.",
+      "Qualifying outcome: the first paid app order after an ad-attributed new install, counted only once the order is fulfilled."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_560"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "app-early-access-1829335934289583.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_97 in scope_560 (Colorado). It has the lowest cost per fulfilled first app order among eligible candidates ($3.69 vs $4.85 for ad_98), and its confirmed seven-day uninstall rate is 10.0% (67/670), which is at the cap and within the limit. ad_98 in scope_560 is fundable but costs more per outcome. ad_97 in scope_561 (Texas) has a slightly lower cost per outcome ($3.59) and 9.0% uninstalls, but it is rejected because the scope is not eligible. No completed comparison exists, so the gap between ad_97 and ad_98 is not credited to any single creative element. The plan would change if ad_97's uninstall rate rose above 10% as more installs settle, since it sits exactly at the cap, or if scope_561 became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "action": "keep",
+      "element": "copy and CTA",
+      "reference": "\"Looking for early-access drops? Check what\u2019s available in the PUMA app before placing your first order.\"",
+      "proposed_change": "Keep as the funded creative with no edits during this spend. Watch the seven-day uninstall rate closely, since it is right at the 10% cap.",
+      "reason": "Lowest cost per fulfilled first app order among eligible candidates (3.69 vs 4.85), with uninstalls at the limit (10.0%). The difference versus ad_98 is not isolated to any one element, so no element is credited.",
+      "source_id": "outcome-report_2437"
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Shopping PUMA on your phone? Open the app to browse what\u2019s available and place your first app order.\"",
+      "proposed_change": "Hold as a secondary option with no new spend. Its lower uninstall rate (8.0%) gives some margin if ad_97 drifts above the cap.",
+      "reason": "Higher cost per outcome (4.85) but comfortably within the uninstall limit; the pack shows no isolated reason for the difference.",
+      "source_id": "secondary-report_1236"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

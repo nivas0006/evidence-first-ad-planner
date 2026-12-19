@@ -1,0 +1,321 @@
+{
+ "case_id": "case_80",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_80"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-24",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "live_mode_misrouting_rate <= 2.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_80"
+   },
+   "result": [
+    {
+     "scope_id": "scope_221",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Small merchants working through their assigned Payment Link exercise",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_222",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small merchants working through their assigned Payment Link exercise",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. Wha..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_221",
+    "as_of": "2026-10-24"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_666"
+     ],
+     "spend": 369.9,
+     "outcomes": 42,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      303,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_178",
+     "deliveries": [
+      "delivery_667"
+     ],
+     "spend": 369.9,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      315,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_222",
+    "as_of": "2026-10-24"
+   },
+   "result": [
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_668"
+     ],
+     "spend": 314.4,
+     "outcomes": 99,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      267,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_178",
+      "scope": {
+       "scope_id": "scope_221"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_80"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_107"
+     ],
+     "delivery_ids": [
+      "delivery_666"
+     ],
+     "spend_usd": 369.9,
+     "qualifying_outcomes": 42,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.81,
+     "secondary_numerator": 3,
+     "secondary_denominator": 303,
+     "secondary_rate_pct": 0.99,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_178"
+     ],
+     "delivery_ids": [
+      "delivery_667"
+     ],
+     "spend_usd": 369.9,
+     "qualifying_outcomes": 84,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 4.4,
+     "secondary_numerator": 3,
+     "secondary_denominator": 315,
+     "secondary_rate_pct": 0.95,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_178"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_178 as approved",
+     "B: ad_178 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first completed assigned test-mode checkout and live-mode misrouting rate stays within 2% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "b36b10f9f3_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_178 in scope_221 (US Eastern). It has the lowest cost per outcome among fundable candidates ($4.40 vs $8.81 for ad_107), its live-mode misrouting rate is 0.95% against the 2% limit, and the $140 cap is respected. ad_107 is fundable but costs about twice as much per outcome, so it gets nothing. ad_108 has the best raw cost per outcome ($3.18) but is rejected because scope_222 (US Pacific) is not eligible. The plan would change if a clean single-element test showed the first-line copy or the CTA label drives the gain, or if scope_222 became eligible.",
+    "findings": {
+     "ab-test_80": "ad_178 (arm_02) produced 84 confirmed first completed assigned test-mode checkouts at $4.40 each, with 3/315 (0.95%) live-mode misroutes. ad_107 (arm_01) produced 42 at $8.81 each, with 3/303 (0.99%) misroutes. Both arms met the 2% limit, and spend was equal at $369.9 per arm. The comparison cannot credit a single element, because isolates_single_element is false. The arms differ in the CTA (Sign Up vs Learn More) and also in ad copy: ad_178 adds the opening line 'Open the assigned Payment Link in test mode before starting checkout.' The CTA change cannot be credited alone, and neither can the added line. Only the combined edit can be linked to the improvement, as a hypothesis."
+    },
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_178 as approved",
+      "B: ad_178 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "US Eastern audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first completed assigned test-mode checkout and live-mode misrouting rate stays within 2% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_178",
+      "action": "keep",
+      "element": "opening line plus Learn More CTA (combined)",
+      "reference": "copy line: 'Open the assigned Payment Link in test mode before starting checkout.'",
+      "proposed_change": "Keep ad_178 as approved for the funded run and as control arm A in the next test.",
+      "reason": "Best cost per outcome among eligible candidates ($4.40) with misrouting of 0.95%, within the 2% limit. The gain comes from a combined copy and CTA change, so neither element is credited alone.",
+      "source_id": "ab-test_80"
+     },
+     {
+      "ad_variant_id": "ad_178",
+      "action": "edit",
+      "element": "first line of copy (test arm B)",
+      "reference": "copy line: 'Open the assigned Payment Link in test mode before starting checkout.'",
+      "proposed_change": "Rewrite only this first line so it names the qualifying next step, completing the first test checkout on the assigned Payment Link, and leave the rest of the copy, the CTA and the media unchanged.",
+      "reason": "Isolates the copy line in a randomized test, so a future claim can be credited to that element.",
+      "source_id": "ab-test_80"
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "action": "keep",
+      "element": "copy and media as a reserve variant",
+      "reference": "copy line: 'Start with a Payment Link instead of building a checkout page.'",
+      "proposed_change": "Do not fund. Revisit only if scope_222 (US Pacific) becomes eligible.",
+      "reason": "Its $3.18 cost per outcome looks strong, but the scope is not eligible, so the result cannot be used for funding or repeated yet."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

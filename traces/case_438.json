@@ -1,0 +1,281 @@
+{
+ "case_id": "case_438",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_438"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-04-10",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_438"
+   },
+   "result": [
+    {
+     "scope_id": "scope_179",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Small marketing teams writing their first cross-post",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_180",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small marketing teams writing their first cross-post",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: a workspace counts once its first announcement is confirmed live on both assigned channels.",
+     "The request asks what can be claimed from a single creative edit credited by the account team and where it could be repeated; it states no budget, cap, minimum, test, or placement-approval rules."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_179",
+    "as_of": "2026-04-10"
+   },
+   "result": [
+    {
+     "ad": "ad_163",
+     "deliveries": [
+      "delivery_603"
+     ],
+     "spend": 597.9,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      666,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_602"
+     ],
+     "spend": 597.9,
+     "outcomes": 72,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      534,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_180",
+    "as_of": "2026-04-10"
+   },
+   "result": [
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_604"
+     ],
+     "spend": 508.2,
+     "outcomes": 186,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      594,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: a workspace counts once its first announcement is confirmed live on both assigned channels.",
+      "The request asks what can be claimed from a single creative edit credited by the account team and where it could be repeated; it states no budget, cap, minimum, test, or placement-approval rules."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_163",
+      "scope": {
+       "scope_id": "scope_179"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_438"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_58"
+     ],
+     "delivery_ids": [
+      "delivery_602"
+     ],
+     "spend_usd": 597.9,
+     "qualifying_outcomes": 72,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.3,
+     "secondary_numerator": 60,
+     "secondary_denominator": 534,
+     "secondary_rate_pct": 11.24,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_163"
+     ],
+     "delivery_ids": [
+      "delivery_603"
+     ],
+     "spend_usd": 597.9,
+     "qualifying_outcomes": 156,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.83,
+     "secondary_numerator": 72,
+     "secondary_denominator": 666,
+     "secondary_rate_pct": 10.81,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_163 in scope_179 (US Eastern): it has the lowest confirmed cost per outcome among fundable candidates ($3.83 vs $8.30 for ad_58), and its secondary rate (10.81%) is within the 12% limit. ad_58 is fundable and within the limit but costs more per outcome, so it gets nothing. ad_61 has the best cost per outcome ($2.73) but is excluded because scope_180 (US Pacific) is not eligible. The plan would change if a clean single-element test of ad_163's edits were completed, or if scope_180 became eligible.",
+    "findings": {
+     "ab-test_438": "Arm_01 (ad_58, 'Schedule a test post' CTA) had 72 confirmed outcomes at $8.30 each and a 60/534 (11.24%) failure rate. Arm_02 (ad_163, 'Learn More' CTA) had 156 confirmed outcomes at $3.83 each and a 72/666 (10.81%) failure rate. Both arms spent $597.9 and both met the 12% limit. The test did not isolate a single element (isolates_single_element is false): the CTA changed from 'Schedule a test post' to 'Learn More', and the ad copy also changed, because ad_163 adds the opening line 'Open the preview and check both publishing destinations.' The lift in first confirmed two-channel cross-posts therefore cannot be credited to the CTA edit alone. What can be claimed: the ad_163 version (new opening line plus 'Learn More' CTA) outperformed ad_58 in this comparison, with the secondary limit still met. The cause cannot be attributed to either change individually."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_163",
+      "action": "keep",
+      "element": "Opening copy line and 'Learn More' CTA (funded combination)",
+      "reference": "Copy line: 'Open the preview and check both publishing destinations.'",
+      "proposed_change": "Run ad_163 as-is in scope_179 and describe the result as a combined copy-plus-CTA effect, not a CTA effect.",
+      "reason": "It had 156 confirmed outcomes at $3.83 vs 72 at $8.30 for ad_58, with the secondary rate within limit (10.81%).",
+      "source_id": "ab-test_438"
+     },
+     {
+      "ad_variant_id": "ad_61",
+      "action": "edit",
+      "element": "Repeat the 'check both destinations' opening line on the scheduling-checklist variant",
+      "reference": "Copy line: 'Scheduling checklist' (ad_61)",
+      "proposed_change": "Once scope_180 is eligible, add ad_163's opening line 'Open the preview and check both publishing destinations.' above 'Scheduling checklist' as a separate, isolated copy test, keeping the CTA unchanged.",
+      "reason": "ad_61 has strong confirmed results ($2.73 cost per outcome, 11.11% secondary) but is not fundable now; testing the opening line alone there would show whether it drives the lift."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

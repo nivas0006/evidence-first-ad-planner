@@ -1,0 +1,315 @@
+{
+ "case_id": "case_342",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_342"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-25",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_342"
+   },
+   "result": [
+    {
+     "scope_id": "scope_859",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Nearby tea shoppers who checked the pickup menu",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_860",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Nearby tea shoppers who checked the pickup menu",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_861",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Nearby tea shoppers who checked the pickup menu",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Count a paid order for a featured tiramisu drink only once it is fulfilled.",
+     "Count each order ID once (deduplicate by order ID).",
+     "Request asks which breakdown matters for efficient qualified delivery; no specific breakdown or rule is specified.",
+     "Client secondary limit: paid_pickup_cancellation_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_859",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_1631"
+     ],
+     "spend": 1006.48,
+     "outcomes": 56,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      1200,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_1630"
+     ],
+     "spend": 1006.48,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      472,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_860",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_1633"
+     ],
+     "spend": 1006.48,
+     "outcomes": 152,
+     "outcome_status": "confirmed",
+     "secondary": [
+      65,
+      1165,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_1632"
+     ],
+     "spend": 1006.48,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      464,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_861",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_1635"
+     ],
+     "spend": 1901.04,
+     "outcomes": 216,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      408,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_1634"
+     ],
+     "spend": 2683.84,
+     "outcomes": 144,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      504,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "notes": [
+      "Count a paid order for a featured tiramisu drink only once it is fulfilled.",
+      "Count each order ID once (deduplicate by order ID).",
+      "Request asks which breakdown matters for efficient qualified delivery; no specific breakdown or rule is specified.",
+      "Client secondary limit: paid_pickup_cancellation_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope": {
+       "scope_id": "scope_860"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "tiramisu-teas-1-1714832280077078-02.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_101 in scope_860 (Los Angeles): it has the lowest fundable cost per outcome at $6.62 (152 confirmed fulfilled paid featured tiramisu orders), and its 5.58% paid pickup cancellation rate is inside the 8% limit (outcome-report_3435, secondary-report_1702). ad_102 in scope_860 is fundable but costs $20.97 per outcome, so it gets nothing. ad_102 and ad_101 in scope_859 look efficient or reasonable ($8.39 and $17.97) but have a $0 spend cap, so they cannot be funded. Both Orange County (scope_861) candidates are ineligible despite $8.80 and $18.64 per outcome. The breakdown that matters is ad by scope: the same ad_101 costs $6.62 in scope_860 but $17.97 in scope_859, and ad_102 swings from $8.39 to $20.97 across the same two scopes, with no completed comparison to explain it. If scope_859 gets spend clearance or scope_861 becomes eligible, the plan should be re-run.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "action": "keep",
+      "element": "Ad copy and image as currently run in scope_860",
+      "reference": "Copy line: \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"",
+      "proposed_change": "Run unchanged with the $135; do not edit the copy or image while it is the funded variant.",
+      "reason": "It has the lowest fundable cost per outcome ($6.62) with cancellations within the limit. No completed comparison isolates the image or copy as the cause, so no creative element can be credited for the result.",
+      "source_id": "outcome-report_3435"
+     },
+     {
+      "ad_variant_id": "ad_102",
+      "action": "keep",
+      "element": "Image variant (media ...-01.jpg) with identical copy",
+      "reference": "Copy line: \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"",
+      "proposed_change": "Leave unfunded and unchanged for now; the two ads share identical copy and differ only by image file, but the pack contains no randomized comparison of them.",
+      "reason": "Its results flip between scopes ($8.39 in scope_859, $20.97 in scope_860), which points to the scope rather than the image as the driver. That cannot be attributed to the creative without a completed test.",
+      "source_id": "outcome-report_3433"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

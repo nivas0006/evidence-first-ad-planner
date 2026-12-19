@@ -1,0 +1,301 @@
+{
+ "case_id": "case_382",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_382"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-23",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "first_attempt_assigned_test_link_share >= 95.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_382"
+   },
+   "result": [
+    {
+     "scope_id": "scope_525",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Merchant teams preparing a first checkout in test mode",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_526",
+     "region": "S\u00e3o Paulo",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Merchant teams preparing a first checkout in test mode",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Stripe needs one US Eastern Payment Link booking. Require a clean live-mode audit and a first-attempt routing audit that..."
+   },
+   "result": {
+    "zero_review": "live-mode misroutes",
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 1,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request needs one US Eastern Payment Link booking.",
+     "Require a clean live-mode audit and a first-attempt routing audit that passes the floor.",
+     "Objective after the requirements: minimize cost per merchant's first completed checkout on the assigned test-mode link.",
+     "First-attempt floor: audited rate must be at least 95%, computed as audited merchants whose first checkout attempt used their assigned test-mode link divided by all audited merchants who attempted a checkout.",
+     "A corrected retry can count as an eventual qualifying checkout but cannot pass the first-attempt check.",
+     "Require zero live-mode misroutes in the separate live-mode routing review.",
+     "The 95% first-attempt floor and the zero-misroute requirement apply separately; both must be met."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_525",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_1113"
+     ],
+     "spend": 632.03,
+     "outcomes": 91,
+     "outcome_status": "confirmed",
+     "secondary": [
+      95,
+      100,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_1114"
+     ],
+     "spend": 632.03,
+     "outcomes": 119,
+     "outcome_status": "confirmed",
+     "secondary": [
+      91,
+      100,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 91.00% fails >= 95%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_526",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_1115"
+     ],
+     "spend": 632.03,
+     "outcomes": 196,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "zero_review": "live-mode misroutes",
+     "wants_test": true,
+     "notes": [
+      "Request needs one US Eastern Payment Link booking.",
+      "Require a clean live-mode audit and a first-attempt routing audit that passes the floor.",
+      "Objective after the requirements: minimize cost per merchant's first completed checkout on the assigned test-mode link.",
+      "First-attempt floor: audited rate must be at least 95%, computed as audited merchants whose first checkout attempt used their assigned test-mode link divided by all audited merchants who attempted a checkout.",
+      "A corrected retry can count as an eventual qualifying checkout but cannot pass the first-attempt check.",
+      "Require zero live-mode misroutes in the separate live-mode routing review.",
+      "The 95% first-attempt floor and the zero-misroute requirement apply separately; both must be met."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope": {
+       "scope_id": "scope_525"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_107"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_107 as approved (\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\")",
+     "B: ad_107 with a rewritten first line that states the qualifying next step, i.e. open your assigned test-mode link and complete a checkout"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first completed assigned test-mode checkout and first-attempt assigned test link share stays >= 95% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "b36b10f9f3_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_107 in scope_525 (US Eastern). It is the only candidate that is eligible and clears the 95% first-attempt floor (95/100, confirmed), at a cost per first completed assigned test-mode checkout of 6.95 (91 confirmed outcomes). ad_108 in the same scope is cheaper at 5.31 but is rejected because its first-attempt share is 91/100, below the 95% floor. ad_107 in scope_526 (S\u00e3o Paulo) looks cheapest at 3.22 but is rejected because the scope is not eligible for the US Eastern booking and its secondary metric is unavailable at cutoff. The pack does not include the separate live-mode routing review, so the zero-misroute requirement should be confirmed before launch. The plan would change if that review shows any misroute or if ad_107's first-attempt share falls below 95% as the test settles.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of ad_107 copy",
+     "arms": [
+      "A: ad_107 as approved (\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\")",
+      "B: ad_107 with a rewritten first line that states the qualifying next step, i.e. open your assigned test-mode link and complete a checkout"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "US Eastern audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first completed assigned test-mode checkout and first-attempt assigned test link share stays >= 95% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_107",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\"",
+      "proposed_change": "Lead with the assigned-link step, e.g. \"Open your assigned test-mode Payment Link and complete your first test checkout,\" keeping the rest of the copy and the Sign Up CTA unchanged.",
+      "reason": "The 95/100 first-attempt share sits exactly on the 95% floor, so there is no margin. Naming the assigned test-mode link in the opening line may reduce first attempts on the wrong link. This is a hypothesis for the test, not a credited effect, since no comparison has completed.",
+      "source_id": "secondary-report_2522"
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "action": "keep",
+      "element": "copy line framing the link as a replacement for building a checkout page",
+      "reference": "\"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\"",
+      "proposed_change": "Do not fund now. Revisit only after its first-attempt share can be shown at or above 95%.",
+      "reason": "It produced more outcomes (119) at a lower cost (5.31) but failed the floor at 91/100. The pack does not show whether the copy or the video drives the gap, so no element can be credited.",
+      "source_id": "secondary-report_2523"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "case_id": "case_65",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_65"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-04-09",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_65"
+   },
+   "result": [
+    {
+     "scope_id": "scope_347",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "New workspaces preparing a first announcement for two channels",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_348",
+     "region": "Sydney",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New workspaces preparing a first announcement for two channels",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks why announcements scheduled and the final result disagree. Where should the next $135 go? A workspace co..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+     "The client asks why scheduled announcements and the final result disagree, and where the next $135 should go.",
+     "Client objective is cost_per_outcome, with a secondary limit of two_channel_publication_failure_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_347",
+    "as_of": "2026-04-09"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_840"
+     ],
+     "spend": 300.72,
+     "outcomes": 69,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      288,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_841"
+     ],
+     "spend": 300.72,
+     "outcomes": 51,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      258,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_348",
+    "as_of": "2026-04-09"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_842"
+     ],
+     "spend": 300.72,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      224,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "notes": [
+      "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+      "The client asks why scheduled announcements and the final result disagree, and where the next $135 should go.",
+      "Client objective is cost_per_outcome, with a secondary limit of two_channel_publication_failure_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope": {
+       "scope_id": "scope_347"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_58 in scope_347 (US Eastern). It is eligible, has confirmed results of 69 outcomes at a $4.36 cost per outcome, and a 9.38% publication failure rate, inside the 12% limit; the $135 equals its cap. ad_61 in the same scope is also fundable but costs more per outcome ($5.90) and was not chosen. ad_58 in scope_348 (Sydney) looks cheaper at $3.58 but is rejected because that scope is not eligible. Nothing is pending. The plan would change if scope_348 became eligible, or if a completed comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "action": "keep",
+      "element": "copy line",
+      "reference": "\"Schedule a test post\" / \"Open on the calendar\"",
+      "proposed_change": "Keep as is for the funded $135. No comparison has isolated any copy element, so no change is credited.",
+      "reason": "It is the lowest-cost fundable option at $4.36 per outcome with a 9.38% failure rate, inside the limit.",
+      "source_id": "outcome-report_1686"
+     },
+     {
+      "ad_variant_id": "ad_61",
+      "action": "edit",
+      "element": "copy line",
+      "reference": "\"Scheduling checklist\"",
+      "proposed_change": "Do not scale yet. In a later randomized test, check whether the 'Scheduling checklist' line is the reason ad_61 costs more per outcome than ad_58. This is only a hypothesis, not a result.",
+      "reason": "ad_61 differs from ad_58 by two extra lines ('Open on the scheduled post preview' and 'Scheduling checklist'), but there is no completed comparison, so the cost gap cannot be credited to any one line.",
+      "source_id": "outcome-report_1688"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "case_id": "case_502",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_502"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-01-31",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary": "kit_eligibility_rejection_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "chars": 644,
+    "title": "# IKEA \u00b7 Get the free wall-anchoring kit"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_502"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1320",
+     "region": "New York City",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households replacing missing IKEA wall anchors",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1321",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Households replacing missing IKEA wall anchors",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1322",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households replacing missing IKEA wall anchors",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2294"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2294 as the reference extract for this review.",
+     "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it.",
+     "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no numbers or rules for that report."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1320",
+    "as_of": "2026-01-31"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_2294"
+     ],
+     "spend": 322.76,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1321",
+    "as_of": "2026-01-31"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_2291"
+     ],
+     "spend": 341.72,
+     "outcomes": 64,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      176,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_2292"
+     ],
+     "spend": 341.72,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      195,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1322",
+    "as_of": "2026-01-31"
+   },
+   "result": [
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_2293"
+     ],
+     "spend": 402.48,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      254,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "reference_delivery": "delivery_2294",
+     "notes": [
+      "Use delivery_2294 as the reference extract for this review.",
+      "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it.",
+      "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no numbers or rules for that report."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope": {
+       "scope_id": "scope_1321"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2294"
+   },
+   "result": "delivery_2294 (IKEA, campaign, ad_01) ran 2025-12-30 in New York City: $322.76, 24768 impressions, 500 clicks; reports: landing_engaged_session=100 (Engaged sessions. The final day is a partial export. Reporting window 2025-12-24 through 2025-12-30.); landing_page_session=3168 (Session denominator for this dashboard. The final day is incomplete.). Comparable benchmark: no because it reports landing_engaged_session, landing_page_session rather than confirmed eligible kit request; its scope (New York City, Households replacing missing IKEA wall anchors) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "free-kit-family-context-1336231831609815.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_01 in scope_1321 (New York City). It has the lowest confirmed cost per eligible kit request among fundable options ($5.34 vs $7.12 for ad_05 in the same scope), and its rejection rate of 9.09% is within the 12% limit. The $120 cap in scope_1321 is fully used, so nothing is left unallocated. ad_05 in scope_1321 is eligible and within the limit but costs more per outcome. ad_05 in scope_1322 (Chicago) has the best cpo at $3.87, but the scope is not eligible, so it cannot be funded. ad_01 in scope_1320 is rejected because the scope is not eligible and its outcome and secondary metrics were unavailable at cutoff. The plan would change if scope_1322 or scope_1320 became eligible, or if a randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_01",
+      "action": "keep",
+      "element": "Eligibility-led copy with a free-kit request prompt",
+      "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+      "proposed_change": "Keep the copy and the family-context image as they are for the funded run.",
+      "reason": "ad_01 has the lowest confirmed cpo ($5.34) and a 9.09% rejection rate in scope_1321. No completed comparison isolated the copy or image, so neither can be credited for this result.",
+      "source_id": "outcome-report_4812"
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "action": "edit",
+      "element": "Generic safety headline and stacked copy lines",
+      "reference": "Anchoring furniture keeps homes safer Make your home safer Safer homes start here",
+      "proposed_change": "Replace the repeated safety lines with one line that tells the viewer to check their dresser model and request the free kit. The image of the woman holding a drill beside the dresser, with the toddler playing in the background, can stay.",
+      "reason": "The copy never mentions eligibility or the kit request. ad_05 also has a higher cpo ($7.12) in scope_1321. This is a hypothesis, not a credited cause, because the ads differ in copy, image and other elements.",
+      "source_id": "outcome-report_4814"
+     }
+    ],
+    "peer_note": "delivery_2294 is not a fair benchmark: it reports engaged landing sessions (100 of 3168) rather than confirmed eligible kit requests, its final day is a partial export, and its scope is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

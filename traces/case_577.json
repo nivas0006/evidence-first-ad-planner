@@ -1,0 +1,245 @@
+{
+ "case_id": "case_577",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_577"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-20",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_577"
+   },
+   "result": [
+    {
+     "scope_id": "scope_630",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_631",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets an..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision: choose which creative earns the next $125 of budget.",
+     "Objective is net contribution from retained eligible playsets (net_value).",
+     "Qualifying outcome: paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "Secondary limit: late gift delivery rate must be at most 8%.",
+     "The request gives no unit values, shared caps, minimum outcome counts, test terms, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_630",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1275"
+     ],
+     "spend": 1191.36,
+     "outcomes": 228,
+     "outcome_status": "confirmed",
+     "secondary": [
+      81,
+      900,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 9.00% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1276"
+     ],
+     "spend": 1191.36,
+     "outcomes": 168,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      1200,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_631",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1277"
+     ],
+     "spend": 1489.2,
+     "outcomes": 300,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      900,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Decision: choose which creative earns the next $125 of budget.",
+      "Objective is net contribution from retained eligible playsets (net_value).",
+      "Qualifying outcome: paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+      "Secondary limit: late gift delivery rate must be at most 8%.",
+      "The request gives no unit values, shared caps, minimum outcome counts, test terms, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_630"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "dfa9769907_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_51 in scope_630 (Northeast). It is eligible and under its $125 cap, and its late gift delivery rate is confirmed at 6.0% (72/1200), inside the 8% limit, with 168 confirmed retained-eligible-playset orders. ad_50 in scope_630 is rejected because its late delivery rate is 9.0% (81/900), over the 8% limit, even though it has more orders and a lower cost per order. ad_50 in scope_631 (Midwest) is rejected because that scope is not eligible, despite a 7.0% late rate. A completed comparison that isolates a creative element, or an eligible Midwest scope, would change this plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Copy line naming the set contents",
+      "reference": "\"See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "Keep this line as is while the ad takes the $125. Do not change the copy or the Country Home playset visual.",
+      "reason": "The ad is the only fundable candidate and its late delivery rate is inside the limit. No completed comparison isolates which creative element drives that result, so none can be credited.",
+      "source_id": "outcome-report_2681"
+     },
+     {
+      "ad_variant_id": "ad_50",
+      "action": "edit",
+      "element": "Delivery-check copy",
+      "reference": "\"check delivery before you order\"",
+      "proposed_change": "Do not fund this ad now. If it is reconsidered later, test it as a separate comparison against ad_51 rather than assuming this line explains its results.",
+      "reason": "ad_50 breached the late-delivery limit in scope_630 at 9.0%. Because the ads differ in more than one element, the copy cannot be blamed or credited.",
+      "source_id": "secondary-report_1344"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

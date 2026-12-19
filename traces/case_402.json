@@ -1,0 +1,309 @@
+{
+ "case_id": "case_402",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-12-16",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "stock_related_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_402"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1425",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Grocery shoppers who opened the retailer finder for a festive pack",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1426",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Grocery shoppers who opened the retailer finder for a festive pack",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "How should we split $145 across the two approved markets for fulfilled featured multipack orders? Say whether the propos..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Total budget to split is $145, across the two approved markets only.",
+     "Count each paid order for the featured multipack once, and only once it is fulfilled.",
+     "The proposed creative test is awaiting approval, so it is not yet approved or usable for today's spend.",
+     "The draft creative question is whether retailer availability should appear before the festive montage. A comparison should be recommended only if it addresses that question.",
+     "The request asks for the current rollout allocation.",
+     "The client's secondary limit is stock_related_cancellation_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1425",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_2430"
+     ],
+     "spend": 1622.61,
+     "outcomes": 231,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      825,
+      "confirmed"
+     ],
+     "cap": 52.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_70",
+     "deliveries": [
+      "delivery_2432"
+     ],
+     "spend": 1622.61,
+     "outcomes": 319,
+     "outcome_status": "confirmed",
+     "secondary": [
+      165,
+      1265,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 13.04% fails <= 8%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1425"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_573",
+     "ad_id": "ad_67",
+     "max_spend_usd": 67.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-09",
+     "reported_on": "2026-12-09"
+    },
+    {
+     "limit_id": "ad-limit_574",
+     "ad_id": "ad_67",
+     "max_spend_usd": 52.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-15",
+     "reported_on": "2026-12-15"
+    },
+    {
+     "limit_id": "ad-limit_576",
+     "ad_id": "ad_67",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-20",
+     "reported_on": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1426",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_2431"
+     ],
+     "spend": 1622.61,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      902,
+      "confirmed"
+     ],
+     "cap": 83.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1426"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_575",
+     "ad_id": "ad_68",
+     "max_spend_usd": 83.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-15",
+     "reported_on": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Total budget to split is $145, across the two approved markets only.",
+      "Count each paid order for the featured multipack once, and only once it is fulfilled.",
+      "The proposed creative test is awaiting approval, so it is not yet approved or usable for today's spend.",
+      "The draft creative question is whether retailer availability should appear before the festive montage. A comparison should be recommended only if it addresses that question.",
+      "The request asks for the current rollout allocation.",
+      "The client's secondary limit is stock_related_cancellation_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_1425"
+      },
+      "allocation_usd": 52
+     },
+     {
+      "ad_variant_id": "ad_68",
+      "scope": {
+       "scope_id": "scope_1426"
+      },
+      "allocation_usd": 83
+     }
+    ],
+    "unallocated": 10
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_67"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_67 as approved",
+     "B: ad_67 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it lowers cost per fulfilled featured multipack order and stock related cancellation rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a93d2c835c_0.jpg",
+     "7f5f8374f6_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

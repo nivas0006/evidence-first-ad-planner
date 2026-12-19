@@ -1,0 +1,259 @@
+{
+ "case_id": "case_494",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_494"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-20",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_494"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1318",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Gift buyers checking local pickup dates for Apple products",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1319",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Gift buyers checking local pickup dates for Apple products",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2290",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Qualifying outcome is defined as individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net basis).",
+     "Reference extract to use for the review is delivery_2290.",
+     "Request asks whether Best Buy can be used to set an engagement target for the next creative test (peer benchmark).",
+     "Request asks for one idea from the peer creative, citing the detail that inspired it.",
+     "Request does not state any minimum outcomes, unit values, shared caps, test fees or minimums, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1318",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_2287"
+     ],
+     "spend": 1195.36,
+     "outcomes": 320,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      592,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_2288"
+     ],
+     "spend": 1195.36,
+     "outcomes": 256,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      800,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1319",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_2289"
+     ],
+     "spend": 1407.84,
+     "outcomes": 480,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      1440,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "reference_delivery": "delivery_2290",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome is defined as individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net basis).",
+      "Reference extract to use for the review is delivery_2290.",
+      "Request asks whether Best Buy can be used to set an engagement target for the next creative test (peer benchmark).",
+      "Request asks for one idea from the peer creative, citing the detail that inspired it.",
+      "Request does not state any minimum outcomes, unit values, shared caps, test fees or minimums, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_1318"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2290"
+   },
+   "result": "delivery_2290 (Best Buy, peer, ad_10) ran 2026-12-09 in Twin Cities: $908.16, 90480 impressions, 1740 clicks; reports: engagement_interaction=3072 (All counted interactions, including clicks and reactions. Reporting window 2026-11-26 through 2026-12-09.); fulfilled_garmin_unit=108 (Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date.). Comparable benchmark: no because it is a Best Buy peer ad; it reports engagement_interaction, fulfilled_garmin_unit rather than net fulfilled featured apple unit; its scope (Twin Cities, Gift buyers checking local pickup dates for Apple products) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_09"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_09 as approved",
+     "B: ad_09 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Twin Cities audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Twin Cities audience at random. After both arms settle, switch to B only if it adds confirmed net fulfilled featured apple unit per dollar and late gift fulfillment rate stays <= 6%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apple-watch-series-12-1413050974101019.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

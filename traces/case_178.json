@@ -1,0 +1,313 @@
+{
+ "case_id": "case_178",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_178"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-22",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_178"
+   },
+   "result": [
+    {
+     "scope_id": "scope_744",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_745",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_746",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide down..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "Request asks which breakdown matters for explaining where the next spend is backed by the most efficient qualified delivery.",
+     "Secondary limit: failed_guide_delivery_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_744",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_1452"
+     ],
+     "spend": 320.44,
+     "outcomes": 68,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      252,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_1453"
+     ],
+     "spend": 320.44,
+     "outcomes": 36,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      192,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_745",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_1454"
+     ],
+     "spend": 320.44,
+     "outcomes": 32,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      568,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_1455"
+     ],
+     "spend": 320.44,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      429,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_746",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_1456"
+     ],
+     "spend": 854.48,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      172,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_1457"
+     ],
+     "spend": 605.24,
+     "outcomes": 116,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      432,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "notes": [
+      "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+      "Request asks which breakdown matters for explaining where the next spend is backed by the most efficient qualified delivery.",
+      "Secondary limit: failed_guide_delivery_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_46",
+      "scope": {
+       "scope_id": "scope_744"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-build-1713723466935127.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_46 in scope_744 (Northeast). It is the only fundable candidate and has the lowest cost per outcome among fundable options, at 4.71 with 68 confirmed outcomes. Its failed-delivery rate is 4.76% (12/252), inside the 8% limit. The breakdown that matters is ad by scope, because cost per outcome and fundability differ across those cells. ad_47 @ scope_744 is fundable but costs more per outcome (8.9). ad_47 @ scope_745 has a better cost per outcome (3.81) but is rejected for no spend clearance (cap $0), and ad_46 @ scope_745 is rejected for the same reason. Both scope_746 candidates are rejected because the scope is not eligible. The plan would change if scope_745 receives spend clearance or scope_746 becomes eligible. No completed comparison exists, so these differences are not attributed to any creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_46",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you\u2019ll need to make.\"",
+      "proposed_change": "Keep the copy, CTA and image unchanged in the funded scope_744 placement.",
+      "reason": "It is the funded variant with the best fundable cost per outcome (4.71) and a failed-delivery rate within the limit (4.76%). No completed comparison isolates any single element, so the result is credited to the ad as a whole.",
+      "source_id": "outcome-report_3055"
+     },
+     {
+      "ad_variant_id": "ad_47",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"",
+      "proposed_change": "Keep ad_47 unfunded for now and hold it ready in case scope_745 receives spend clearance.",
+      "reason": "It has the lowest cost per outcome in the pack (3.81 at scope_745) but that scope has a $0 cap. In the fundable scope_744 it is weaker (8.9).",
+      "source_id": "outcome-report_3061"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

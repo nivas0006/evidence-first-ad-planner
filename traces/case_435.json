@@ -1,0 +1,431 @@
+{
+ "case_id": "case_435",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-03",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_435"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1289",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Shoppers checking available slots for a first grocery order",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1290",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers checking available slots for a first grocery order",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Atlanta grocery account needs one approved first-basket creative. The archive includes masters with shared footage. ..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_220",
+    "scope_id": "scope_1289",
+    "limit_id": "ad-limit_946"
+   },
+   "result": {
+    "limit_id": "ad-limit_946",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     4900,
+     10500
+    ],
+    "frames_ms": [
+     5200,
+     7700,
+     10200
+    ],
+    "verdict": null
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_221",
+    "scope_id": "scope_1289",
+    "limit_id": "ad-limit_945"
+   },
+   "result": {
+    "limit_id": "ad-limit_945",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     4900,
+     10500
+    ],
+    "frames_ms": [
+     5200,
+     7700,
+     10200
+    ],
+    "verdict": false,
+    "observed": "The frames from the playback window that actually ran show a woman and two girls at a family table full of sandwich-making ingredients (the family table version), not the solo kitchen-counter sequence the placement requires. Only the first frame shows a hand holding a phone with the Amazon Grocery app, and no solo kitchen-counter footage appears in any frame.",
+    "reference": "00:04.9\u201300:10.5 frames 2 and 3: family at table with woman and two girls"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1289",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    {
+     "ad": "ad_220",
+     "deliveries": [
+      "delivery_2250"
+     ],
+     "spend": 664.08,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      432,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_221",
+     "deliveries": [
+      "delivery_2249"
+     ],
+     "spend": 664.08,
+     "outcomes": 82,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      376,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_945: The frames from the playback window that actually ran show a woman and two girls at a family table full of sandwich-making ingredients (the family table version), not the solo kitchen-counter sequence the placement requires. Only the first frame shows a hand holding a phone with the Amazon Grocery app, and no solo kitchen-counter footage appears in any frame."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1289"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_941",
+     "ad_id": "ad_221",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-30",
+     "reported_on": "2026-06-30"
+    },
+    {
+     "limit_id": "ad-limit_943",
+     "ad_id": "ad_220",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-30",
+     "reported_on": "2026-06-30"
+    },
+    {
+     "limit_id": "ad-limit_945",
+     "ad_id": "ad_221",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-02",
+     "reported_on": "2026-07-02"
+    },
+    {
+     "limit_id": "ad-limit_946",
+     "ad_id": "ad_220",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-02",
+     "reported_on": "2026-07-02"
+    },
+    {
+     "limit_id": "ad-limit_942",
+     "ad_id": "ad_221",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-04",
+     "reported_on": "2026-07-04"
+    },
+    {
+     "limit_id": "ad-limit_944",
+     "ad_id": "ad_220",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-04",
+     "reported_on": "2026-07-04"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1290",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    {
+     "ad": "ad_83",
+     "deliveries": [
+      "delivery_2251"
+     ],
+     "spend": 520.26,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      774,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "blocked": {
+      "ad_221@scope_1289": "creative fails signed clearance ad-limit_945: The frames from the playback window that actually ran show a woman and two girls at a family table full of sandwich-making ingredients (the family table version), not the solo kitchen-counter sequence the placement requires. Only the first frame shows a hand holding a phone with the Amazon Grocery app, and no solo kitchen-counter footage appears in any frame."
+     },
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_220",
+      "scope": {
+       "scope_id": "scope_1289"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_435"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_221"
+     ],
+     "delivery_ids": [
+      "delivery_2249"
+     ],
+     "spend_usd": 664.08,
+     "qualifying_outcomes": 82,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.1,
+     "secondary_numerator": 24,
+     "secondary_denominator": 376,
+     "secondary_rate_pct": 6.38,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_220"
+     ],
+     "delivery_ids": [
+      "delivery_2250"
+     ],
+     "spend_usd": 664.08,
+     "qualifying_outcomes": 110,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.04,
+     "secondary_numerator": 32,
+     "secondary_denominator": 432,
+     "secondary_rate_pct": 7.41,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2250"
+   },
+   "result": [
+    {
+     "id": "video-segment_624",
+     "window": "00:04.9\u201300:06.7",
+     "cta_per_100": 0.46,
+     "retention": 78.99
+    },
+    {
+     "id": "video-segment_625",
+     "window": "00:06.7\u201300:08.895",
+     "cta_per_100": 0.96,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_626",
+     "window": "00:08.895\u201300:10.5",
+     "cta_per_100": 0.98,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2249"
+   },
+   "result": [
+    {
+     "id": "video-segment_621",
+     "window": "00:04.9\u201300:06.7",
+     "cta_per_100": 0.38,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_622",
+     "window": "00:06.7\u201300:08.895",
+     "cta_per_100": 0.8,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_623",
+     "window": "00:08.895\u201300:10.5",
+     "cta_per_100": 0.81,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_220"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_220 as approved",
+     "B: ad_220 with the 00:08.895\u201300:10.5 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Atlanta audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Atlanta audience at random. After both arms settle, switch to B only if it lowers cost per fulfilled eligible first grocery order and substitution rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "d07ec03fbe_0.jpg",
+     "d07ec03fbe_8895.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

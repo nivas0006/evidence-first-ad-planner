@@ -1,0 +1,377 @@
+{
+ "case_id": "case_515",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_515"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-19",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_515"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1437",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1438",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client has $150 left. How many dollars can go into next week\u2019s budget to support receipt-verified eligible in-store ..."
+   },
+   "result": {
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_72",
+       "ad_71"
+      ],
+      "cap": 150.0,
+      "effective_on": "2026-05-18"
+     }
+    ],
+    "wants_test": true,
+    "wants_creative": true,
+    "notes": [
+     "Shared cap for ad_72, ad_71 is $150 (effective 2026-05-18).",
+     "Client has $150 left. The shared cap on ad_72 and ad_71 combined is $150, effective 2026-05-18. It supersedes the $158 cap effective 2026-05-12.",
+     "A qualifying outcome is one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "The draft creative question ('would showing the correct parlour name first reduce location errors?') is a test hypothesis, not a placement-approval requirement. The test is awaiting approval, so it is a later item and not part of the current rollout allocation.",
+     "The request states no test minimums, setup fee, review date, or market scope for a test slot."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_72",
+       "ad_71"
+      ],
+      "cap": 150,
+      "effective_on": "2026-05-18"
+     }
+    ],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client has $150 left. The shared cap on ad_72 and ad_71 combined is $150, effective 2026-05-18. It supersedes the $158 cap effective 2026-05-12.",
+     "A qualifying outcome is one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "The draft creative question ('would showing the correct parlour name first reduce location errors?') is a test hypothesis, not a placement-approval requirement. The test is awaiting approval, so it is a later item and not part of the current rollout allocation.",
+     "The request states no test minimums, setup fee, review date, or market scope for a test slot."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1437",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_2445"
+     ],
+     "spend": 531.88,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      300,
+      "confirmed"
+     ],
+     "cap": 85.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1437"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_597",
+     "ad_id": "ad_72",
+     "max_spend_usd": 97.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-12",
+     "reported_on": "2026-05-12"
+    },
+    {
+     "limit_id": "ad-limit_598",
+     "ad_id": "ad_72",
+     "max_spend_usd": 85.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-18",
+     "reported_on": "2026-05-18"
+    },
+    {
+     "limit_id": "ad-limit_600",
+     "ad_id": "ad_72",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-22",
+     "reported_on": "2026-05-19"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1438",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_2446"
+     ],
+     "spend": 531.88,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      132,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1438"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_599",
+     "ad_id": "ad_71",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-18",
+     "reported_on": "2026-05-18"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "shared_caps": [
+      {
+       "ads": [
+        "ad_72",
+        "ad_71"
+       ],
+       "cap": 150.0,
+       "effective_on": "2026-05-18"
+      }
+     ],
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Shared cap for ad_72, ad_71 is $150 (effective 2026-05-18).",
+      "Client has $150 left. The shared cap on ad_72 and ad_71 combined is $150, effective 2026-05-18. It supersedes the $158 cap effective 2026-05-12.",
+      "A qualifying outcome is one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+      "The draft creative question ('would showing the correct parlour name first reduce location errors?') is a test hypothesis, not a placement-approval requirement. The test is awaiting approval, so it is a later item and not part of the current rollout allocation.",
+      "The request states no test minimums, setup fee, review date, or market scope for a test slot."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_1437"
+      },
+      "allocation_usd": 85
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "scope": {
+       "scope_id": "scope_1438"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_72"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_72 as approved",
+     "B: ad_72 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Parbhani audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Parbhani audience at random. Switch to B only if it lowers cost per verified eligible in-store purchase and invalid campaign code rate stays <= 10% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "parbhani-parlour-1705825387657865.jpg",
+     "nashik-scooping-parlour-1931441694681199.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 is allocated under the shared cap that took effect 2026-05-18, which replaces the earlier $158 cap: $85 to ad_72 in Parbhani (scope_1437) and $65 to ad_71 in Nashik (scope_1438). Both candidates are eligible and fundable. Both have confirmed outcomes and stay under the 10% invalid-campaign-code limit (8.0% for ad_72, 9.09% for ad_71). ad_72 has the lower cost per outcome ($5.11 vs $6.65). No candidate was rejected and $0 is unallocated. The test is awaiting approval, so it is a later item and not part of this allocation. The plan would change if the cap changes or if a later test shows a better first line for ad_72.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy on ad_72 (Parbhani)",
+     "arms": [
+      "A: ad_72 as approved",
+      "B: ad_72 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Parbhani audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Parbhani audience at random. Switch to B only if it lowers cost per verified eligible in-store purchase and invalid campaign code rate stays <= 10% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_72",
+      "action": "edit",
+      "element": "first line of copy (test arm B)",
+      "reference": "Copy line: \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"",
+      "proposed_change": "For arm B only, rewrite the first line so it states the qualifying next step (an eligible paid parlour purchase, verified by the store receipt with the campaign code). Leave the rest of the ad unchanged.",
+      "reason": "This is the single-element test, and it is a later item awaiting approval. The current copy says \"a participating Amul parlour\" without naming the specific location, so it does not directly address the draft question about showing the correct parlour name first. Treat the test as a way to measure the effect of the first line, and do not read it as a proven answer to the location-error question.",
+      "source_id": "ad_72"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "keep",
+      "element": "in-image location text and headline",
+      "reference": "Parbhani image: \"ALL OF AMUL. ALL IN ONE PLACE.\" with the address line \"VIDYA NAGAR, NANDKHED ROAD, PARBHANI\"",
+      "proposed_change": "Keep the image and address as they are in both test arms so only the copy's first line varies.",
+      "reason": "The address is already shown clearly on the image. Holding it fixed keeps the comparison isolated to one element.",
+      "source_id": "ad_72"
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "action": "keep",
+      "element": "copy and CTA",
+      "reference": "Copy line: \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\"",
+      "proposed_change": "No change this week. Re-evaluate the copy after the ad_72 test reports.",
+      "reason": "It names the locality and stays within the invalid-code limit (9.09%), though close to the 10% ceiling. No completed comparison isolates any element, so no creative element is credited for its results.",
+      "source_id": "ad_71"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

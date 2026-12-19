@@ -1,0 +1,319 @@
+{
+ "case_id": "case_103",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_103"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-01-15",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_103"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1115",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Finance teams looking for a demo before their next spend review",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1116",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Finance teams looking for a demo before their next spend review",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Finance wants to reserve the Northeast Ramp follow-up before the review closes. Which supplied ad is actually eligible f..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_54",
+    "scope_id": "scope_1115",
+    "limit_id": "ad-limit_647"
+   },
+   "result": {
+    "limit_id": "ad-limit_647",
+    "requirement": "Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": false,
+    "observed": "The artwork says to 'See spend by team, project or key', so it frames AI spend tracing around team, project and key, not provider and model. It does show 'Opus 4.6' and 'Claude Opus 4.6' in the dashboard, but only as example data, not as a stated tracing dimension. The CTA is 'Learn More', not 'Request a demo'.",
+    "reference": "Subhead: 'See spend by team, project or key where available.'; CTA button: 'Learn More'"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_55",
+    "scope_id": "scope_1115",
+    "limit_id": "ad-limit_644"
+   },
+   "result": {
+    "limit_id": "ad-limit_644",
+    "requirement": "Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": true,
+    "observed": "The artwork's subhead reads 'Trace changes by provider and model,' which explicitly uses provider and model as the dimensions for tracing AI spend, and the supplied CTA is 'Request a demo.'",
+    "reference": "Image subhead: 'Trace changes by provider and model.' Supplied CTA: 'Request a demo'"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1115",
+    "as_of": "2026-01-15"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_2008"
+     ],
+     "spend": 315.6,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      11,
+      62,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_647: The artwork says to 'See spend by team, project or key', so it frames AI spend tracing around team, project and key, not provider and model. It does show 'Opus 4.6' and 'Claude Opus 4.6' in the dashboard, but only as example data, not as a stated tracing dimension. The CTA is 'Learn More', not 'Request a demo'."
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_2009"
+     ],
+     "spend": 315.6,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      106,
+      "confirmed"
+     ],
+     "cap": 108.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1115"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_643",
+     "ad_id": "ad_55",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-11",
+     "reported_on": "2026-01-11"
+    },
+    {
+     "limit_id": "ad-limit_646",
+     "ad_id": "ad_54",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-11",
+     "reported_on": "2026-01-11"
+    },
+    {
+     "limit_id": "ad-limit_644",
+     "ad_id": "ad_55",
+     "max_spend_usd": 108.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-14",
+     "reported_on": "2026-01-14"
+    },
+    {
+     "limit_id": "ad-limit_647",
+     "ad_id": "ad_54",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-14",
+     "reported_on": "2026-01-14"
+    },
+    {
+     "limit_id": "ad-limit_645",
+     "ad_id": "ad_55",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-16",
+     "reported_on": "2026-01-16"
+    },
+    {
+     "limit_id": "ad-limit_648",
+     "ad_id": "ad_54",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-16",
+     "reported_on": "2026-01-16"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1116",
+    "as_of": "2026-01-15"
+   },
+   "result": [
+    {
+     "ad": "ad_161",
+     "deliveries": [
+      "delivery_2010"
+     ],
+     "spend": 340.74,
+     "outcomes": 42,
+     "outcome_status": "confirmed",
+     "secondary": [
+      17,
+      98,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "blocked": {
+      "ad_54@scope_1115": "creative fails signed clearance ad-limit_647: The artwork says to 'See spend by team, project or key', so it frames AI spend tracing around team, project and key, not provider and model. It does show 'Opus 4.6' and 'Claude Opus 4.6' in the dashboard, but only as example data, not as a stated tracing dimension. The CTA is 'Learn More', not 'Request a demo'."
+     }
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_1115"
+      },
+      "allocation_usd": 108
+     }
+    ],
+    "unallocated": 22
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-spend-visibility-29895819873336825.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $108 cap for the Northeast slot (scope_1115) goes to ad_55, the only supplied ad that is eligible and passes sign-off. Its artwork says 'Trace changes by provider and model,' it carries the 'Request a demo' CTA, and its no-show rate of 16.98% (18/106) is inside the 20% limit. ad_54 is rejected because its sign-off fails: the artwork frames tracing around team, project and key rather than provider and model, and its CTA is 'Learn More', even though its 17.74% no-show rate is within the limit. ad_161 is rejected because West Coast (scope_1116) is not eligible for this slot, despite its lower cost per outcome. The remaining $22 stays unallocated because the ad_55 cap is $108. A completed randomized comparison, a changed sign-off or a higher cap would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_55",
+      "action": "keep",
+      "element": "Artwork subhead",
+      "reference": "Image subhead: 'Trace changes by provider and model.'",
+      "proposed_change": "Keep the subhead as is, with 'provider and model' stated explicitly, so the artwork continues to meet the sign-off requirement.",
+      "reason": "The signed clearance requires the artwork to use provider and model as the tracing dimensions, and this line is what satisfies it.",
+      "source_id": "ad-limit_644"
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "action": "keep",
+      "element": "CTA",
+      "reference": "CTA: 'Request a demo'",
+      "proposed_change": "Keep 'Request a demo' unchanged.",
+      "reason": "The reserved destination requires Request a demo, and ad_55 is the only supplied ad with that CTA.",
+      "source_id": "ad-limit_644"
+     },
+     {
+      "ad_variant_id": "ad_54",
+      "action": "edit",
+      "element": "Artwork and CTA",
+      "reference": "Artwork line: 'See spend by team, project or key'; CTA 'Learn More'",
+      "proposed_change": "For any future reuse in this slot, replace the team/project/key line with a provider-and-model tracing line and change the CTA to 'Request a demo', then resubmit for sign-off.",
+      "reason": "The current artwork and CTA fail the provider-monitoring sign-off, so the ad cannot be funded here.",
+      "source_id": "ad-limit_647"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

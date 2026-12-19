@@ -1,0 +1,326 @@
+{
+ "case_id": "case_333",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_333"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-19",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_333"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1413",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1414",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client has $150 left. How many dollars can go into next week\u2019s budget to support receipt-verified eligible in-store ..."
+   },
+   "result": {
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_72",
+       "ad_71"
+      ],
+      "cap": 135.0,
+      "effective_on": "2026-05-18"
+     }
+    ],
+    "wants_test": true,
+    "wants_creative": true,
+    "notes": [
+     "Shared cap for ad_72, ad_71 is $135 (effective 2026-05-18).",
+     "Client has $150 left in total budget.",
+     "The shared cap of $135 covers ad_72 and ad_71 together. It replaces the $158 cap effective 2026-05-12.",
+     "A qualifying outcome is one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "The draft creative test (correct parlour name first, to reduce location errors) is awaiting approval. It is not a placement requirement, so no required creative is set.",
+     "The request asks for the current rollout allocation now and a later comparison for the second variant, if that comparison addresses the question."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_72",
+       "ad_71"
+      ],
+      "cap": 135,
+      "effective_on": "2026-05-18"
+     }
+    ],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client has $150 left in total budget.",
+     "The shared cap of $135 covers ad_72 and ad_71 together. It replaces the $158 cap effective 2026-05-12.",
+     "A qualifying outcome is one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "The draft creative test (correct parlour name first, to reduce location errors) is awaiting approval. It is not a placement requirement, so no required creative is set.",
+     "The request asks for the current rollout allocation now and a later comparison for the second variant, if that comparison addresses the question."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1413",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_2418"
+     ],
+     "spend": 677.65,
+     "outcomes": 130,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      375,
+      "confirmed"
+     ],
+     "cap": 85.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1413"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_549",
+     "ad_id": "ad_72",
+     "max_spend_usd": 97.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-12",
+     "reported_on": "2026-05-12"
+    },
+    {
+     "limit_id": "ad-limit_550",
+     "ad_id": "ad_72",
+     "max_spend_usd": 85.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-18",
+     "reported_on": "2026-05-18"
+    },
+    {
+     "limit_id": "ad-limit_552",
+     "ad_id": "ad_72",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-22",
+     "reported_on": "2026-05-19"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1414",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_2419"
+     ],
+     "spend": 677.65,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      165,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1414"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_551",
+     "ad_id": "ad_71",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-18",
+     "reported_on": "2026-05-18"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "shared_caps": [
+      {
+       "ads": [
+        "ad_72",
+        "ad_71"
+       ],
+       "cap": 135.0,
+       "effective_on": "2026-05-18"
+      }
+     ],
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Shared cap for ad_72, ad_71 is $135 (effective 2026-05-18).",
+      "Client has $150 left in total budget.",
+      "The shared cap of $135 covers ad_72 and ad_71 together. It replaces the $158 cap effective 2026-05-12.",
+      "A qualifying outcome is one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+      "The draft creative test (correct parlour name first, to reduce location errors) is awaiting approval. It is not a placement requirement, so no required creative is set.",
+      "The request asks for the current rollout allocation now and a later comparison for the second variant, if that comparison addresses the question."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_1413"
+      },
+      "allocation_usd": 85
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "scope": {
+       "scope_id": "scope_1414"
+      },
+      "allocation_usd": 50
+     }
+    ],
+    "unallocated": 15
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_72"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_72 as approved",
+     "B: ad_72 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Parbhani audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Parbhani audience at random. After both arms settle, switch to B only if it lowers cost per verified eligible in store purchase and invalid campaign code rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "parbhani-parlour-1705825387657865.jpg",
+     "nashik-scooping-parlour-1931441694681199.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

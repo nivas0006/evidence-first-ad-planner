@@ -1,0 +1,324 @@
+{
+ "case_id": "case_222",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-19",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result": [
+    {
+     "scope_id": "scope_171",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Gift shoppers browsing the Calico Critters playsets",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_172",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Gift shoppers browsing the Calico Critters playsets",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edi..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": "Northeast",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled order for an eligible playset that the customer keeps through the return window (net contribution from retained eligible playsets).",
+     "Secondary limit: late_gift_delivery_rate must be <= 8.0%.",
+     "Request asks to review the existing A/B report and decide whether the proposed creative edit can be applied in Northeast before the next flight; it does not ask for a new test.",
+     "Decision cutoff is 2026-12-19.",
+     "The request does not state unit values, shared caps, minimum outcomes, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_171",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_159",
+     "deliveries": [
+      "delivery_591"
+     ],
+     "spend": 742.62,
+     "outcomes": 138,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      226,
+      "pending"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_590"
+     ],
+     "spend": 742.62,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      252,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_172",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_592"
+     ],
+     "spend": 631.26,
+     "outcomes": 168,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      516,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "test_scope_hint": "Northeast",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome is a paid, fulfilled order for an eligible playset that the customer keeps through the return window (net contribution from retained eligible playsets).",
+      "Secondary limit: late_gift_delivery_rate must be <= 8.0%.",
+      "Request asks to review the existing A/B report and decide whether the proposed creative edit can be applied in Northeast before the next flight; it does not ask for a new test.",
+      "Decision cutoff is 2026-12-19.",
+      "The request does not state unit values, shared caps, minimum outcomes, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_171"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_222"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_50"
+     ],
+     "delivery_ids": [
+      "delivery_590"
+     ],
+     "spend_usd": 742.62,
+     "qualifying_outcomes": 84,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.84,
+     "secondary_numerator": 18,
+     "secondary_denominator": 252,
+     "secondary_rate_pct": 7.14,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_159"
+     ],
+     "delivery_ids": [
+      "delivery_591"
+     ],
+     "spend_usd": 742.62,
+     "qualifying_outcomes": 138,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.38,
+     "secondary_numerator": null,
+     "secondary_denominator": null,
+     "secondary_rate_pct": null,
+     "secondary_status": "pending",
+     "meets_limit": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_50"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_50 as approved",
+     "B: ad_50 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it raises net contribution per dollar from retained eligible playset order and late gift delivery rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_50 in Northeast (scope_171), the only candidate that is eligible, within its $125 cap, and has both outcome and secondary results confirmed (7.14% late-gift rate, under the 8% limit). ad_159 shows more outcomes (138 vs 84) but is not fundable because its late-gift delivery rate is still pending at cutoff, so the limit cannot be verified. ad_51 is rejected because Midwest (scope_172) is not eligible, despite its confirmed results. If ad_159's secondary report confirms a rate at or below 8%, the opening-line edit could be applied in Northeast, and the plan should be revisited.",
+    "findings": {
+     "ab-test_222": "The completed test varied one element, an added opening line in the copy. Everything else was held fixed, including audience, placement, dates, media, offer, body copy, CTA and spend ($742.62 per arm). Arm_01 (ad_50, no opening line) had 84 confirmed retained eligible playset orders at $8.84 per outcome, with a confirmed late-gift rate of 18/252 (7.14%), which meets the 8% limit. Arm_02 (ad_159, with the opening line) had 138 confirmed outcomes at $5.38 per outcome, but its late-gift rate is pending, so it has not been shown to meet the limit. Because the test isolates a single element, the opening line can be credited for the primary lift. The edit cannot be cleared for Northeast until the secondary result confirms a rate of 8% or less."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Body copy and CTA as approved",
+      "reference": "Copy line: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "proposed_change": "Run as is in Northeast with the $125 allocation, with no edit until the ad_159 secondary report is confirmed.",
+      "reason": "It is the only variant with confirmed outcomes and a confirmed late-gift rate (7.14%) within the limit.",
+      "source_id": "secondary-report_681"
+     },
+     {
+      "ad_variant_id": "ad_159",
+      "action": "edit",
+      "element": "Opening line added to the copy",
+      "reference": "Copy line: \"Check when the Cozy Cottage playset can arrive before ordering.\"",
+      "proposed_change": "Hold for Northeast. Apply it to ad_50 only once the pending late-gift rate is confirmed at 8% or less.",
+      "reason": "The isolated test credits this opening line with 138 vs 84 confirmed outcomes (cost per outcome $5.38 vs $8.84), but the delivery-limit result is still pending.",
+      "source_id": "outcome-report_1238"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

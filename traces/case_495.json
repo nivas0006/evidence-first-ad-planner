@@ -1,0 +1,326 @@
+{
+ "case_id": "case_495",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_495"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-25",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_495"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1433",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 105.0,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Linux",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1434",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 85.0,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Linux",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client has $120 left. How many dollars can go into next week\u2019s budget to support verified first sandbox campaigns pu..."
+   },
+   "result": {
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_131",
+       "ad_132"
+      ],
+      "cap": 120.0,
+      "effective_on": "2026-08-24"
+     }
+    ],
+    "wants_test": true,
+    "wants_creative": true,
+    "notes": [
+     "Shared cap for ad_131, ad_132 is $120 (effective 2026-08-24).",
+     "Client has $120 left; the shared cap on ad_131 and ad_132 combined is $120 (effective 2026-08-24), superseding the $128 cap effective 2026-08-18.",
+     "Qualifying outcome is counted once per eligible organization, when its first campaign is verified as published in the sandbox.",
+     "The proposed test (draft-to-publish step before the high-level benefit) for the second variant is awaiting approval, so it is a later test and not yet approved.",
+     "The request asks for the current rollout allocation and a recommended comparison only if it addresses the draft creative question.",
+     "Secondary limit: first_sandbox_publish_failure_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_131",
+       "ad_132"
+      ],
+      "cap": 120,
+      "effective_on": "2026-08-24"
+     }
+    ],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client has $120 left; the shared cap on ad_131 and ad_132 combined is $120 (effective 2026-08-24), superseding the $128 cap effective 2026-08-18.",
+     "Qualifying outcome is counted once per eligible organization, when its first campaign is verified as published in the sandbox.",
+     "The proposed test (draft-to-publish step before the high-level benefit) for the second variant is awaiting approval, so it is a later test and not yet approved.",
+     "The request asks for the current rollout allocation and a recommended comparison only if it addresses the draft creative question.",
+     "Secondary limit: first_sandbox_publish_failure_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1433",
+    "as_of": "2026-08-25"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_2441"
+     ],
+     "spend": 546.0,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      240,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1433"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_589",
+     "ad_id": "ad_131",
+     "max_spend_usd": 82.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-18",
+     "reported_on": "2026-08-18"
+    },
+    {
+     "limit_id": "ad-limit_590",
+     "ad_id": "ad_131",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-24",
+     "reported_on": "2026-08-24"
+    },
+    {
+     "limit_id": "ad-limit_592",
+     "ad_id": "ad_131",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-29",
+     "reported_on": "2026-08-25"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1434",
+    "as_of": "2026-08-25"
+   },
+   "result": [
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_2442"
+     ],
+     "spend": 546.0,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      288,
+      "confirmed"
+     ],
+     "cap": 50.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1434"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_591",
+     "ad_id": "ad_132",
+     "max_spend_usd": 50.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-24",
+     "reported_on": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "shared_caps": [
+      {
+       "ads": [
+        "ad_131",
+        "ad_132"
+       ],
+       "cap": 120.0,
+       "effective_on": "2026-08-24"
+      }
+     ],
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Shared cap for ad_131, ad_132 is $120 (effective 2026-08-24).",
+      "Client has $120 left; the shared cap on ad_131 and ad_132 combined is $120 (effective 2026-08-24), superseding the $128 cap effective 2026-08-18.",
+      "Qualifying outcome is counted once per eligible organization, when its first campaign is verified as published in the sandbox.",
+      "The proposed test (draft-to-publish step before the high-level benefit) for the second variant is awaiting approval, so it is a later test and not yet approved.",
+      "The request asks for the current rollout allocation and a recommended comparison only if it addresses the draft creative question.",
+      "Secondary limit: first_sandbox_publish_failure_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_1433"
+      },
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_1434"
+      },
+      "allocation_usd": 50
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_131"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_131 as approved",
+     "B: ad_131 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Texas audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Texas audience at random. After both arms settle, switch to B only if it lowers cost per verified first sandbox campaign published and first sandbox publish failure rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "designed-to-work-1117316390974202.jpg",
+     "views-without-conversions-1132163459198338.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

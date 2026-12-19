@@ -1,0 +1,225 @@
+{
+ "case_id": "case_296",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-17",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_296"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1402",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Audio shoppers checking whether the Coastal finish can ship locally",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while..."
+   },
+   "result": {
+    "unit_values": {
+     "ad_123": 18.0,
+     "ad_124": 25.0
+    },
+    "notes": [
+     "Signed contribution terms effective 2026-06-16: ad_123 $18, ad_124 $25 per unit.",
+     "Budget: one additional $155 block for Bose.",
+     "Objective: maximize net contribution from retained eligible units (net_value).",
+     "Qualifying outcome: paid, fulfilled orders for a featured Coastal Collection product, after accounting for returns (retained_eligible_coastal_collection_order).",
+     "Secondary limit: coastal_collection_return_rate <= 8.0% (service limit to be preserved).",
+     "Unit values are signed contribution per qualifying unit, published and effective 2026-06-16 (before the 2026-06-17 cutoff); they already reflect returns and offer credits, so no further return or credit adjustment should be applied to them.",
+     "The request asks which product should lead; no cap, minimum outcome count, test, or creative requirement is stated."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {
+     "ad_123": 18,
+     "ad_124": 25
+    },
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget: one additional $155 block for Bose.",
+     "Objective: maximize net contribution from retained eligible units (net_value).",
+     "Qualifying outcome: paid, fulfilled orders for a featured Coastal Collection product, after accounting for returns (retained_eligible_coastal_collection_order).",
+     "Secondary limit: coastal_collection_return_rate <= 8.0% (service limit to be preserved).",
+     "Unit values are signed contribution per qualifying unit, published and effective 2026-06-16 (before the 2026-06-17 cutoff); they already reflect returns and offer credits, so no further return or credit adjustment should be applied to them.",
+     "The request asks which product should lead; no cap, minimum outcome count, test, or creative requirement is stated."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1402",
+    "as_of": "2026-06-17"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_2402"
+     ],
+     "spend": 1090.08,
+     "outcomes": 240,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      936,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_2403"
+     ],
+     "spend": 1090.08,
+     "outcomes": 192,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      672,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "unit_values": {
+      "ad_123": 18.0,
+      "ad_124": 25.0
+     },
+     "notes": [
+      "Signed contribution terms effective 2026-06-16: ad_123 $18, ad_124 $25 per unit.",
+      "Budget: one additional $155 block for Bose.",
+      "Objective: maximize net contribution from retained eligible units (net_value).",
+      "Qualifying outcome: paid, fulfilled orders for a featured Coastal Collection product, after accounting for returns (retained_eligible_coastal_collection_order).",
+      "Secondary limit: coastal_collection_return_rate <= 8.0% (service limit to be preserved).",
+      "Unit values are signed contribution per qualifying unit, published and effective 2026-06-16 (before the 2026-06-17 cutoff); they already reflect returns and offer credits, so no further return or credit adjustment should be applied to them.",
+      "The request asks which product should lead; no cap, minimum outcome count, test, or creative requirement is stated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_1402"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 8,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "f5d835f72d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 block goes to ad_124 (QuietComfort Headphones, Coastal Collection) in New York (scope_1402), so the headphones should lead. Both ads were fundable with confirmed reports and had the same spend. ad_123 had more qualifying orders (240 vs 192), but ad_124's signed contribution of $25 per unit against $18 gives it the higher net contribution. Both ads are within the 8% return limit: ad_124 at 4.17% (28/672) and ad_123 at 5.13% (48/936). Nothing was rejected for limit, pending reports, cap or eligibility, and ad_123 simply ranks second on value. The plan would change if the signed unit values change, if ad_124's return rate moves toward 8%, or if ad_124's order volume falls well below its current 192.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "action": "edit",
+      "element": "primary copy",
+      "reference": "\"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\"",
+      "proposed_change": "Delete the repeated \"Limited-edition Coastal Collection\" line, then use the freed space for one concrete product line. Keep the headphone name and the single Coastal Collection mention.",
+      "reason": "The same phrase appears twice in a row, which looks like an error and wastes copy space. This is a clean-up and not a claimed performance driver, because no completed comparison isolated any creative element.",
+      "source_id": "ad_124"
+     },
+     {
+      "ad_variant_id": "ad_124",
+      "action": "keep",
+      "element": "video creative and CTA",
+      "reference": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4, CTA \"Check availability\"",
+      "proposed_change": "Keep the headphones video and the \"Check availability\" CTA unchanged for this block.",
+      "reason": "This ad has confirmed outcomes (outcome-report_5042) and a confirmed return rate within the limit (secondary-report_2414). No segment data exists to justify editing the video.",
+      "source_id": "outcome-report_5042"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 9,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

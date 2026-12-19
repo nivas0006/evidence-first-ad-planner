@@ -1,0 +1,274 @@
+{
+ "case_id": "case_552",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_552"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-09-16",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "install_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_552"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1013",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 70.0,
+     "audience": "Eligible adults exploring their first fantasy football app",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1014",
+     "region": "designated area B",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Eligible adults exploring their first fantasy football app",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count one eligible first app open following a new install attributed to the ad.",
+     "Account note: use the available room in each approved market where the delivery-level results support it.",
+     "Secondary limit from client objective: install_eligibility_rejection_rate <= 5.0%.",
+     "Client objective is cost_per_outcome, with qualifying outcome eligible_attributed_first_app_open.",
+     "The request asks which creative version to fund, where, and how much, and cites the performance deck crediting one creative; the request text sets no minimum outcomes, unit values, shared caps, required creative, exclusions, test, or review date."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1013",
+    "as_of": "2026-09-16"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_1858"
+     ],
+     "spend": 1118.74,
+     "outcomes": 210,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      546,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_1859"
+     ],
+     "spend": 1118.74,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      1150,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1013"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_424",
+     "ad_id": "ad_63",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-15",
+     "reported_on": "2026-09-15"
+    },
+    {
+     "limit_id": "ad-limit_425",
+     "ad_id": "ad_64",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-15",
+     "reported_on": "2026-09-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1014",
+    "as_of": "2026-09-16"
+   },
+   "result": [
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_1860"
+     ],
+     "spend": 1188.6,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      742,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count one eligible first app open following a new install attributed to the ad.",
+      "Account note: use the available room in each approved market where the delivery-level results support it.",
+      "Secondary limit from client objective: install_eligibility_rejection_rate <= 5.0%.",
+      "Client objective is cost_per_outcome, with qualifying outcome eligible_attributed_first_app_open.",
+      "The request asks which creative version to fund, where, and how much, and cites the performance deck crediting one creative; the request text sets no minimum outcomes, unit values, shared caps, required creative, exclusions, test, or review date."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope": {
+       "scope_id": "scope_1013"
+      },
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_1014"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 35
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "battle-royale-app-1697032385453118.jpg",
+     "football-season-app-1321092556798997.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_63 in scope_1013 at $70 (its full cap) and ad_64 in scope_1014 at $35 (its full cap), leaving $35 unallocated because no other candidate has room. ad_63 is the cheapest in scope_1013 at $5.33 per eligible first app open (210 outcomes) against ad_64's $8.88 (126), and its rejection rate of 2.56% is within the 5% limit. ad_64 is the only candidate in scope_1014: it costs $14.15 per outcome with a 1.89% rejection rate, so it is funded to use the available room. ad_64 in scope_1013 is not funded because its cost per outcome is higher than ad_63's and the scope cap is already filled. The deck's credit for one creative is not backed by a completed comparison, so the plan rests on delivery-level results only. The plan would change if a randomized test or new delivery results showed a different cost per outcome, or if a rejection rate neared 5%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_63",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "copy line: \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\"",
+      "proposed_change": "Keep as is. Do not credit the Battle Royale framing, because no comparison isolated it from the other differences between ads.",
+      "reason": "It has the lowest cost per outcome in scope_1013 ($5.33, 210 confirmed outcomes) and a 2.56% rejection rate, within the limit.",
+      "source_id": "outcome-report_3905"
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "copy line: \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\"",
+      "proposed_change": "Keep running in scope_1014, where it is the only candidate. Do not extend it in scope_1013.",
+      "reason": "It meets the rejection limit in scope_1014 (1.89%) at $14.15 per outcome, which is the only evidence available there. In scope_1013 it costs more than ad_63 ($8.88).",
+      "source_id": "outcome-report_3909"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

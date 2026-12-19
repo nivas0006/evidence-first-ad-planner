@@ -1,0 +1,259 @@
+{
+ "case_id": "case_166",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_166"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-02-07",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "post_publish_verification_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_166"
+   },
+   "result": [
+    {
+     "scope_id": "scope_223",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "New builders working from the supplied Lovable brief",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_224",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New builders working from the supplied Lovable brief",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What c..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: count one first published project per builder, only after its URL and the prescribed workflow are verified.",
+     "The request asks what can be claimed from a single creative edit that the account team credits for the improvement, and where it could be repeated. It does not state a causal test design, so the attribution claim is unverified.",
+     "The request states no minimum outcomes, unit values, shared caps, test parameters, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_223",
+    "as_of": "2026-02-07"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_669"
+     ],
+     "spend": 1050.3,
+     "outcomes": 99,
+     "outcome_status": "confirmed",
+     "secondary": [
+      99,
+      1125,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_179",
+     "deliveries": [
+      "delivery_670"
+     ],
+     "spend": 1050.3,
+     "outcomes": 225,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      738,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_224",
+    "as_of": "2026-02-07"
+   },
+   "result": [
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_671"
+     ],
+     "spend": 892.71,
+     "outcomes": 270,
+     "outcome_status": "confirmed",
+     "secondary": [
+      90,
+      1044,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome counting rule: count one first published project per builder, only after its URL and the prescribed workflow are verified.",
+      "The request asks what can be claimed from a single creative edit that the account team credits for the improvement, and where it could be repeated. It does not state a causal test design, so the attribution claim is unverified.",
+      "The request states no minimum outcomes, unit values, shared caps, test parameters, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_179",
+      "scope": {
+       "scope_id": "scope_223"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_166"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_113"
+     ],
+     "delivery_ids": [
+      "delivery_669"
+     ],
+     "spend_usd": 1050.3,
+     "qualifying_outcomes": 99,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 10.61,
+     "secondary_numerator": 99,
+     "secondary_denominator": 1125,
+     "secondary_rate_pct": 8.8,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_179"
+     ],
+     "delivery_ids": [
+      "delivery_670"
+     ],
+     "spend_usd": 1050.3,
+     "qualifying_outcomes": 225,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 4.67,
+     "secondary_numerator": 63,
+     "secondary_denominator": 738,
+     "secondary_rate_pct": 8.54,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

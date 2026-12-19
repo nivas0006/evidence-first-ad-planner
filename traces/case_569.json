@@ -1,0 +1,234 @@
+{
+ "case_id": "case_569",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_569"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-16",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_569"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1444",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Gift shoppers browsing the Calico Critters playsets",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible u..."
+   },
+   "result": {
+    "unit_values": {
+     "ad_50": 18.0,
+     "ad_51": 25.0
+    },
+    "notes": [
+     "Signed contribution terms effective 2026-12-15: ad_50 $18, ad_51 $25 per unit.",
+     "Budget is one additional $125 block for Barnes & Noble; the question is which product should lead.",
+     "Objective is to maximize contribution from retained eligible units (net_value) while preserving the service limit.",
+     "Service limit: late_gift_delivery_rate <= 8.0%. The request does not give per-ad late-delivery rates.",
+     "Signed contribution terms were published and effective 2026-12-15, before the 2026-12-16 cutoff: $18 per qualifying unit for ad_50 and $25 for ad_51.",
+     "The amounts already reflect returns and offer credits, so no further adjustment is needed.",
+     "Qualifying unit: a paid, fulfilled order for an eligible playset that the customer keeps through the return window (retained_eligible_playset_order)."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {
+     "ad_50": 18,
+     "ad_51": 25
+    },
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget is one additional $125 block for Barnes & Noble; the question is which product should lead.",
+     "Objective is to maximize contribution from retained eligible units (net_value) while preserving the service limit.",
+     "Service limit: late_gift_delivery_rate <= 8.0%. The request does not give per-ad late-delivery rates.",
+     "Signed contribution terms were published and effective 2026-12-15, before the 2026-12-16 cutoff: $18 per qualifying unit for ad_50 and $25 for ad_51.",
+     "The amounts already reflect returns and offer credits, so no further adjustment is needed.",
+     "Qualifying unit: a paid, fulfilled order for an eligible playset that the customer keeps through the return window (retained_eligible_playset_order)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1444",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_2454"
+     ],
+     "spend": 921.05,
+     "outcomes": 260,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      840,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_2455"
+     ],
+     "spend": 921.05,
+     "outcomes": 208,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      806,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "unit_values": {
+      "ad_50": 18.0,
+      "ad_51": 25.0
+     },
+     "notes": [
+      "Signed contribution terms effective 2026-12-15: ad_50 $18, ad_51 $25 per unit.",
+      "Budget is one additional $125 block for Barnes & Noble; the question is which product should lead.",
+      "Objective is to maximize contribution from retained eligible units (net_value) while preserving the service limit.",
+      "Service limit: late_gift_delivery_rate <= 8.0%. The request does not give per-ad late-delivery rates.",
+      "Signed contribution terms were published and effective 2026-12-15, before the 2026-12-16 cutoff: $18 per qualifying unit for ad_50 and $25 for ad_51.",
+      "The amounts already reflect returns and offer credits, so no further adjustment is needed.",
+      "Qualifying unit: a paid, fulfilled order for an eligible playset that the customer keeps through the return window (retained_eligible_playset_order)."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_1444"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 8,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "dfa9769907_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_51 (Country Home) in scope_1444 (Northeast). The signed terms effective 2026-12-15 pay $25 per retained eligible unit for ad_51 versus $18 for ad_50. Both ads had the same spend, and ad_51's 208 confirmed outcomes at $25 are worth more than ad_50's 260 at $18, so ad_51 leads on net value even though ad_50 converts more units. Neither candidate was rejected. Both are eligible, within the $125 cap and confirmed, and both are inside the 8% late-delivery limit (ad_50 4.29%, ad_51 4.84%), so nothing is left unallocated. The plan would change if the contribution terms changed, or if ad_51's late-delivery rate rose toward 8% as more orders settled. A confirmed late-delivery rate above 8% would remove it from consideration.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Product-led copy",
+      "reference": "\"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "Keep the copy as is. It names the exact playset being funded and invites a look at the set contents.",
+      "reason": "This is the funded lead ad. No completed comparison isolated any creative element, so the copy cannot be credited for the result and should not be rewritten without a test.",
+      "source_id": "ad_51"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "edit",
+      "element": "Delivery reassurance line",
+      "reference": "ad_50 copy line: \"check delivery before you order\" (absent from ad_51's copy)",
+      "proposed_change": "Add a short delivery-timing note to ad_51's copy, such as \"check delivery before you order\", ahead of the CTA \"Shop Now\".",
+      "reason": "ad_51 has the higher late-delivery rate of the two (39/806, 4.84%, against the 8% limit). Setting delivery expectations may help protect the service limit. This is untested, since ad_50 and ad_51 differ in product as well as copy.",
+      "source_id": "secondary-report_2466"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "edit",
+      "element": "Opening frame product clarity",
+      "reference": "Frame shows the Calico Critters logo banner on a red snowflake holiday border, with the red-roofed house shown soft and blurred over a blurred room background",
+      "proposed_change": "Open on a sharply focused shot of the Country Home, showing the balcony and the front door, so the set contents promised in the copy are visible straight away.",
+      "reason": "The copy says \"See what comes in the set\", but the visible frame shows the house out of focus. A clearer frame would match the promise in the copy. No segment-level click data exists to confirm this, so treat it as a hypothesis.",
+      "source_id": "delivery_2455"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 9,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

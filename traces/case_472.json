@@ -1,0 +1,274 @@
+{
+ "case_id": "case_472",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-17",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_472"
+   },
+   "result": [
+    {
+     "scope_id": "scope_949",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 62.0,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_950",
+     "region": "Midwest",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for net contribution from retained eligible playsets. Which version sho..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request asks which creative version to fund, where, and how much; it credits one creative in the latest performance deck but does not name it.",
+     "Account note: use the available room in each approved market where delivery-level results support it.",
+     "Qualifying outcome is a paid, fulfilled order for an eligible playset that the customer keeps through the return window (retained_eligible_playset_order).",
+     "Client objective is net_value, with a secondary limit of late_gift_delivery_rate <= 8.0%.",
+     "Decision cutoff is 2026-12-17; the request states no numeric minimums, unit values, shared caps, test terms, review date, or required creative."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_949",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1766"
+     ],
+     "spend": 553.6,
+     "outcomes": 136,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      510,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1767"
+     ],
+     "spend": 553.6,
+     "outcomes": 184,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      660,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_949"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_368",
+     "ad_id": "ad_50",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    },
+    {
+     "limit_id": "ad-limit_369",
+     "ad_id": "ad_51",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_950",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1768"
+     ],
+     "spend": 588.16,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      903,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Request asks which creative version to fund, where, and how much; it credits one creative in the latest performance deck but does not name it.",
+      "Account note: use the available room in each approved market where delivery-level results support it.",
+      "Qualifying outcome is a paid, fulfilled order for an eligible playset that the customer keeps through the return window (retained_eligible_playset_order).",
+      "Client objective is net_value, with a secondary limit of late_gift_delivery_rate <= 8.0%.",
+      "Decision cutoff is 2026-12-17; the request states no numeric minimums, unit values, shared caps, test terms, review date, or required creative."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_949"
+      },
+      "allocation_usd": 62
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_950"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 28
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "dfa9769907_0.jpg",
+     "dfa9769907_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_51 in both approved markets: $62 in Northeast (scope_949, at its cap) and $35 in Midwest (scope_950, at its cap), $97 in total with $28 left unallocated because no other eligible candidate has room. In Northeast ad_51 beat ad_50 on cost per retained order (3.01 vs 4.07) and kept late delivery at 5.45% (limit 8%). In Midwest ad_51 is the only candidate; it is within the limit at 5.43% and has a higher cost per order (5.25). ad_50 at scope_949 was fundable but not chosen, since the cap goes to the cheaper ad_51. There are no completed comparisons, so the deck's single-creative credit cannot be attributed to any one element; the ad_51 vs ad_50 gap reflects whole-ad differences (product, copy, media). The plan would change if a randomized test or new delivery results at cutoff showed a different ranking, or if the Midwest late rate approached 8%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Primary copy line",
+      "reference": "\"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "Keep the copy and the Country Home playset focus as the funded version; do not rewrite until a randomized comparison isolates a change.",
+      "reason": "Best cost per retained order in Northeast (3.01) with late delivery at 5.45%, but this is a whole-ad result, not credit to the copy alone.",
+      "source_id": "outcome-report_3713"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "edit",
+      "element": "Midwest delivery expectation",
+      "reference": "Closing copy: \"See what comes in the set at Barnes & Noble.\" over the frame with the red-roofed cottage on a blurred living-room set",
+      "proposed_change": "For Midwest only, test adding a short delivery-timing line such as \"check delivery before you order\", borrowed from ad_50's copy, as a separate controlled test before any rollout.",
+      "reason": "Midwest has the higher cost per order (5.25) and the highest late-delivery rate in the pack (5.43% on a larger base, still within limit); ad_50's delivery-check line is a lead, not proven, since no comparison isolated it.",
+      "source_id": "secondary-report_1837"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

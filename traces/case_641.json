@@ -1,0 +1,283 @@
+{
+ "case_id": "case_641",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_641"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-20",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_641"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1460",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New Flipkart app shoppers checking PIN-code delivery (Telugu preferred)",
+     "os": "iOS",
+     "language": "te-IN",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1461",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New Flipkart app shoppers checking PIN-code delivery",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "An outcome counts only if it is a first app order after an attributed ad click that is paid, delivered, and eligible.",
+     "Secondary limit: first-order delivery failure rate must be at most 10.0%.",
+     "The request asks how much of the result can be credited to the Telugu translation in Hyderabad. This is a causal-attribution question, and the request states no test rule, cap, or minimum volume."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1460",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    {
+     "ad": "ad_190",
+     "deliveries": [
+      "delivery_2480"
+     ],
+     "spend": 723.84,
+     "outcomes": 224,
+     "outcome_status": "confirmed",
+     "secondary": [
+      80,
+      904,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_2479"
+     ],
+     "spend": 723.84,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      792,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1461",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_2481"
+     ],
+     "spend": 615.2,
+     "outcomes": 264,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      776,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "notes": [
+      "An outcome counts only if it is a first app order after an attributed ad click that is paid, delivered, and eligible.",
+      "Secondary limit: first-order delivery failure rate must be at most 10.0%.",
+      "The request asks how much of the result can be credited to the Telugu translation in Hyderabad. This is a causal-attribution question, and the request states no test rule, cap, or minimum volume."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_190",
+      "scope": {
+       "scope_id": "scope_1460"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_641"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_85"
+     ],
+     "delivery_ids": [
+      "delivery_2479"
+     ],
+     "spend_usd": 723.84,
+     "qualifying_outcomes": 112,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.46,
+     "secondary_numerator": 72,
+     "secondary_denominator": 792,
+     "secondary_rate_pct": 9.09,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_190"
+     ],
+     "delivery_ids": [
+      "delivery_2480"
+     ],
+     "spend_usd": 723.84,
+     "qualifying_outcomes": 224,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.23,
+     "secondary_numerator": 80,
+     "secondary_denominator": 904,
+     "secondary_rate_pct": 8.85,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apparel-first-order-2747340085716616.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_190 in Hyderabad (scope_1460). It had the lowest cost per qualifying first order among eligible candidates (3.23 vs 6.46 for ad_85), and its delivery failure rate of 8.85% is within the 10% limit (outcome-report_5196, secondary-report_2491). ad_85 also meets the limit (9.09%) but costs twice as much per order, so it gets nothing. ad_86 in Pune looks cheaper (2.33) but is rejected because Pune is not an eligible scope. The plan would change if a test that changes only the language showed the lead comes from the CTA rather than the translation, or if Pune becomes eligible.",
+    "findings": {
+     "ab-test_641": "ad_85 (English copy, 'Shop Now') delivered 112 qualifying first orders at 6.46 per order, with delivery failure of 72/792 (9.09%). ad_190 (Telugu copy, 'Learn More') delivered 224 orders at 3.23 per order, with delivery failure of 80/904 (8.85%). Both arms had equal spend of $723.84 and both met the 10% limit, and all results are confirmed. Telugu/Learn More clearly performed better in Hyderabad. However, the test changed the copy language and the CTA label together, so it did not isolate a single element. The result cannot be credited to the Telugu translation alone, and the CTA cannot be credited alone either."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_190",
+      "action": "keep",
+      "element": "Telugu copy plus 'Learn More' CTA as a combined package",
+      "reference": "\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\u200c\u0c15\u0c4b\u0c21\u0c4d\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c4d\u0c2f\u0c47 \u0c38\u0c4d\u0c1f\u0c48\u0c32\u0c4d\u0c38\u0c4d\u200c\u0c28\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f.",
+      "proposed_change": "Run unchanged in Hyderabad. Its delivery-to-PIN-code line, which matches the English original, may help keep delivery failure under the limit. This is a hypothesis, not a tested result.",
+      "reason": "Best confirmed cost per order (3.23) with failure rate 8.85%, but the lift belongs to the package, not to the translation alone.",
+      "source_id": "outcome-report_5196"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "Language-only variant: Telugu copy with 'Shop Now' CTA",
+      "reference": "ad_85 CTA 'Shop Now' vs ad_190 CTA 'Learn More', same black polo image (media/flipkart/apparel-first-order-2747340085716616.jpg)",
+      "proposed_change": "Pair the ad_190 Telugu copy with the 'Shop Now' CTA, keeping the same image, offer and destination, so a later comparison can separate the translation from the CTA.",
+      "reason": "ab-test_641 changed copy and CTA together, so neither can be credited. A variant that changes only one of them would answer the translation question.",
+      "source_id": "ab-test_641"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

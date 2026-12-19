@@ -1,0 +1,364 @@
+{
+ "case_id": "case_78",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-09-25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_78"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1104",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Shoppers comparing everyday trainers for walking and errands",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1105",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers comparing everyday trainers for walking and errands",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the act..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_218",
+    "scope_id": "scope_1104",
+    "limit_id": "ad-limit_928"
+   },
+   "result": {
+    "limit_id": "ad-limit_928",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": false,
+    "observed": "The image shows an all-black Nike Air Monarch IV with a black upper and a black Swoosh on a white background, so it has neither the light upper nor the contrasting Swoosh that the white SKU display requires.",
+    "reference": "Image detail: the shoe's upper and Swoosh are both black (tonal), with no light colorway or contrast visible."
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_219",
+    "scope_id": "scope_1104",
+    "limit_id": "ad-limit_927"
+   },
+   "result": {
+    "limit_id": "ad-limit_927",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": true,
+    "observed": "The still shows a Nike Air Monarch IV on a plain white background with a white leather upper and a navy Swoosh outlined with a silver/grey fill, which contrasts with the upper. The copy and 'Shop Now' CTA match the product shown.",
+    "reference": "Lateral side view of the shoe: white upper with navy/silver Swoosh on the midfoot; copy line 'See available sizes for the Nike Air Monarch IV before ordering.'"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1104",
+    "as_of": "2026-09-25"
+   },
+   "result": [
+    {
+     "ad": "ad_218",
+     "deliveries": [
+      "delivery_1993"
+     ],
+     "spend": 518.14,
+     "outcomes": 69,
+     "outcome_status": "confirmed",
+     "secondary": [
+      23,
+      322,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_928: The image shows an all-black Nike Air Monarch IV with a black upper and a black Swoosh on a white background, so it has neither the light upper nor the contrasting Swoosh that the white SKU display requires."
+     ]
+    },
+    {
+     "ad": "ad_219",
+     "deliveries": [
+      "delivery_1992"
+     ],
+     "spend": 518.14,
+     "outcomes": 93,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      399,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1104"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_923",
+     "ad_id": "ad_219",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-22",
+     "reported_on": "2026-09-22"
+    },
+    {
+     "limit_id": "ad-limit_925",
+     "ad_id": "ad_218",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-22",
+     "reported_on": "2026-09-22"
+    },
+    {
+     "limit_id": "ad-limit_927",
+     "ad_id": "ad_219",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-24",
+     "reported_on": "2026-09-24"
+    },
+    {
+     "limit_id": "ad-limit_928",
+     "ad_id": "ad_218",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-24",
+     "reported_on": "2026-09-24"
+    },
+    {
+     "limit_id": "ad-limit_924",
+     "ad_id": "ad_219",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-26",
+     "reported_on": "2026-09-26"
+    },
+    {
+     "limit_id": "ad-limit_926",
+     "ad_id": "ad_218",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-26",
+     "reported_on": "2026-09-26"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1105",
+    "as_of": "2026-09-25"
+   },
+   "result": [
+    {
+     "ad": "ad_173",
+     "deliveries": [
+      "delivery_1994"
+     ],
+     "spend": 546.98,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      864,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "blocked": {
+      "ad_218@scope_1104": "creative fails signed clearance ad-limit_928: The image shows an all-black Nike Air Monarch IV with a black upper and a black Swoosh on a white background, so it has neither the light upper nor the contrasting Swoosh that the white SKU display requires."
+     },
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_219",
+      "scope": {
+       "scope_id": "scope_1104"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_78"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_218"
+     ],
+     "delivery_ids": [
+      "delivery_1993"
+     ],
+     "spend_usd": 518.14,
+     "qualifying_outcomes": 69,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.51,
+     "secondary_numerator": 23,
+     "secondary_denominator": 322,
+     "secondary_rate_pct": 7.14,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_219"
+     ],
+     "delivery_ids": [
+      "delivery_1992"
+     ],
+     "spend_usd": 518.14,
+     "qualifying_outcomes": 93,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.57,
+     "secondary_numerator": 28,
+     "secondary_denominator": 399,
+     "secondary_rate_pct": 7.02,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_219"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_219 as approved",
+     "B: ad_219 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible air monarch iv order and eligible air monarch iv return rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 14,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-on-and-off-field-1362780035846833.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 15,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

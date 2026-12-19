@@ -1,0 +1,380 @@
+{
+ "case_id": "case_58",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-28",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_58"
+   },
+   "result": [
+    {
+     "scope_id": "scope_241",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "B2B marketers building their first Campaign Manager draft",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_242",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "B2B marketers building their first Campaign Manager draft",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_243",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Unbooked reserve audience, excluded from this placement",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm ..."
+   },
+   "result": {
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": "Texas",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment; decision cutoff is 2026-08-28.",
+     "Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check.",
+     "Count one first sandbox campaign that passes publication verification per eligible marketer; unverified publications do not count as outcomes.",
+     "If the edit is not ready, state how to revise the comparison or what to wait for.",
+     "The request does not state a minimum outcome count, caps, unit values, test costs, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_241",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_697"
+     ],
+     "spend": 615.9,
+     "outcomes": 55,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      315,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_184",
+     "deliveries": [
+      "delivery_698",
+      "delivery_699"
+     ],
+     "spend": 615.9,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      50,
+      570,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_242",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_700"
+     ],
+     "spend": 523.5,
+     "outcomes": 135,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      410,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_243",
+    "as_of": "2026-08-28"
+   },
+   "result": []
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "test_scope_hint": "Texas",
+     "wants_test": true,
+     "notes": [
+      "Decision is whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment; decision cutoff is 2026-08-28.",
+      "Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check.",
+      "Count one first sandbox campaign that passes publication verification per eligible marketer; unverified publications do not count as outcomes.",
+      "If the edit is not ready, state how to revise the comparison or what to wait for.",
+      "The request does not state a minimum outcome count, caps, unit values, test costs, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_241"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_58"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_131"
+     ],
+     "delivery_ids": [
+      "delivery_697"
+     ],
+     "spend_usd": 615.9,
+     "qualifying_outcomes": 55,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 11.2,
+     "secondary_numerator": 28,
+     "secondary_denominator": 315,
+     "secondary_rate_pct": 8.89,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_184"
+     ],
+     "delivery_ids": [
+      "delivery_698",
+      "delivery_699"
+     ],
+     "spend_usd": 615.9,
+     "qualifying_outcomes": null,
+     "outcome_status": "pending",
+     "cost_per_outcome": null,
+     "secondary_numerator": 50,
+     "secondary_denominator": 570,
+     "secondary_rate_pct": 8.77,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_131"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_131 as approved",
+     "B: ad_131 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Texas audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Texas audience at random. Switch to B only if it lowers cost per verified first sandbox campaign published and first sandbox publish failure rate stays <= 10% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "designed-to-work-1117316390974202.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_131 in Texas (scope_241). It is the only fundable candidate: 55 confirmed qualifying outcomes at $11.2 per outcome, and a first-publish failure rate of 8.89% (28/315), inside the 10% limit. ad_184 in Texas is rejected for now because its qualifying outcome is still pending at cutoff, even though its failure rate of 8.77% (50/570) is within the limit. ad_132 is rejected because New York is not an eligible scope, so its $3.88 cost per outcome cannot be used for Texas. The plan would change if ad_184's outcomes are confirmed and beat ad_131 in a clean comparison, so we should wait for those results before financing the newer ad.",
+    "findings": {
+     "ab-test_58": "The comparison is not finished and cannot support a creative claim. Arm_01 (ad_131) had $615.9 spend, 55 confirmed verified first sandbox campaigns, $11.2 per outcome, and a failure rate of 8.89% (28/315), within the 10% limit. Arm_02 (ad_184) had the same $615.9 spend but its qualifying outcome is pending, so no cost per outcome exists. Its failure rate was 8.77% (50/570), also within the limit. The two failure rates are close and say nothing about which ad produces more verified publications. The comparison is flagged as not isolating a single element, and held_fixed is empty. Arm_02 also ran through two deliveries (delivery_698 and delivery_699) against one for arm_01. The added caption line cannot be credited with any effect, and ad_184 should not be financed until its outcomes are confirmed."
+    },
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_131 as approved",
+      "B: ad_131 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Texas audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Texas audience at random. Switch to B only if it lowers cost per verified first sandbox campaign published and first sandbox publish failure rate stays <= 10% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "action": "keep",
+      "element": "Current copy and Learn More CTA as the control",
+      "reference": "\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"",
+      "proposed_change": "Run unchanged as arm A in the next randomized test.",
+      "reason": "It has confirmed results (55 outcomes, $11.2 per outcome, 8.89% failure rate) and is the only Texas ad that currently qualifies for funding.",
+      "source_id": "outcome-report_1450"
+     },
+     {
+      "ad_variant_id": "ad_131",
+      "action": "edit",
+      "element": "First line of copy",
+      "reference": "\"New to LinkedIn Campaign Manager?\"",
+      "proposed_change": "For arm B, replace only this opening question with a line stating the next step, such as \"Create a draft in the sandbox, then publish your first test campaign.\" Leave the rest of the copy, image, CTA and destination unchanged.",
+      "reason": "ad_184 added the same sentence but changed the ad in other ways and has no confirmed outcome. A randomized single-element test on ad_131 can show whether the line matters.",
+      "source_id": "ab-test_58"
+     },
+     {
+      "ad_variant_id": "ad_184",
+      "action": "keep",
+      "element": "Two-sentence caption",
+      "reference": "\"Create a draft in the sandbox, then publish your first test campaign.\"",
+      "proposed_change": "Hold it unfunded until its qualifying outcome is confirmed, then compare it against ad_131 in a clean test.",
+      "reason": "Its failure rate (8.77%) is within the limit, but with outcomes pending its cost per outcome is unknown.",
+      "source_id": "outcome-report_5213"
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "action": "keep",
+      "element": "Bullspend framing, for reference only",
+      "reference": "\"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"",
+      "proposed_change": "Do not fund in Texas. Borrow the idea only in a separate Texas-eligible test, if wanted.",
+      "reason": "Its strong cost per outcome ($3.88) comes from New York, which is not eligible, so it does not transfer to Texas."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "case_id": "case_371",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_371"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-04-26",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary": "dealer_no_show_rate <= 18.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "chars": 661,
+    "title": "# Renault \u00b7 Get small fleets to a Kangoo test drive"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_371"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1261",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Owner-operators looking up a participating Renault dealer",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1262",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Owner-operators looking up a participating Renault dealer",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Ford Pro UK to set an engagement target for the next creative test? Which client spend still makes sense for ..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2211",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1261",
+    "as_of": "2026-04-26"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_2208"
+     ],
+     "spend": 600.88,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      175,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_76",
+     "deliveries": [
+      "delivery_2209"
+     ],
+     "spend": 600.88,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      192,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1262",
+    "as_of": "2026-04-26"
+   },
+   "result": [
+    {
+     "ad": "ad_76",
+     "deliveries": [
+      "delivery_2210"
+     ],
+     "spend": 707.68,
+     "outcomes": 200,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      429,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "reference_delivery": "delivery_2211",
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope": {
+       "scope_id": "scope_1261"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2211"
+   },
+   "result": "delivery_2211 (Ford Pro UK, peer, ad_78) ran 2026-04-15 in Greater London: $85, 9000 impressions, 270 clicks; reports: outbound_click=270 (Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15.); qualified_e_transit_enquiry=8 (Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry.). Comparable benchmark: no because it is a Ford Pro UK peer ad; it reports outbound_click, qualified_e_transit_enquiry rather than attended eligible kangoo e tech test drive; its scope (Greater London, Owner-operators looking up a participating Renault dealer) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_75"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_75 as approved",
+     "B: ad_75 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it lowers cost per attended eligible Kangoo E-Tech test drive and dealer no-show rate stays within 18%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "discover-kangoo-28046608111677272.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_75 in Greater London (scope_1261): it has the lowest confirmed cost per attended eligible test drive among fundable candidates ($5.01 vs $6.83 for ad_76), and its dealer no-show rate of 14.29% is within the 18% limit. ad_76 in Greater London is fundable but costs more per outcome, so it gets no budget. ad_76 in West Midlands (scope_1262) has the lowest cost ($3.54) but is rejected because the scope is not eligible and has no cap. The plan would change if a completed test showed a cheaper variant, or if West Midlands became eligible.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_75 as approved",
+      "B: ad_75 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Greater London audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it lowers cost per attended eligible Kangoo E-Tech test drive and dealer no-show rate stays within 18%; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "Copy line: \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\"",
+      "proposed_change": "Open with the qualifying next step, e.g. \"Book a Kangoo E-Tech test drive with a participating Renault dealer\", and keep the route question as the second line.",
+      "reason": "The current copy asks a question and tells people to look first, so it does not name the attended test drive that counts as the outcome. This is a hypothesis to test, not a credited effect, since no completed comparison isolated copy.",
+      "source_id": "ad_75"
+     },
+     {
+      "ad_variant_id": "ad_75",
+      "action": "keep",
+      "element": "CTA held fixed for the test",
+      "reference": "CTA: Learn More on ad_75",
+      "proposed_change": "Leave the CTA unchanged in both arms so only the first line differs.",
+      "reason": "Changing the CTA as well would confound the copy test.",
+      "source_id": "ad_75"
+     }
+    ],
+    "peer_note": "The Ford Pro UK result (delivery_2211: 270 clicks, 8 E-Transit enquiries) is not a fair benchmark for an engagement target: it measures outbound clicks and quote enquiries rather than attended Kangoo E-Tech test drives, and its audience is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

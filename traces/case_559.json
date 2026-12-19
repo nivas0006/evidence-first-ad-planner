@@ -1,0 +1,224 @@
+{
+ "case_id": "case_559",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_559"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-16",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_559"
+   },
+   "result": [
+    {
+     "scope_id": "scope_622",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Adults comparing Cozy Cottage and Country Home as gifts",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan be..."
+   },
+   "result": {
+    "min_outcomes": 11
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 11,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision concerns committing the last $125 today (cutoff 2026-12-16), ahead of a booking deadline whose date is not stated.",
+     "Client objective is net contribution from retained eligible playsets.",
+     "A qualifying outcome is a paid, fulfilled order for an eligible playset that the customer keeps through the return window.",
+     "An unproven option needs at least 11 confirmed outcomes before it can be funded.",
+     "Secondary limit from the client brief: late_gift_delivery_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_622",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1262"
+     ],
+     "spend": 115.06,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      6,
+      99,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 11 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1263"
+     ],
+     "spend": 115.06,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      88,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_622"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_121",
+     "ad_id": "ad_51",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-15",
+     "reported_on": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "min_outcomes": 11,
+     "notes": [
+      "Decision concerns committing the last $125 today (cutoff 2026-12-16), ahead of a booking deadline whose date is not stated.",
+      "Client objective is net contribution from retained eligible playsets.",
+      "A qualifying outcome is a paid, fulfilled order for an eligible playset that the customer keeps through the return window.",
+      "An unproven option needs at least 11 confirmed outcomes before it can be funded.",
+      "Secondary limit from the client brief: late_gift_delivery_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_622"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated": 63
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "dfa9769907_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_51 at scope_622 (Northeast) with $62, its cap. It has 13 confirmed retained-order outcomes, clearing the 11-outcome bar, at $8.85 per outcome, and its late-delivery rate is 5.68% (5/88), within the 8% limit. ad_50 at scope_622 is rejected: its qualifying outcome is still pending and it has fewer than 11 confirmed outcomes. Its 6.06% late rate (6/99) is within the limit, but that does not make it fundable. The remaining $63 stays unallocated because ad_51's cap blocks more spend there and no other candidate is eligible. The plan would change if ad_50's outcomes confirm at 11 or more, or if the cap on ad_51 is raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Copy line naming the set contents",
+      "reference": "\"See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "Keep the copy and the Country Home playset framing unchanged while it is funded.",
+      "reason": "It is the only fundable option, with 13 confirmed outcomes and a 5.68% late rate. No completed comparison isolates any single element, so none can be credited for the result.",
+      "source_id": "outcome-report_2650"
+     },
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Delivery-check copy line",
+      "reference": "\"check delivery before you order.\"",
+      "proposed_change": "Make no change and do not fund until its outcomes confirm.",
+      "reason": "The delivery prompt may suit the late-gift limit, and its 6.06% late rate is within 8%, but its qualifying outcome is pending. This is a hypothesis and not a credited effect.",
+      "source_id": "outcome-report_2651"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

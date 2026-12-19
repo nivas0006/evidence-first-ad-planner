@@ -1,0 +1,415 @@
+{
+ "case_id": "case_456",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-03-26",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "eligible_fold8_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_456"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1303",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Phone switchers comparing the Fold8 with their current model",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1304",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Phone switchers comparing the Fold8 with their current model",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback wind..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": "California",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {
+     "ad_194": false,
+     "ad_195": false,
+     "ad_45": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count one paid, fulfilled Fold8 switcher order per eligible household after the returns window; matches the retained_eligible_fold8_switcher_order objective.",
+     "Secondary limit: eligible_fold8_return_rate <= 10.0% (from client objective, not restated in the request text).",
+     "The request asks to renew one of the two edits actually shown to switchers, and to report both completed arms and what actually changed. The request does not name the two edits or their results, so no lift figures can be taken from it.",
+     "The request says to check the video playback window and the current brief for the placement, but it quotes no brief text, so no required creative is stated. creative_match is set to false for all ads because no required creative is available to verify them against; this is not a confirmed mismatch.",
+     "Decision on what can go live today (cutoff 2026-03-26) must cite a specific timestamp, image detail, or line of copy.",
+     "Follow-up: one A/B test on the rollout-ready creative with a single proposed change. Keep the approved cue, audience, placement, offer, destination, and CTA fixed otherwise.",
+     "The request states no minimum outcomes, caps, unit values, setup fee, per-arm minimum, review date, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1303",
+    "as_of": "2026-03-26"
+   },
+   "result": [
+    {
+     "ad": "ad_194",
+     "deliveries": [
+      "delivery_2269"
+     ],
+     "spend": 775.44,
+     "outcomes": 69,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      536,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_195",
+     "deliveries": [
+      "delivery_2268"
+     ],
+     "spend": 775.44,
+     "outcomes": 93,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      427,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1303"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_785",
+     "ad_id": "ad_195",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-23",
+     "reported_on": "2026-03-23"
+    },
+    {
+     "limit_id": "ad-limit_787",
+     "ad_id": "ad_194",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-23",
+     "reported_on": "2026-03-23"
+    },
+    {
+     "limit_id": "ad-limit_789",
+     "ad_id": "ad_195",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-25",
+     "reported_on": "2026-03-25"
+    },
+    {
+     "limit_id": "ad-limit_790",
+     "ad_id": "ad_194",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-25",
+     "reported_on": "2026-03-25"
+    },
+    {
+     "limit_id": "ad-limit_786",
+     "ad_id": "ad_195",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-27",
+     "reported_on": "2026-03-27"
+    },
+    {
+     "limit_id": "ad-limit_788",
+     "ad_id": "ad_194",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-27",
+     "reported_on": "2026-03-27"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1304",
+    "as_of": "2026-03-26"
+   },
+   "result": [
+    {
+     "ad": "ad_45",
+     "deliveries": [
+      "delivery_2270"
+     ],
+     "spend": 753.76,
+     "outcomes": 144,
+     "outcome_status": "confirmed",
+     "secondary": [
+      64,
+      824,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "test_scope_hint": "California",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count one paid, fulfilled Fold8 switcher order per eligible household after the returns window; matches the retained_eligible_fold8_switcher_order objective.",
+      "Secondary limit: eligible_fold8_return_rate <= 10.0% (from client objective, not restated in the request text).",
+      "The request asks to renew one of the two edits actually shown to switchers, and to report both completed arms and what actually changed. The request does not name the two edits or their results, so no lift figures can be taken from it.",
+      "The request says to check the video playback window and the current brief for the placement, but it quotes no brief text, so no required creative is stated. creative_match is set to false for all ads because no required creative is available to verify them against; this is not a confirmed mismatch.",
+      "Decision on what can go live today (cutoff 2026-03-26) must cite a specific timestamp, image detail, or line of copy.",
+      "Follow-up: one A/B test on the rollout-ready creative with a single proposed change. Keep the approved cue, audience, placement, offer, destination, and CTA fixed otherwise.",
+      "The request states no minimum outcomes, caps, unit values, setup fee, per-arm minimum, review date, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_195",
+      "scope": {
+       "scope_id": "scope_1303"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_456"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_194"
+     ],
+     "delivery_ids": [
+      "delivery_2269"
+     ],
+     "spend_usd": 775.44,
+     "qualifying_outcomes": 69,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 11.24,
+     "secondary_numerator": 40,
+     "secondary_denominator": 536,
+     "secondary_rate_pct": 7.46,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_195"
+     ],
+     "delivery_ids": [
+      "delivery_2268"
+     ],
+     "spend_usd": 775.44,
+     "qualifying_outcomes": 93,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.34,
+     "secondary_numerator": 28,
+     "secondary_denominator": 427,
+     "secondary_rate_pct": 6.56,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2269"
+   },
+   "result": [
+    {
+     "id": "video-segment_525",
+     "window": "00:07.8\u201300:09.147",
+     "cta_per_100": 0.36,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_526",
+     "window": "00:09.147\u201300:10.789",
+     "cta_per_100": 0.77,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_527",
+     "window": "00:10.789\u201300:12",
+     "cta_per_100": 0.79,
+     "retention": 88.7
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2268"
+   },
+   "result": [
+    {
+     "id": "video-segment_528",
+     "window": "00:00\u201300:01.667",
+     "cta_per_100": 0.4,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_529",
+     "window": "00:01.667\u201300:03.7",
+     "cta_per_100": 0.83,
+     "retention": 78.47
+    },
+    {
+     "id": "video-segment_530",
+     "window": "00:03.7\u201300:05.2",
+     "cta_per_100": 0.84,
+     "retention": 88.72
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_195"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_195 as approved",
+     "B: ad_195 with the 00:03.7\u201300:05.2 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible fold8 switcher order and eligible fold8 return rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 14,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "eb5388475a_0.jpg",
+     "eb5388475a_3700.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 15,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

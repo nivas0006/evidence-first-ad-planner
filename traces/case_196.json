@@ -1,0 +1,317 @@
+{
+ "case_id": "case_196",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_196"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-04",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_196"
+   },
+   "result": [
+    {
+     "scope_id": "scope_198",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "New Amazon Grocery customers checking ZIP-code delivery",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_199",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New Amazon Grocery customers checking ZIP-code delivery",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta befor..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: count one paid and fulfilled first grocery order per eligible customer.",
+     "The request asks whether the proposed creative edit can be applied in Atlanta before the next flight, based on the existing A/B report. It does not ask for a new test.",
+     "The request names no required creative, so creative_match is left empty."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_198",
+    "as_of": "2026-07-04"
+   },
+   "result": [
+    {
+     "ad": "ad_170",
+     "deliveries": [
+      "delivery_632"
+     ],
+     "spend": 673.5,
+     "outcomes": 132,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      528,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_631"
+     ],
+     "spend": 673.5,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      678,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_199",
+    "as_of": "2026-07-04"
+   },
+   "result": [
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_633"
+     ],
+     "spend": 572.52,
+     "outcomes": 162,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      720,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome counting rule: count one paid and fulfilled first grocery order per eligible customer.",
+      "The request asks whether the proposed creative edit can be applied in Atlanta before the next flight, based on the existing A/B report. It does not ask for a new test.",
+      "The request names no required creative, so creative_match is left empty."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_170",
+      "scope": {
+       "scope_id": "scope_198"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_196"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_81"
+     ],
+     "delivery_ids": [
+      "delivery_631"
+     ],
+     "spend_usd": 673.5,
+     "qualifying_outcomes": 78,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.63,
+     "secondary_numerator": 60,
+     "secondary_denominator": 678,
+     "secondary_rate_pct": 8.85,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_170"
+     ],
+     "delivery_ids": [
+      "delivery_632"
+     ],
+     "spend_usd": 673.5,
+     "qualifying_outcomes": 132,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.1,
+     "secondary_numerator": 48,
+     "secondary_denominator": 528,
+     "secondary_rate_pct": 9.09,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_170"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_170 as approved",
+     "B: ad_170 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Atlanta audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Atlanta audience at random. After both arms settle, switch to B only if it lowers cost per fulfilled eligible first grocery order and substitution rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7383d45c4e_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_170 in Atlanta (scope_198), which is the Atlanta-eligible ad with the lowest cost per fulfilled eligible first grocery order (5.1, against 8.63 for ad_81) and a substitution rate within the 10% limit (9.09%). ad_81 was fundable and also within the limit, but it was dominated on cost per outcome, so it gets no budget. ad_82 in Chicago (scope_199) has the lowest raw cost per outcome (3.53) but is not eligible, so it is excluded. This would change if a later Atlanta flight showed ad_170's substitution rate above 10% or its cost advantage disappearing.",
+    "findings": {
+     "ab-test_196": "The randomized comparison varied only an added opening line on the existing copy. Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label and total arm spend were held fixed (673.5 USD per arm). Arm_01 (ad_81, original copy) produced 78 confirmed fulfilled eligible first grocery orders, a cost per outcome of 8.63, and substitution of 60/678 (8.85%). Arm_02 (ad_170, with the opening line 'Check grocery delivery for your ZIP code before building a basket.') produced 132 confirmed orders, a cost per outcome of 5.1, and substitution of 48/528 (9.09%). Both arms met the 10% limit. Because only the opening line differed, the lower cost per outcome can be credited to that line. The edit can be applied in Atlanta before the next flight, and no new test is needed to answer this request. Substitution was slightly higher in arm_02 but stayed within the limit."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_170",
+      "action": "keep",
+      "element": "Opening line of the copy",
+      "reference": "Copy line: \"Check grocery delivery for your ZIP code before building a basket.\"",
+      "proposed_change": "Run ad_170 as written in Atlanta, with the same media, body copy and Shop Now CTA, and do not revert to the ad_81 copy.",
+      "reason": "The isolated comparison showed the added opening line lowered cost per fulfilled eligible first grocery order, with substitution still within the limit.",
+      "source_id": "ab-test_196"
+     },
+     {
+      "ad_variant_id": "ad_170",
+      "action": "edit",
+      "element": "Body copy repetition (untested idea)",
+      "reference": "Body copy: \"build your first Amazon Grocery basket and check delivery for your ZIP code.\"",
+      "proposed_change": "For a later test only, trim the repeated 'check delivery for your ZIP code' phrase from the body, since the new opening line already says it. Do not treat this as a proven improvement.",
+      "reason": "The ZIP-check message now appears twice, which may be redundant. No completed comparison isolated this, so it is a hypothesis and not a credited result.",
+      "source_id": "ad_170"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

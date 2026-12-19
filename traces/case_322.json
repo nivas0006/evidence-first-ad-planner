@@ -1,0 +1,241 @@
+{
+ "case_id": "case_322",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_322"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-26",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_322"
+   },
+   "result": [
+    {
+     "scope_id": "scope_488",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Customers who viewed tiramisu tea at a participating shop",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_489",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Customers who viewed tiramisu tea at a participating shop",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the p..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget in question: the next $135 goes to one creative.",
+     "Objective is cost per outcome. A qualifying outcome is a fulfilled paid order for a featured tiramisu drink.",
+     "Count each order ID once.",
+     "Secondary limit: paid pickup cancellation rate must be at most 8%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_488",
+    "as_of": "2026-07-26"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_1059"
+     ],
+     "spend": 1002.1,
+     "outcomes": 176,
+     "outcome_status": "confirmed",
+     "secondary": [
+      54,
+      900,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_1058"
+     ],
+     "spend": 1002.1,
+     "outcomes": 231,
+     "outcome_status": "confirmed",
+     "secondary": [
+      70,
+      875,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_489",
+    "as_of": "2026-07-26"
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_1060"
+     ],
+     "spend": 1252.68,
+     "outcomes": 297,
+     "outcome_status": "confirmed",
+     "secondary": [
+      77,
+      1100,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Budget in question: the next $135 goes to one creative.",
+      "Objective is cost per outcome. A qualifying outcome is a fulfilled paid order for a featured tiramisu drink.",
+      "Count each order ID once.",
+      "Secondary limit: paid pickup cancellation rate must be at most 8%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope": {
+       "scope_id": "scope_488"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "tiramisu-teas-1-1714832280077078-01.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_102 in scope_488 (Los Angeles). It has the lowest cost per qualifying outcome among the fundable options at $4.34 (231 confirmed outcomes), versus $5.69 for ad_101 in the same scope. Its confirmed paid pickup cancellation rate is 8.0% (70/875), which is exactly at the 8% cap and therefore within the limit, but with no headroom. ad_101 also met the limit at 6.0% but costs more per outcome, so it was not chosen. ad_102 in scope_489 (Orange County) shows a slightly lower cost per outcome ($4.22) and 7.0% cancellations, but the scope is not eligible and has no cap, so it cannot be funded. Neither ad is isolated by a completed comparison, so the gap between ad_102 and ad_101 cannot be attributed to the image. The plan should change if ad_102's cancellation rate rises above 8% in the next settled report, or if scope_489 becomes eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "action": "keep",
+      "element": "Hero image (tiramisu-teas-1-...-01.jpg) showing the tall CHAGEE cup with cocoa-dusted cap",
+      "reference": "image detail: cocoa-dusted cap on the CHAGEE cup, with the handwritten callout 'Silky cap & cocoa dusting'",
+      "proposed_change": "Keep the image and copy as they are for the $135. Do not claim the image drove the cost advantage, because no comparison isolated it.",
+      "reason": "Lowest confirmed cost per outcome among fundable candidates ($4.34) with cancellations at 8.0%, within the cap.",
+      "source_id": "outcome-report_2191"
+     },
+     {
+      "ad_variant_id": "ad_102",
+      "action": "edit",
+      "element": "Copy line naming the two flavors",
+      "reference": "copy line: 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'",
+      "proposed_change": "Offer this as a later test, not a change to the funded ad: reword the line to say pickup orders are held at the shop, for example 'Order ahead and pick up your tiramisu tea,' so the pickup step is clearer. The image only shows Da Hong Pao, so also consider a matcha visual.",
+      "reason": "The cancellation rate sits right at the 8% limit, so clearer pickup expectations may help protect it. The image shows only the Da Hong Pao drink while the copy also offers matcha, which could confuse shoppers. This is a hypothesis, not a proven effect.",
+      "source_id": "secondary-report_1127"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

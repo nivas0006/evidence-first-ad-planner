@@ -1,0 +1,796 @@
+{
+ "case_id": "case_05",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_05"
+   },
+   "result": {
+    "budget": 182.0,
+    "as_of": "2026-12-07",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "gift_claim_rejection_rate <= 11.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_05"
+   },
+   "result": [
+    {
+     "scope_id": "scope_117",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 87.0,
+     "audience": "eligible Secret Santa participants",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_33",
+     "region": "Greater London",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible Secret Santa participants",
+     "os": "iOS",
+     "language": "cy-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_67",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible Secret Santa participants",
+     "os": "Android",
+     "language": "cy-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_88",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 74.0,
+     "audience": "eligible Secret Santa participants",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Cadbury can still book ads around participating Secret Santa posters in Greater London and the West Midlands. Turn the c..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Bookings are limited to participating Secret Santa posters in Greater London and the West Midlands, and the request says to choose two placements.",
+     "Convert confirmed gift claims for the two selected placements into claims per $100 of observed ad spend, to rank which booking the field team should call first.",
+     "Use the reviewed rejection counts for the calculation.",
+     "Leave headroom where a booking cap binds. The request does not give the cap amounts.",
+     "A gift claim counts only when an eligible participant receives confirmation that their bar will be sent.",
+     "The client's secondary limit is a gift claim rejection rate of 11.0% or lower."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_117",
+    "as_of": "2026-12-07"
+   },
+   "result": [
+    {
+     "ad": "ad_18",
+     "deliveries": [
+      "delivery_78"
+     ],
+     "spend": 68.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": 87.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_19",
+     "deliveries": [
+      "delivery_77"
+     ],
+     "spend": 57.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      20,
+      "pending"
+     ],
+     "cap": 87.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_76"
+     ],
+     "spend": 53.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": 87.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_22",
+     "deliveries": [
+      "delivery_79"
+     ],
+     "spend": 58.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 87.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_75"
+     ],
+     "spend": 67.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      32,
+      "confirmed"
+     ],
+     "cap": 87.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.75% fails <= 11%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_33",
+    "as_of": "2026-12-07"
+   },
+   "result": [
+    {
+     "ad": "ad_18",
+     "deliveries": [
+      "delivery_71"
+     ],
+     "spend": 55.0,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      32,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_19",
+     "deliveries": [
+      "delivery_73"
+     ],
+     "spend": 73.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_74"
+     ],
+     "spend": 73.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_22",
+     "deliveries": [
+      "delivery_70"
+     ],
+     "spend": 62.0,
+     "outcomes": 36,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      45,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 20.00% fails <= 11%"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_72"
+     ],
+     "spend": 67.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_67",
+    "as_of": "2026-12-07"
+   },
+   "result": [
+    {
+     "ad": "ad_18",
+     "deliveries": [
+      "delivery_83"
+     ],
+     "spend": 63.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_19",
+     "deliveries": [
+      "delivery_81"
+     ],
+     "spend": 73.0,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      32,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_80"
+     ],
+     "spend": 55.0,
+     "outcomes": 35,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      43,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.60% fails <= 11%"
+     ]
+    },
+    {
+     "ad": "ad_22",
+     "deliveries": [
+      "delivery_82"
+     ],
+     "spend": 55.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_84"
+     ],
+     "spend": 77.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_88",
+    "as_of": "2026-12-07"
+   },
+   "result": [
+    {
+     "ad": "ad_18",
+     "deliveries": [
+      "delivery_68"
+     ],
+     "spend": 71.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": 74.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_19",
+     "deliveries": [
+      "delivery_65"
+     ],
+     "spend": 73.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      30,
+      "confirmed"
+     ],
+     "cap": 74.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 11%"
+     ]
+    },
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_69"
+     ],
+     "spend": 56.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      15,
+      "confirmed"
+     ],
+     "cap": 74.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_22",
+     "deliveries": [
+      "delivery_67"
+     ],
+     "spend": 72.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      20,
+      "pending"
+     ],
+     "cap": 74.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_66"
+     ],
+     "spend": 77.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": 74.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 182.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Bookings are limited to participating Secret Santa posters in Greater London and the West Midlands, and the request says to choose two placements.",
+      "Convert confirmed gift claims for the two selected placements into claims per $100 of observed ad spend, to rank which booking the field team should call first.",
+      "Use the reviewed rejection counts for the calculation.",
+      "Leave headroom where a booking cap binds. The request does not give the cap amounts.",
+      "A gift claim counts only when an eligible participant receives confirmation that their bar will be sent.",
+      "The client's secondary limit is a gift claim rejection rate of 11.0% or lower."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_117"
+      },
+      "allocation_usd": 87
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_88"
+      },
+      "allocation_usd": 74
+     }
+    ],
+    "unallocated": 21
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_78"
+   },
+   "result": [
+    {
+     "id": "video-segment_61",
+     "window": "00:00\u201300:00.55",
+     "cta_per_100": 0.2,
+     "retention": 93.58
+    },
+    {
+     "id": "video-segment_62",
+     "window": "00:00.55\u201300:04.7",
+     "cta_per_100": 6.31,
+     "retention": 67.79
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_77"
+   },
+   "result": [
+    {
+     "id": "video-segment_59",
+     "window": "00:00\u201300:00.55",
+     "cta_per_100": 0.43,
+     "retention": 93.53
+    },
+    {
+     "id": "video-segment_60",
+     "window": "00:00.55\u201300:04.7",
+     "cta_per_100": 3.92,
+     "retention": 69.12
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_76"
+   },
+   "result": [
+    {
+     "id": "video-segment_57",
+     "window": "00:00\u201300:00.55",
+     "cta_per_100": 0.98,
+     "retention": 95.87
+    },
+    {
+     "id": "video-segment_58",
+     "window": "00:00.55\u201300:04.7",
+     "cta_per_100": 4.72,
+     "retention": 75.98
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_79"
+   },
+   "result": [
+    {
+     "id": "video-segment_63",
+     "window": "00:00\u201300:01.08",
+     "cta_per_100": 0.49,
+     "retention": 92.49
+    },
+    {
+     "id": "video-segment_64",
+     "window": "00:01.08\u201300:07.86",
+     "cta_per_100": 2.53,
+     "retention": 60.76
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_75"
+   },
+   "result": [
+    {
+     "id": "video-segment_55",
+     "window": "00:00\u201300:01.168",
+     "cta_per_100": 0.31,
+     "retention": 88.77
+    },
+    {
+     "id": "video-segment_56",
+     "window": "00:01.168\u201300:04.24",
+     "cta_per_100": 0.82,
+     "retention": 78.22
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_68"
+   },
+   "result": [
+    {
+     "id": "video-segment_41",
+     "window": "00:00\u201300:00.55",
+     "cta_per_100": 0.95,
+     "retention": 96.68
+    },
+    {
+     "id": "video-segment_42",
+     "window": "00:00.55\u201300:04.7",
+     "cta_per_100": 6.37,
+     "retention": 75.25
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_65"
+   },
+   "result": [
+    {
+     "id": "video-segment_35",
+     "window": "00:00\u201300:00.55",
+     "cta_per_100": 0.0,
+     "retention": 94.38
+    },
+    {
+     "id": "video-segment_36",
+     "window": "00:00.55\u201300:04.7",
+     "cta_per_100": 0.42,
+     "retention": 70.67
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_69"
+   },
+   "result": [
+    {
+     "id": "video-segment_43",
+     "window": "00:00\u201300:00.55",
+     "cta_per_100": 0.18,
+     "retention": 93.49
+    },
+    {
+     "id": "video-segment_44",
+     "window": "00:00.55\u201300:04.7",
+     "cta_per_100": 2.55,
+     "retention": 69.51
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_67"
+   },
+   "result": [
+    {
+     "id": "video-segment_39",
+     "window": "00:00\u201300:01.08",
+     "cta_per_100": 0.17,
+     "retention": 88.68
+    },
+    {
+     "id": "video-segment_40",
+     "window": "00:01.08\u201300:07.86",
+     "cta_per_100": 1.16,
+     "retention": 50.68
+    }
+   ]
+  },
+  {
+   "step": 20,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_66"
+   },
+   "result": [
+    {
+     "id": "video-segment_37",
+     "window": "00:00\u201300:01.168",
+     "cta_per_100": 0.18,
+     "retention": 87.43
+    },
+    {
+     "id": "video-segment_38",
+     "window": "00:01.168\u201300:04.24",
+     "cta_per_100": 0.63,
+     "retention": 74.63
+    }
+   ]
+  },
+  {
+   "step": 21,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bc260a3dd4_0.jpg",
+     "bc260a3dd4_550.jpg",
+     "96d41a017d_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 22,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

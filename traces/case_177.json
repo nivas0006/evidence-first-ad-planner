@@ -1,0 +1,219 @@
+{
+ "case_id": "case_177",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-16",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result": [
+    {
+     "scope_id": "scope_408",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Adults comparing Cozy Cottage and Country Home as gifts",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan be..."
+   },
+   "result": {
+    "min_outcomes": 11
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 11,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether to commit the last $125 today, before the booking deadline (no deadline date stated).",
+     "Client objective is net contribution from retained eligible playsets.",
+     "Qualifying outcomes are paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "Secondary limit: late_gift_delivery_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_408",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_935"
+     ],
+     "spend": 119.68,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      99,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_936"
+     ],
+     "spend": 119.68,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      88,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_408"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_89",
+     "ad_id": "ad_51",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-15",
+     "reported_on": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "min_outcomes": 11,
+     "notes": [
+      "Decision is whether to commit the last $125 today, before the booking deadline (no deadline date stated).",
+      "Client objective is net contribution from retained eligible playsets.",
+      "Qualifying outcomes are paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+      "Secondary limit: late_gift_delivery_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_408"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Commit the full $125 to ad_50 in scope_408 (Northeast): it has 22 confirmed retained-eligible-playset outcomes (above the 11 required), a cost per outcome of 5.44, and a confirmed late-delivery rate of 6.06% (6/99), within the 8% limit. The $125 allocation fits its $125 cap. ad_51 in the same scope also passed the checks (13 confirmed outcomes, 9.21 cost per outcome, 5.68% late delivery) but is not funded because its cost per outcome is higher and its $62 cap could not absorb the full budget. Revisit if ad_50's late-delivery rate settles above 8% or its outcomes are revised down; no creative comparison has been completed, so no creative element is credited.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Copy line that prompts a delivery check",
+      "reference": "\"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "proposed_change": "Keep the copy and the Shop now CTA unchanged while the budget is spent.",
+      "reason": "The delivery-check line fits the late-gift-delivery limit, and the ad is within it at 6.06%. No completed comparison isolates this line, so it cannot be credited for the result.",
+      "source_id": "secondary-report_1004"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "edit",
+      "element": "Copy that sets up the set contents",
+      "reference": "\"See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "Add a delivery-timing prompt like the one in ad_50's copy, e.g. \"check delivery before you order\", for a future comparison, not this booking.",
+      "reason": "ad_51 has a higher cost per outcome (9.21 vs 5.44) and no delivery cue in its copy. This is a hypothesis only, since no comparison has isolated the copy.",
+      "source_id": "outcome-report_1909"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

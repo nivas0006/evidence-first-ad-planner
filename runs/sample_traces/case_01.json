@@ -1,0 +1,343 @@
+{
+ "case_id": "case_01",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_01"
+   },
+   "result": {
+    "budget": 180.0,
+    "as_of": "2026-06-05",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_01"
+   },
+   "result": [
+    {
+     "scope_id": "scope_110",
+     "region": "Boston",
+     "eligible": 1,
+     "max_spend_usd": 70.0,
+     "audience": "new eligible iPhone customers",
+     "os": "iOS",
+     "language": null,
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_29",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 110.0,
+     "audience": "new eligible iPhone customers",
+     "os": "iOS",
+     "language": null,
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Boston's cheaper Starbucks video is on the booking list and Seattle has a video and a text ad under review. Divide the $..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_110",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_02"
+     ],
+     "spend": 72.0,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": 55.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_01"
+     ],
+     "spend": 72.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      25,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 12.00% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_110"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_01",
+     "ad_id": "ad_12",
+     "max_spend_usd": 55.0,
+     "remaining_capacity": 12,
+     "effective_on": "2026-06-05",
+     "reported_on": "2026-06-05"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_29",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_04"
+     ],
+     "spend": 90.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      28,
+      "pending"
+     ],
+     "cap": 110.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_03"
+     ],
+     "spend": 90.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      30,
+      "confirmed"
+     ],
+     "cap": 110.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 180.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_29"
+      },
+      "allocation_usd": 110
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_110"
+      },
+      "allocation_usd": 55
+     }
+    ],
+    "unallocated": 15
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_01"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_13"
+     ],
+     "delivery_ids": [
+      "delivery_01"
+     ],
+     "spend_usd": 72,
+     "qualifying_outcomes": 12,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.0,
+     "secondary_numerator": 3,
+     "secondary_denominator": 25,
+     "secondary_rate_pct": 12.0,
+     "secondary_status": "confirmed",
+     "meets_limit": false
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_12"
+     ],
+     "delivery_ids": [
+      "delivery_02"
+     ],
+     "spend_usd": 72,
+     "qualifying_outcomes": 8,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 9.0,
+     "secondary_numerator": 1,
+     "secondary_denominator": 25,
+     "secondary_rate_pct": 4.0,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_03"
+   },
+   "result": [
+    {
+     "id": "video-segment_01",
+     "window": "00:00\u201300:03",
+     "cta_per_100": 1.19,
+     "retention": 58.47
+    },
+    {
+     "id": "video-segment_02",
+     "window": "00:03\u201300:04",
+     "cta_per_100": 5.22,
+     "retention": 84.06
+    },
+    {
+     "id": "video-segment_471",
+     "window": "00:04\u201300:07.8",
+     "cta_per_100": 2.59,
+     "retention": 74.31
+    },
+    {
+     "id": "video-segment_472",
+     "window": "00:07.8\u201300:10.005",
+     "cta_per_100": 1.86,
+     "retention": 87.01
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_12"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_12 as approved",
+     "B: ad_12 with the 00:03\u201300:04 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Boston audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Boston audience at random. After both arms settle, switch to B only if it lowers cost per first fulfilled attributed app order and seven day uninstall rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 13,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "22122b5677_0.jpg",
+     "22122b5677_3000.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 14,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

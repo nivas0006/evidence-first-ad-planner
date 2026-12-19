@@ -1,0 +1,209 @@
+{
+ "case_id": "case_87",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-02",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result": [
+    {
+     "scope_id": "scope_360",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "iPhone users who viewed the pickup menu near work",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline...."
+   },
+   "result": {
+    "min_outcomes": 11
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 11,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Only $130 remains to commit, and the decision is needed today (cutoff 2026-06-02), before the booking deadline (no date given).",
+     "An unproven option needs at least 11 confirmed outcomes before it can be funded.",
+     "An outcome counts as one first paid app order per new customer after an ad-attributed install, once a participating store has fulfilled it."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_360",
+    "as_of": "2026-06-02"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_862"
+     ],
+     "spend": 77.87,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      102,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_861"
+     ],
+     "spend": 77.87,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      9,
+      122,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 11 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_360"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_77",
+     "ad_id": "ad_12",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-01",
+     "reported_on": "2026-06-01"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "min_outcomes": 11,
+     "notes": [
+      "Only $130 remains to commit, and the decision is needed today (cutoff 2026-06-02), before the booking deadline (no date given).",
+      "An unproven option needs at least 11 confirmed outcomes before it can be funded.",
+      "An outcome counts as one first paid app order per new customer after an ad-attributed install, once a participating store has fulfilled it."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_360"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated": 65
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "Fund ad_12 at scope_360 (Seattle) with $65, its cap. It has 13 confirmed first fulfilled attributed app orders (above the 11 minimum) at $5.99 per outcome, and its 7-day uninstall rate is 7.84% (8/102), within the 10% limit. The other $65 stays unallocated because ad_12 is capped and nothing else qualifies. ad_13 at scope_360 is rejected: its qualifying outcome is still pending at cutoff, so it has fewer than 11 confirmed outcomes and cannot be funded as an unproven option, even though its uninstall rate (7.38%, 9/122) is within the limit. If ad_13's outcome report confirms at least 11 outcomes, it could be reconsidered for the remaining $65 in a later round.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "action": "keep",
+      "element": "scheduled-pickup video",
+      "reference": "media/starbucks/scheduled-pickup-1094349916323568.mp4 with copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"",
+      "proposed_change": "No change now; hold it until its qualifying outcomes are reported, then reassess against the 11-outcome minimum.",
+      "reason": "No completed comparison isolated the video, because ad_12 and ad_13 are not a validated single-element test. The video cannot be credited for any difference in results, and ad_13's outcomes are still pending.",
+      "source_id": "outcome-report_1738"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

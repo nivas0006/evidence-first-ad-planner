@@ -1,0 +1,516 @@
+{
+ "case_id": "case_13",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_13"
+   },
+   "result": {
+    "budget": 200.0,
+    "as_of": "2026-01-19",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 15.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_13"
+   },
+   "result": [
+    {
+     "scope_id": "scope_105",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 69.0,
+     "audience": "qualified finance and operations teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_112",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "qualified finance and operations teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_25",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 85.0,
+     "audience": "qualified finance and operations teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_60",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "qualified finance and operations teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Ramp needs a signed media plan before the demo-buy deadline. Explain separately what blocks the Northeast and West Coast..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Count one attended Token Spend Management demo per qualifying company (deduplicate by company).",
+     "Secondary limit: qualified_demo_no_show_rate <= 15.0%.",
+     "A signed media plan is needed before the demo-buy deadline, but the request gives no calendar date for it.",
+     "Explain the Northeast and West Coast blockers separately.",
+     "Identify one pending Northeast candidate the buyer could revisit before the deadline and say what it would need to clear.",
+     "Report the amount that can be committed today (decision cutoff 2026-01-19). The request gives no budget figure, cap or unit values."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_105",
+    "as_of": "2026-01-19"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_204"
+     ],
+     "spend": 60.0,
+     "outcomes": 7,
+     "outcome_status": "confirmed",
+     "secondary": [
+      2,
+      8,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 25.00% fails <= 15%"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_202"
+     ],
+     "spend": 77.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      14,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 28.57% fails <= 15%"
+     ]
+    },
+    {
+     "ad": "ad_56",
+     "deliveries": [
+      "delivery_203"
+     ],
+     "spend": 65.0,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      9,
+      "pending"
+     ],
+     "cap": 69.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_57",
+     "deliveries": [
+      "delivery_201"
+     ],
+     "spend": 75.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      20,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 25.00% fails <= 15%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_112",
+    "as_of": "2026-01-19"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_213"
+     ],
+     "spend": 59.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      31,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.35% fails <= 15%"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_215"
+     ],
+     "spend": 82.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_56",
+     "deliveries": [
+      "delivery_214"
+     ],
+     "spend": 65.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_57",
+     "deliveries": [
+      "delivery_216"
+     ],
+     "spend": 82.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      16,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_25",
+    "as_of": "2026-01-19"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_209"
+     ],
+     "spend": 79.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      17,
+      "pending"
+     ],
+     "cap": 85.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_210"
+     ],
+     "spend": 79.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      13,
+      "pending"
+     ],
+     "cap": 85.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_56",
+     "deliveries": [
+      "delivery_211"
+     ],
+     "spend": 72.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      10,
+      "pending"
+     ],
+     "cap": 85.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_57",
+     "deliveries": [
+      "delivery_212"
+     ],
+     "spend": 55.0,
+     "outcomes": 7,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      8,
+      "pending"
+     ],
+     "cap": 85.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_60",
+    "as_of": "2026-01-19"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_206"
+     ],
+     "spend": 77.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_208"
+     ],
+     "spend": 60.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_56",
+     "deliveries": [
+      "delivery_205"
+     ],
+     "spend": 60.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      32,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.75% fails <= 15%"
+     ]
+    },
+    {
+     "ad": "ad_57",
+     "deliveries": [
+      "delivery_207"
+     ],
+     "spend": 76.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 200.0,
+    "constraints": {
+     "notes": [
+      "Count one attended Token Spend Management demo per qualifying company (deduplicate by company).",
+      "Secondary limit: qualified_demo_no_show_rate <= 15.0%.",
+      "A signed media plan is needed before the demo-buy deadline, but the request gives no calendar date for it.",
+      "Explain the Northeast and West Coast blockers separately.",
+      "Identify one pending Northeast candidate the buyer could revisit before the deadline and say what it would need to clear.",
+      "Report the amount that can be committed today (decision cutoff 2026-01-19). The request gives no budget figure, cap or unit values."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [],
+    "unallocated": 200
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "Nothing is funded, so $0 can be committed today and the full $200 stays unallocated. Every candidate failed a check: the secondary limit (no-show rate \u226415%), a pending secondary metric, or an ineligible scope. Northeast and West Coast are blocked for different reasons (below). The plan changes if a pending secondary report settles within the limit on an eligible scope. The request also gives no calendar date for the demo-buy deadline, so that timing needs confirming with Ramp.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_56",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Bring clearer ownership to connected AI spend. Ramp Token Spend Management helps teams investigate cost by team, project or key where available.\"",
+      "proposed_change": "Leave the ad unchanged while its Northeast secondary result is pending, so the settled no-show rate reflects the current creative.",
+      "reason": "ad_56 @ scope_105 is the only eligible Northeast candidate not yet failed: 8 confirmed outcomes at $8.12 each on $65 spend, which is under the $69 cap. No completed comparison isolates any creative element, so no creative change can be credited.",
+      "source_id": "secondary-report_226"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

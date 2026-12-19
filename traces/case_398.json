@@ -1,0 +1,298 @@
+{
+ "case_id": "case_398",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_398"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-10-07",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "first_exercise_test_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_398"
+   },
+   "result": [
+    {
+     "scope_id": "scope_900",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Developers preparing their first tested agent change",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_901",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 75.0,
+     "audience": "Developers preparing their first tested agent change",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operatin..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome is credited once per eligible developer, only after the assigned change passes the tests and the developer submits the first review.",
+     "Only spend usable before the next operating cutoff counts toward the request.",
+     "Secondary limit: first_exercise_test_failure_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_135",
+    "scope_id": "scope_900",
+    "limit_id": "ad-limit_321"
+   },
+   "result": {
+    "limit_id": "ad-limit_321",
+    "requirement": "Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred.",
+    "played_window_ms": null,
+    "frames_ms": [
+     0,
+     2500,
+     6000
+    ],
+    "verdict": null,
+    "observed": "The frames show only two different men speaking in interview-style shots (one in a green sweater at a desk with a chalkboard, one in a close-up wearing a navy sweater), and the copy is about running a prompt across multiple models and reviewing agent work. Nothing visible or written refers to operations approval, worker slots, assigned tests, a review exercise, or local, non-transferable availability, so the creative cannot be judged against this requirement.",
+    "reference": "Copy line: \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\" (no timestamps are available for the 3 frames)"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_900",
+    "as_of": "2026-10-07"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_1696"
+     ],
+     "spend": 446.95,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      504,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_900"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_320",
+     "ad_id": "ad_135",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-01",
+     "reported_on": "2026-10-01"
+    },
+    {
+     "limit_id": "ad-limit_321",
+     "ad_id": "ad_135",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-06",
+     "reported_on": "2026-10-06"
+    },
+    {
+     "limit_id": "ad-limit_322",
+     "ad_id": "ad_135",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-11",
+     "reported_on": "2026-10-07"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_901",
+    "as_of": "2026-10-07"
+   },
+   "result": [
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_1697"
+     ],
+     "spend": 446.95,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      377,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_901"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_323",
+     "ad_id": "ad_136",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-06",
+     "reported_on": "2026-10-06"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome is credited once per eligible developer, only after the assigned change passes the tests and the developer submits the first review.",
+      "Only spend usable before the next operating cutoff counts toward the request.",
+      "Secondary limit: first_exercise_test_failure_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_900"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_135"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_135 as approved",
+     "B: ad_135 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per first submitted review of passing agent change and first exercise test failure rate stays <= 12%; otherwise keep A."
+   }
+  },
+  {
+   "step": 13,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "54019046b5_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 14,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

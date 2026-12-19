@@ -1,0 +1,221 @@
+{
+ "case_id": "case_70",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_70"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-09-23",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_70"
+   },
+   "result": [
+    {
+     "scope_id": "scope_351",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Air Monarch IV visitors who opened the size guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the ..."
+   },
+   "result": {
+    "min_outcomes": 8
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 8,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Commit decision concerns the last $125 of budget, to be decided today (cutoff 2026-09-23).",
+     "A plan is needed before the booking deadline; no specific deadline date is stated.",
+     "Funding an unproven option requires at least 8 confirmed outcomes.",
+     "An outcome counts only when the Air Monarch IV order is paid for, fulfilled, and kept through the return window (retained, eligible).",
+     "Secondary limit from the client objective: eligible Air Monarch IV return rate must be <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_351",
+    "as_of": "2026-09-23"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_846"
+     ],
+     "spend": 79.45,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      38,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_847"
+     ],
+     "spend": 79.45,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      39,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_351"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_73",
+     "ad_id": "ad_93",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-22",
+     "reported_on": "2026-09-22"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "min_outcomes": 8,
+     "notes": [
+      "Commit decision concerns the last $125 of budget, to be decided today (cutoff 2026-09-23).",
+      "A plan is needed before the booking deadline; no specific deadline date is stated.",
+      "Funding an unproven option requires at least 8 confirmed outcomes.",
+      "An outcome counts only when the Air Monarch IV order is paid for, fulfilled, and kept through the return window (retained, eligible).",
+      "Secondary limit from the client objective: eligible Air Monarch IV return rate must be <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_351"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-on-and-off-field-1362780035846833.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_92 in scope_351 (California). It has 19 confirmed retained eligible orders at $4.18 per outcome, and its return rate is 3/38 (7.89%), inside the 10% limit. ad_93 in the same scope also met the limit (3/39, 7.69%), but it has only 10 confirmed outcomes at $7.95 per outcome, and its cap of 62.0 would not take the full $125 anyway, so it is not funded. No candidate is pending or ineligible. The plan would change if a completed comparison isolated a single creative element, or if ad_92's returns rose above 10% once more orders settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_92",
+      "action": "keep",
+      "element": "Copy and image framing",
+      "reference": "copy line: \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"",
+      "proposed_change": "Keep the creative as is for this spend. Do not describe any single element as the cause of the result.",
+      "reason": "ad_92 has 19 confirmed outcomes at $4.18 per outcome and a 7.89% return rate. No completed comparison isolated copy, image or CTA, so none of them can be credited.",
+      "source_id": "outcome-report_1703"
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "action": "keep",
+      "element": "Copy and CTA pairing",
+      "reference": "copy line: \"Get the gear not afraid to put in the work. Nike Air Monarch IV\" with CTA \"See available sizes\"",
+      "proposed_change": "Leave unfunded in this round and do not edit it now. If a later test is requested, isolate one element, such as the CTA wording, against ad_92.",
+      "reason": "ad_93 met the return limit (3/39, 7.69%) but its cost per outcome is $7.95 against $4.18 for ad_92. The two ads differ in copy, image and CTA at once, so the gap cannot be assigned to any one of them.",
+      "source_id": "outcome-report_1701"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "case_id": "case_599",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-04-09",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1358",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Teams checking the preview before publishing to both channels",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1359",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Teams checking the preview before publishing to both channels",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instructio..."
+   },
+   "result": {
+    "required_creative": "calendar-first text proof with no checklist",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_59",
+     "ad_61"
+    ]
+   },
+   "result": {
+    "images": []
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": "calendar-first text proof with no checklist",
+    "creative_match": {
+     "ad_58": true,
+     "ad_59": false,
+     "ad_61": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Placement approval requires the shipped creative to use calendar-first text proof with no checklist. Of the listed ads, only ad_58 meets this, because ad_59 and ad_61 both include 'Scheduling checklist'. ad_61 also leads with the scheduled post preview rather than the calendar.",
+     "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+     "The request asks about funding an existing ad, so no creative edit is requested.",
+     "The request does not state any rule requiring the instruction to point to the preview and both publishing statuses. That part is a question, not a constraint."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_vlm",
+   "args": {
+    "requirement": "calendar-first text proof with no checklist"
+   },
+   "result": {
+    "ad_58": true,
+    "ad_59": false,
+    "ad_61": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1358",
+    "as_of": "2026-04-09"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_2342"
+     ],
+     "spend": 581.98,
+     "outcomes": 105,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      434,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_2343"
+     ],
+     "spend": 581.98,
+     "outcomes": 105,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      427,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'calendar-first text proof with no checklist'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1359",
+    "as_of": "2026-04-09"
+   },
+   "result": [
+    {
+     "ad": "ad_59",
+     "deliveries": [
+      "delivery_2344"
+     ],
+     "spend": 614.25,
+     "outcomes": 147,
+     "outcome_status": "confirmed",
+     "secondary": [
+      77,
+      756,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'calendar-first text proof with no checklist'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "required_creative": "calendar-first text proof with no checklist",
+     "creative_match": {
+      "ad_58": true,
+      "ad_59": false,
+      "ad_61": false
+     },
+     "wants_creative": true,
+     "notes": [
+      "Placement approval requires the shipped creative to use calendar-first text proof with no checklist. Of the listed ads, only ad_58 meets this, because ad_59 and ad_61 both include 'Scheduling checklist'. ad_61 also leads with the scheduled post preview rather than the calendar.",
+      "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+      "The request asks about funding an existing ad, so no creative edit is requested.",
+      "The request does not state any rule requiring the instruction to point to the preview and both publishing statuses. That part is a question, not a constraint."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope": {
+       "scope_id": "scope_1358"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "Fund ad_58 at scope_1358 (US Eastern) for the full $135. It is the only listed ad whose creative is calendar-first text proof with no checklist, and its outcomes (105 confirmed, $5.54 per outcome) and two-channel publication failure rate (42/434, 9.68%) are confirmed and inside the 12% limit. ad_61 is rejected because it leads with the scheduled post preview and includes 'Scheduling checklist', even though its results are similar. ad_59 is rejected because its scope is not eligible and it also includes the checklist, despite its lower cost per outcome. The plan would change if placement rules change or a checklist-free ad is approved for US Pacific.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "action": "keep",
+      "element": "Calendar-first copy with no checklist line",
+      "reference": "copy: \"Schedule a test post / Open on the calendar\"",
+      "proposed_change": "Ship as is. Keep the calendar as the first thing shown and do not add the 'Scheduling checklist' line or lead with the scheduled post preview.",
+      "reason": "This is the only configuration that meets the placement requirement. No completed comparison isolated any single creative element, so the ad's results cannot be credited to the calendar-first wording.",
+      "source_id": "outcome-report_4918"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "keep",
+      "element": "Instruction scope: preview and both publishing statuses",
+      "reference": "request question: should the instruction point to the preview and both publishing statuses?",
+      "proposed_change": "Do not add a preview-plus-statuses instruction to the shipped creative. Keep the visible proof to the calendar, per the placement rule. The two-channel confirmation is measured in reporting, not in the ad.",
+      "reason": "The request rules state no requirement for this instruction, and a preview-led layout is what disqualified ad_61.",
+      "source_id": "secondary-report_2356"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

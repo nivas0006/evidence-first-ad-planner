@@ -1,0 +1,243 @@
+{
+ "case_id": "case_510",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_510"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-29",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_510"
+   },
+   "result": [
+    {
+     "scope_id": "scope_590",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_591",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective is cost per outcome; the qualifying outcome is a verified first sandbox campaign published.",
+     "Secondary limit: first sandbox publish failure rate must be at most 10%.",
+     "Count each eligible organization once, when its first campaign is verified as published in the sandbox.",
+     "The request covers allocating the next $120 across creatives."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_590",
+    "as_of": "2026-08-29"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1212"
+     ],
+     "spend": 272.1,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      11,
+      100,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 11.00% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_1213"
+     ],
+     "spend": 272.1,
+     "outcomes": 45,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      250,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_591",
+    "as_of": "2026-08-29"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1214"
+     ],
+     "spend": 340.14,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      100,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Objective is cost per outcome; the qualifying outcome is a verified first sandbox campaign published.",
+      "Secondary limit: first sandbox publish failure rate must be at most 10%.",
+      "Count each eligible organization once, when its first campaign is verified as published in the sandbox.",
+      "The request covers allocating the next $120 across creatives."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_590"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "views-without-conversions-1132163459198338.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_132 in scope_590 (Texas). It is the only fundable candidate: its first-sandbox publish failure rate is 8.0% (20/250), within the 10% cap, and its cost per outcome is 6.05 on 45 confirmed outcomes. ad_131 in scope_590 has a lower cost per outcome (4.54) but fails the limit at 11.0% (11/100), so it is rejected. ad_131 in scope_591 (New York) looks cheapest (4.36) and passes the limit at 9.0%, but that scope is not eligible and has no cap, so it cannot be funded. The plan would change if ad_131's failure rate came down to 10% or below in an eligible scope, or if New York became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_132",
+      "action": "keep",
+      "element": "Headline and copy line, paired with the 'Cut the bullspend.' image overlay",
+      "reference": "copy: \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"",
+      "proposed_change": "Run unchanged with the 'Try the campaign exercise' CTA. No element is credited for its result, because no completed comparison isolated one.",
+      "reason": "The ad is within the failure limit at 8.0% and is the only fundable candidate. Its cost per outcome is higher than ad_131's, but ad_131 is rejected on the limit or on eligibility.",
+      "source_id": "secondary-report_1282"
+     },
+     {
+      "ad_variant_id": "ad_131",
+      "action": "edit",
+      "element": "Body copy and expectation-setting for the sandbox exercise",
+      "reference": "copy: \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"",
+      "proposed_change": "Before any re-entry into scope_590, clarify in the copy what the sandbox exercise requires to reach publish, so fewer starters fail. Treat this as a hypothesis, not a credited cause.",
+      "reason": "The failure rate is 11.0% (11/100) against a 10% cap, which blocks funding even though cost per outcome is lower at 4.54.",
+      "source_id": "secondary-report_1281"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

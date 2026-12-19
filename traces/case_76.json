@@ -1,0 +1,252 @@
+{
+ "case_id": "case_76",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_76"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-12-11",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "approved_poster_share_of_qr_entries >= 88.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_76"
+   },
+   "result": [
+    {
+     "scope_id": "scope_353",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Adults near a participating poster who viewed the claim instructions",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_354",
+     "region": "Dublin",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Adults near a participating poster who viewed the claim instructions",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Cadbury wants the London budget to support the participating Secret Santa poster network. Check the source audit before ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Check the source audit before comparing cost per confirmed gift claim.",
+     "Count only eligible claims confirmed for dispatch as qualifying outcomes.",
+     "Secondary limit: the audited approved-poster share of QR entries must be at least 88%.",
+     "Approved-poster share = audited QR sessions initiated at signed Greater London campaign posters divided by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+     "Budget is for London and should support the participating Secret Santa poster network."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_353",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_850"
+     ],
+     "spend": 1234.08,
+     "outcomes": 288,
+     "outcome_status": "confirmed",
+     "secondary": [
+      90,
+      108,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 83.33% fails >= 88%"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_851"
+     ],
+     "spend": 1234.08,
+     "outcomes": 192,
+     "outcome_status": "confirmed",
+     "secondary": [
+      97,
+      110,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_354",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_852"
+     ],
+     "spend": 1234.08,
+     "outcomes": 368,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "notes": [
+      "Check the source audit before comparing cost per confirmed gift claim.",
+      "Count only eligible claims confirmed for dispatch as qualifying outcomes.",
+      "Secondary limit: the audited approved-poster share of QR entries must be at least 88%.",
+      "Approved-poster share = audited QR sessions initiated at signed Greater London campaign posters divided by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+      "Budget is for London and should support the participating Secret Santa poster network."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_353"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "96d41a017d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_23 in Greater London (scope_353), which is the cap for that scope. It is the only candidate that is eligible and meets the limit: confirmed cost per claim is 6.43 and the audited approved-poster share is 97/110 (88.18%), against the 88% minimum. ad_21 in London has the lower cost per claim (4.29) but is rejected because its audited share is 90/108 (83.33%). ad_21 in Dublin is rejected because the scope is not eligible and the secondary audit is unavailable, so its 3.35 cost per claim is not usable. The plan would change if ad_23's thin margin over 88% slips in later audits, or if ad_21 were re-audited at 88% or above, since it is cheaper per claim.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_23",
+      "action": "keep",
+      "element": "Video creative (shushing Santa, 10s) as the funded variant",
+      "reference": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+      "proposed_change": "Keep this video as the funded creative with no changes to the media.",
+      "reason": "It is the only variant that clears the 88% limit (97/110). No completed comparison isolated the video, so the result cannot be credited to it, and the pack gives no reason to change it.",
+      "source_id": "secondary-report_2512"
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "action": "edit",
+      "element": "Primary-text copy line pointing people to posters",
+      "reference": "\"Look out for a poster near you\u2026\"",
+      "proposed_change": "Change the line to tell people to scan the QR code on a Secret Santa poster in Greater London, rather than only to look out for one.",
+      "reason": "The limit counts QR sessions started at signed London posters, so a direct poster-scan prompt should protect the thin 88.18% margin. This is an untested hypothesis, not a credited result.",
+      "source_id": "secondary-report_2512"
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "action": "edit",
+      "element": "End-card call to action",
+      "reference": "End card line \"Search Cadbury Secret Santa\" above the small legal text that mentions \"Scan QR code\"",
+      "proposed_change": "Replace \"Search Cadbury Secret Santa\" with a prompt to scan the QR code on the poster, so the main call to action matches the poster route.",
+      "reason": "A search prompt can send people into the claim flow without passing a signed poster. Those sessions count in the denominator of the approved-poster share, so removing the search route should help the share. The ad_21 audit, which failed at 83.33%, shows the risk.",
+      "source_id": "secondary-report_2511"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

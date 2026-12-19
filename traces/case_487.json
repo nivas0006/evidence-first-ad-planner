@@ -1,0 +1,231 @@
+{
+ "case_id": "case_487",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-01-27",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary": "kit_eligibility_rejection_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "chars": 644,
+    "title": "# IKEA \u00b7 Get the free wall-anchoring kit"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": [
+    {
+     "scope_id": "scope_576",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Dresser owners who opened the model checker",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking d..."
+   },
+   "result": {
+    "min_outcomes": 9
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 9,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counts only eligible wall-anchoring kit requests, counted once each, after fulfillment confirms them.",
+     "The $120 is the last remaining budget and the client wants a plan before the booking deadline (no date stated).",
+     "Secondary limit: kit_eligibility_rejection_rate <= 12.0%.",
+     "Minimum of 9 confirmed outcomes is required before funding an unproven option."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_576",
+    "as_of": "2026-01-27"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_1190"
+     ],
+     "spend": 89.35,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      10,
+      105,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 9 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_1191"
+     ],
+     "spend": 89.35,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      81,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_576"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_114",
+     "ad_id": "ad_05",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-26",
+     "reported_on": "2026-01-26"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "min_outcomes": 9,
+     "notes": [
+      "Outcome counts only eligible wall-anchoring kit requests, counted once each, after fulfillment confirms them.",
+      "The $120 is the last remaining budget and the client wants a plan before the booking deadline (no date stated).",
+      "Secondary limit: kit_eligibility_rejection_rate <= 12.0%.",
+      "Minimum of 9 confirmed outcomes is required before funding an unproven option."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope": {
+       "scope_id": "scope_576"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated": 60
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We fund ad_05 in scope_576 (New York City) with $60, the amount of its cap, because it has 11 confirmed eligible kit requests (above the 9 minimum) at a cost per outcome of 8.12, and its rejection rate of 9.88% (8/81) is within the 12% limit. ad_01 in the same scope is not funded: its qualifying outcomes are still pending at cutoff and it therefore has fewer than 9 confirmed outcomes, even though its secondary rate of 9.52% (10/105) is within the limit. The other $60 stays unallocated because ad_05 is capped at $60 and no other candidate is fundable. The plan would change if ad_01's outcomes were confirmed at 9 or more, or if the cap on ad_05 were raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_05",
+      "action": "edit",
+      "element": "Primary copy",
+      "reference": "exact copy line: \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\"",
+      "proposed_change": "Replace the three repeated safety lines with one line that states the action and eligibility, e.g. \"Own an eligible IKEA dresser? Request your free wall-anchoring kit.\" Keep the image and CTA unchanged.",
+      "reason": "The current copy repeats a general safety message and never mentions the free kit or eligibility. ad_01's copy does name both, and its 9.52% secondary rate is within the limit. This is a hypothesis only: no completed comparison isolated copy, so no credit is given to any element.",
+      "source_id": "outcome-report_2490"
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "action": "keep",
+      "element": "Image and CTA",
+      "reference": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg; CTA Learn More",
+      "proposed_change": "Keep as is for the funded run so the 11 confirmed outcomes and the 9.88% rejection rate stay comparable.",
+      "reason": "This ad is the only one with confirmed results above the minimum (11 outcomes, cost per outcome 8.12), and it meets the secondary limit.",
+      "source_id": "secondary-report_1260"
+     },
+     {
+      "ad_variant_id": "ad_01",
+      "action": "keep",
+      "element": "Eligibility-led copy",
+      "reference": "exact copy line: \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"",
+      "proposed_change": "Make no change now. Hold the ad until its qualifying outcomes are confirmed, then re-evaluate it.",
+      "reason": "Its qualifying outcomes are pending and it has not reached 9 confirmed, so it cannot be funded yet.",
+      "source_id": "outcome-report_2491"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

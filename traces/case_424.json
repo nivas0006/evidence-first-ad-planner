@@ -1,0 +1,286 @@
+{
+ "case_id": "case_424",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_424"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-22",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_424"
+   },
+   "result": [
+    {
+     "scope_id": "scope_165",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Infrastructure leads planning their first AI factory build",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_166",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Infrastructure leads planning their first AI factory build",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "The request asks what can be claimed from a single creative edit and where it could be repeated; it states no numeric thresholds, caps, fees, dates, or excluded ads.",
+     "Client secondary limit: failed_guide_delivery_rate <= 8.0%; the objective is cost_per_outcome on unique_confirmed_ai_factory_guide_download."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_165",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_157",
+     "deliveries": [
+      "delivery_582"
+     ],
+     "spend": 544.24,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      396,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_581"
+     ],
+     "spend": 544.24,
+     "outcomes": 52,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      336,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_166",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_583"
+     ],
+     "spend": 462.6,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      396,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+      "The request asks what can be claimed from a single creative edit and where it could be repeated; it states no numeric thresholds, caps, fees, dates, or excluded ads.",
+      "Client secondary limit: failed_guide_delivery_rate <= 8.0%; the objective is cost_per_outcome on unique_confirmed_ai_factory_guide_download."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_157",
+      "scope": {
+       "scope_id": "scope_165"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_424"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_46"
+     ],
+     "delivery_ids": [
+      "delivery_581"
+     ],
+     "spend_usd": 544.24,
+     "qualifying_outcomes": 52,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 10.47,
+     "secondary_numerator": 24,
+     "secondary_denominator": 336,
+     "secondary_rate_pct": 7.14,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_157"
+     ],
+     "delivery_ids": [
+      "delivery_582"
+     ],
+     "spend_usd": 544.24,
+     "qualifying_outcomes": 108,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.04,
+     "secondary_numerator": 28,
+     "secondary_denominator": 396,
+     "secondary_rate_pct": 7.07,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-build-1713723466935127.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_157 in scope_165 (Northeast). It has the lowest eligible cost per confirmed download ($5.04 vs $10.47 for ad_46) and its failed-delivery rate (7.07%) is inside the 8% limit; the scope is eligible and the allocation sits at the $120 cap. ad_47 looks cheaper ($3.61) but is rejected because scope_166 (West Coast) is not eligible. It also differs from the tested pair in media, offer wording and CTA, so it is not a comparable result. ad_46 is fundable but loses to ad_157 on cost. The plan would change if ad_157's confirmed results or secondary rate worsen, or if scope_166 becomes eligible.",
+    "findings": {
+     "ab-test_424": "ab-test_424 randomized two arms with audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label and total arm spend held fixed ($544.24 each). Only the added opening line varied. Arm_01 (ad_46, no opening line) had 52 confirmed downloads at $10.47 each, with 24 of 336 failed deliveries (7.14%). Arm_02 (ad_157, with the opening line 'Start here if you are planning AI factory infrastructure.') had 108 confirmed downloads at $5.04 each, with 28 of 396 failed deliveries (7.07%). Both arms met the 8% limit. Because the comparison isolates a single element, the added opening line can be credited for the lower cost per confirmed download. The claim is limited to this Northeast test, and the failed-delivery rate was essentially unchanged, so the line did not improve or harm delivery."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_157",
+      "action": "keep",
+      "element": "Opening line of ad copy",
+      "reference": "Copy line: 'Start here if you are planning AI factory infrastructure.'",
+      "proposed_change": "Keep the opening line unchanged in the funded ad.",
+      "reason": "The isolated comparison tied this line to 108 vs 52 confirmed downloads at equal spend, with the failed-delivery rate within limit.",
+      "source_id": "ab-test_424"
+     },
+     {
+      "ad_variant_id": "ad_47",
+      "action": "edit",
+      "element": "Opening line for the cost-and-capacity variant",
+      "reference": "Copy line: 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.'",
+      "proposed_change": "Prepend a similar 'Start here if...' style opening line for the cost-and-capacity audience, and only run it where scope_166 or another scope becomes eligible. Treat this as a hypothesis to test, not a proven result.",
+      "reason": "The opening-line effect was isolated only on the ad_46/ad_157 pair. ad_47 also changes media, offer and CTA, so its $3.61 cost cannot be credited to any one element, and scope_166 is currently not eligible.",
+      "source_id": "ab-test_424"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

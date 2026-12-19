@@ -1,0 +1,315 @@
+{
+ "case_id": "case_547",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_547"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-20",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_547"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1010",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Bose shoppers who saved a Coastal Collection color",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_1011",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Bose shoppers who saved a Coastal Collection color",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_1012",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Bose shoppers who saved a Coastal Collection color",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, net of returns (retained_eligible_coastal_collection_order).",
+     "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+     "Objective is net_value (net contribution from retained Coastal Collection orders).",
+     "Request asks which breakdown matters for efficiency, but names no specific breakdown, unit values, caps, or creative requirement."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1010",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_1852"
+     ],
+     "spend": 673.28,
+     "outcomes": 176,
+     "outcome_status": "confirmed",
+     "secondary": [
+      51,
+      884,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1853"
+     ],
+     "spend": 673.28,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      544,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1011",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_1854"
+     ],
+     "spend": 673.28,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      695,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1855"
+     ],
+     "spend": 673.28,
+     "outcomes": 208,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      320,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1012",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_1856"
+     ],
+     "spend": 1795.52,
+     "outcomes": 200,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      800,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1857"
+     ],
+     "spend": 1271.76,
+     "outcomes": 272,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      416,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "notes": [
+      "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, net of returns (retained_eligible_coastal_collection_order).",
+      "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+      "Objective is net_value (net contribution from retained Coastal Collection orders).",
+      "Request asks which breakdown matters for efficiency, but names no specific breakdown, unit values, caps, or creative requirement."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_1011"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "f5d835f72d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_124 at scope_1011 (New York). It has the lowest cost per retained order among fundable candidates (3.24 on 208 confirmed outcomes) and a confirmed return rate of 5.0% (16/320), inside the 8% limit. ad_123 at scope_1011 is fundable but less efficient (6.47 cpo, 5.76% return rate). The scope_1010 candidates are rejected because they have no spend clearance (cap $0), even though ad_123 there shows 3.83 cpo. The scope_1012 (Massachusetts) candidates are rejected because the scope is not eligible, despite ad_124 showing 4.68 cpo there. No completed comparison exists, so the efficiency gap between ads cannot be credited to any single creative element. The ad and the scope are the breakdowns that matter here, and only within the cleared scope. The plan would change if scope_1010 or Massachusetts gained clearance, or if a randomized test isolated what drives the ad_124 advantage.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "action": "edit",
+      "element": "copy",
+      "reference": "Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+      "proposed_change": "Remove the duplicated line so the copy reads 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.' and keep the Check availability CTA unchanged. Run it as a separate, later test rather than assuming it improves results.",
+      "reason": "The repeated phrase is redundant wording. No completed comparison shows what drives ad_124's lower cpo, so this is a hygiene edit and not a credited lever.",
+      "source_id": "ad_124"
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "action": "keep",
+      "element": "copy",
+      "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+      "proposed_change": "No change now. Keep it as the comparison ad in scope_1011 without new budget.",
+      "reason": "It is fundable and within the return limit (5.76%), but at 6.47 cpo it is less efficient than ad_124 in the same scope. The difference is not attributable to any one element because the ads differ in product, format and copy.",
+      "source_id": "ad_123"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

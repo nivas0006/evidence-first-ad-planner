@@ -1,0 +1,228 @@
+{
+ "case_id": "case_149",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-25",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_149"
+   },
+   "result": [
+    {
+     "scope_id": "scope_393",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Agency buyers with a first Campaign Manager draft",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $120 today? The client needs verified first sandbox campaigns published and wants a plan before t..."
+   },
+   "result": {
+    "min_outcomes": 8
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 8,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether to commit the last $120 today (cutoff 2026-08-25); the client wants a plan before the booking deadline, but no deadline date is stated.",
+     "Qualifying outcome: the first campaign of each eligible organization verified as published in the sandbox; each organization is counted once.",
+     "Funding an unproven option requires at least 8 confirmed outcomes first.",
+     "Secondary limit from the client objective: first_sandbox_publish_failure_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_393",
+    "as_of": "2026-08-25"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_912"
+     ],
+     "spend": 110.51,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      11,
+      151,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_913"
+     ],
+     "spend": 110.51,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      86,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_393"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_86",
+     "ad_id": "ad_132",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-24",
+     "reported_on": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "min_outcomes": 8,
+     "notes": [
+      "Decision is whether to commit the last $120 today (cutoff 2026-08-25); the client wants a plan before the booking deadline, but no deadline date is stated.",
+      "Qualifying outcome: the first campaign of each eligible organization verified as published in the sandbox; each organization is counted once.",
+      "Funding an unproven option requires at least 8 confirmed outcomes first.",
+      "Secondary limit from the client objective: first_sandbox_publish_failure_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_393"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "designed-to-work-1117316390974202.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Commit the full $120 to ad_131 in scope_393 (Texas). It has 19 confirmed outcomes at $5.82 per outcome, and its first-publish failure rate is 7.28% (11/151), inside the 10% limit. It is also the lowest-cost option, and its cap of $120 fits the whole amount. ad_132 in the same scope is also fundable, with 10 confirmed outcomes at $11.05 and an 8.14% failure rate, but it costs nearly twice as much per outcome and its cap is $60, so it gets nothing. No completed comparison exists, so the cost gap cannot be credited to any single creative element. New evidence, such as a rising failure rate on ad_131 or a randomized test, would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\" CTA: Learn More",
+      "proposed_change": "Keep the live copy unchanged while the $120 is spent so the delivery stays comparable to the reported results.",
+      "reason": "It has the best confirmed cost per outcome (5.82) and is within the failure limit. The copy names the exact outcome (draft to published), but no isolating test credits the copy or CTA.",
+      "source_id": "outcome-report_1857"
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "action": "edit",
+      "element": "CTA and copy specificity",
+      "reference": "\"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\" CTA: Try the campaign exercise",
+      "proposed_change": "If this ad is reused later, add a line that says the sandbox exercise takes a first campaign to published, as the ad_131 copy does. Run it as a randomized test before crediting any change.",
+      "reason": "It has the weaker cost per outcome (11.05) and its copy never mentions publishing a first campaign. This is a hypothesis, not a result, because the two ads differ in copy, CTA and image at once.",
+      "source_id": "outcome-report_1855"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "Headline overlay on the portrait image",
+      "reference": "Image overlay \"Cut the bull$pend.\" over the man reclining on a green sculptural sofa with a laptop",
+      "proposed_change": "Draft a variant that keeps the \"Cut the bull$pend.\" overlay and adds the sandbox line \"Take your first campaign from draft to published.\" Test it later against ad_131 with everything else held fixed.",
+      "reason": "The image shows a relaxed, low-effort scene that fits a low-risk sandbox exercise, and the bold overlay is a concrete hook. No evidence in the pack credits it yet, so it should be tested before any funding.",
+      "source_id": "ad_131"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

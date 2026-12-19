@@ -1,0 +1,283 @@
+{
+ "case_id": "case_640",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_640"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-20",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_640"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1458",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New Flipkart app shoppers checking PIN-code delivery (Telugu preferred)",
+     "os": "iOS",
+     "language": "te-IN",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1459",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New Flipkart app shoppers checking PIN-code delivery",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "An outcome counts only if it is a first app order after an attributed ad click that is paid, delivered, and eligible.",
+     "Secondary limit: first-order delivery failure rate must be <= 10.0%.",
+     "The request asks how much of the result can be credited to the Telugu translation in Hyderabad. It does not state a test requirement, budget cap, minimum outcome count, or required creative."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1458",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    {
+     "ad": "ad_189",
+     "deliveries": [
+      "delivery_2477"
+     ],
+     "spend": 706.79,
+     "outcomes": 196,
+     "outcome_status": "confirmed",
+     "secondary": [
+      77,
+      847,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_2476"
+     ],
+     "spend": 706.79,
+     "outcomes": 98,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      660,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1459",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_2478"
+     ],
+     "spend": 600.74,
+     "outcomes": 231,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      679,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "notes": [
+      "An outcome counts only if it is a first app order after an attributed ad click that is paid, delivered, and eligible.",
+      "Secondary limit: first-order delivery failure rate must be <= 10.0%.",
+      "The request asks how much of the result can be credited to the Telugu translation in Hyderabad. It does not state a test requirement, budget cap, minimum outcome count, or required creative."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_189",
+      "scope": {
+       "scope_id": "scope_1458"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_640"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_85"
+     ],
+     "delivery_ids": [
+      "delivery_2476"
+     ],
+     "spend_usd": 706.79,
+     "qualifying_outcomes": 98,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.21,
+     "secondary_numerator": 60,
+     "secondary_denominator": 660,
+     "secondary_rate_pct": 9.09,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_189"
+     ],
+     "delivery_ids": [
+      "delivery_2477"
+     ],
+     "spend_usd": 706.79,
+     "qualifying_outcomes": 196,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.61,
+     "secondary_numerator": 77,
+     "secondary_denominator": 847,
+     "secondary_rate_pct": 9.09,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apparel-first-order-2747340085716616.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_189 (Telugu copy) in Hyderabad (scope_1458). It had the lower cost per outcome at $3.61 on 196 confirmed first orders, and its delivery failure rate of 9.09% is within the 10% limit. ad_85 (English) is fundable but cost $7.21 per outcome on 98 orders, so it gets nothing. ad_86 in Pune is rejected because the scope is not eligible, even though its $2.60 cost per outcome looks lower; it also uses a different image and copy, so it is not a like-for-like benchmark. The plan would change if delivery failure for ad_189 rose above 10% once more orders settle, or if a later Hyderabad comparison showed the gap narrowing.",
+    "findings": {
+     "ab-test_640": "The only element varied was primary ad copy language, English (ad_85, arm_01) vs Telugu (ad_189, arm_02). Audience eligibility, platform, placement, delivery dates, media asset, offer, destination, CTA label and total arm spend ($706.79 each) were held fixed. Telugu produced 196 confirmed qualifying first orders at $3.61 each, against 98 at $7.21 for English. Both arms met the delivery failure limit at 9.09% (Telugu 77/847, English 60/660), so the limit did not separate them. Because the test isolated a single element, the Hyderabad gap in first paid, delivered, eligible app orders can be credited to the Telugu translation. The credit applies to Hyderabad on this image and offer, not to other cities or creatives."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_189",
+      "action": "keep",
+      "element": "Telugu primary copy",
+      "reference": "copy line: \"\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\u200c\u0c15\u0c4b\u0c21\u0c4d\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c4d\u0c2f\u0c47 \u0c38\u0c4d\u0c1f\u0c48\u0c32\u0c4d\u0c38\u0c4d\u200c\u0c28\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f.\"",
+      "proposed_change": "Keep the Telugu copy, the first-order offer and the PIN code delivery line unchanged for the funded Hyderabad run.",
+      "reason": "The Telugu arm had double the confirmed first orders and half the cost per outcome of the English arm, with delivery failure at 9.09%, inside the limit.",
+      "source_id": "ab-test_640"
+     },
+     {
+      "ad_variant_id": "ad_85",
+      "action": "keep",
+      "element": "English copy as comparison baseline only",
+      "reference": "copy line: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"",
+      "proposed_change": "Do not fund it. Keep it as the English baseline for any future Hyderabad comparison.",
+      "reason": "It cost $7.21 per outcome, about twice ad_189, with the same media, CTA and offer.",
+      "source_id": "outcome-report_5188"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "case_id": "case_481",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_481"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-25",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "live_mode_misrouting_rate <= 2.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_481"
+   },
+   "result": [
+    {
+     "scope_id": "scope_572",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Merchant teams preparing a first checkout in test mode",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_573",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Merchant teams preparing a first checkout in test mode",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $140 when the client is optimizing for first completed assigned test-mode checkouts and ca..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget in question: next $140 to be allocated to one creative.",
+     "Optimization target is cost per outcome, with the qualifying outcome being the merchant's first completed checkout on the assigned Payment Link in test mode.",
+     "Secondary limit: live-mode misrouting rate must not exceed 2%.",
+     "Decision cutoff is 2026-10-25."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_572",
+    "as_of": "2026-10-25"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_1184"
+     ],
+     "spend": 283.2,
+     "outcomes": 76,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      350,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_1185"
+     ],
+     "spend": 283.2,
+     "outcomes": 56,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      400,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_573",
+    "as_of": "2026-10-25"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_1186"
+     ],
+     "spend": 353.96,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      300,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Budget in question: next $140 to be allocated to one creative.",
+      "Optimization target is cost per outcome, with the qualifying outcome being the merchant's first completed checkout on the assigned Payment Link in test mode.",
+      "Secondary limit: live-mode misrouting rate must not exceed 2%.",
+      "Decision cutoff is 2026-10-25."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope": {
+       "scope_id": "scope_572"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_107"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_107 as approved",
+     "B: ad_107 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. After both arms settle, switch to B only if it lowers cost per first completed assigned test mode checkout and live mode misrouting rate stays <= 2%; otherwise keep A."
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "b36b10f9f3_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_107 in scope_572 (US Eastern). It has the lowest cost per outcome of the eligible candidates ($3.73 vs $5.06 for ad_108) and its live-mode misrouting rate sits at 2.0% (7/350), which is within the 2% cap but leaves no margin. ad_108 @ scope_572 is a fundable fallback with 0.0% misrouting, but it costs more per outcome. ad_107 @ scope_573 (US Pacific) shows a lower cost per outcome ($3.54) but is rejected because the scope is not eligible. No comparison has completed, so no creative element can be credited for the gap between ads; the two ads differ in copy, media and more. A rising misrouting rate above 2% on ad_107, or a completed test showing a better arm, would change the plan.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_107 as approved",
+      "B: ad_107 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "US Eastern audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible US Eastern audience at random. After both arms settle, switch to B only if it lowers cost per first completed assigned test mode checkout and live mode misrouting rate stays <= 2%; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_107",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "Try the Payment Link workflow in test mode.",
+      "proposed_change": "Open with the qualifying step, e.g. 'Complete your first test checkout on your Payment Link.' Keep the rest of the copy, the Sign Up CTA and the media unchanged so only the first line varies.",
+      "reason": "The current copy buries the completed test checkout in its last clause ('complete your first test checkout'). Moving it to the front tests whether stating the outcome earlier lowers cost per outcome. The misrouting rate stays at the 2% cap and must be watched in the test.",
+      "source_id": "outcome-report_2475"
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "action": "keep",
+      "element": "copy and media as a fallback",
+      "reference": "Start with a Payment Link instead of building a checkout page.",
+      "proposed_change": "No change; hold as a fallback and do not fund now.",
+      "reason": "Its 0.0% misrouting (0/400) is useful if ad_107 drifts above the 2% cap, but its $5.06 cost per outcome is higher than ad_107's $3.73. The ads differ in several elements, so the gap cannot be attributed to any one of them.",
+      "source_id": "secondary-report_1254"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

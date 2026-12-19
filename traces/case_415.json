@@ -1,0 +1,315 @@
+{
+ "case_id": "case_415",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_415"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-12-19",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "stock_related_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_415"
+   },
+   "result": [
+    {
+     "scope_id": "scope_185",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Shoppers adding drinks to a festive grocery order",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_186",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers adding drinks to a festive grocery order",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater ..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Counting rule: each paid order for the featured multipack counts once, and only after it is fulfilled.",
+     "The request asks whether the proposed creative edit can be applied in Greater London before the next flight, based on the existing A/B report. It does not ask for a new test."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_185",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_166",
+     "deliveries": [
+      "delivery_612"
+     ],
+     "spend": 584.94,
+     "outcomes": 138,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      636,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_611"
+     ],
+     "spend": 584.94,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      576,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_186",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_613"
+     ],
+     "spend": 497.22,
+     "outcomes": 168,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      642,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Counting rule: each paid order for the featured multipack counts once, and only after it is fulfilled.",
+      "The request asks whether the proposed creative edit can be applied in Greater London before the next flight, based on the existing A/B report. It does not ask for a new test."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_166",
+      "scope": {
+       "scope_id": "scope_185"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_415"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_67"
+     ],
+     "delivery_ids": [
+      "delivery_611"
+     ],
+     "spend_usd": 584.94,
+     "qualifying_outcomes": 84,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.96,
+     "secondary_numerator": 42,
+     "secondary_denominator": 576,
+     "secondary_rate_pct": 7.29,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_166"
+     ],
+     "delivery_ids": [
+      "delivery_612"
+     ],
+     "spend_usd": 584.94,
+     "qualifying_outcomes": 138,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 4.24,
+     "secondary_numerator": 42,
+     "secondary_denominator": 636,
+     "secondary_rate_pct": 6.6,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_166"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_166 as approved",
+     "B: ad_166 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it lowers cost per fulfilled featured multipack order and stock related cancellation rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a93d2c835c_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_166 in Greater London (scope_185). It is the only fundable option that beat its comparator: 138 fulfilled featured multipack orders at $4.24 each, with stock-related cancellations at 6.6%, inside the 8% limit. ad_67 in the same scope also meets the limit but costs more per order ($6.96) and is the version without the new opening line, so it gets no budget. ad_68 (West Midlands, scope_186) has the lowest cost per order but is rejected because that scope is not eligible, and it also differs in media and copy. The plan would change if ad_166's cancellation rate rose above 8% once more orders settle, or if scope_186 became eligible.",
+    "findings": {
+     "ab-test_415": "Only one element changed: an opening line was added to the existing ad copy. Audience eligibility, platform, placement, delivery dates, media asset, offer, body copy, CTA label and total arm spend were held fixed. Arm_01 (ad_67, without the opening line) had 84 confirmed fulfilled orders at $6.96 each, with cancellations at 42/576 (7.29%). Arm_02 (ad_166, with the opening line) had 138 confirmed fulfilled orders at $4.24 each, with cancellations at 42/636 (6.6%). Both arms met the 8% limit. Because the comparison isolated a single element, the opening line can be credited with the lower cost per fulfilled order and the slightly lower cancellation rate. The edit can therefore go ahead in Greater London without a new test."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_166",
+      "action": "keep",
+      "element": "Opening line of the ad copy",
+      "reference": "\"Check participating retailers for the featured multipack before the holidays.\"",
+      "proposed_change": "Apply this line as the first line of the Greater London copy and leave the body copy and CTA unchanged.",
+      "reason": "In the completed randomized comparison this was the only difference between arms, and the arm with it had the lower cost per fulfilled order while staying within the cancellation limit.",
+      "source_id": "ab-test_415"
+     },
+     {
+      "ad_variant_id": "ad_166",
+      "action": "keep",
+      "element": "Media asset (festive-plans-1)",
+      "reference": "Illustrated frame of two dancing reindeer and two dancers under string lights with floating music notes",
+      "proposed_change": "Keep the same festive-plans-1 asset for the next flight so the credited copy result stays comparable.",
+      "reason": "Both compared arms used this asset, so it was held fixed. It should not be credited with the lift, and changing it would muddy the result.",
+      "source_id": "outcome-report_1280"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

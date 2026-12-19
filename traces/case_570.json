@@ -1,0 +1,309 @@
+{
+ "case_id": "case_570",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_570"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-04",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_570"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1335",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "iPhone users looking for coffee they can order ahead",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1336",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone users looking for coffee they can order ahead",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we fill Seattle\u2019s pickup placement without commissioning a new asset? Confirm which current version meets the signed..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1335",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_2313"
+     ],
+     "spend": 732.08,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      322,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_2312"
+     ],
+     "spend": 732.08,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      306,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1335"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_631",
+     "ad_id": "ad_12",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-31",
+     "reported_on": "2026-05-31"
+    },
+    {
+     "limit_id": "ad-limit_634",
+     "ad_id": "ad_13",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-31",
+     "reported_on": "2026-05-31"
+    },
+    {
+     "limit_id": "ad-limit_632",
+     "ad_id": "ad_12",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    },
+    {
+     "limit_id": "ad-limit_635",
+     "ad_id": "ad_13",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    },
+    {
+     "limit_id": "ad-limit_633",
+     "ad_id": "ad_12",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-05",
+     "reported_on": "2026-06-05"
+    },
+    {
+     "limit_id": "ad-limit_636",
+     "ad_id": "ad_13",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-05",
+     "reported_on": "2026-06-05"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1336",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    {
+     "ad": "ad_146",
+     "deliveries": [
+      "delivery_2314"
+     ],
+     "spend": 827.84,
+     "outcomes": 152,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      600,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_1335"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2312"
+   },
+   "result": [
+    {
+     "id": "video-segment_460",
+     "window": "00:00\u201300:03",
+     "cta_per_100": 0.42,
+     "retention": 62.12
+    },
+    {
+     "id": "video-segment_461",
+     "window": "00:03\u201300:04",
+     "cta_per_100": 1.05,
+     "retention": 91.4
+    },
+    {
+     "id": "video-segment_462",
+     "window": "00:04\u201300:07.8",
+     "cta_per_100": 2.06,
+     "retention": 63.38
+    },
+    {
+     "id": "video-segment_499",
+     "window": "00:07.8\u201300:10.005",
+     "cta_per_100": 0.87,
+     "retention": 85.25
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_12"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_12 as approved",
+     "B: ad_12 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Seattle audience at random. After both arms settle, switch to B only if it lowers cost per first fulfilled attributed app order and seven day uninstall rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

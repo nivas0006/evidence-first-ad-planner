@@ -1,0 +1,724 @@
+{
+ "case_id": "case_10",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_10"
+   },
+   "result": {
+    "budget": 177.0,
+    "as_of": "2026-03-21",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "fold8_switcher_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_10"
+   },
+   "result": [
+    {
+     "scope_id": "scope_01",
+     "region": "Seoul",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "working professionals considering a foldable phone",
+     "os": "iOS",
+     "language": "ko-KR",
+     "age_band": "25\u201344"
+    },
+    {
+     "scope_id": "scope_36",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 77.0,
+     "audience": "eligible phone switcher households",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_42",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 103.0,
+     "audience": "eligible phone switcher households",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_45",
+     "region": "Sydney",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "mobile shoppers comparing foldable phones for work and travel",
+     "os": "Android",
+     "language": "en-AU",
+     "age_band": "25\u201354"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A regional buyer can keep the Fold8 creative the same across both bookings if the local evidence supports it. Commit the..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": "Same Fold8 creative across both bookings, if local evidence supports it",
+    "creative_match": {
+     "ad_41": false,
+     "ad_42": false,
+     "ad_43": false,
+     "ad_45": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "A regional buyer may keep the Fold8 creative the same across both bookings only if the local evidence supports it.",
+     "Commit the current budget by market.",
+     "Identify exactly which placement would still have room if finance released another dollar.",
+     "Use the approved return cohorts in both markets.",
+     "Count one paid and fulfilled Fold8 switcher order per eligible household, and only if the order is kept through the return window.",
+     "Secondary limit: fold8_switcher_return_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_01",
+    "as_of": "2026-03-21"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_159"
+     ],
+     "spend": 61.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_160"
+     ],
+     "spend": 54.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_43",
+     "deliveries": [
+      "delivery_158"
+     ],
+     "spend": 68.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_45",
+     "deliveries": [
+      "delivery_157"
+     ],
+     "spend": 59.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      32,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.75% fails <= 8%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_36",
+    "as_of": "2026-03-21"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_162"
+     ],
+     "spend": 64.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_164"
+     ],
+     "spend": 59.0,
+     "outcomes": 7,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      8,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 12.50% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_43",
+     "deliveries": [
+      "delivery_161"
+     ],
+     "spend": 62.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      21,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 19.05% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_45",
+     "deliveries": [
+      "delivery_163"
+     ],
+     "spend": 77.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      10,
+      "pending"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_42",
+    "as_of": "2026-03-21"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_154"
+     ],
+     "spend": 64.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      15,
+      "confirmed"
+     ],
+     "cap": 103.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_153"
+     ],
+     "spend": 52.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      21,
+      "confirmed"
+     ],
+     "cap": 103.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 19.05% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_43",
+     "deliveries": [
+      "delivery_155"
+     ],
+     "spend": 66.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      10,
+      "pending"
+     ],
+     "cap": 103.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_45",
+     "deliveries": [
+      "delivery_156"
+     ],
+     "spend": 62.0,
+     "outcomes": 6,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      7,
+      "confirmed"
+     ],
+     "cap": 103.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 14.29% fails <= 8%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_45",
+    "as_of": "2026-03-21"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_165"
+     ],
+     "spend": 56.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      33,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.18% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_168"
+     ],
+     "spend": 58.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      19,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_43",
+     "deliveries": [
+      "delivery_167"
+     ],
+     "spend": 63.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_45",
+     "deliveries": [
+      "delivery_166"
+     ],
+     "spend": 67.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 177.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "A regional buyer may keep the Fold8 creative the same across both bookings only if the local evidence supports it.",
+      "Commit the current budget by market.",
+      "Identify exactly which placement would still have room if finance released another dollar.",
+      "Use the approved return cohorts in both markets.",
+      "Count one paid and fulfilled Fold8 switcher order per eligible household, and only if the order is kept through the return window.",
+      "Secondary limit: fold8_switcher_return_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_42"
+      },
+      "allocation_usd": 103
+     },
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_36"
+      },
+      "allocation_usd": 74
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_162"
+   },
+   "result": [
+    {
+     "id": "video-segment_125",
+     "window": "00:00\u201300:03.462",
+     "cta_per_100": 0.99,
+     "retention": 62.55
+    },
+    {
+     "id": "video-segment_126",
+     "window": "00:03.462\u201300:04.963",
+     "cta_per_100": 0.79,
+     "retention": 82.02
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_164"
+   },
+   "result": [
+    {
+     "id": "video-segment_129",
+     "window": "00:00\u201300:01.835",
+     "cta_per_100": 0.3,
+     "retention": 83.21
+    },
+    {
+     "id": "video-segment_130",
+     "window": "00:01.835\u201300:07.799",
+     "cta_per_100": 1.44,
+     "retention": 51.53
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_161"
+   },
+   "result": [
+    {
+     "id": "video-segment_123",
+     "window": "00:00\u201300:03.462",
+     "cta_per_100": 0.56,
+     "retention": 61.03
+    },
+    {
+     "id": "video-segment_124",
+     "window": "00:03.462\u201300:04.963",
+     "cta_per_100": 3.22,
+     "retention": 91.88
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_163"
+   },
+   "result": [
+    {
+     "id": "video-segment_127",
+     "window": "00:00\u201300:01.835",
+     "cta_per_100": 0.0,
+     "retention": 68.01
+    },
+    {
+     "id": "video-segment_128",
+     "window": "00:01.835\u201300:07.799",
+     "cta_per_100": 1.16,
+     "retention": 35.81
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_154"
+   },
+   "result": [
+    {
+     "id": "video-segment_109",
+     "window": "00:00\u201300:03.462",
+     "cta_per_100": 0.0,
+     "retention": 63.04
+    },
+    {
+     "id": "video-segment_110",
+     "window": "00:03.462\u201300:04.963",
+     "cta_per_100": 0.0,
+     "retention": 91.62
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_153"
+   },
+   "result": [
+    {
+     "id": "video-segment_107",
+     "window": "00:00\u201300:01.835",
+     "cta_per_100": 0.58,
+     "retention": 70.16
+    },
+    {
+     "id": "video-segment_108",
+     "window": "00:01.835\u201300:07.799",
+     "cta_per_100": 1.66,
+     "retention": 52.49
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_155"
+   },
+   "result": [
+    {
+     "id": "video-segment_111",
+     "window": "00:00\u201300:03.462",
+     "cta_per_100": 0.6,
+     "retention": 62.05
+    },
+    {
+     "id": "video-segment_112",
+     "window": "00:03.462\u201300:04.963",
+     "cta_per_100": 0.49,
+     "retention": 84.71
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_156"
+   },
+   "result": [
+    {
+     "id": "video-segment_113",
+     "window": "00:00\u201300:01.835",
+     "cta_per_100": 1.11,
+     "retention": 77.53
+    },
+    {
+     "id": "video-segment_114",
+     "window": "00:01.835\u201300:07.799",
+     "cta_per_100": 7.16,
+     "retention": 56.17
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1adf41c724_0.jpg",
+     "1adf41c724_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $177 goes to ad_41, the only candidate that is eligible, confirmed and within the 8% return limit in both markets: $103 to California (scope_42, return rate 6.67%, cost per outcome 4.57) and $74 to Texas (scope_36, return rate 7.14%, cost per outcome 4.92). Keeping the same Fold8 creative in both bookings is supported locally, because ad_41 is the only variant that passes in both markets. California is at its $103 cap, so Texas (ad_41 @ scope_36, $74 of a $77 cap) is the only placement with room if finance released another dollar. Rejected: ad_42, ad_43 and ad_45 in Texas and California fail the return limit or are still pending (ad_45 in Texas, ad_43 in California). Seoul and Sydney are not eligible, and ad_45 in Seoul and ad_41 in Sydney also fail the limit. The plan would change if the pending return reports settle within 8% or the Texas cap is raised. No completed comparison exists, so no creative element gets credit for these results.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_41",
+      "action": "keep",
+      "element": "Copy and media pairing (group-chat carry-over message)",
+      "reference": "Copy line: \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"",
+      "proposed_change": "Keep this creative in both the Texas and California bookings.",
+      "reason": "It is the only variant that clears the 8% return limit in both markets. This is a placement-level result, not proof that the copy or video caused it.",
+      "source_id": "secondary-report_180"
+     },
+     {
+      "ad_variant_id": "ad_41",
+      "action": "edit",
+      "element": "Opening title card",
+      "reference": "00:00\u201300:03.462, \"SAMSUNG presents\" overlay on the woman mid-gesture in the armchair",
+      "proposed_change": "Bring the group-chat carry-over message in earlier, as an on-screen line within the opening seconds, instead of leaving the first 3.5 seconds as a brand title over a talking shot.",
+      "reason": "Texas drew 8 CTA clicks in this opening segment, while California drew none in either segment of the same ad. The opening may not be giving viewers a reason to click. This is a hypothesis to test later, not a finding.",
+      "source_id": "video-segment_109"
+     },
+     {
+      "ad_variant_id": "ad_43",
+      "action": "new",
+      "element": "Closing call to action",
+      "reference": "00:03.462\u201300:04.963 in Texas, where ad_43 had the highest CTA rate of any segment in that market (3.22 per 100); copy line \"Switch teams, not group chats.\"",
+      "proposed_change": "Draft a variant of ad_41 that borrows the \"Switch teams, not group chats\" closing line, to test later once return data allows.",
+      "reason": "That closing segment pulled strong clicks, but ad_43 fails the return limit in Texas. Do not fund it until a controlled test shows clicks and retained orders both hold.",
+      "source_id": "video-segment_124"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 20,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

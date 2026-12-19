@@ -1,0 +1,250 @@
+{
+ "case_id": "case_408",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-02-08",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "post_publish_verification_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result": [
+    {
+     "scope_id": "scope_536",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "New Lovable users with a draft they have yet to publish",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_537",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New Lovable users with a draft they have yet to publish",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client optimizes for cost per verified first published working project, with a post-publish verification failure rate cap of 10%.",
+     "Outcome counts only one first published project per builder, and only after its URL and prescribed workflow are verified.",
+     "The budget being allocated is $145 for the next increment, with the choice between ad_113 and ad_114."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_536",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1130"
+     ],
+     "spend": 518.4,
+     "outcomes": 114,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      600,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "secondary 11.00% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_1131"
+     ],
+     "spend": 518.4,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      500,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_537",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1132"
+     ],
+     "spend": 648.0,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      54,
+      600,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Client optimizes for cost per verified first published working project, with a post-publish verification failure rate cap of 10%.",
+      "Outcome counts only one first published project per builder, and only after its URL and prescribed workflow are verified.",
+      "The budget being allocated is $145 for the next increment, with the choice between ad_113 and ad_114."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_536"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_114 in scope_536 (Northeast). It is the only fundable candidate: 84 confirmed verified first published projects at $6.17 each, with a post-publish verification failure rate of 8.0% (40/500), inside the 10% cap. ad_113 in scope_536 has a lower cost per outcome ($4.55) but a failure rate of 11.0% (66/600), which breaches the cap. ad_113 in scope_537 (West Coast) looks cheaper still ($4.32, 9.0% failure) but the scope is not eligible, so it cannot be funded. Nothing is unallocated. The plan would change if scope_537 became eligible, or if ad_113's failure rate came back under 10% in a later report.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_114",
+      "action": "keep",
+      "element": "Body copy: pre-publish workflow check",
+      "reference": "\"Check the starter workflow before you publish.\"",
+      "proposed_change": "Keep this line unchanged in the funded ad.",
+      "reason": "ad_114 is the only variant under the 10% failure cap (8.0%). No completed comparison isolated the copy, so the line is not credited as the cause, but it is consistent with the verification requirement.",
+      "source_id": "secondary-report_1200"
+     },
+     {
+      "ad_variant_id": "ad_113",
+      "action": "edit",
+      "element": "Body copy: verification instruction",
+      "reference": "\"Verify that the required workflow works, then publish it and check the URL.\"",
+      "proposed_change": "Do not fund as-is. If it is revisited, make a single copy edit that tells builders to check the starter workflow before publishing, as ad_114 does, and test it against the current version.",
+      "reason": "ad_113 has the lower cost per outcome ($4.55) but breached the cap at 11.0% failure in scope_536. The pack does not show why, so this is a hypothesis to test, not a diagnosis.",
+      "source_id": "secondary-report_1199"
+     },
+     {
+      "ad_variant_id": "ad_114",
+      "action": "edit",
+      "element": "On-screen frame: group chat card",
+      "reference": "Chat card \"Damson & Rye crew \u00b7 10\" with messages \"Anyone take my Thu close?\", \"Running 10 late\", \"Off Fri\u2013Mon?\" and the headline word \"Still\"",
+      "proposed_change": "Make the final frame's CTA explicit. Both ads have cta=None, so nothing on screen tells viewers to start the example brief. Test a simple \"Start with the example brief\" end card.",
+      "reason": "The chat card shows a scheduling pain point, and ad_114's copy opens with the example brief. An explicit closing prompt would link the two, but its effect is untested.",
+      "source_id": "outcome-report_2358"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

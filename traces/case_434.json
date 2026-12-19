@@ -1,0 +1,295 @@
+{
+ "case_id": "case_434",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_434"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-09-18",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "install_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_434"
+   },
+   "result": [
+    {
+     "scope_id": "scope_915",
+     "region": "designated area A",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Eligible first-time app users following football",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_916",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Eligible first-time app users following football",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_917",
+     "region": "designated area B",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Eligible first-time app users following football",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_918",
+     "region": "designated area B",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Eligible first-time app users following football",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? E..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count one eligible first app open following a new install attributed to the ad.",
+     "Client objective is cost_per_outcome on eligible_attributed_first_app_open, with a secondary limit of install_eligibility_rejection_rate <= 5.0%.",
+     "The request asks which breakdown matters in explaining where the next spend would be most efficient; no specific breakdown, market, or budget figure is stated."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_915",
+    "as_of": "2026-09-18"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_1716"
+     ],
+     "spend": 1107.47,
+     "outcomes": 221,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      1050,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_916",
+    "as_of": "2026-09-18"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_1717"
+     ],
+     "spend": 1107.47,
+     "outcomes": 117,
+     "outcome_status": "confirmed",
+     "secondary": [
+      13,
+      546,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_917",
+    "as_of": "2026-09-18"
+   },
+   "result": [
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_1718"
+     ],
+     "spend": 1107.47,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      815,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_918",
+    "as_of": "2026-09-18"
+   },
+   "result": [
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_1719"
+     ],
+     "spend": 1107.47,
+     "outcomes": 195,
+     "outcome_status": "confirmed",
+     "secondary": [
+      13,
+      494,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "notes": [
+      "Outcome definition: count one eligible first app open following a new install attributed to the ad.",
+      "Client objective is cost_per_outcome on eligible_attributed_first_app_open, with a secondary limit of install_eligibility_rejection_rate <= 5.0%.",
+      "The request asks which breakdown matters in explaining where the next spend would be most efficient; no specific breakdown, market, or budget figure is stated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_918"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "football-season-app-1321092556798997.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_64 in scope_918 (designated area B), the only fundable candidate with the lowest cost per outcome: $5.68 per eligible attributed first app open, and a 2.63% install rejection rate against the 5% limit. The $140 matches that scope's cap, so nothing is left unallocated. ad_63 @ scope_916 is eligible and within the limit (2.38%), but costs $9.47 per outcome, so it is not funded. ad_63 @ scope_915 ($5.01) and ad_64 @ scope_917 ($7.10, 3.07% rejection) are rejected because those scopes are not eligible, so their cheaper or comparable results cannot be bought. The breakdown that matters is ad by scope (designated area), since the same ad costs $5.01 or $9.47 depending on scope and eligibility decides what can be funded. Because no comparison has been completed, the gap between ads cannot be credited to any creative element. The plan would change if scope_915 or scope_917 became eligible, or if cost per outcome or rejection rate at scope_918 moved after new reports.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_64",
+      "action": "keep",
+      "element": "copy and CTA",
+      "reference": "\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\" with CTA \"Install Now\"",
+      "proposed_change": "Keep the copy and CTA as they are for the funded scope_918 delivery.",
+      "reason": "It is the funded ad with the best eligible cost per outcome and a rejection rate within the limit. The copy speaks to new installers and mentions eligibility, which fits the outcome definition of an eligible first app open after a new install. This is not a causal credit, since no comparison isolated any element.",
+      "source_id": "outcome-report_3613"
+     },
+     {
+      "ad_variant_id": "ad_63",
+      "action": "keep",
+      "element": "scope assignment",
+      "reference": "ad_63 @ scope_916: 117 outcomes at cpo 9.47, secondary 13/546 (2.38%)",
+      "proposed_change": "Leave ad_63 unfunded for now and do not edit its creative on this evidence.",
+      "reason": "It stays within the rejection limit but is less efficient than ad_64 in scope_918. The difference is mixed with scope and ad, so it cannot be tied to the Battle Royale copy or image.",
+      "source_id": "outcome-report_3609"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "case_id": "case_516",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_516"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-18",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_516"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1325",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Shoppers comparing featured Apple gifts for December delivery",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_1326",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers comparing featured Apple gifts for December delivery",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup..."
+   },
+   "result": {
+    "required_creative": "AirPods Max 2 creative",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11",
+     "ad_145"
+    ]
+   },
+   "result": {
+    "images": [
+     "apple-watch-series-12-1413050974101019.jpg",
+     "airpods-max-sound-waves-3648227128660176.jpg",
+     "apple-watch-series-12-1413050974101019.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": "AirPods Max 2 creative",
+    "creative_match": {
+     "ad_09": false,
+     "ad_11": true,
+     "ad_145": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Placement approval requires the shipped creative to use AirPods Max 2 creative; only ad_11 (AirPods Max 2 copy and image) satisfies it. ad_09 and ad_145 show Apple Watch Series 12 in both copy and image.",
+     "Qualifying outcome is a net_fulfilled_featured_apple_unit: individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+     "Secondary limit: late_gift_fulfillment_rate must be <= 6.0%.",
+     "The request asks whether holiday pickup availability should lead the ad, but sets no rule requiring it. Only ad_145 carries that line, and it fails the required creative.",
+     "The request asks what to keep visible but does not specify elements. The Target Circle Card 5% offer and its restrictions/details disclosure appear in ad_11 copy.",
+     "Decision cutoff is 2026-12-18."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_vlm",
+   "args": {
+    "requirement": "AirPods Max 2 creative"
+   },
+   "result": {
+    "ad_09": false,
+    "ad_11": true,
+    "ad_145": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1325",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_2298"
+     ],
+     "spend": 721.8,
+     "outcomes": 170,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      480,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'AirPods Max 2 creative'"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_2299"
+     ],
+     "spend": 721.8,
+     "outcomes": 170,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      510,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1326",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_145",
+     "deliveries": [
+      "delivery_2300"
+     ],
+     "spend": 836.2,
+     "outcomes": 230,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      729,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'AirPods Max 2 creative'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "required_creative": "AirPods Max 2 creative",
+     "creative_match": {
+      "ad_09": false,
+      "ad_11": true,
+      "ad_145": false
+     },
+     "wants_creative": true,
+     "notes": [
+      "Placement approval requires the shipped creative to use AirPods Max 2 creative; only ad_11 (AirPods Max 2 copy and image) satisfies it. ad_09 and ad_145 show Apple Watch Series 12 in both copy and image.",
+      "Qualifying outcome is a net_fulfilled_featured_apple_unit: individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+      "Secondary limit: late_gift_fulfillment_rate must be <= 6.0%.",
+      "The request asks whether holiday pickup availability should lead the ad, but sets no rule requiring it. Only ad_145 carries that line, and it fails the required creative.",
+      "The request asks what to keep visible but does not specify elements. The Target Circle Card 5% offer and its restrictions/details disclosure appear in ad_11 copy.",
+      "Decision cutoff is 2026-12-18."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope": {
+       "scope_id": "scope_1325"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "airpods-max-sound-waves-3648227128660176.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_11 in scope_1325 (Twin Cities) at the full $125 cap, leaving $0 unallocated. It is the only ad whose copy and image show AirPods Max 2, which placement approval requires, and its late-gift rate is 2.94% (15/510), within the 6% limit, with confirmed outcomes at a cpo of 4.25. ad_09 is rejected because it shows Apple Watch Series 12 and fails the required creative, even though its outcomes are confirmed and its late rate is 4.17%. ad_145 is rejected because scope_1326 (Chicago) is not eligible and it also shows the Apple Watch. Holiday pickup availability should not lead: no rule requires it, no completed comparison tested it, and the only ad carrying that line (ad_145) fails the creative requirement. The plan would change if a different ad showing AirPods Max 2 was approved, or if a completed comparison isolated a pickup line.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_11",
+      "action": "keep",
+      "element": "AirPods Max 2 headline and product copy",
+      "reference": "Exact copy line: \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\"",
+      "proposed_change": "Keep the line unchanged so the shipped creative names AirPods Max 2 as placement approval requires.",
+      "reason": "This is what satisfies the placement requirement; ad_11 is the only matching ad. This is a compliance reason, not a claim that the copy drives performance, since no comparison isolated it.",
+      "source_id": "ad_11"
+     },
+     {
+      "ad_variant_id": "ad_11",
+      "action": "keep",
+      "element": "Hero image of AirPods Max 2 with sound-wave arcs",
+      "reference": "Image media/target/airpods-max-sound-waves-3648227128660176.jpg: headphones with the AirPods Max 2 wordmark above and colored arcs behind the ear cups",
+      "proposed_change": "Keep the image as shipped, with the wordmark and headphones fully visible and uncropped.",
+      "reason": "The image shows the required AirPods Max 2 product. The wordmark and headphones are the visible proof of the required creative.",
+      "source_id": "ad_11"
+     },
+     {
+      "ad_variant_id": "ad_11",
+      "action": "keep",
+      "element": "Target Circle Card 5% offer and disclosure",
+      "reference": "Exact copy line: \"Restrictions apply. See Target.com/CircleCard for details. Available at Target\"",
+      "proposed_change": "Keep the 5% offer and the restrictions/details disclosure visible together; do not trim the disclosure.",
+      "reason": "The offer and its disclosure are in the approved copy and should stay visible. No test credits the offer with any lift.",
+      "source_id": "ad_11"
+     },
+     {
+      "ad_variant_id": "ad_145",
+      "action": "new",
+      "element": "Holiday pickup availability line",
+      "reference": "Exact copy line in ad_145: \"Check holiday pickup availability for this Apple Watch before you order.\"",
+      "proposed_change": "Do not lead with pickup availability. If it is wanted later, write an AirPods Max 2 version as a secondary line and test it separately.",
+      "reason": "The line appears only in ad_145, which fails the required creative and sits in an ineligible scope. Its results cannot be credited to the pickup line.",
+      "source_id": "ad_145"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

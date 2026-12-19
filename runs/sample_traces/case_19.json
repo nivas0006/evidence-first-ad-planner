@@ -1,0 +1,674 @@
+{
+ "case_id": "case_19",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_19"
+   },
+   "result": {
+    "budget": 182.0,
+    "as_of": "2026-07-07",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 7.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_19"
+   },
+   "result": [
+    {
+     "scope_id": "scope_28",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "eligible first-time Amazon Grocery shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_43",
+     "region": "Atlanta",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "existing online grocery customers shopping for a repeat order",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_72",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "existing grocery subscribers building a weekly basket",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_74",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 81.0,
+     "audience": "eligible first-time Amazon Grocery shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Amazon Grocery is out of Chicago delivery slots. Atlanta has one candidate with a cheaper fulfilled basket and an unfini..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Amazon Grocery is out of Chicago delivery slots, so Chicago cannot currently be funded.",
+     "Atlanta has one candidate with a cheaper fulfilled basket, but its substitution review is unfinished; the substitution rate is not yet cleared against the 7.0% limit, so it should not be funded now.",
+     "Commit only dollars that can be backed now; the pending Atlanta candidate should be discussed as a conditional revisit if its substitution rate clears, not funded.",
+     "Count one paid and fulfilled first grocery order per eligible customer (deduplicate per customer).",
+     "Secondary limit: substitution_rate <= 7.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_28",
+    "as_of": "2026-07-07"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_309"
+     ],
+     "spend": 58.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      27,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.52% fails <= 7%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_310"
+     ],
+     "spend": 63.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_83",
+     "deliveries": [
+      "delivery_312"
+     ],
+     "spend": 78.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      15,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_84",
+     "deliveries": [
+      "delivery_311"
+     ],
+     "spend": 56.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      17,
+      "pending"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff",
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_43",
+    "as_of": "2026-07-07"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_306"
+     ],
+     "spend": 60.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      31,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_308"
+     ],
+     "spend": 54.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_83",
+     "deliveries": [
+      "delivery_305"
+     ],
+     "spend": 72.0,
+     "outcomes": 34,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      42,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.05% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_84",
+     "deliveries": [
+      "delivery_307"
+     ],
+     "spend": 62.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_72",
+    "as_of": "2026-07-07"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_315"
+     ],
+     "spend": 74.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_316"
+     ],
+     "spend": 78.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_83",
+     "deliveries": [
+      "delivery_313"
+     ],
+     "spend": 80.0,
+     "outcomes": 34,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      42,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.05% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_84",
+     "deliveries": [
+      "delivery_314"
+     ],
+     "spend": 74.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      30,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_74",
+    "as_of": "2026-07-07"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_301"
+     ],
+     "spend": 80.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      27,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.52% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_302"
+     ],
+     "spend": 69.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_83",
+     "deliveries": [
+      "delivery_304"
+     ],
+     "spend": 73.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      16,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_84",
+     "deliveries": [
+      "delivery_303"
+     ],
+     "spend": 54.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      18,
+      "pending"
+     ],
+     "cap": 81.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 182.0,
+    "constraints": {
+     "notes": [
+      "Amazon Grocery is out of Chicago delivery slots, so Chicago cannot currently be funded.",
+      "Atlanta has one candidate with a cheaper fulfilled basket, but its substitution review is unfinished; the substitution rate is not yet cleared against the 7.0% limit, so it should not be funded now.",
+      "Commit only dollars that can be backed now; the pending Atlanta candidate should be discussed as a conditional revisit if its substitution rate clears, not funded.",
+      "Count one paid and fulfilled first grocery order per eligible customer (deduplicate per customer).",
+      "Secondary limit: substitution_rate <= 7.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope": {
+       "scope_id": "scope_74"
+      },
+      "allocation_usd": 81
+     }
+    ],
+    "unallocated": 101
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_309"
+   },
+   "result": [
+    {
+     "id": "video-segment_219",
+     "window": "00:00\u201300:02.669",
+     "cta_per_100": 0.21,
+     "retention": 75.21
+    },
+    {
+     "id": "video-segment_220",
+     "window": "00:02.669\u201300:05.339",
+     "cta_per_100": 0.14,
+     "retention": 82.04
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_310"
+   },
+   "result": [
+    {
+     "id": "video-segment_221",
+     "window": "00:00\u201300:02.669",
+     "cta_per_100": 1.92,
+     "retention": 70.08
+    },
+    {
+     "id": "video-segment_222",
+     "window": "00:02.669\u201300:04.838",
+     "cta_per_100": 1.0,
+     "retention": 82.65
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_312"
+   },
+   "result": [
+    {
+     "id": "video-segment_225",
+     "window": "00:00\u201300:02.669",
+     "cta_per_100": 2.6,
+     "retention": 70.92
+    },
+    {
+     "id": "video-segment_226",
+     "window": "00:02.669\u201300:05.339",
+     "cta_per_100": 0.44,
+     "retention": 82.28
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_311"
+   },
+   "result": [
+    {
+     "id": "video-segment_223",
+     "window": "00:00\u201300:02.669",
+     "cta_per_100": 1.01,
+     "retention": 70.77
+    },
+    {
+     "id": "video-segment_224",
+     "window": "00:02.669\u201300:04.838",
+     "cta_per_100": 0.57,
+     "retention": 78.35
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_301"
+   },
+   "result": [
+    {
+     "id": "video-segment_203",
+     "window": "00:00\u201300:02.669",
+     "cta_per_100": 3.31,
+     "retention": 65.44
+    },
+    {
+     "id": "video-segment_204",
+     "window": "00:02.669\u201300:05.339",
+     "cta_per_100": 0.84,
+     "retention": 71.63
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_302"
+   },
+   "result": [
+    {
+     "id": "video-segment_205",
+     "window": "00:00\u201300:02.669",
+     "cta_per_100": 0.97,
+     "retention": 60.66
+    },
+    {
+     "id": "video-segment_206",
+     "window": "00:02.669\u201300:04.838",
+     "cta_per_100": 0.32,
+     "retention": 84.98
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_304"
+   },
+   "result": [
+    {
+     "id": "video-segment_209",
+     "window": "00:00\u201300:02.669",
+     "cta_per_100": 4.83,
+     "retention": 72.69
+    },
+    {
+     "id": "video-segment_210",
+     "window": "00:02.669\u201300:05.339",
+     "cta_per_100": 2.6,
+     "retention": 67.92
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_303"
+   },
+   "result": [
+    {
+     "id": "video-segment_207",
+     "window": "00:00\u201300:02.669",
+     "cta_per_100": 0.32,
+     "retention": 57.92
+    },
+    {
+     "id": "video-segment_208",
+     "window": "00:02.669\u201300:04.838",
+     "cta_per_100": 0.55,
+     "retention": 74.86
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "d07ec03fbe_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 20,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

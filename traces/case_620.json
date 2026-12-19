@@ -1,0 +1,272 @@
+{
+ "case_id": "case_620",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_620"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-09-16",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "install_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_620"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1068",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 70.0,
+     "audience": "Eligible adults exploring their first fantasy football app",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1069",
+     "region": "designated area B",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Eligible adults exploring their first fantasy football app",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: use the available room in each approved market where delivery-level results support it.",
+     "Outcome definition: count one eligible first app open following a new install attributed to the ad.",
+     "Client objective is cost_per_outcome, with a secondary limit of install_eligibility_rejection_rate <= 5.0%.",
+     "The request asks which creative version to fund, where, and how much, but states no minimum outcomes, unit values, shared caps, test terms, creative requirement, or exclusions."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1068",
+    "as_of": "2026-09-16"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_1942"
+     ],
+     "spend": 700.8,
+     "outcomes": 72,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      312,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_1943"
+     ],
+     "spend": 700.8,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      920,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1068"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_473",
+     "ad_id": "ad_63",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-15",
+     "reported_on": "2026-09-15"
+    },
+    {
+     "limit_id": "ad-limit_474",
+     "ad_id": "ad_64",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-15",
+     "reported_on": "2026-09-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1069",
+    "as_of": "2026-09-16"
+   },
+   "result": [
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_1944"
+     ],
+     "spend": 744.56,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      424,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Account note: use the available room in each approved market where delivery-level results support it.",
+      "Outcome definition: count one eligible first app open following a new install attributed to the ad.",
+      "Client objective is cost_per_outcome, with a secondary limit of install_eligibility_rejection_rate <= 5.0%.",
+      "The request asks which creative version to fund, where, and how much, but states no minimum outcomes, unit values, shared caps, test terms, creative requirement, or exclusions."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_1068"
+      },
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_1069"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 35
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "football-season-app-1321092556798997.jpg",
+     "football-season-app-1321092556798997.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_64 in both approved markets: $70 in scope_1068 (designated area A, at its $70 cap) and $35 in scope_1069 (designated area B, at its $35 cap), for $105 total. ad_64 beat ad_63 in scope_1068 on cost per eligible first app open (5.84 vs 9.73) and stayed within the 5% eligibility rejection limit (2.61%). It also cleared the limit in scope_1069 (1.89%), though its cost there is higher (15.51), so that room is used only because the account note asks to use available room where delivery-level results support it. ad_63 was not funded because it was dearer than ad_64 in the one market where both ran, and scope_1068 has no room left after ad_64. The remaining $35 is unallocated because both caps are full and there are no other eligible candidates. No completed comparison exists, so the cost gap cannot be credited to any creative element; the two ads differ in image and copy, and the deck's credit to one creative is not backed by an isolated test. A completed randomized test, or a change in the scope caps, would change this plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_64",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\" with CTA \"Install Now\"",
+      "proposed_change": "Keep as is for the funded delivery; make no edits that would muddy a later comparison.",
+      "reason": "It has the lowest cost per eligible first app open in scope_1068 (5.84) and cleared the rejection limit in both scopes (2.61% and 1.89%). The lead is observational, not an isolated test result.",
+      "source_id": "outcome-report_4084"
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "action": "new",
+      "element": "Scope_1069 follow-up variant",
+      "reference": "ad_64 image media/draftkings/football-season-app-1321092556798997.jpg and the line \"see what the first session looks like\"",
+      "proposed_change": "Prepare a variant that keeps the football-season image and changes only the copy line to name a first-session action, to be tested later against ad_64 under the same targeting and budget.",
+      "reason": "Cost per outcome in scope_1069 (15.51) is well above scope_1068 (5.84), so there is room to improve, but only a randomized comparison could show whether copy is the cause.",
+      "source_id": "outcome-report_4086"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

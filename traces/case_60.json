@@ -1,0 +1,272 @@
+{
+ "case_id": "case_60",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_60"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-23",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_60"
+   },
+   "result": [
+    {
+     "scope_id": "scope_342",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "iPadOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_343",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_344",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and ca..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is which creative receives the next $150 of budget.",
+     "Optimization target is receipt-verified eligible in-store purchases (cost per outcome).",
+     "Invalid campaign-code rate must be capped at 10%.",
+     "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_342",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_834"
+     ],
+     "spend": 373.48,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      400,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "secondary 11.00% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_343",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_835"
+     ],
+     "spend": 373.48,
+     "outcomes": 40,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      400,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_344",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_836"
+     ],
+     "spend": 466.84,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      300,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Decision is which creative receives the next $150 of budget.",
+      "Optimization target is receipt-verified eligible in-store purchases (cost per outcome).",
+      "Invalid campaign-code rate must be capped at 10%.",
+      "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_71",
+      "scope": {
+       "scope_id": "scope_343"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "nashik-scooping-parlour-1931441694681199.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_71 in scope_343 (Nashik). It is the only fundable candidate: 40 confirmed verified purchases at $9.34 each, and an invalid campaign-code rate of 8.0% (32/400), under the 10% cap. The $150 also matches that scope's $150 cap. ad_72 in scope_342 (Parbhani) has the lower cost per outcome ($6.22) but is rejected because its invalid-code rate is 11.0% (44/400), above the 10% limit. ad_72 in scope_344 (Nashik) is the cheapest at $5.56 and has a 9.0% invalid-code rate, but the scope is not eligible, so it cannot be funded. The plan would change if scope_344 became eligible or if ad_72's invalid-code rate in Parbhani fell to 10% or below. No completed comparison exists, so the differences between ads cannot be credited to any single creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_71",
+      "action": "keep",
+      "element": "Copy line naming the locality and the counter action",
+      "reference": "\"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\"",
+      "proposed_change": "Keep the copy as is for the funded $150. Do not claim the locality or counter wording drives the result, since no comparison isolated it.",
+      "reason": "This ad is the only one that cleared both the cost-per-outcome objective and the 10% invalid-code limit (8.0%), so the funded creative should stay unchanged.",
+      "source_id": "secondary-report_904"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "edit",
+      "element": "Copy: vague eligibility wording",
+      "reference": "\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"",
+      "proposed_change": "Before any future funding, state how a campaign code is obtained and used at the counter, for example 'show your campaign code and keep the receipt'. Use the same wording as the ad_71 'pick a flavour at the counter' line, and note that this is a hypothesis, not a result.",
+      "reason": "The Parbhani delivery had an 11.0% invalid-code rate, above the 10% cap. The copy only invites people to browse and says nothing about the code, which may contribute, though no test isolated it.",
+      "source_id": "secondary-report_903"
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "action": "edit",
+      "element": "Image: parlour storefront with address panel",
+      "reference": "Storefront photo with the 'Ice-cream Parlour' sticker and the footer address 'PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO, WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136'",
+      "proposed_change": "If the Nashik creative is refreshed, confirm that the address shown on the image matches the Panchvati, Nashik parlour named in the copy, since the visible address is in Sambhajinagar.",
+      "reason": "A location mismatch between image and copy could send shoppers to the wrong store, which is a plausible risk for invalid codes or failed receipt verification. This is a consistency check, not a performance claim.",
+      "source_id": "ad_71"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

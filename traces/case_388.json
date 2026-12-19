@@ -1,0 +1,355 @@
+{
+ "case_id": "case_388",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-19",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1273",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Shoppers comparing styles eligible for their first Flipkart order",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_1274",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers comparing styles eligible for their first Flipkart order",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current plac..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Credit an outcome only when it is one first app order that is paid, delivered, and eligible for the campaign.",
+     "Check the actual delivered message and the current placement handoff before releasing budget.",
+     "Any follow-up A/B test must be on the rollout-ready creative and change only one element. The approved cue, audience, placement, offer, destination, and CTA stay fixed, and the test must stay within the approved language.",
+     "Cite a specific timestamp, image detail, or line of copy for the decision on what can go live today.",
+     "Report both completed arms and what actually changed between them.",
+     "The secondary limit is a first-order delivery failure rate of 10.0% or lower.",
+     "The request gives no minimum outcome count, unit values, shared caps, test fees or minimums, review date, or required creative. The listed ads were therefore not matched against a creative requirement."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1273",
+    "as_of": "2026-11-19"
+   },
+   "result": [
+    {
+     "ad": "ad_216",
+     "deliveries": [
+      "delivery_2226"
+     ],
+     "spend": 509.04,
+     "outcomes": 93,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      469,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_217",
+     "deliveries": [
+      "delivery_2227"
+     ],
+     "spend": 509.04,
+     "outcomes": 69,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      448,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1273"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_911",
+     "ad_id": "ad_216",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-16",
+     "reported_on": "2026-11-16"
+    },
+    {
+     "limit_id": "ad-limit_913",
+     "ad_id": "ad_217",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-16",
+     "reported_on": "2026-11-16"
+    },
+    {
+     "limit_id": "ad-limit_915",
+     "ad_id": "ad_216",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-18",
+     "reported_on": "2026-11-18"
+    },
+    {
+     "limit_id": "ad-limit_916",
+     "ad_id": "ad_217",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-18",
+     "reported_on": "2026-11-18"
+    },
+    {
+     "limit_id": "ad-limit_912",
+     "ad_id": "ad_216",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-20",
+     "reported_on": "2026-11-20"
+    },
+    {
+     "limit_id": "ad-limit_914",
+     "ad_id": "ad_217",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-20",
+     "reported_on": "2026-11-20"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1274",
+    "as_of": "2026-11-19"
+   },
+   "result": [
+    {
+     "ad": "ad_90",
+     "deliveries": [
+      "delivery_2228"
+     ],
+     "spend": 549.57,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      665,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Credit an outcome only when it is one first app order that is paid, delivered, and eligible for the campaign.",
+      "Check the actual delivered message and the current placement handoff before releasing budget.",
+      "Any follow-up A/B test must be on the rollout-ready creative and change only one element. The approved cue, audience, placement, offer, destination, and CTA stay fixed, and the test must stay within the approved language.",
+      "Cite a specific timestamp, image detail, or line of copy for the decision on what can go live today.",
+      "Report both completed arms and what actually changed between them.",
+      "The secondary limit is a first-order delivery failure rate of 10.0% or lower.",
+      "The request gives no minimum outcome count, unit values, shared caps, test fees or minimums, review date, or required creative. The listed ads were therefore not matched against a creative requirement."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_216",
+      "scope": {
+       "scope_id": "scope_1273"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_388"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_217"
+     ],
+     "delivery_ids": [
+      "delivery_2227"
+     ],
+     "spend_usd": 509.04,
+     "qualifying_outcomes": 69,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.38,
+     "secondary_numerator": 35,
+     "secondary_denominator": 448,
+     "secondary_rate_pct": 7.81,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_216"
+     ],
+     "delivery_ids": [
+      "delivery_2226"
+     ],
+     "spend_usd": 509.04,
+     "qualifying_outcomes": 93,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.47,
+     "secondary_numerator": 35,
+     "secondary_denominator": 469,
+     "secondary_rate_pct": 7.46,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_216"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_216 as approved",
+     "B: ad_216 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Hyderabad audience at random. After both arms settle, switch to B only if it lowers cost per first paid delivered eligible app order and first order delivery failure rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apparel-first-order-2747340085716616.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

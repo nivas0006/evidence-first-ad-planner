@@ -1,0 +1,315 @@
+{
+ "case_id": "case_169",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_169"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-22",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_169"
+   },
+   "result": [
+    {
+     "scope_id": "scope_732",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_733",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_734",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide down..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "Qualifying outcome is a unique confirmed AI factory guide download (cost_per_outcome objective).",
+     "Secondary limit: failed_guide_delivery_rate must be <= 8.0%.",
+     "The request asks which breakdown matters for allocating the next spend, but it names no specific breakdown, minimum, cap, or exclusion."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_732",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_1428"
+     ],
+     "spend": 231.81,
+     "outcomes": 51,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      189,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_1429"
+     ],
+     "spend": 231.81,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      144,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_733",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_1430"
+     ],
+     "spend": 231.81,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      426,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_1431"
+     ],
+     "spend": 231.81,
+     "outcomes": 63,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      429,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_734",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_1432"
+     ],
+     "spend": 618.21,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      129,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_1433"
+     ],
+     "spend": 437.88,
+     "outcomes": 87,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      324,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "notes": [
+      "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+      "Qualifying outcome is a unique confirmed AI factory guide download (cost_per_outcome objective).",
+      "Secondary limit: failed_guide_delivery_rate must be <= 8.0%.",
+      "The request asks which breakdown matters for allocating the next spend, but it names no specific breakdown, minimum, cap, or exclusion."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_733"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-roi-1124811817134233.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_47 in scope_733 (Northeast). It has the lowest cost per confirmed outcome among fundable candidates ($3.68 on 63 confirmed downloads) and its failed-delivery rate of 6.29% is within the 8% limit. ad_46 in scope_733 is also fundable, but it costs more per outcome ($9.66) and so was not chosen. Both scope_732 candidates were rejected because they have no spend clearance (cap $0). Both scope_734 (West Coast) candidates were rejected because the scope is not eligible, even though ad_47 there looks efficient ($5.03). The breakdown that matters is ad by scope, filtered first by eligibility and cap and then by cost per outcome and failed-delivery rate. No completed comparison isolates a creative element, so the gap between ad_47 and ad_46 cannot be credited to copy, CTA or image. The plan would change if scope_732 or scope_734 received clearance or eligibility, or if ad_47's failed-delivery rate rose above 8% once more deliveries settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_47",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "Exact copy line: \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" with CTA \"Download\"",
+      "proposed_change": "Keep the copy and the Download CTA as they are in the funded placement. Do not credit them for the performance gap, because no randomized comparison isolated them.",
+      "reason": "This ad has the best cost per outcome among fundable candidates ($3.68) and a failed-delivery rate within the limit (6.29%). Its copy and CTA are the most direct about downloading, but that is an observation and not a tested cause.",
+      "source_id": "outcome-report_3013"
+     },
+     {
+      "ad_variant_id": "ad_46",
+      "action": "edit",
+      "element": "CTA wording",
+      "reference": "CTA \"Learn more\" and copy line \"Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you\u2019ll need to make.\"",
+      "proposed_change": "Draft a variant that changes the CTA to \"Download\" and keeps the rest of the ad the same, so a future randomized test can isolate the CTA. Do not fund it until the test is run.",
+      "reason": "ad_46 costs more per outcome in scope_733 ($9.66 vs $3.68). Its \"Learn more\" CTA is a possible reason, but the pack contains no completed comparison to show it.",
+      "source_id": "outcome-report_3011"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "case_id": "case_626",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-03",
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": [
+    {
+     "scope_id": "scope_649",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "First-time shoppers pricing their weekly grocery basket",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_650",
+     "region": "Monterrey",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time shoppers pricing their weekly grocery basket",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit. Which full placement..."
+   },
+   "result": {
+    "reservation_mode": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Reservations are full-budget alternatives: use at most one; leave the budget unallocated if neither has positive net value.",
+     "Credit only the first paid and fulfilled grocery order, once per eligible customer.",
+     "Projected qualifying outcomes = floor(reservation price * historical outcomes per historical ad dollar).",
+     "Net value = outcomes * (signed contribution per qualifying order before incentives minus the per-order incentive stated in the request) minus the reservation price.",
+     "Eligibility check uses the settled historical substitution rate, which must be <= 10.0%.",
+     "The request does not give the per-order incentive amount, contribution values, reservation prices, or historical rates, so no numeric unit values are extracted."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_649",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_1304"
+     ],
+     "spend": 589.6,
+     "outcomes": 96,
+     "outcome_status": "confirmed",
+     "secondary": [
+      64,
+      800,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_1305"
+     ],
+     "spend": 589.6,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      664,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_649"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_758",
+     "ad_id": "ad_81",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-02",
+     "reported_on": "2026-07-02"
+    },
+    {
+     "limit_id": "ad-limit_760",
+     "ad_id": "ad_82",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-02",
+     "reported_on": "2026-07-02"
+    },
+    {
+     "limit_id": "ad-limit_759",
+     "ad_id": "ad_81",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-04",
+     "reported_on": "2026-07-04"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_650",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_1306"
+     ],
+     "spend": 589.6,
+     "outcomes": 216,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      768,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 160.0,
+    "constraints": {
+     "unit_values": {
+      "ad_81": 10.35,
+      "ad_82": 5.5
+     },
+     "reservation_mode": true,
+     "notes": [
+      "Reservations are full-budget alternatives: use at most one; leave the budget unallocated if neither has positive net value.",
+      "Credit only the first paid and fulfilled grocery order, once per eligible customer.",
+      "Projected qualifying outcomes = floor(reservation price * historical outcomes per historical ad dollar).",
+      "Net value = outcomes * (signed contribution per qualifying order before incentives minus the per-order incentive stated in the request) minus the reservation price.",
+      "Eligibility check uses the settled historical substitution rate, which must be <= 10.0%.",
+      "The request does not give the per-order incentive amount, contribution values, reservation prices, or historical rates, so no numeric unit values are extracted."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope": {
+       "scope_id": "scope_649"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7383d45c4e_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_81 at scope_649 (Atlanta), which is eligible, under the $160 cap, and has a settled substitution rate of 8.0% (64/800), inside the 10% limit. Nothing is left unallocated. ad_81 at scope_650 (Monterrey) is rejected because that scope is not eligible, despite a 7.29% substitution rate. ad_82 at scope_649 also passes eligibility and the limit (7.23%, 48/664), and the pack gives no reason it ranks below ad_81. The pack does not itemize the reservation prices, contribution per order or incentive behind the net-value ranking, so I am not restating net value here. I would revisit the choice if those inputs show ad_82 ahead, or if ad_81's substitution rate settles above 10%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_81",
+      "action": "keep",
+      "element": "Doorstep image of Amazon Grocery paper bags with the customer stepping out",
+      "reference": "Image detail: branded 'amazon grocery' bags on the porch beside the doormat, woman leaving the doorway",
+      "proposed_change": "Keep the delivered-bags visual. It shows a completed first delivery, which matches the fulfilled first-order outcome being booked.",
+      "reason": "Atlanta delivery is fundable at 8.0% substitution. No completed comparison isolates the image, so no performance credit is claimed for it.",
+      "source_id": "secondary-report_1373"
+     },
+     {
+      "ad_variant_id": "ad_81",
+      "action": "edit",
+      "element": "Availability wording in the body copy",
+      "reference": "Copy line: \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\"",
+      "proposed_change": "Add availability wording such as \"see which staples are available for delivery where you live\", borrowed from ad_82's copy. Treat it as an untested hypothesis.",
+      "reason": "Substitution is 8.0% against a 10% limit, so there is little headroom. Setting stock expectations may help, but this is not proven, and the change should only go live if it does not disturb the booked placement.",
+      "source_id": "outcome-report_2748"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

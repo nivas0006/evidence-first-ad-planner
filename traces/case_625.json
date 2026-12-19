@@ -1,0 +1,373 @@
+{
+ "case_id": "case_625",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_625"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-04-24",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary": "dealer_no_show_rate <= 18.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "chars": 661,
+    "title": "# Renault \u00b7 Get small fleets to a Kangoo test drive"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_625"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1375",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Local tradespeople weighing an electric van test drive",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1376",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Local tradespeople weighing an electric van test drive",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both appa..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_75",
+    "scope_id": "scope_1375",
+    "limit_id": "ad-limit_695"
+   },
+   "result": {
+    "limit_id": "ad-limit_695",
+    "requirement": "Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": false,
+    "observed": "The CTA is 'Learn More' rather than the required 'Book Now'. The artwork shows only 'RENAULT KANGOO VAN' text and a van with a 'KANGOO VAN' plate, with no 'E-Tech Electric' trim shown. The E-Tech mention appears only in the caption, which does not establish trim. No participating-dealer invitation is visible in the image or copy.",
+    "reference": "CTA 'Learn More'; image text reads only 'RENAULT KANGOO VAN' and the front plate 'KANGOO VAN'; E-Tech appears only in the caption copy."
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_76",
+    "scope_id": "scope_1375",
+    "limit_id": "ad-limit_692"
+   },
+   "result": {
+    "limit_id": "ad-limit_692",
+    "requirement": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": true,
+    "observed": "The artwork itself displays the text 'RENAULT KANGOO E-TECH ELECTRIC' over a white Kangoo van with the Renault logo, so the trim is stated in the image and not only in the caption. The copy keeps the participating-dealer invitation ('with a participating Renault dealer') and the CTA is 'Book Now'.",
+    "reference": "Headline text in the image: 'RENAULT KANGOO E-TECH ELECTRIC'; copy line: 'Book a Kangoo E-Tech electric test drive with a participating Renault dealer'; CTA: Book Now"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1375",
+    "as_of": "2026-04-24"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_2366"
+     ],
+     "spend": 376.3,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      250,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_695: The CTA is 'Learn More' rather than the required 'Book Now'. The artwork shows only 'RENAULT KANGOO VAN' text and a van with a 'KANGOO VAN' plate, with no 'E-Tech Electric' trim shown. The E-Tech mention appears only in the caption, which does not establish trim. No participating-dealer invitation is visible in the image or copy."
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "deliveries": [
+      "delivery_2367"
+     ],
+     "spend": 376.3,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      29,
+      203,
+      "confirmed"
+     ],
+     "cap": 128.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1375"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_691",
+     "ad_id": "ad_76",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-20",
+     "reported_on": "2026-04-20"
+    },
+    {
+     "limit_id": "ad-limit_694",
+     "ad_id": "ad_75",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-20",
+     "reported_on": "2026-04-20"
+    },
+    {
+     "limit_id": "ad-limit_692",
+     "ad_id": "ad_76",
+     "max_spend_usd": 128.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-23",
+     "reported_on": "2026-04-23"
+    },
+    {
+     "limit_id": "ad-limit_695",
+     "ad_id": "ad_75",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-23",
+     "reported_on": "2026-04-23"
+    },
+    {
+     "limit_id": "ad-limit_693",
+     "ad_id": "ad_76",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-25",
+     "reported_on": "2026-04-25"
+    },
+    {
+     "limit_id": "ad-limit_696",
+     "ad_id": "ad_75",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-25",
+     "reported_on": "2026-04-25"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1376",
+    "as_of": "2026-04-24"
+   },
+   "result": [
+    {
+     "ad": "ad_169",
+     "deliveries": [
+      "delivery_2368"
+     ],
+     "spend": 425.55,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      85,
+      530,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "blocked": {
+      "ad_75@scope_1375": "creative fails signed clearance ad-limit_695: The CTA is 'Learn More' rather than the required 'Book Now'. The artwork shows only 'RENAULT KANGOO VAN' text and a van with a 'KANGOO VAN' plate, with no 'E-Tech Electric' trim shown. The E-Tech mention appears only in the caption, which does not establish trim. No participating-dealer invitation is visible in the image or copy."
+     },
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "scope": {
+       "scope_id": "scope_1375"
+      },
+      "allocation_usd": 128
+     }
+    ],
+    "unallocated": 27
+   }
+  },
+  {
+   "step": 12,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_76"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_76 as approved ('Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer...')",
+     "B: ad_76 with one rewritten first line that states the qualifying next step, e.g. 'Book your Kangoo E-Tech electric test drive with a participating Renault dealer.'"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. Switch to B only if it lowers cost per attended eligible Kangoo E-Tech test drive and dealer no-show rate stays <= 18% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 13,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "kangoo-electric-test-drive-958576530566999.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $128 cap for ad_76 in Greater London (scope_1375) is funded. Its artwork states 'RENAULT KANGOO E-TECH ELECTRIC', the CTA is 'Book Now', and the copy keeps the participating-dealer invitation, so it passes clearance ad-limit_692. Its dealer no-show rate is 14.29%, within the 18% limit. ad_75 is rejected because its artwork shows only 'RENAULT KANGOO VAN' with a 'KANGOO VAN' plate, its CTA is 'Learn More', and it has no dealer invitation (ad-limit_695); the E-Tech mention in the caption does not establish trim. ad_169 is rejected because West Midlands (scope_1376) is not eligible, despite its lower cost per outcome. The remaining $27 stays unallocated because ad_76's cap is $128. The plan would change if the test below showed B lowering cost per attended eligible test drive with no-show still at or below 18%, or if ad_75's artwork were corrected and re-cleared.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy for ad_76",
+     "arms": [
+      "A: ad_76 as approved ('Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer...')",
+      "B: ad_76 with one rewritten first line that states the qualifying next step, e.g. 'Book your Kangoo E-Tech electric test drive with a participating Renault dealer.'"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Greater London audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Greater London audience at random. Switch to B only if it lowers cost per attended eligible Kangoo E-Tech test drive and dealer no-show rate stays <= 18% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_76",
+      "action": "keep",
+      "element": "In-artwork trim text",
+      "reference": "Image headline 'RENAULT KANGOO E-TECH ELECTRIC' above the white Kangoo van",
+      "proposed_change": "Keep this exact trim wording in the image for all dealer-calendar artwork. Do not move it to the caption only.",
+      "reason": "Clearance ad-limit_692 requires the exact E-Tech Electric trim in the artwork itself, and this unit passes. No completed comparison isolates it as a driver of performance.",
+      "source_id": "ad-limit_692"
+     },
+     {
+      "ad_variant_id": "ad_76",
+      "action": "keep",
+      "element": "Book Now CTA and dealer invitation",
+      "reference": "Copy line 'Book a Kangoo E-Tech electric test drive with a participating Renault dealer' and CTA 'Book Now'",
+      "proposed_change": "Retain both unchanged in future dealer-calendar units.",
+      "reason": "The direct-booking flight requires Book Now and the participating-dealer invitation, and both are present.",
+      "source_id": "ad-limit_692"
+     },
+     {
+      "ad_variant_id": "ad_75",
+      "action": "edit",
+      "element": "Artwork text, CTA and dealer invitation",
+      "reference": "Artwork text 'RENAULT KANGOO VAN' and 'KANGOO VAN' plate; CTA 'Learn More'",
+      "proposed_change": "Before any reuse, change the artwork text to 'RENAULT KANGOO E-TECH ELECTRIC', set the CTA to 'Book Now', and add a participating-dealer invitation such as 'with a participating Renault dealer'. Re-submit for clearance.",
+      "reason": "It failed ad-limit_695 on CTA, trim shown in artwork, and missing dealer invitation.",
+      "source_id": "ad-limit_695"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 14,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

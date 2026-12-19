@@ -1,0 +1,255 @@
+{
+ "case_id": "case_572",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_572"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-27",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_572"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1337",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Marketing leads who have yet to publish their first sandbox ad",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1338",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Marketing leads who have yet to publish their first sandbox ad",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-p..."
+   },
+   "result": {
+    "required_creative": "first sandbox publish walkthrough copy",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132",
+     "ad_134"
+    ]
+   },
+   "result": {
+    "images": [
+     "designed-to-work-1117316390974202.jpg",
+     "views-without-conversions-1132163459198338.jpg",
+     "views-without-conversions-1132163459198338.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "first sandbox publish walkthrough copy"
+   },
+   "result": {
+    "ad_131": true,
+    "ad_132": false,
+    "ad_134": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1337",
+    "as_of": "2026-08-27"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_2315"
+     ],
+     "spend": 457.8,
+     "outcomes": 54,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      306,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_2316"
+     ],
+     "spend": 457.8,
+     "outcomes": 54,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      378,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'first sandbox publish walkthrough copy'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1338",
+    "as_of": "2026-08-27"
+   },
+   "result": [
+    {
+     "ad": "ad_134",
+     "deliveries": [
+      "delivery_2317"
+     ],
+     "spend": 557.58,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      852,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'first sandbox publish walkthrough copy'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "required_creative": "first sandbox publish walkthrough copy",
+     "creative_match": {
+      "ad_131": true,
+      "ad_132": false,
+      "ad_134": false
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_1337"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "designed-to-work-1117316390974202.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_131 in scope_1337 (Texas) with the full $120 allocation, which equals the scope cap. It is the only ad whose creative contains the required first sandbox publish walkthrough copy. Its outcomes are confirmed (54 verified first sandbox campaigns published, cpo 8.48), and its publish failure rate of 24/306 (7.84%) is within the 10% limit. ad_132 is rejected because its creative lacks the required walkthrough copy, even though its results are confirmed. ad_134 is rejected because New York (scope_1338) is not eligible and its creative also lacks the required copy. No completed comparison exists, so nothing can say whether putting draft-to-publish before the benefit would perform better. The plan would change only if a clean, randomized comparison of that ordering settled with the failure rate still within 10%, or if a different ad carried the required copy.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "action": "keep",
+      "element": "Walkthrough copy that names the draft-to-published step",
+      "reference": "\"Use the sandbox exercise to take your first campaign from draft to published.\"",
+      "proposed_change": "Keep this sentence verbatim and fully visible. It is the copy placement approval requires, so do not trim, truncate or replace it.",
+      "reason": "Placement approval depends on this copy, and ad_131 is the only matching ad. Its confirmed results (cpo 8.48, 7.84% failure rate) support keeping it as shipped.",
+      "source_id": "outcome-report_4863"
+     },
+     {
+      "ad_variant_id": "ad_131",
+      "action": "keep",
+      "element": "Order of the opening hook and the draft-to-publish step",
+      "reference": "\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"",
+      "proposed_change": "Leave the order as is. The copy already opens with the audience hook, and the draft-to-publish step follows immediately in the same sentence flow. Do not move the step ahead of the benefit under this placement. If you want to know whether the order matters, run a separate randomized test later with everything else held fixed.",
+      "reason": "No completed comparison isolated copy order, so there is no evidence it would help, and an unmeasured edit risks the required copy and the 10% failure limit.",
+      "source_id": "secondary-report_2332"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

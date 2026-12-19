@@ -1,0 +1,284 @@
+{
+ "case_id": "case_346",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_346"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-09-25",
+    "objective": "net_value",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_346"
+   },
+   "result": [
+    {
+     "scope_id": "scope_504",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Shoppers comparing everyday trainers for long shifts",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_505",
+     "region": "S\u00e3o Paulo",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers comparing everyday trainers for long shifts",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Nike wants to maximize contribution from one California Air Monarch IV booking. Reconcile the finalized order count, pro..."
+   },
+   "result": {
+    "reservation_mode": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective is to maximize net value from a single California Air Monarch IV booking; the request text gives no numeric contribution, incentive, price, or cap figures.",
+     "A qualifying outcome is one retained, qualifying, paid and fulfilled Air Monarch IV order counted only after its returns window has settled.",
+     "The reservations are full-budget alternatives: use at most one, and leave the budget unallocated if neither has positive net value.",
+     "Projected outcomes for each reservation = floor(reservation price x historical outcomes per historical ad dollar).",
+     "Net value = projected qualifying orders x (signed contribution per order before incentives minus the per-order incentive in this request) minus the reservation price.",
+     "Eligibility is checked against the settled historical secondary rate (Air Monarch IV return rate must be <= 10.0%, the current return ceiling).",
+     "The request says to reconcile the finalized order count, product mix contribution and offer credit under the current return ceiling before moving the budget."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_504",
+    "as_of": "2026-09-25"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_1081"
+     ],
+     "spend": 899.19,
+     "outcomes": 207,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      364,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_1082"
+     ],
+     "spend": 899.19,
+     "outcomes": 153,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      200,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_504"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_752",
+     "ad_id": "ad_92",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-24",
+     "reported_on": "2026-09-24"
+    },
+    {
+     "limit_id": "ad-limit_754",
+     "ad_id": "ad_93",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-24",
+     "reported_on": "2026-09-24"
+    },
+    {
+     "limit_id": "ad-limit_753",
+     "ad_id": "ad_92",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-26",
+     "reported_on": "2026-09-26"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_505",
+    "as_of": "2026-09-25"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_1083"
+     ],
+     "spend": 899.19,
+     "outcomes": 252,
+     "outcome_status": "confirmed",
+     "secondary": [
+      50,
+      655,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "unit_values": {
+      "ad_92": 14.8,
+      "ad_93": 24.85
+     },
+     "reservation_mode": true,
+     "notes": [
+      "Objective is to maximize net value from a single California Air Monarch IV booking; the request text gives no numeric contribution, incentive, price, or cap figures.",
+      "A qualifying outcome is one retained, qualifying, paid and fulfilled Air Monarch IV order counted only after its returns window has settled.",
+      "The reservations are full-budget alternatives: use at most one, and leave the budget unallocated if neither has positive net value.",
+      "Projected outcomes for each reservation = floor(reservation price x historical outcomes per historical ad dollar).",
+      "Net value = projected qualifying orders x (signed contribution per order before incentives minus the per-order incentive in this request) minus the reservation price.",
+      "Eligibility is checked against the settled historical secondary rate (Air Monarch IV return rate must be <= 10.0%, the current return ceiling).",
+      "The request says to reconcile the finalized order count, product mix contribution and offer credit under the current return ceiling before moving the budget."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_504"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-work-3422506447952881.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_93 on scope_504 (California), the final allocation already checked against budget, eligibility and limit. It is fundable: California is eligible, its cap is $125, and its settled return rate is 14/200 (7.0%), within the 10% ceiling (secondary-report_1151). ad_92 on scope_504 also passes the limit (26/364, 7.14%) and is the alternative reservation, but only one reservation can be used, so it is not funded alongside ad_93. ad_92 on scope_505 (S\u00e3o Paulo) is rejected because the scope is not eligible, even though its return rate (7.63%) is within the limit. The plan would change if a completed comparison or a revised contribution, incentive or return figure altered the net value of the California reservations.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_93",
+      "action": "keep",
+      "element": "Headline copy and CTA",
+      "reference": "copy line: \"Get the gear not afraid to put in the work. Nike Air Monarch IV\" with CTA \"See available sizes\"",
+      "proposed_change": "Keep the copy and CTA unchanged in the funded flight. No creative element has been isolated by a completed comparison, so none can be credited for results.",
+      "reason": "Settled outcomes and return rate for ad_93 in California meet the limit, and changing creative now would muddy the reading of the booking.",
+      "source_id": "outcome-report_2246"
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "action": "edit",
+      "element": "Image/copy alignment",
+      "reference": "media/nike/air-monarch-work-3422506447952881.jpg with the copy line \"Get the gear not afraid to put in the work.\"",
+      "proposed_change": "In a later, separately tested round, make the image's work context more visible so it matches the copy line. Do not change it within this booking.",
+      "reason": "The work theme is stated in copy and in the image filename, so tying the visual closely to it is a plausible hypothesis, but it is untested.",
+      "source_id": "ad_93"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

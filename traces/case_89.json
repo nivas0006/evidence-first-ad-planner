@@ -1,0 +1,319 @@
+{
+ "case_id": "case_89",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_89"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-16",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary": "eligible_case_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "chars": 681,
+    "title": "# DailyObjects \u00b7 Sell the Stack Leatherette case"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_89"
+   },
+   "result": [
+    {
+     "scope_id": "scope_154",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "iPhone owners browsing Stack Leatherette colors",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_155",
+     "region": "Delhi NCR",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone owners browsing Stack Leatherette colors",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before ..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome: eligible Stack Leatherette case orders that were paid for, fulfilled, and kept after the return window.",
+     "Secondary limit from the client objective: eligible_case_return_rate <= 10.0%.",
+     "The request asks whether the proposed creative edit can be applied in Mumbai before the next flight, and it asks for a review of the existing A/B report. It does not request a new test.",
+     "The request states no required creative, so creative_match is left empty."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_154",
+    "as_of": "2026-05-16"
+   },
+   "result": [
+    {
+     "ad": "ad_153",
+     "deliveries": [
+      "delivery_565"
+     ],
+     "spend": 686.16,
+     "outcomes": 138,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      522,
+      "pending"
+     ],
+     "cap": 150.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_564"
+     ],
+     "spend": 686.16,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      54,
+      618,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_155",
+    "as_of": "2026-05-16"
+   },
+   "result": [
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_566"
+     ],
+     "spend": 583.26,
+     "outcomes": 168,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      708,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome: eligible Stack Leatherette case orders that were paid for, fulfilled, and kept after the return window.",
+      "Secondary limit from the client objective: eligible_case_return_rate <= 10.0%.",
+      "The request asks whether the proposed creative edit can be applied in Mumbai before the next flight, and it asks for a review of the existing A/B report. It does not request a new test.",
+      "The request states no required creative, so creative_match is left empty."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_154"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_89"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_33"
+     ],
+     "delivery_ids": [
+      "delivery_564"
+     ],
+     "spend_usd": 686.16,
+     "qualifying_outcomes": 84,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.17,
+     "secondary_numerator": 54,
+     "secondary_denominator": 618,
+     "secondary_rate_pct": 8.74,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_153"
+     ],
+     "delivery_ids": [
+      "delivery_565"
+     ],
+     "spend_usd": 686.16,
+     "qualifying_outcomes": 138,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 4.97,
+     "secondary_numerator": null,
+     "secondary_denominator": null,
+     "secondary_rate_pct": null,
+     "secondary_status": "pending",
+     "meets_limit": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_33"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_33 as approved",
+     "B: ad_33 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Mumbai audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Mumbai audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible stack case order and eligible case return rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_33 in Mumbai (scope_154). It is the only candidate that is eligible, within the $150 cap, and has confirmed outcomes plus a confirmed return rate of 8.74%, which is inside the 10% limit. ad_153 in Mumbai has the lower cost per outcome but is rejected for now because its return rate was still pending at cutoff (secondary-report_655). ad_34 is rejected because Delhi NCR (scope_155) is not an eligible scope, despite a 9.32% return rate. The plan would change only if the ad_153 return rate settles at or below 10%, at which point the opening-line edit could be applied in Mumbai.",
+    "findings": {
+     "ab-test_89": "The test randomized one element, an added opening line, and held audience eligibility, platform, placement, dates, media, offer, body copy, CTA and spend ($686.16 per arm) fixed. Arm_01 (ad_33, original copy) produced 84 confirmed retained eligible orders at $8.17 each, with a confirmed return rate of 54/618 (8.74%), which meets the 10% limit. Arm_02 (ad_153, with the opening line \"Check your iPhone model before choosing a Stack Leatherette color.\") produced 138 confirmed orders at $4.97 each, but its return rate is still pending, so it has not been shown to meet the limit. The opening line can be credited with the higher retained-order count at equal spend, because it is the only thing that differed. It cannot yet be cleared for rollout, since the return-rate check is unfinished."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_33",
+      "action": "keep",
+      "element": "Existing copy and 8-image Stack Leatherette fit-and-finish set",
+      "reference": "Copy line: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"",
+      "proposed_change": "Leave ad_33 running unchanged in Mumbai for the funded $150 until the ad_153 return rate settles.",
+      "reason": "It is the only Mumbai ad with both confirmed outcomes and a confirmed return rate within the 10% limit (8.74%).",
+      "source_id": "secondary-report_654"
+     },
+     {
+      "ad_variant_id": "ad_153",
+      "action": "edit",
+      "element": "Opening line (held for approval, not applied)",
+      "reference": "Opening line: \"Check your iPhone model before choosing a Stack Leatherette color.\"",
+      "proposed_change": "Hold this line as the candidate edit for ad_33. Apply it in Mumbai only after the return rate is confirmed at or below 10%. When it is applied, check that the \"iPhone model\" wording does not mislead non-iPhone buyers, since the body copy says \"your phone model\".",
+      "reason": "Same spend, 138 vs 84 confirmed retained orders, and only the opening line differed. The return-rate limit is still unverified, so the edit cannot go live yet.",
+      "source_id": "ab-test_89"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

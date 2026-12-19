@@ -1,0 +1,219 @@
+{
+ "case_id": "case_114",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-01",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result": [
+    {
+     "scope_id": "scope_372",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "New grocery customers who opened the delivery postcode checker",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking d..."
+   },
+   "result": {
+    "min_outcomes": 10
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 10,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget to commit is the last $160, requested today (cutoff 2026-07-01).",
+     "A plan is wanted before the booking deadline; no deadline date is stated in the request.",
+     "Qualifying outcome is a paid and fulfilled first grocery order, counted once per eligible customer.",
+     "Unproven options may only be funded once at least 10 confirmed outcomes exist."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_372",
+    "as_of": "2026-07-01"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_880"
+     ],
+     "spend": 114.08,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      76,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_881"
+     ],
+     "spend": 114.08,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      93,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_372"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_80",
+     "ad_id": "ad_82",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-30",
+     "reported_on": "2026-06-30"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "min_outcomes": 10,
+     "notes": [
+      "Budget to commit is the last $160, requested today (cutoff 2026-07-01).",
+      "A plan is wanted before the booking deadline; no deadline date is stated in the request.",
+      "Qualifying outcome is a paid and fulfilled first grocery order, counted once per eligible customer.",
+      "Unproven options may only be funded once at least 10 confirmed outcomes exist."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope": {
+       "scope_id": "scope_372"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7383d45c4e_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_81 in scope_372 (Atlanta). It has 21 confirmed fulfilled first grocery orders at a $5.43 cost per outcome, and its substitution rate is 7.89% (6/76), inside the 10% limit. The $160 equals its cap, and it clears the 10-outcome threshold for unproven options. ad_82 was not funded: its cost per outcome is higher at $9.51 (12 confirmed outcomes), and its cap is $80. Its substitution rate of 7.53% is also within the limit, so it was not rejected on that basis. No completed comparison exists, so the gap between the two ads cannot be credited to any single creative element. The plan would change if a randomized comparison isolated an element, or if ad_81's cost per outcome or substitution rate worsened as spend grows. The request states no booking deadline date, so please confirm it.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_81",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\"",
+      "proposed_change": "Keep the copy and the Shop Now CTA unchanged while the remaining $160 runs.",
+      "reason": "This ad has the lowest cost per outcome ($5.43) with 21 confirmed outcomes and a substitution rate within the limit. No comparison isolated any element, so changing it would add risk without evidence.",
+      "source_id": "outcome-report_1783"
+     },
+     {
+      "ad_variant_id": "ad_82",
+      "action": "edit",
+      "element": "Copy",
+      "reference": "\"See which grocery staples are available for delivery where you live.\"",
+      "proposed_change": "If ad_82 is retested later, run it as a randomized, single-element test against ad_81's \"check delivery for your ZIP code\" line, with everything else held fixed.",
+      "reason": "The two ads differ in copy, media and cap at once, so the $9.51 vs $5.43 gap cannot be attributed to the copy line. A clean comparison would be needed before crediting it.",
+      "source_id": "outcome-report_1781"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

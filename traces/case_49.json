@@ -1,0 +1,270 @@
+{
+ "case_id": "case_49",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_49"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-22",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_49"
+   },
+   "result": [
+    {
+     "scope_id": "scope_666",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_667",
+     "region": "Parbhani",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "web",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_668",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_669",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "web",
+     "language": "en-IN",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store pur..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Counting rule: one eligible paid parlour purchase counts per campaign code, verified by the store receipt.",
+     "The request asks which breakdown matters for the most efficient qualified delivery of receipt-verified eligible in-store purchases (cost per outcome).",
+     "Secondary limit from the client objective: invalid_campaign_code_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_666",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_1335"
+     ],
+     "spend": 382.88,
+     "outcomes": 64,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      316,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_667",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_1336"
+     ],
+     "spend": 382.88,
+     "outcomes": 32,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      344,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_668",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_1337"
+     ],
+     "spend": 382.88,
+     "outcomes": 44,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      296,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_669",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_1338"
+     ],
+     "spend": 382.88,
+     "outcomes": 56,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      612,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "notes": [
+      "Counting rule: one eligible paid parlour purchase counts per campaign code, verified by the store receipt.",
+      "The request asks which breakdown matters for the most efficient qualified delivery of receipt-verified eligible in-store purchases (cost per outcome).",
+      "Secondary limit from the client objective: invalid_campaign_code_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_666"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "parbhani-parlour-1705825387657865.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

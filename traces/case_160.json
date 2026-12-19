@@ -1,0 +1,264 @@
+{
+ "case_id": "case_160",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_160"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-12-13",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_160"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1144",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Christmas gift shoppers checking how to claim a bar",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1145",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Christmas gift shoppers checking how to claim a bar",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confir..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2050",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {
+     "ad_21": false,
+     "ad_23": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Qualifying outcome: a gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+     "Reference extract for this review is delivery_2050.",
+     "Request asks for one idea drawn from the peer (Lindt) creative, citing the detail that inspired it.",
+     "Request asks for an engagement target for the next creative test, but states no test terms (minimum per arm, setup fee, market, or review date).",
+     "Secondary limit: rejected_eligible_area_claim_rate must be <= 8.0%.",
+     "No minimum outcomes, unit values, shared caps, required creative, or excluded ads are stated in the request."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1144",
+    "as_of": "2026-12-13"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_2047"
+     ],
+     "spend": 1135.4,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      475,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_2048"
+     ],
+     "spend": 1135.4,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      520,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1145",
+    "as_of": "2026-12-13"
+   },
+   "result": [
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_2049"
+     ],
+     "spend": 1337.2,
+     "outcomes": 240,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      1140,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "reference_delivery": "delivery_2050",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome: a gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+      "Reference extract for this review is delivery_2050.",
+      "Request asks for one idea drawn from the peer (Lindt) creative, citing the detail that inspired it.",
+      "Request asks for an engagement target for the next creative test, but states no test terms (minimum per arm, setup fee, market, or review date).",
+      "Secondary limit: rejected_eligible_area_claim_rate must be <= 8.0%.",
+      "No minimum outcomes, unit values, shared caps, required creative, or excluded ads are stated in the request."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_1144"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2050"
+   },
+   "result": "delivery_2050 (Lindt, peer, ad_20) ran 2026-12-02 in Greater London: $735.84, 58023 impressions, 1539 clicks; reports: outbound_click=1539 (Paid outbound clicks. Reporting window 2026-11-26 through 2026-12-02.); fulfilled_paid_chocolate_gift_order=72 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.). Comparable benchmark: no because it is a Lindt peer ad; it reports fulfilled_paid_chocolate_gift_order, outbound_click rather than confirmed eligible gift claim; its scope (Greater London, Christmas gift shoppers checking how to claim a bar) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_21"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_21 as approved",
+     "B: ad_21 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it lowers cost per confirmed eligible gift claim and rejected eligible area claim rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bc260a3dd4_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

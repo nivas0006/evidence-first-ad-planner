@@ -1,0 +1,287 @@
+{
+ "case_id": "case_161",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_161"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-09-26",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_161"
+   },
+   "result": [
+    {
+     "scope_id": "scope_208",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "People shopping for Air Monarch IV everyday trainers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_209",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People shopping for Air Monarch IV everyday trainers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_210",
+     "region": "California",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Unbooked reserve audience, excluded from this placement",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to..."
+   },
+   "result": {
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_208",
+    "as_of": "2026-09-26"
+   },
+   "result": [
+    {
+     "ad": "ad_173",
+     "deliveries": [
+      "delivery_648",
+      "delivery_649"
+     ],
+     "spend": 638.85,
+     "outcomes": 113,
+     "outcome_status": "confirmed",
+     "secondary": [
+      57,
+      545,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 10.46% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_647"
+     ],
+     "spend": 638.85,
+     "outcomes": 65,
+     "outcome_status": "confirmed",
+     "secondary": [
+      50,
+      535,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_209",
+    "as_of": "2026-09-26"
+   },
+   "result": [
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_650"
+     ],
+     "spend": 543.0,
+     "outcomes": 145,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      475,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_210",
+    "as_of": "2026-09-26"
+   },
+   "result": []
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "wants_test": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_208"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_161"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_92"
+     ],
+     "delivery_ids": [
+      "delivery_647"
+     ],
+     "spend_usd": 638.85,
+     "qualifying_outcomes": 65,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 9.83,
+     "secondary_numerator": 50,
+     "secondary_denominator": 535,
+     "secondary_rate_pct": 9.35,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_173"
+     ],
+     "delivery_ids": [
+      "delivery_648",
+      "delivery_649"
+     ],
+     "spend_usd": 638.85,
+     "qualifying_outcomes": 113,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.65,
+     "secondary_numerator": 57,
+     "secondary_denominator": 545,
+     "secondary_rate_pct": 10.46,
+     "secondary_status": "confirmed",
+     "meets_limit": false
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_92"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_92 as approved",
+     "B: ad_92 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible air monarch iv order and eligible air monarch iv return rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-on-and-off-field-1362780035846833.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

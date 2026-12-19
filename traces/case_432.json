@@ -1,0 +1,249 @@
+{
+ "case_id": "case_432",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_432"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-12-09",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_432"
+   },
+   "result": [
+    {
+     "scope_id": "scope_552",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Gift shoppers who opened the Secret Santa poster map",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_553",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Gift shoppers who opened the Secret Santa poster map",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What ca..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_21",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.",
+     "A gift claim counts once an eligible participant receives confirmation that their bar will be sent (defines the qualifying outcome).",
+     "Secondary limit: rejected_eligible_area_claim_rate must be <= 8.0%.",
+     "Client objective is cost_per_outcome on confirmed_eligible_gift_claim."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_552",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_1154"
+     ],
+     "spend": 342.35,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      40,
+      670,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_1155"
+     ],
+     "spend": 406.6,
+     "outcomes": 50,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      495,
+      "confirmed"
+     ],
+     "cap": 67.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_552"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_112",
+     "ad_id": "ad_23",
+     "max_spend_usd": 67.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-08",
+     "reported_on": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_553",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_1156"
+     ],
+     "spend": 171.2,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      305,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_21",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Account note: recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero.",
+      "A gift claim counts once an eligible participant receives confirmation that their bar will be sent (defines the qualifying outcome).",
+      "Secondary limit: rejected_eligible_area_claim_rate must be <= 8.0%.",
+      "Client objective is cost_per_outcome on confirmed_eligible_gift_claim."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_552"
+      },
+      "allocation_usd": 67
+     }
+    ],
+    "unallocated": 68
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_21"
+   },
+   "result": {
+    "settled_zero": false
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "96d41a017d_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

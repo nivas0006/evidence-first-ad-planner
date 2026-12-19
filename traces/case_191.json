@@ -1,0 +1,274 @@
+{
+ "case_id": "case_191",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_191"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-07-15",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary": "eligible_soundgear_clips_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "chars": 622,
+    "title": "# JBL \u00b7 Sell Soundgear Clips for everyday plans"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_191"
+   },
+   "result": [
+    {
+     "scope_id": "scope_756",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Open-ear shoppers comparing earbuds for work calls",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_757",
+     "region": "Florida",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Open-ear shoppers comparing earbuds for work calls",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff? Count p..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: a paid, fulfilled Soundgear Clips order that the customer keeps through the return window (retained eligible order).",
+     "Funding must be usable before the next operating cutoff; the request does not give a specific date for it beyond the decision cutoff of 2026-07-15.",
+     "Client objective is cost per outcome, with a secondary limit of eligible Soundgear Clips return rate <= 10.0%.",
+     "The request text states no minimum outcomes, unit values, shared caps, test terms, required creative, or ad exclusions."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_756",
+    "as_of": "2026-07-15"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_1472"
+     ],
+     "spend": 971.3,
+     "outcomes": 231,
+     "outcome_status": "confirmed",
+     "secondary": [
+      64,
+      864,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_756"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_200",
+     "ad_id": "ad_117",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-09",
+     "reported_on": "2026-07-09"
+    },
+    {
+     "limit_id": "ad-limit_201",
+     "ad_id": "ad_117",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-07-14",
+     "reported_on": "2026-07-14"
+    },
+    {
+     "limit_id": "ad-limit_202",
+     "ad_id": "ad_117",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-19",
+     "reported_on": "2026-07-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_757",
+    "as_of": "2026-07-15"
+   },
+   "result": [
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_1473"
+     ],
+     "spend": 971.3,
+     "outcomes": 165,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      441,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_757"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_203",
+     "ad_id": "ad_118",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-14",
+     "reported_on": "2026-07-14"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: a paid, fulfilled Soundgear Clips order that the customer keeps through the return window (retained eligible order).",
+      "Funding must be usable before the next operating cutoff; the request does not give a specific date for it beyond the decision cutoff of 2026-07-15.",
+      "Client objective is cost per outcome, with a secondary limit of eligible Soundgear Clips return rate <= 10.0%.",
+      "The request text states no minimum outcomes, unit values, shared caps, test terms, required creative, or ad exclusions."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_118",
+      "scope": {
+       "scope_id": "scope_757"
+      },
+      "allocation_usd": 75
+     }
+    ],
+    "unallocated": 75
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "cc29a79840_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $75 clearance goes to ad_118 in scope_757 (Florida), the only fundable candidate. It has confirmed results of 165 retained eligible orders at $5.89 per outcome, and its confirmed return rate of 4.76% (21/441) is well inside the 10% limit. ad_117 in scope_756 (California) looks cheaper at $4.20 per outcome with a 7.41% return rate (64/864), but it has no spend clearance (cap $0), so it gets nothing. The remaining $75 stays unallocated because no other eligible, cleared candidate exists. More spend could be placed if the client signs a clearance for scope_756 or raises the scope_757 cap.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_118",
+      "action": "keep",
+      "element": "Copy and on-ear fit demonstration in an everyday workout setting",
+      "reference": "Copy line: \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\" Frame image: on-screen text \"Signed up for a 5K with my runner sister... accidentally joined training camp\" with the earpiece visible on the ear outdoors",
+      "proposed_change": "Keep the ad running as is on the funded scope. No change is justified because no completed comparison isolated any element.",
+      "reason": "It is the only funded ad, it meets the return-rate limit, and nothing in the pack shows which element drives its results.",
+      "source_id": "outcome-report_3099"
+     },
+     {
+      "ad_variant_id": "ad_117",
+      "action": "keep",
+      "element": "Overall ad held in reserve pending spend clearance",
+      "reference": "Copy line: \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"",
+      "proposed_change": "Do not edit. Hold it unchanged until a clearance for scope_756 is signed.",
+      "reason": "Its confirmed $4.20 per outcome and 7.41% return rate would make it a candidate for funding, but the $0 cap blocks spend.",
+      "source_id": "outcome-report_3097"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

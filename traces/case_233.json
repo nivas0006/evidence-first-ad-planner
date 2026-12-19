@@ -1,0 +1,348 @@
+{
+ "case_id": "case_233",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_233"
+   },
+   "result": {
+    "budget": 215.0,
+    "as_of": "2026-03-11",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_233"
+   },
+   "result": [
+    {
+     "scope_id": "scope_301",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 114.0,
+     "audience": "eligible four-line households",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_302",
+     "region": "Houston",
+     "eligible": 1,
+     "max_spend_usd": 75.0,
+     "audience": "eligible four-line households",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could quali..."
+   },
+   "result": {
+    "test_min_per_arm": 32.0,
+    "test_scope_hint": "Dallas\u2013Fort Worth",
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": 32,
+    "test_setup_fee": null,
+    "test_scope_hint": "Dallas\u2013Fort Worth",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund approved rollout placements in Dallas\u2013Fort Worth and Houston up to their applicable caps using mature evidence; the request does not state the cap values, the approved placements, or the total budget.",
+     "The separate Dallas\u2013Fort Worth test slot is funded only from the balance remaining after the rollout allocations.",
+     "A valid comparison needs at least $32 of media per arm.",
+     "A credited outcome is one eligible household with four distinct lines active and required number transfers completed within seven days of the ad click.",
+     "The test should evaluate whether households with fewer than four eligible phones can qualify earlier; the request asks for the comparison, the switching criterion, and whether the budget and any stated review date support it, but gives no review date, switching threshold, or budget figure.",
+     "Secondary limit from the client objective: number transfer failure rate must be at most 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_301",
+    "as_of": "2026-03-11"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_771"
+     ],
+     "spend": 93.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      53,
+      "confirmed"
+     ],
+     "cap": 96.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_773"
+     ],
+     "spend": 93.0,
+     "outcomes": 33,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      61,
+      "confirmed"
+     ],
+     "cap": 114.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 13.11% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_301"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_30",
+     "ad_id": "ad_28",
+     "max_spend_usd": 106.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-06",
+     "reported_on": "2026-03-06"
+    },
+    {
+     "limit_id": "ad-limit_31",
+     "ad_id": "ad_28",
+     "max_spend_usd": 96.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-10",
+     "reported_on": "2026-03-10"
+    },
+    {
+     "limit_id": "ad-limit_32",
+     "ad_id": "ad_28",
+     "max_spend_usd": 64.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-12",
+     "reported_on": "2026-03-12"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_302",
+    "as_of": "2026-03-11"
+   },
+   "result": [
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_772"
+     ],
+     "spend": 93.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      51,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 215.0,
+    "constraints": {
+     "test_min_per_arm": 32.0,
+     "test_scope_hint": "Dallas\u2013Fort Worth",
+     "wants_test": true,
+     "notes": [
+      "Fund approved rollout placements in Dallas\u2013Fort Worth and Houston up to their applicable caps using mature evidence; the request does not state the cap values, the approved placements, or the total budget.",
+      "The separate Dallas\u2013Fort Worth test slot is funded only from the balance remaining after the rollout allocations.",
+      "A valid comparison needs at least $32 of media per arm.",
+      "A credited outcome is one eligible household with four distinct lines active and required number transfers completed within seven days of the ad click.",
+      "The test should evaluate whether households with fewer than four eligible phones can qualify earlier; the request asks for the comparison, the switching criterion, and whether the budget and any stated review date support it, but gives no review date, switching threshold, or budget figure.",
+      "Secondary limit from the client objective: number transfer failure rate must be at most 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope": {
+       "scope_id": "scope_301"
+      },
+      "allocation_usd": 96
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_302"
+      },
+      "allocation_usd": 75
+     }
+    ],
+    "unallocated": 44
+   }
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_28"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_28 as approved",
+     "B: ad_28 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Dallas\u2013Fort Worth audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "switch to B only if it lowers cost per four-distinct-lines-active-and-ports-complete outcome and number transfer failure rate stays <= 10% after both arms settle; otherwise keep A. Not fundable at present: needs $64 against $44 available (shortfall $20), and no review date was given.",
+    "estimated_cost_usd": 64,
+    "cost_breakdown": {
+     "media_per_arm_usd": 32,
+     "arms": 2,
+     "one_time_fees_usd": 0
+    },
+    "available_for_test_usd": 44,
+    "fits_budget": false,
+    "shortfall_usd": 20
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bring-your-phone-still-1448495016928983.jpg",
+     "1e64dc3399_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Funded ad_28 in Dallas\u2013Fort Worth at $96 (its full cap; 26 confirmed outcomes, 7.55% transfer failure) and ad_29 in Houston at $75 (its full cap; 21 confirmed outcomes, 7.84% failure), leaving $44 unallocated. ad_29 in Dallas\u2013Fort Worth was rejected despite the lowest cost per outcome (2.82) because its transfer failure rate of 13.11% exceeds the 10% limit. The proposed Dallas\u2013Fort Worth test needs $64 ($32 per arm for two arms) but only $44 remains, a $20 shortfall, so it is not fundable as specified. No review date was stated, so timing cannot be assessed. The test could go ahead if $20 more budget is released, or the $44 could stay unspent. A single arm cannot be tested within $44, since a valid comparison needs two arms at $32 each.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of ad_28 copy, aimed at households with fewer than four eligible phones",
+     "arms": [
+      "A: ad_28 as approved",
+      "B: ad_28 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Dallas\u2013Fort Worth audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "switch to B only if it lowers cost per four-distinct-lines-active-and-ports-complete outcome and number transfer failure rate stays <= 10% after both arms settle; otherwise keep A. Not fundable at present: needs $64 against $44 available (shortfall $20), and no review date was given."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\"",
+      "proposed_change": "Replace the opening with a line stating the next step for households with fewer than four eligible phones, e.g. check which lines qualify and what to do next, while keeping the terms reminder.",
+      "reason": "The current line says only four phones qualify, which gives households with fewer than four eligible phones no path forward. This is a hypothesis to test, not a result, since no comparison has completed.",
+      "source_id": "ad_28"
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "action": "edit",
+      "element": "copy line on phone compatibility",
+      "reference": "\"Check which of your household's unlocked phones work with the offer before you switch.\"",
+      "proposed_change": "Add a short line before the switch step that tells households to confirm their numbers can transfer, and keep Houston as the only funded placement.",
+      "reason": "The Dallas\u2013Fort Worth transfer failure rate of 13.11% breached the limit, while Houston stayed at 7.84%. The cause is not isolated, so this is a precaution and not a credited finding.",
+      "source_id": "secondary-report_842"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

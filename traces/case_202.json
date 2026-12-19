@@ -1,0 +1,238 @@
+{
+ "case_id": "case_202",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_202"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-18",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_202"
+   },
+   "result": [
+    {
+     "scope_id": "scope_421",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Gift shoppers checking stock for same-day Apple pickup",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_422",
+     "region": "Monterrey",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Gift shoppers checking stock for same-day Apple pickup",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks why checkout starts and gross orders and the final result disagree. Where should the next $125 go? Count..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Question is where the next $125 should go; the client also asks why checkout starts and gross orders disagree with the final result.",
+     "Outcome definition: count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net of cancellations/returns).",
+     "Secondary limit from the client objective: late_gift_fulfillment_rate <= 6.0%.",
+     "The request text states no minimum outcomes, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_421",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_955"
+     ],
+     "spend": 590.05,
+     "outcomes": 105,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      520,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_956"
+     ],
+     "spend": 590.05,
+     "outcomes": 75,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      360,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_422",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_957"
+     ],
+     "spend": 590.05,
+     "outcomes": 130,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      660,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "notes": [
+      "Question is where the next $125 should go; the client also asks why checkout starts and gross orders disagree with the final result.",
+      "Outcome definition: count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net of cancellations/returns).",
+      "Secondary limit from the client objective: late_gift_fulfillment_rate <= 6.0%.",
+      "The request text states no minimum outcomes, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_421"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apple-watch-series-12-1413050974101019.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_09 in Twin Cities (scope_421). It has 105 confirmed net fulfilled units at $5.62 per outcome, and its late-gift rate is 3.85%, inside the 6% limit. ad_11 in the same scope also passes the limit but costs more per outcome ($7.87), so it gets nothing. ad_09 in Monterrey looks cheaper ($4.54) but is rejected because scope_422 is not eligible and has no cap. On the client's question, the result counts only paid and fulfilled featured Apple units with cancellations and returns deducted, so it will naturally sit below checkout starts and gross orders. The pack has no breakdown of where the gap arises. No completed comparison exists, so the ad_09 vs ad_11 gap is not credited to any creative element (the ads also feature different products). The plan would change if Monterrey became eligible with a cap, if the Twin Cities late-gift rate moved toward 6%, or if a randomized test isolated a creative difference.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "action": "keep",
+      "element": "Offer line and Watch Series 12 hero image",
+      "reference": "Copy: \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\"",
+      "proposed_change": "Keep the copy and the Series 12 image as they are for the funded Twin Cities run. Do not change them mid-flight, so the net-unit results stay clean.",
+      "reason": "This is the funded variant, with confirmed outcomes, the lowest eligible cost per outcome and a late-gift rate within the limit. No isolated test credits any single element.",
+      "source_id": "outcome-report_1952"
+     },
+     {
+      "ad_variant_id": "ad_11",
+      "action": "keep",
+      "element": "AirPods Max 2 copy, held for a future isolated comparison",
+      "reference": "Copy: \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\"",
+      "proposed_change": "Leave unfunded and unchanged for now. If a test is requested later, vary only one element against ad_09 with the same scope, offer and CTA.",
+      "reason": "It passes the limit (4.17% late) but has a higher cost per outcome. The products differ, so the gap cannot be attributed to creative.",
+      "source_id": "outcome-report_1954"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

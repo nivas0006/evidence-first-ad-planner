@@ -1,0 +1,264 @@
+{
+ "case_id": "case_451",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-18",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1294",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Adults comparing Cozy Cottage and Country Home as gifts",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_1295",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Adults comparing Cozy Cottage and Country Home as gifts",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery prom..."
+   },
+   "result": {
+    "required_creative": "Cozy Cottage unboxing or gift-focused copy",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51",
+     "ad_53"
+    ]
+   },
+   "result": {
+    "images": [
+     "06ffbdcf87_0.jpg",
+     "dfa9769907_0.jpg",
+     "dfa9769907_0.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "Cozy Cottage unboxing or gift-focused copy"
+   },
+   "result": {
+    "ad_50": true,
+    "ad_51": false,
+    "ad_53": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1294",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_2256"
+     ],
+     "spend": 719.12,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      416,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_2257"
+     ],
+     "spend": 719.12,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      488,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'Cozy Cottage unboxing or gift-focused copy'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1295",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_53",
+     "deliveries": [
+      "delivery_2258"
+     ],
+     "spend": 794.32,
+     "outcomes": 136,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      805,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'Cozy Cottage unboxing or gift-focused copy'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "required_creative": "Cozy Cottage unboxing or gift-focused copy",
+     "creative_match": {
+      "ad_50": true,
+      "ad_51": false,
+      "ad_53": false
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_1294"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_50 in Northeast scope_1294 at the full $125. It is the only ad that meets the placement requirement: its copy is gift-focused (\"Shopping for a Calico Critters fan?\") and it features the Cozy Cottage. Its late-delivery rate of 5.77% (24/416) is within the 8% limit (outcome-report_4741, secondary-report_2281). ad_51 has the same cost per order and a lower late rate (4.92%), but it was rejected because its creative lacks Cozy Cottage unboxing or gift-focused copy. ad_53 was rejected because the Midwest scope is not eligible and its copy is not gift-focused, despite a lower cost per order. The plan would change if placement rules changed or a gift-focused ad cleared review in another scope.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Gift-focused opening line naming the Cozy Cottage",
+      "reference": "copy: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset\"",
+      "proposed_change": "Keep this line visible and unchanged in the funded version.",
+      "reason": "This line is what meets the placement requirement for gift-focused copy and a Cozy Cottage reference. Removing it would make the ad ineligible.",
+      "source_id": "ad_50"
+     },
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Delivery check prompt",
+      "reference": "copy: \"check delivery before you order\"",
+      "proposed_change": "Keep the delivery wording as is. Do not add a specific delivery-date promise, because no completed comparison shows a delivery callout lifts retained orders, and no delivery-date claims appear in the pack.",
+      "reason": "The existing line already points late gift shoppers to delivery information, and the late-delivery rate (5.77%) is within the 8% limit. The pack contains no test of a stronger promise callout, so its effect on orders is unknown.",
+      "source_id": "secondary-report_2281"
+     },
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Calico Critters logo and the Cozy Cottage house with the critter family on the lawn",
+      "reference": "Opening frame: the Calico Critters logo banner on the left and the red-roofed cottage with the critter figures lined up in front",
+      "proposed_change": "Keep the cottage and the critter family prominent in the opening frame, since the cottage is the product named in the approved copy.",
+      "reason": "The visible house matches the Cozy Cottage named in the copy and shows shoppers the gift. No comparison has isolated this image as a driver of results, so this is a keep for placement consistency, not a credited lift.",
+      "source_id": "ad_50"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

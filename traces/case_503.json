@@ -1,0 +1,290 @@
+{
+ "case_id": "case_503",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_503"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-10-09",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "first_exercise_test_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_503"
+   },
+   "result": [
+    {
+     "scope_id": "scope_246",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Developers setting up the assigned Cursor starter repo",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_247",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Developers setting up the assigned Cursor starter repo",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes...."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome crediting rule: credit one first submitted review per eligible developer, counted only once the assigned change passes the tests and the developer submits the review.",
+     "The request does not state any numeric minimums, unit values, caps, test terms, review date, required creative, or excluded ads.",
+     "The request asks what can be claimed from a single creative edit and where it could be repeated. It does not request a test, a creative edit, or a peer benchmark."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_246",
+    "as_of": "2026-10-09"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_704"
+     ],
+     "spend": 324.68,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      309,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_186",
+     "deliveries": [
+      "delivery_705"
+     ],
+     "spend": 324.68,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      384,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_247",
+    "as_of": "2026-10-09"
+   },
+   "result": [
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_706"
+     ],
+     "spend": 276.0,
+     "outcomes": 124,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      500,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome crediting rule: credit one first submitted review per eligible developer, counted only once the assigned change passes the tests and the developer submits the review.",
+      "The request does not state any numeric minimums, unit values, caps, test terms, review date, required creative, or excluded ads.",
+      "The request asks what can be claimed from a single creative edit and where it could be repeated. It does not request a test, a creative edit, or a peer benchmark."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_186",
+      "scope": {
+       "scope_id": "scope_246"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_503"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_135"
+     ],
+     "delivery_ids": [
+      "delivery_704"
+     ],
+     "spend_usd": 324.68,
+     "qualifying_outcomes": 48,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.76,
+     "secondary_numerator": 33,
+     "secondary_denominator": 309,
+     "secondary_rate_pct": 10.68,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_186"
+     ],
+     "delivery_ids": [
+      "delivery_705"
+     ],
+     "spend_usd": 324.68,
+     "qualifying_outcomes": 104,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.12,
+     "secondary_numerator": 44,
+     "secondary_denominator": 384,
+     "secondary_rate_pct": 11.46,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_186"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_186 as approved",
+     "B: ad_186 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per first submitted review of passing agent change and first exercise test failure rate stays <= 12%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "54019046b5_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

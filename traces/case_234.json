@@ -1,0 +1,311 @@
+{
+ "case_id": "case_234",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_234"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-02-07",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "post_publish_verification_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_234"
+   },
+   "result": [
+    {
+     "scope_id": "scope_787",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "First-time Lovable users checking whether their starter project works",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_788",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "First-time Lovable users checking whether their starter project works",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_789",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time Lovable users checking whether their starter project works",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working proje..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: count one first published project per builder, only after its URL and prescribed workflow are verified.",
+     "Request asks which breakdown matters for the most efficient qualified delivery; no numeric constraints, caps, or exclusions are stated."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_787",
+    "as_of": "2026-02-07"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1522"
+     ],
+     "spend": 1207.7,
+     "outcomes": 190,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      620,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_1523"
+     ],
+     "spend": 1207.7,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      945,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_788",
+    "as_of": "2026-02-07"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1524"
+     ],
+     "spend": 1207.7,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      70,
+      890,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_1525"
+     ],
+     "spend": 1207.7,
+     "outcomes": 230,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      450,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_789",
+    "as_of": "2026-02-07"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1526"
+     ],
+     "spend": 3220.4,
+     "outcomes": 220,
+     "outcome_status": "confirmed",
+     "secondary": [
+      120,
+      1460,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_1527"
+     ],
+     "spend": 2281.1,
+     "outcomes": 310,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      340,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "notes": [
+      "Outcome counting rule: count one first published project per builder, only after its URL and prescribed workflow are verified.",
+      "Request asks which breakdown matters for the most efficient qualified delivery; no numeric constraints, caps, or exclusions are stated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_788"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_114 in scope_788 (Northeast). It has the lowest cost per verified first published project among fundable candidates ($5.25 on 230 confirmed outcomes, outcome-report_3207) and its post-publish verification failure rate is 6.67% (secondary-report_1594), inside the 10% limit. The breakdown that matters is ad by scope: ad_114 beats ad_113 in scope_788 ($5.25 vs $12.08), but ad_113 beats ad_114 in scope_787 ($6.36 vs $10.98), so neither ad is better everywhere. Rejected: both scope_787 candidates (no spend clearance, cap $0) and both scope_789 candidates (scope not eligible), even though ad_114 at scope_789 shows a low-looking $7.36. Because no completed comparison exists, the ad_113/ad_114 gap is observational and cannot be credited to any single creative element. The plan would change if scope_787 gets spend clearance or scope_789 becomes eligible, or if a completed randomized comparison shows otherwise.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_114",
+      "action": "keep",
+      "element": "Ad copy: example brief and starter-workflow check",
+      "reference": "Copy line: \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\"",
+      "proposed_change": "Keep the copy as is for the funded scope_788 delivery; do not attribute its lower cost to this wording, since the ad_113 vs ad_114 difference was not isolated by a completed comparison.",
+      "reason": "It is the funded variant, with $5.25 cost per outcome and a 6.67% verification failure rate at scope_788.",
+      "source_id": "outcome-report_3207"
+     },
+     {
+      "ad_variant_id": "ad_114",
+      "action": "edit",
+      "element": "Missing CTA",
+      "reference": "cta=None on ad_114; the shown frame carries only the word \"Still\" above a chat card (\"Anyone take my Thu close?\", \"Running 10 late\", \"Off Fri\u2013Mon?\")",
+      "proposed_change": "Add an explicit CTA that echoes the copy's first step, such as \"Start with the example brief\", and finish the on-screen \"Still\" line so the chat-chaos setup resolves into the build-and-verify message.",
+      "reason": "The pack shows no CTA, and the frame's headline word is incomplete, leaving the next step implied. Ship as a separate, randomized arm so any lift can be measured rather than assumed.",
+      "source_id": "ad_114"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

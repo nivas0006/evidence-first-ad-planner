@@ -1,0 +1,550 @@
+{
+ "case_id": "case_15",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_15"
+   },
+   "result": {
+    "budget": 171.0,
+    "as_of": "2026-09-20",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "first_session_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_15"
+   },
+   "result": [
+    {
+     "scope_id": "scope_39",
+     "region": "designated area A",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible adult first-time app users",
+     "os": "iOS",
+     "language": "es-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_58",
+     "region": "designated area B",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible adult first-time app users",
+     "os": "Android",
+     "language": "es-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_73",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "eligible adult first-time app users",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_99",
+     "region": "designated area B",
+     "eligible": 1,
+     "max_spend_usd": 70.0,
+     "audience": "eligible adult first-time app users",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Kickoff is tomorrow, and the buyer has funding for the active DraftKings slot in designated area B. A historic area B de..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Funding is only for the active DraftKings slot in designated area B; the request does not give a budget amount.",
+     "The request says the archive (historic area B delivery) has a separate exclusion, even though it looks stronger. It does not name which ads or audiences this covers.",
+     "The request says area A inventory has its own separate exclusion, even though area A still shows eligible audiences. It does not name which ads or audiences this covers.",
+     "Only an audience that is actually bookable in area B can be funded. The request does not say which one that is, so it must be checked.",
+     "A qualifying outcome counts one eligible first app open after a new install attributed to the ad. This matches the stated objective.",
+     "Kickoff is the day after the 2026-09-20 cutoff, so timing is tight.",
+     "The secondary limit is a first-session eligibility rejection rate of 5.0% or lower."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_39",
+    "as_of": "2026-09-20"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_243"
+     ],
+     "spend": 78.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_242"
+     ],
+     "spend": 51.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      30,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_65",
+     "deliveries": [
+      "delivery_244"
+     ],
+     "spend": 82.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_66",
+     "deliveries": [
+      "delivery_241"
+     ],
+     "spend": 77.0,
+     "outcomes": 32,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      40,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 20.00% fails <= 5%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_58",
+    "as_of": "2026-09-20"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_250"
+     ],
+     "spend": 57.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_249"
+     ],
+     "spend": 61.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.92% fails <= 5%"
+     ]
+    },
+    {
+     "ad": "ad_65",
+     "deliveries": [
+      "delivery_252"
+     ],
+     "spend": 67.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_66",
+     "deliveries": [
+      "delivery_251"
+     ],
+     "spend": 52.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_73",
+    "as_of": "2026-09-20"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_240"
+     ],
+     "spend": 74.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      13,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 7.69% fails <= 5%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_237"
+     ],
+     "spend": 54.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      26,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 19.23% fails <= 5%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_65",
+     "deliveries": [
+      "delivery_238"
+     ],
+     "spend": 68.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_66",
+     "deliveries": [
+      "delivery_239"
+     ],
+     "spend": 80.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      17,
+      "pending"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff",
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_99",
+    "as_of": "2026-09-20"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_246"
+     ],
+     "spend": 62.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_248"
+     ],
+     "spend": 82.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      13,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 7.69% fails <= 5%"
+     ]
+    },
+    {
+     "ad": "ad_65",
+     "deliveries": [
+      "delivery_247"
+     ],
+     "spend": 64.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      17,
+      "pending"
+     ],
+     "cap": 70.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_66",
+     "deliveries": [
+      "delivery_245"
+     ],
+     "spend": 79.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      27,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.52% fails <= 5%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 171.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Funding is only for the active DraftKings slot in designated area B; the request does not give a budget amount.",
+      "The request says the archive (historic area B delivery) has a separate exclusion, even though it looks stronger. It does not name which ads or audiences this covers.",
+      "The request says area A inventory has its own separate exclusion, even though area A still shows eligible audiences. It does not name which ads or audiences this covers.",
+      "Only an audience that is actually bookable in area B can be funded. The request does not say which one that is, so it must be checked.",
+      "A qualifying outcome counts one eligible first app open after a new install attributed to the ad. This matches the stated objective.",
+      "Kickoff is the day after the 2026-09-20 cutoff, so timing is tight.",
+      "The secondary limit is a first-session eligibility rejection rate of 5.0% or lower."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope": {
+       "scope_id": "scope_99"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated": 101
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "battle-royale-app-1697032385453118.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $70 cap goes to ad_63 in scope_99, the only bookable area B audience (eligible, $70 cap). It is the only candidate there that clears the secondary limit: 18 confirmed outcomes at a $3.44 cost per outcome, with a 4.0% rejection rate against the 5% limit. The other scope_99 ads are rejected: ad_64 at 7.69%, ad_66 at 18.52%, and ad_65 because its secondary metric is still pending. The area B archive, scope_58, is excluded because it is not eligible, even though ad_63 (2.04) and ad_66 (2.08) look cheaper there. Area A is excluded separately: scope_39 is ineligible, and scope_73 is eligible but has a $0 spend cap. $101 stays unallocated because no other candidate is fundable. The plan would change if ad_65's pending secondary result settles within 5%, or if area A or archive audiences gain eligibility and spend clearance.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_63",
+      "action": "keep",
+      "element": "Copy and image pairing",
+      "reference": "Copy line \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\" with media battle-royale-app-1697032385453118.jpg",
+      "proposed_change": "Keep as is for the funded scope_99 placement. Do not attribute the result to any single element, because no completed comparison isolated one.",
+      "reason": "It is the only scope_99 ad within the 5% limit (4.0%, 1/25) with 18 confirmed outcomes.",
+      "source_id": "outcome-report_492"
+     },
+     {
+      "ad_variant_id": "ad_66",
+      "action": "edit",
+      "element": "Headline copy promising prizes",
+      "reference": "Copy line \"Introducing the new way to play - Battle Royale!\ud83c\udfc8 Snake Drafts. BIG Same-Day Prizes!\"",
+      "proposed_change": "Rewrite toward the explanatory, eligibility-aware tone of ad_63's copy (\"Eligible adults can open the DraftKings fantasy app\u2026\") and re-check the rejection rate before any new funding. This is a hypothesis, not a proven cause.",
+      "reason": "ad_66 shows an 18.52% rejection rate in scope_99 against the 5% limit, while ad_63 with the same Battle Royale image is at 4.0%. No isolating test exists, so the copy cannot be credited.",
+      "source_id": "secondary-report_273"
+     },
+     {
+      "ad_variant_id": "ad_65",
+      "action": "keep",
+      "element": "Pending secondary result",
+      "reference": "Copy line \"Get in on the action and take your shot to win BIG all season long!\ud83c\udfc8 Play DraftKings DFS today!\"",
+      "proposed_change": "Hold unfunded until its secondary metric settles. Reconsider only if the rate is 5% or lower and the cost per outcome beats ad_63's $3.44.",
+      "reason": "16 confirmed outcomes at a $4.00 cost per outcome, but the secondary check is pending at cutoff (17 first sessions).",
+      "source_id": "secondary-report_275"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

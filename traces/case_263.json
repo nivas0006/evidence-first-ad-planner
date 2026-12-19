@@ -1,0 +1,263 @@
+{
+ "case_id": "case_263",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-04-07",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_263"
+   },
+   "result": [
+    {
+     "scope_id": "scope_459",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Small teams with a launch post saved in their workspace",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_460",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small teams with a launch post saved in their workspace",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-po..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_58",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. The request does not give the current settled count.",
+     "An outcome counts once a workspace's first announcement is confirmed live on both assigned channels.",
+     "Secondary limit: two_channel_publication_failure_rate <= 12.0%.",
+     "The request states no minimum outcomes, unit values, shared caps, test fees or minimums, review date, required creative, or excluded ads. creative_match is empty because no required creative is named."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_459",
+    "as_of": "2026-04-07"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_1013"
+     ],
+     "spend": 265.16,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      26,
+      252,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_1014"
+     ],
+     "spend": 314.84,
+     "outcomes": 44,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      356,
+      "confirmed"
+     ],
+     "cap": 67.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_459"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_99",
+     "ad_id": "ad_61",
+     "max_spend_usd": 67.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-06",
+     "reported_on": "2026-04-06"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_460",
+    "as_of": "2026-04-07"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_1015"
+     ],
+     "spend": 132.56,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      228,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_58",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Account note: recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. The request does not give the current settled count.",
+      "An outcome counts once a workspace's first announcement is confirmed live on both assigned channels.",
+      "Secondary limit: two_channel_publication_failure_rate <= 12.0%.",
+      "The request states no minimum outcomes, unit values, shared caps, test fees or minimums, review date, required creative, or excluded ads. creative_match is empty because no required creative is named."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_61",
+      "scope": {
+       "scope_id": "scope_459"
+      },
+      "allocation_usd": 67
+     }
+    ],
+    "unallocated": 68
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_58"
+   },
+   "result": {
+    "settled_zero": false
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "We commit the $67 cap to ad_61 at scope_459 (US Eastern). It has 44 confirmed outcomes at a cost per outcome of 7.16, and its two-channel publication failure rate is 10.11%, inside the 12% limit. ad_58 at scope_459 is not fundable because its qualifying outcome is still pending at cutoff, even though its failure rate is 10.32%. ad_58 at scope_460 is rejected because the scope is not eligible, despite 8 confirmed outcomes and an 8.77% failure rate. The remaining $68 stays unallocated. We are not recommending a follow-up creative test for ad_58 now: the account note requires a settled count of zero for the current cohort, and the request does not give that count. If the count is confirmed as zero, or ad_58's pending outcome report settles, we can revisit a test and any further allocation.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_61",
+      "action": "keep",
+      "element": "Body copy and CTA as currently run",
+      "reference": "copy line \"Open on the scheduled post preview\" with CTA \"Schedule a test post\"",
+      "proposed_change": "No revision committed now. Run ad_61 unchanged at scope_459 within its cap.",
+      "reason": "It is the only fundable candidate, with confirmed results and a failure rate within the limit. No completed comparison isolated any creative element, so we cannot credit the preview or checklist lines for its results or justify changing them.",
+      "source_id": "outcome-report_2089"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

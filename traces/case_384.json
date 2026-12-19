@@ -1,0 +1,297 @@
+{
+ "case_id": "case_384",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_384"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-09-27",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_384"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1271",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Air Monarch IV shoppers checking size availability",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1272",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Air Monarch IV shoppers checking size availability",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for ..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2225",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "A qualifying outcome is an Air Monarch IV order that is paid for, fulfilled, and kept through the return window.",
+     "Use delivery_2225 as the reference extract for this review.",
+     "The request asks whether New Balance can set an engagement target for the next creative test. Engagement is not the stated objective, which is cost per retained eligible order.",
+     "The request asks for one idea from the peer creative, with the inspiring detail cited.",
+     "The secondary limit from the client objective is an eligible return rate of 10.0% or less."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1271",
+    "as_of": "2026-09-27"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_2222"
+     ],
+     "spend": 1061.7,
+     "outcomes": 225,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      480,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_2223"
+     ],
+     "spend": 1061.7,
+     "outcomes": 165,
+     "outcome_status": "confirmed",
+     "secondary": [
+      55,
+      748,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1272",
+    "as_of": "2026-09-27"
+   },
+   "result": [
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_2224"
+     ],
+     "spend": 1250.55,
+     "outcomes": 375,
+     "outcome_status": "confirmed",
+     "secondary": [
+      98,
+      1225,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "reference_delivery": "delivery_2225",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "A qualifying outcome is an Air Monarch IV order that is paid for, fulfilled, and kept through the return window.",
+      "Use delivery_2225 as the reference extract for this review.",
+      "The request asks whether New Balance can set an engagement target for the next creative test. Engagement is not the stated objective, which is cost per retained eligible order.",
+      "The request asks for one idea from the peer creative, with the inspiring detail cited.",
+      "The secondary limit from the client objective is an eligible return rate of 10.0% or less."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_1271"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2225"
+   },
+   "result": "delivery_2225 (New Balance, peer, ad_95) ran 2026-09-16 in California: $337.85, 23360 impressions, 705 clicks; reports: outbound_click=705 (Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16.); verified_in_store_footwear_sale=40 (New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.). Comparable benchmark: no because it is a New Balance peer ad; it reports outbound_click, verified_in_store_footwear_sale rather than retained eligible air monarch iv order; its scope (California, Air Monarch IV shoppers checking size availability) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_92"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_92 as approved",
+     "B: ad_92 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Switch to B only if it lowers cost per retained eligible Air Monarch IV order and the eligible Air Monarch IV return rate stays at or below 10% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-on-and-off-field-1362780035846833.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_92 in California (scope_1271): it has the lowest cost per retained eligible order among fundable candidates (4.72 vs 6.43 for ad_93) with a 6.25% return rate, inside the 10% limit, and its $125 cap fits the budget. ad_93 in California is fundable but costlier per outcome, so it gets nothing. ad_93 in New York (scope_1272) looks cheaper at 3.33 but is rejected because the scope is not eligible. Nothing is left unallocated. The plan would change if New York became eligible, or if a completed randomized test showed a better first line for ad_92.",
+    "findings": {
+     "none": "No comparison has completed at cutoff, so no creative element can be credited with any result. The ad_92 versus ad_93 gap in cost per order is not a clean test because the ads differ in several elements at once (copy, CTA, image)."
+    },
+    "proposed_test": {
+     "element": "headline / first line of ad_92 copy",
+     "arms": [
+      "A: ad_92 as approved",
+      "B: ad_92 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "California audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Switch to B only if it lowers cost per retained eligible Air Monarch IV order and the eligible Air Monarch IV return rate stays at or below 10% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_92",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "exact copy line: \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"",
+      "proposed_change": "Lead with the size-availability step currently buried in the second sentence, e.g. open with \"See available sizes for the Nike Air Monarch IV,\" and keep the rest, the CTA and the image unchanged so the test isolates the first line.",
+      "reason": "The peer ad, which reached Air Monarch IV shoppers checking size availability in California, suggests that the size-check step is a worthwhile thing to lead with. The idea is a hypothesis to test, not a result.",
+      "source_id": "delivery_2225"
+     }
+    ],
+    "peer_note": "Not a fair benchmark: delivery_2225 is a New Balance ad reporting outbound clicks and in-store sales rather than retained eligible orders, and its scope is not bookable for this client, so it should not set an engagement target for a cost-per-retained-order objective."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

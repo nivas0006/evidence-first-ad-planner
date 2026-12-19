@@ -1,0 +1,272 @@
+{
+ "case_id": "case_385",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-10-15",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "chars": 682,
+    "title": "# PUMA \u00b7 Turn early-access interest into a first PUMA app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result": [
+    {
+     "scope_id": "scope_890",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "New PUMA app users who saved an item from the drop",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_891",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 115.0,
+     "audience": "New PUMA app users who saved an item from the drop",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff? Use the firs..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: the first paid app order after an ad-attributed new install, counted only once the order is fulfilled.",
+     "Funding is limited to additional spend that can actually be used before the next operating cutoff; the request gives no date or amount for that cutoff.",
+     "Secondary limit from the client objective: seven_day_uninstall_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_890",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_1679"
+     ],
+     "spend": 1435.56,
+     "outcomes": 252,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      588,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_890"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_314",
+     "ad_id": "ad_97",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-09",
+     "reported_on": "2026-10-09"
+    },
+    {
+     "limit_id": "ad-limit_315",
+     "ad_id": "ad_97",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-10-14",
+     "reported_on": "2026-10-14"
+    },
+    {
+     "limit_id": "ad-limit_316",
+     "ad_id": "ad_97",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-20",
+     "reported_on": "2026-10-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_891",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_1680"
+     ],
+     "spend": 1435.56,
+     "outcomes": 180,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      744,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_891"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_317",
+     "ad_id": "ad_98",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-14",
+     "reported_on": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: the first paid app order after an ad-attributed new install, counted only once the order is fulfilled.",
+      "Funding is limited to additional spend that can actually be used before the next operating cutoff; the request gives no date or amount for that cutoff.",
+      "Secondary limit from the client objective: seven_day_uninstall_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_98",
+      "scope": {
+       "scope_id": "scope_891"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated": 65
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "app-exclusive-drops-1080446293931056.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We fund $65 to ad_98 in Texas (scope_891), the only candidate with spend clearance (cap $65). It has 180 confirmed fulfilled first app orders at a $7.98 cost per outcome, and its 7-day uninstall rate of 6.45% (48/744) is within the 10% limit. ad_97 in Colorado (scope_890) is cheaper at $5.70 per outcome and also passes the limit at 6.12%, but it has no spend clearance (cap $0), so it cannot be funded. The remaining $65 stays unallocated because no other cleared candidate exists. The plan would change if Colorado gets spend clearance, since ad_97 would then be the stronger candidate, or if a spend amount and date for the next operating cutoff are supplied.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_98",
+      "action": "keep",
+      "element": "primary copy",
+      "reference": "Shopping PUMA on your phone? Open the app to browse what\u2019s available and place your first app order.",
+      "proposed_change": "Keep the copy and Install Now CTA unchanged while the $65 runs.",
+      "reason": "It is the only fundable ad. It meets the uninstall limit at 6.45% with 180 confirmed outcomes, and no completed comparison supports changing it.",
+      "source_id": "outcome-report_3532"
+     },
+     {
+      "ad_variant_id": "ad_97",
+      "action": "keep",
+      "element": "primary copy",
+      "reference": "Looking for early-access drops? Check what\u2019s available in the PUMA app before placing your first order.",
+      "proposed_change": "Hold the ad as is and reconsider it if Colorado spend clearance is granted.",
+      "reason": "It has a lower cost per outcome ($5.70) and a 6.12% uninstall rate, but it is blocked by the $0 cap. The gap versus ad_98 also cannot be credited to the early-access copy, because no comparison isolated that element and the two ads run in different states.",
+      "source_id": "outcome-report_3530"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

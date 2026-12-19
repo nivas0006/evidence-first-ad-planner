@@ -1,0 +1,288 @@
+{
+ "case_id": "case_622",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-10-15",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "chars": 682,
+    "title": "# PUMA \u00b7 Turn early-access interest into a first PUMA app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_622"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1070",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "New PUMA app users who saved an item from the drop",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1071",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 115.0,
+     "audience": "New PUMA app users who saved an item from the drop",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff? Use the firs..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is the first paid app order after an ad-attributed new install, counted only once the order is fulfilled.",
+     "Spend must be usable before the next operating cutoff; the request does not give the cutoff date, and the decision cutoff is 2026-10-15.",
+     "Secondary limit: seven_day_uninstall_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_97",
+    "scope_id": "scope_1070",
+    "limit_id": "ad-limit_476"
+   },
+   "result": {
+    "limit_id": "ad-limit_476",
+    "requirement": "Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null,
+    "observed": "The image shows a PUMA-branded lifestyle scene with two models and the copy invites viewers to check early-access drops in the PUMA app before a first order, with an 'Install Now' CTA. Nothing visible or written conveys that stock is for eligible first orders, that the drop is live, or that availability is local and non-transferable, so the requirement's specific conditions can't be confirmed or refuted from the creative alone.",
+    "reference": "Copy line: \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\" (no availability, eligibility, or local-limit disclosure visible in the image)"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1070",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_1945"
+     ],
+     "spend": 1642.35,
+     "outcomes": 315,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      735,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1070"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_475",
+     "ad_id": "ad_97",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-09",
+     "reported_on": "2026-10-09"
+    },
+    {
+     "limit_id": "ad-limit_476",
+     "ad_id": "ad_97",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-14",
+     "reported_on": "2026-10-14"
+    },
+    {
+     "limit_id": "ad-limit_477",
+     "ad_id": "ad_97",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-20",
+     "reported_on": "2026-10-15"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1071",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_1946"
+     ],
+     "spend": 1642.35,
+     "outcomes": 225,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      930,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1071"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_478",
+     "ad_id": "ad_98",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-14",
+     "reported_on": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome is the first paid app order after an ad-attributed new install, counted only once the order is fulfilled.",
+      "Spend must be usable before the next operating cutoff; the request does not give the cutoff date, and the decision cutoff is 2026-10-15.",
+      "Secondary limit: seven_day_uninstall_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_1070"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "app-early-access-1829335934289583.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_97 in scope_1070 (Colorado). It is eligible and confirmed, with 315 fulfilled first-app-order outcomes at a $5.21 cost per outcome and a 6.12% seven-day uninstall rate, inside the 10% limit. The $130 equals its cap, so nothing is left unallocated. ad_98 in scope_1071 (Texas) also passed its checks (confirmed, $7.30 cost per outcome, 6.45% uninstall rate), but it costs more per outcome and the plan is already fully funded, so it gets no spend. Ad_97's approval (ad-limit_476) says stock is for eligible first orders, the drop is live, and availability is local. The creative does not show any of that, so the approval rests on operations records, not on the ad. The plan would change if ad_98's cost per outcome fell below ad_97's, if ad_97's cap were raised, or if the drop stopped being live before the 2026-10-15 cutoff.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "action": "edit",
+      "element": "Copy: availability and eligibility disclosure",
+      "reference": "\"Looking for early-access drops? Check what\u2019s available in the PUMA app before placing your first order.\"",
+      "proposed_change": "Add a short line stating that early-access stock is for eligible first app orders while the drop is live, and that availability is local to the viewer's area. Leave the rest of the copy and the Install Now CTA unchanged.",
+      "reason": "The ad-limit_476 approval conditions (eligible first orders, drop live, local and non-transferable availability) are not visible anywhere in the image or copy. Stating them sets accurate expectations and could help reduce uninstalls. This is a suggestion, not a credited effect, since no completed comparison isolated any creative element.",
+      "source_id": "ad-limit_476"
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "action": "keep",
+      "element": "Copy: first-app-order prompt",
+      "reference": "\"Open the app to browse what\u2019s available and place your first app order.\"",
+      "proposed_change": "No change while the ad stays unfunded. Revisit only if its cost per outcome improves.",
+      "reason": "It is within the uninstall limit (6.45%) but has a higher cost per outcome ($7.30) than ad_97 ($5.21). There is no isolated test to explain the gap.",
+      "source_id": "outcome-report_4091"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

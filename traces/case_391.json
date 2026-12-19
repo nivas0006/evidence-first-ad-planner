@@ -1,0 +1,378 @@
+{
+ "case_id": "case_391",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-03",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_391"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1275",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Shoppers checking available slots for a first grocery order",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1276",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers checking available slots for a first grocery order",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Atlanta grocery account needs one approved first-basket creative. The archive includes masters with shared footage. ..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1275",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    {
+     "ad": "ad_220",
+     "deliveries": [
+      "delivery_2230"
+     ],
+     "spend": 664.08,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      432,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_221",
+     "deliveries": [
+      "delivery_2229"
+     ],
+     "spend": 664.08,
+     "outcomes": 82,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      376,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1275"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_935",
+     "ad_id": "ad_221",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-30",
+     "reported_on": "2026-06-30"
+    },
+    {
+     "limit_id": "ad-limit_937",
+     "ad_id": "ad_220",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-30",
+     "reported_on": "2026-06-30"
+    },
+    {
+     "limit_id": "ad-limit_939",
+     "ad_id": "ad_221",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-02",
+     "reported_on": "2026-07-02"
+    },
+    {
+     "limit_id": "ad-limit_940",
+     "ad_id": "ad_220",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-02",
+     "reported_on": "2026-07-02"
+    },
+    {
+     "limit_id": "ad-limit_936",
+     "ad_id": "ad_221",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-04",
+     "reported_on": "2026-07-04"
+    },
+    {
+     "limit_id": "ad-limit_938",
+     "ad_id": "ad_220",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-04",
+     "reported_on": "2026-07-04"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1276",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    {
+     "ad": "ad_83",
+     "deliveries": [
+      "delivery_2231"
+     ],
+     "spend": 733.6,
+     "outcomes": 200,
+     "outcome_status": "confirmed",
+     "secondary": [
+      80,
+      1032,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_220",
+      "scope": {
+       "scope_id": "scope_1275"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_391"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_221"
+     ],
+     "delivery_ids": [
+      "delivery_2229"
+     ],
+     "spend_usd": 664.08,
+     "qualifying_outcomes": 82,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.1,
+     "secondary_numerator": 24,
+     "secondary_denominator": 376,
+     "secondary_rate_pct": 6.38,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_220"
+     ],
+     "delivery_ids": [
+      "delivery_2230"
+     ],
+     "spend_usd": 664.08,
+     "qualifying_outcomes": 110,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.04,
+     "secondary_numerator": 32,
+     "secondary_denominator": 432,
+     "secondary_rate_pct": 7.41,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2230"
+   },
+   "result": [
+    {
+     "id": "video-segment_618",
+     "window": "00:04.9\u201300:06.7",
+     "cta_per_100": 0.46,
+     "retention": 78.99
+    },
+    {
+     "id": "video-segment_619",
+     "window": "00:06.7\u201300:08.895",
+     "cta_per_100": 0.96,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_620",
+     "window": "00:08.895\u201300:10.5",
+     "cta_per_100": 0.98,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2229"
+   },
+   "result": [
+    {
+     "id": "video-segment_615",
+     "window": "00:04.9\u201300:06.7",
+     "cta_per_100": 0.38,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_616",
+     "window": "00:06.7\u201300:08.895",
+     "cta_per_100": 0.8,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_617",
+     "window": "00:08.895\u201300:10.5",
+     "cta_per_100": 0.81,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_220"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_220 as approved",
+     "B: ad_220 with the 00:08.895\u201300:10.5 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Atlanta audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Atlanta audience at random. After both arms settle, switch to B only if it lowers cost per fulfilled eligible first grocery order and substitution rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 14,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "d07ec03fbe_0.jpg",
+     "d07ec03fbe_8895.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 15,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

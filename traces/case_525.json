@@ -1,0 +1,272 @@
+{
+ "case_id": "case_525",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_525"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-21",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "live_mode_misrouting_rate <= 2.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_525"
+   },
+   "result": [
+    {
+     "scope_id": "scope_601",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Small merchants who opened the Payment Links setup guide",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_602",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small merchants who opened the Payment Links setup guide",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first completed assigned test-mode ..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_107",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero.",
+     "Credit the merchant's first completed checkout on the assigned Payment Link in test mode (qualifying outcome definition).",
+     "Secondary limit: live_mode_misrouting_rate <= 2.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_601",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_1229"
+     ],
+     "spend": 230.56,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      0,
+      564,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_1230"
+     ],
+     "spend": 273.8,
+     "outcomes": 52,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      380,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_601"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_117",
+     "ad_id": "ad_108",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-20",
+     "reported_on": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_602",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_1231"
+     ],
+     "spend": 115.28,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      204,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_107",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero.",
+      "Credit the merchant's first completed checkout on the assigned Payment Link in test mode (qualifying outcome definition).",
+      "Secondary limit: live_mode_misrouting_rate <= 2.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_108",
+      "scope": {
+       "scope_id": "scope_601"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated": 70
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_107"
+   },
+   "result": {
+    "settled_zero": false
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a4d02de75d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We commit $70 to ad_108 in scope_601 (US Eastern), which is its cap. It has 52 confirmed qualifying outcomes at $5.27 per outcome, and live-mode misrouting is 0/380 (0.0%), within the 2% limit. The remaining $70 stays unallocated because no other candidate is fundable. ad_107 in scope_601 has its qualifying outcome still pending at cutoff, and ad_107 in scope_602 (US Pacific) is not eligible despite 8 confirmed outcomes. The rule allows a follow-up test for ad_107 only if the current cohort has a settled count of zero. Its count is pending, not settled at zero, so we do not recommend a test now. If outcome-report_2575 settles at zero, a follow-up creative test for ad_107 becomes justified. If it settles above zero, ad_107 can be considered for funding on its results.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_108",
+      "action": "keep",
+      "element": "Copy and CTA: \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\" with Sign Up CTA",
+      "reference": "Exact copy line: \"Start with a Payment Link instead of building a checkout page.\"",
+      "proposed_change": "No change. Keep running as allocated.",
+      "reason": "It has 52 confirmed outcomes at $5.27 per outcome and 0.0% misrouting. No completed comparison isolates which element drives this, so we credit no single element.",
+      "source_id": "outcome-report_2574"
+     },
+     {
+      "ad_variant_id": "ad_107",
+      "action": "keep",
+      "element": "Whole creative, held as is while its outcome is pending",
+      "reference": "Exact copy line: \"Share your link, open it as a customer, and complete your first test checkout.\"",
+      "proposed_change": "Make no edits until outcome-report_2575 settles. Do not revise the creative or launch a follow-up test yet.",
+      "reason": "The qualifying outcome is pending, not settled at zero, so the account rule's condition for a follow-up test is not met. Editing now would also confound the pending read.",
+      "source_id": "outcome-report_2575"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "case_id": "case_57",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_57"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-15",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_57"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1084",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Family plan shoppers comparing four-line costs",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1085",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Family plan shoppers comparing four-line costs",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1086",
+     "region": "Houston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Family plan shoppers comparing four-line costs",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_1967"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Request asks whether a past campaign report provides a usable benchmark for this client; it does not state any benchmark figures or acceptance criteria.",
+     "Reference extract to use for the review is delivery_1967.",
+     "Outcome credit rule: one eligible household is credited when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+     "Request text itself states no minimum outcomes, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1084",
+    "as_of": "2026-03-15"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1967"
+     ],
+     "spend": 404.44,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1085",
+    "as_of": "2026-03-15"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1964"
+     ],
+     "spend": 428.28,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      180,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_1965"
+     ],
+     "spend": 428.28,
+     "outcomes": 68,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      240,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1086",
+    "as_of": "2026-03-15"
+   },
+   "result": [
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_1966"
+     ],
+     "spend": 504.4,
+     "outcomes": 124,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      224,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "reference_delivery": "delivery_1967",
+     "notes": [
+      "Request asks whether a past campaign report provides a usable benchmark for this client; it does not state any benchmark figures or acceptance criteria.",
+      "Reference extract to use for the review is delivery_1967.",
+      "Outcome credit rule: one eligible household is credited when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+      "Request text itself states no minimum outcomes, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope": {
+       "scope_id": "scope_1085"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_1967"
+   },
+   "result": "delivery_1967 (AT&T, campaign, ad_28) ran 2026-02-11 in Dallas\u2013Fort Worth: $404.44, 26876 impressions, 1044 clicks; reports: outbound_click=1044 (Paid outbound clicks. Reporting window 2026-02-05 through 2026-02-11.). Comparable benchmark: no because it reports outbound_click rather than four distinct lines active and ports complete; its scope (Dallas\u2013Fort Worth, Family plan shoppers comparing four-line costs) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bring-your-phone-still-1448495016928983.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_28 in scope_1085 (Dallas\u2013Fort Worth), the only eligible, fundable option with the lowest confirmed cost per outcome ($5.10, 84 outcomes) and a transfer failure rate of 6.67%, within the 10% limit. ad_29 in scope_1085 is also within the limit but costs more per outcome ($6.30), so it gets no budget. ad_29 in scope_1086 (Houston) has the best cost per outcome ($4.07) and an 8.04% failure rate, but the scope is not eligible, so it cannot be funded. ad_28 in scope_1084 is rejected because the scope is not eligible and neither the qualifying outcome nor the secondary metric is available. The plan would change if scope_1086 became eligible, or if a completed randomized comparison showed a creative difference. The ad_28 vs ad_29 gap is not isolated, because copy, CTA and media all differ.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "action": "keep",
+      "element": "Copy and still image as currently running in scope_1085",
+      "reference": "Copy line: \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\"",
+      "proposed_change": "Run unchanged. Do not credit the copy, the still image or the CTA for the cost advantage over ad_29, because no completed comparison isolated any of them.",
+      "reason": "It has the lowest confirmed cost per outcome among fundable candidates ($5.10) and its transfer failure rate (6.67%) is within the 10% limit.",
+      "source_id": "outcome-report_4128"
+     },
+     {
+      "ad_variant_id": "ad_28",
+      "action": "edit",
+      "element": "Terms line in the still image",
+      "reference": "Image small print: \"AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & rest's apply.\"",
+      "proposed_change": "For a later, separately approved version, make the transfer-related terms easier to read, in line with the copy line \"Review the terms before transferring your numbers.\" Treat this as an untested idea, not a credited driver.",
+      "reason": "Failed transfers are the secondary risk, and clearer terms may set better expectations. This is a hypothesis only.",
+      "source_id": "secondary-report_2032"
+     }
+    ],
+    "peer_note": "delivery_1967 is not a fair benchmark: it reports only paid outbound clicks (1044), not four active lines with completed ports, and its scope_1084 is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

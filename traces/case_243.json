@@ -1,0 +1,218 @@
+{
+ "case_id": "case_243",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-21",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result": [
+    {
+     "scope_id": "scope_447",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Shoppers looking for Bose Coastal Collection stock",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_448",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers looking for Bose Coastal Collection stock",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection o..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget to allocate: the next $155.",
+     "Client objective is net contribution (net_value) from retained Coastal Collection orders, after accounting for returns.",
+     "Qualifying outcome: paid, fulfilled orders for a featured Coastal Collection product, net of returns.",
+     "Secondary limit: Coastal Collection return rate must be at most 8%.",
+     "The request gives no per-unit values, shared caps, minimum outcome counts, test terms, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_447",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_994"
+     ],
+     "spend": 969.72,
+     "outcomes": 192,
+     "outcome_status": "confirmed",
+     "secondary": [
+      46,
+      575,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_995"
+     ],
+     "spend": 969.72,
+     "outcomes": 132,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      450,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_448",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_996"
+     ],
+     "spend": 1212.12,
+     "outcomes": 264,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      700,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Budget to allocate: the next $155.",
+      "Client objective is net contribution (net_value) from retained Coastal Collection orders, after accounting for returns.",
+      "Qualifying outcome: paid, fulfilled orders for a featured Coastal Collection product, net of returns.",
+      "Secondary limit: Coastal Collection return rate must be at most 8%.",
+      "The request gives no per-unit values, shared caps, minimum outcome counts, test terms, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_447"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "coastal-sport-open-earbuds-2400310990780695.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

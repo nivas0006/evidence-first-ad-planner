@@ -1,0 +1,276 @@
+{
+ "case_id": "case_54",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_54"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-03-26",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "eligible_fold8_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_54"
+   },
+   "result": [
+    {
+     "scope_id": "scope_336",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Phone switchers checking whether their chats and photos will transfer",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_337",
+     "region": "Seoul",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Phone switchers checking whether their chats and photos will transfer",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Samsung can take one California Fold8 switcher booking before the return-window review. Which signed booking supports mo..."
+   },
+   "result": {
+    "single_block": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Book at most one signed booking (one complete block) before the return-window review; no partial blocks.",
+     "Qualifying outcome: one paid and fulfilled Fold8 switcher order per eligible household, counted only if kept through the return window (California market).",
+     "Projected outcomes per block = quoted budget / historical spend on that ad * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+     "Eligibility check uses the settled historical secondary rate: eligible_fold8_return_rate must be <= 10.0% (returns ceiling).",
+     "Choose the signed booking with the most projected retained orders among those passing the returns ceiling."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_336",
+    "as_of": "2026-03-26"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_825"
+     ],
+     "spend": 1453.08,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      90,
+      1180,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_826"
+     ],
+     "spend": 1453.08,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      972,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_336"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_714",
+     "ad_id": "ad_41",
+     "max_spend_usd": 156.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-23",
+     "reported_on": "2026-03-23"
+    },
+    {
+     "limit_id": "ad-limit_713",
+     "ad_id": "ad_41",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-25",
+     "reported_on": "2026-03-25"
+    },
+    {
+     "limit_id": "ad-limit_715",
+     "ad_id": "ad_42",
+     "max_spend_usd": 71.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-25",
+     "reported_on": "2026-03-25"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_337",
+    "as_of": "2026-03-26"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_827"
+     ],
+     "spend": 1453.08,
+     "outcomes": 288,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      855,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 160.0,
+    "constraints": {
+     "single_block": true,
+     "notes": [
+      "Book at most one signed booking (one complete block) before the return-window review; no partial blocks.",
+      "Qualifying outcome: one paid and fulfilled Fold8 switcher order per eligible household, counted only if kept through the return window (California market).",
+      "Projected outcomes per block = quoted budget / historical spend on that ad * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+      "Eligibility check uses the settled historical secondary rate: eligible_fold8_return_rate must be <= 10.0% (returns ceiling).",
+      "Choose the signed booking with the most projected retained orders among those passing the returns ceiling."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_336"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 10
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1adf41c724_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund the single $150 block on ad_41 in California (scope_336). Its settled return rate of 7.63% is under the 10% ceiling. Its projected retained orders are higher than ad_42's, whose signed cap of $71 limits how much of its stronger historical rate it can use. ad_42 also passes the ceiling (7.41%) but loses on projection. ad_41 in Seoul (scope_337) is rejected because the scope is not eligible, even though its historical cost per order looks better. $10 stays unallocated because only one complete block may be booked and partial blocks are not allowed. The plan would change if ad_42's cap were raised or the return-rate data were revised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_41",
+      "action": "keep",
+      "element": "Primary copy and switcher-concern hook",
+      "reference": "Copy line: \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"",
+      "proposed_change": "Run unchanged for the booked block. Keep the Learn More CTA and the group-chats video.",
+      "reason": "This is the funded creative with a confirmed outcome report and a return rate within the limit. No completed comparison isolates the copy, so it cannot be credited as the driver.",
+      "source_id": "outcome-report_1654"
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "action": "keep",
+      "element": "Quick Share photo-sharing message",
+      "reference": "Copy line: \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\"",
+      "proposed_change": "Hold as the fallback creative. Revisit it if the cap on its California block is raised before the return-window review.",
+      "reason": "It passes the returns ceiling but was not funded because of its $71 cap. Nothing in the pack shows its message performs worse than ad_41's.",
+      "source_id": "outcome-report_1653"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

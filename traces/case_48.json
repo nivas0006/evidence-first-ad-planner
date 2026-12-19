@@ -1,0 +1,294 @@
+{
+ "case_id": "case_48",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_48"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-01-16",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_48"
+   },
+   "result": [
+    {
+     "scope_id": "scope_173",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Finance leads trying to trace AI charges to teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_174",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Finance leads trying to trace AI charges to teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and w..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: count one attended Token Spend Management demo per qualifying company, so deduplicate by company.",
+     "Client secondary limit: qualified_demo_no_show_rate <= 20.0%.",
+     "The request asks what can be claimed from a single creative edit and where it could be repeated. It states no budget, cap, test, or placement-approval rules, so creative_match is empty because there is no required creative to check against."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_173",
+    "as_of": "2026-01-16"
+   },
+   "result": [
+    {
+     "ad": "ad_160",
+     "deliveries": [
+      "delivery_594"
+     ],
+     "spend": 342.36,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      125,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_593"
+     ],
+     "spend": 342.36,
+     "outcomes": 44,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      176,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_174",
+    "as_of": "2026-01-16"
+   },
+   "result": [
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_595"
+     ],
+     "spend": 291.0,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      34,
+      174,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome counting rule: count one attended Token Spend Management demo per qualifying company, so deduplicate by company.",
+      "Client secondary limit: qualified_demo_no_show_rate <= 20.0%.",
+      "The request asks what can be claimed from a single creative edit and where it could be repeated. It states no budget, cap, test, or placement-approval rules, so creative_match is empty because there is no required creative to check against."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_160",
+      "scope": {
+       "scope_id": "scope_173"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_48"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_54"
+     ],
+     "delivery_ids": [
+      "delivery_593"
+     ],
+     "spend_usd": 342.36,
+     "qualifying_outcomes": 44,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.78,
+     "secondary_numerator": 33,
+     "secondary_denominator": 176,
+     "secondary_rate_pct": 18.75,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_160"
+     ],
+     "delivery_ids": [
+      "delivery_594"
+     ],
+     "spend_usd": 342.36,
+     "qualifying_outcomes": 100,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.42,
+     "secondary_numerator": 24,
+     "secondary_denominator": 125,
+     "secondary_rate_pct": 19.2,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-cost-ownership-2699190287187759.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_160 in scope_173 (Northeast), the only fundable candidate that can be tied to the claimed edit. It had 100 confirmed qualifying outcomes at $3.42 each, and its no-show rate of 19.2% (24/125) is inside the 20% limit. ad_54 in the same scope is also fundable, but it cost $7.78 per outcome in the head-to-head, so it gets no budget. ad_55 in scope_174 (West Coast) posted a lower cost per outcome, but the scope is not eligible, so it is rejected and its result cannot be used. A new randomized comparison, or newly confirmed results, in another eligible scope would change the plan.",
+    "findings": {
+     "ab-test_48": "The test varied only the added opening line, \"See which team owns a charge before your next AI-spend review.\" Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label and total arm spend were held fixed. Arm_01 (ad_54, without the opening line) had 44 confirmed qualifying outcomes at $7.78 each, with a 18.75% no-show rate (33/176). Arm_02 (ad_160, with the opening line) had 100 confirmed outcomes at $3.42 each, with a 19.2% no-show rate (24/125). Both arms met the 20% limit, though the no-show rate was slightly higher with the opening line. The comparison isolates a single element, so the improvement in attended qualified demos and cost per outcome can be credited to the added opening line in this Northeast test. The claim should note that no-show rate rose slightly but stayed within the limit. The test supports no claim about other audiences, scopes or creatives. Repeating the edit in scope_174 is not currently possible because that scope is not eligible, and ad_55 differs in copy, image and CTA, so its results say nothing about the edit."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_160",
+      "action": "keep",
+      "element": "Opening line of the primary copy",
+      "reference": "\"See which team owns a charge before your next AI-spend review.\"",
+      "proposed_change": "Keep the opening line unchanged in the Northeast placement and fund it as the winning version.",
+      "reason": "This is the only element varied in ab-test_48, and the arm with it had 100 confirmed outcomes at $3.42 versus 44 at $7.78, with no-show at 19.2%, inside the limit.",
+      "source_id": "ab-test_48"
+     },
+     {
+      "ad_variant_id": "ad_54",
+      "action": "edit",
+      "element": "Primary copy opening",
+      "reference": "\"Need to know which teams own your AI spend?\" (current first line of ad_54)",
+      "proposed_change": "If ad_54 is reused, add the ad_160 opening line ahead of the existing body copy and leave the rest unchanged.",
+      "reason": "The edit has only been shown to work against this exact body copy, image and CTA, so a straight copy of it is the closest repeat.",
+      "source_id": "ab-test_48"
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "action": "edit",
+      "element": "Primary copy opening",
+      "reference": "\"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management.\"",
+      "proposed_change": "Only once an eligible scope is available, run a new randomized test adding an ownership-focused opening line (for example the ad_160 line) to ad_55, holding image, CTA (Request a demo) and body copy fixed.",
+      "reason": "ad_55's confirmed results (120 outcomes, $2.42) come from an ineligible scope with a different image, copy and CTA, so the edit's effect there is unproven and must be tested rather than assumed."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

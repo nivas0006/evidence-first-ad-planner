@@ -1,0 +1,702 @@
+{
+ "case_id": "case_08",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_08"
+   },
+   "result": {
+    "budget": 131.0,
+    "as_of": "2026-05-07",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary": "compatible_case_return_rate <= 9.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "chars": 681,
+    "title": "# DailyObjects \u00b7 Sell the Stack Leatherette case"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_08"
+   },
+   "result": [
+    {
+     "scope_id": "scope_05",
+     "region": "Mumbai",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "shoppers with compatible iPhones",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_119",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 82.0,
+     "audience": "shoppers with compatible iPhones",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_24",
+     "region": "Delhi NCR",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "shoppers with compatible iPhones",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_51",
+     "region": "Delhi NCR",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "shoppers with compatible iPhones",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Mumbai has one Stack Leatherette buy left before the stock refresh. Select the funded variant, then stress-test its revi..."
+   },
+   "result": {
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Only one Stack Leatherette buy remains in Mumbai before the stock refresh, so exactly one variant can be funded.",
+     "Stress test: add one extra return to the funded variant's reviewed cohort and recompute its return rate. This is a sensitivity check, not an A/B test.",
+     "The stressed return rate must be checked against the client's secondary limit of compatible_case_return_rate <= 9.0%, and the result explained for release approval.",
+     "Qualifying outcome: an eligible Stack Leatherette order that was paid, fulfilled, and kept after the return window.",
+     "The request asks to show where unused budget sits today, but gives no figures for it.",
+     "The request states no minimum outcome count, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_05",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    {
+     "ad": "ad_32",
+     "deliveries": [
+      "delivery_122"
+     ],
+     "spend": 65.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      35,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 20.00% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_123"
+     ],
+     "spend": 66.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_124"
+     ],
+     "spend": 82.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_35",
+     "deliveries": [
+      "delivery_126"
+     ],
+     "spend": 67.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      17,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_36",
+     "deliveries": [
+      "delivery_125"
+     ],
+     "spend": 78.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_119",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    {
+     "ad": "ad_32",
+     "deliveries": [
+      "delivery_119"
+     ],
+     "spend": 77.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      13,
+      "pending"
+     ],
+     "cap": 82.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_120"
+     ],
+     "spend": 61.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      11,
+      "confirmed"
+     ],
+     "cap": 82.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 9.09% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_121"
+     ],
+     "spend": 70.0,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      9,
+      "confirmed"
+     ],
+     "cap": 82.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 11.11% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_35",
+     "deliveries": [
+      "delivery_117"
+     ],
+     "spend": 64.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 82.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_36",
+     "deliveries": [
+      "delivery_118"
+     ],
+     "spend": 51.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      16,
+      "confirmed"
+     ],
+     "cap": 82.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_24",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    {
+     "ad": "ad_32",
+     "deliveries": [
+      "delivery_130"
+     ],
+     "spend": 70.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      11,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 9.09% fails <= 9%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_131"
+     ],
+     "spend": 59.0,
+     "outcomes": 7,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      8,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 12.50% fails <= 9%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_129"
+     ],
+     "spend": 64.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      13,
+      "pending"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_35",
+     "deliveries": [
+      "delivery_128"
+     ],
+     "spend": 70.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      16,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_36",
+     "deliveries": [
+      "delivery_127"
+     ],
+     "spend": 50.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 9%",
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_51",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    {
+     "ad": "ad_32",
+     "deliveries": [
+      "delivery_135"
+     ],
+     "spend": 69.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_133"
+     ],
+     "spend": 73.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_136"
+     ],
+     "spend": 66.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      19,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_35",
+     "deliveries": [
+      "delivery_132"
+     ],
+     "spend": 71.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.92% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_36",
+     "deliveries": [
+      "delivery_134"
+     ],
+     "spend": 52.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 131.0,
+    "constraints": {
+     "wants_test": true,
+     "notes": [
+      "Only one Stack Leatherette buy remains in Mumbai before the stock refresh, so exactly one variant can be funded.",
+      "Stress test: add one extra return to the funded variant's reviewed cohort and recompute its return rate. This is a sensitivity check, not an A/B test.",
+      "The stressed return rate must be checked against the client's secondary limit of compatible_case_return_rate <= 9.0%, and the result explained for release approval.",
+      "Qualifying outcome: an eligible Stack Leatherette order that was paid, fulfilled, and kept after the return window.",
+      "The request asks to show where unused budget sits today, but gives no figures for it.",
+      "The request states no minimum outcome count, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_36",
+      "scope": {
+       "scope_id": "scope_119"
+      },
+      "allocation_usd": 82
+     }
+    ],
+    "unallocated": 49
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_119"
+   },
+   "result": [
+    {
+     "id": "video-segment_93",
+     "window": "00:00\u201300:02.067",
+     "cta_per_100": 2.36,
+     "retention": 72.41
+    },
+    {
+     "id": "video-segment_94",
+     "window": "00:02.067\u201300:05.367",
+     "cta_per_100": 1.3,
+     "retention": 71.99
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_117"
+   },
+   "result": [
+    {
+     "id": "video-segment_91",
+     "window": "00:00\u201300:02.067",
+     "cta_per_100": 0.18,
+     "retention": 76.27
+    },
+    {
+     "id": "video-segment_92",
+     "window": "00:02.067\u201300:05.367",
+     "cta_per_100": 0.36,
+     "retention": 80.15
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_130"
+   },
+   "result": [
+    {
+     "id": "video-segment_101",
+     "window": "00:00\u201300:02.067",
+     "cta_per_100": 1.54,
+     "retention": 75.44
+    },
+    {
+     "id": "video-segment_102",
+     "window": "00:02.067\u201300:05.367",
+     "cta_per_100": 2.59,
+     "retention": 70.71
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_128"
+   },
+   "result": [
+    {
+     "id": "video-segment_99",
+     "window": "00:00\u201300:02.067",
+     "cta_per_100": 0.34,
+     "retention": 72.34
+    },
+    {
+     "id": "video-segment_100",
+     "window": "00:02.067\u201300:05.367",
+     "cta_per_100": 1.74,
+     "retention": 72.99
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_36"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_36 as approved",
+     "B: ad_36 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Mumbai audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Mumbai audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible stack case order and compatible case return rate stays <= 9%; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": null
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

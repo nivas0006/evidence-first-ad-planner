@@ -1,0 +1,272 @@
+{
+ "case_id": "case_370",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-03-25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "eligible_fold8_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_370"
+   },
+   "result": [
+    {
+     "scope_id": "scope_883",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Phone switchers checking whether their chats and photos will transfer",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_884",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Phone switchers checking whether their chats and photos will transfer",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count on..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count one paid and fulfilled Fold8 switcher order per eligible household, only if the order is kept through the return window.",
+     "The request asks which additional spend can be used before the next operating cutoff, but gives no date or amount for that cutoff.",
+     "Secondary limit from the client objective: eligible_fold8_return_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_883",
+    "as_of": "2026-03-25"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_1668"
+     ],
+     "spend": 679.84,
+     "outcomes": 168,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      315,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_883"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_308",
+     "ad_id": "ad_41",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-19",
+     "reported_on": "2026-03-19"
+    },
+    {
+     "limit_id": "ad-limit_309",
+     "ad_id": "ad_41",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-03-24",
+     "reported_on": "2026-03-24"
+    },
+    {
+     "limit_id": "ad-limit_310",
+     "ad_id": "ad_41",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-29",
+     "reported_on": "2026-03-25"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_884",
+    "as_of": "2026-03-25"
+   },
+   "result": [
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_1669"
+     ],
+     "spend": 679.84,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      328,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_884"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_311",
+     "ad_id": "ad_42",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-24",
+     "reported_on": "2026-03-24"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count one paid and fulfilled Fold8 switcher order per eligible household, only if the order is kept through the return window.",
+      "The request asks which additional spend can be used before the next operating cutoff, but gives no date or amount for that cutoff.",
+      "Secondary limit from the client objective: eligible_fold8_return_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_42",
+      "scope": {
+       "scope_id": "scope_884"
+      },
+      "allocation_usd": 80
+     }
+    ],
+    "unallocated": 80
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "eb5388475a_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $80 clearance for scope_884 (Texas) goes to ad_42. Its outcomes are confirmed (120 retained eligible Fold8 switcher orders, cost per outcome 5.67), and its return rate of 16/328 (4.88%) is inside the 10% limit. ad_41 in scope_883 (California) is not fundable because it has no spend clearance (cap $0). Its confirmed results (cost per outcome 4.05, return rate 25/315 or 7.94%) look better, but those are different states and not a controlled comparison. The other $80 stays unallocated because no other candidate has clearance. The request gives no date or amount for the next operating cutoff, so this plan works within the stated $160 budget and the caps on file. A signed spend clearance for scope_883 would make ad_41 fundable and worth re-evaluating.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_42",
+      "action": "keep",
+      "element": "Primary copy",
+      "reference": "\"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\"",
+      "proposed_change": "Run as is in scope_884. No edits until a randomized comparison isolates a single element.",
+      "reason": "Confirmed results are 120 retained orders at cost per outcome 5.67, with a return rate of 4.88%, within the 10% limit. No completed comparison exists, so no individual element can be credited for this.",
+      "source_id": "outcome-report_3509"
+     },
+     {
+      "ad_variant_id": "ad_41",
+      "action": "keep",
+      "element": "Primary copy",
+      "reference": "\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"",
+      "proposed_change": "Hold unchanged and unfunded until spend clearance exists for scope_883.",
+      "reason": "Confirmed results are cost per outcome 4.05 and a return rate of 7.94%, within the limit. It is blocked only by the $0 cap, and the switching-worry angle is not shown to cause the difference from ad_42.",
+      "source_id": "outcome-report_3507"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "case_id": "case_378",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_378"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-25",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_378"
+   },
+   "result": [
+    {
+     "scope_id": "scope_215",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Customers near participating shops browsing tiramisu tea",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_216",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Customers near participating shops browsing tiramisu tea",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {
+     "ad_101": false,
+     "ad_102": false,
+     "ad_175": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: a paid order for a featured tiramisu drink counts only once it is fulfilled.",
+     "Deduplicate by order ID: each order ID counts once.",
+     "The request does not state a minimum outcome count, unit values, shared caps, test terms, a review date, a required creative or excluded ads.",
+     "The request asks what can be claimed from the single creative edit the account team credits, and where it could be repeated. It does not ask for a test, a new creative edit or a peer benchmark.",
+     "Client secondary limit, from the objective statement rather than the request text: paid_pickup_cancellation_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_215",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_657"
+     ],
+     "spend": 637.14,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      530,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_175",
+     "deliveries": [
+      "delivery_658"
+     ],
+     "spend": 637.14,
+     "outcomes": 162,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      540,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_216",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_659"
+     ],
+     "spend": 541.56,
+     "outcomes": 192,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      606,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome counting rule: a paid order for a featured tiramisu drink counts only once it is fulfilled.",
+      "Deduplicate by order ID: each order ID counts once.",
+      "The request does not state a minimum outcome count, unit values, shared caps, test terms, a review date, a required creative or excluded ads.",
+      "The request asks what can be claimed from the single creative edit the account team credits, and where it could be repeated. It does not ask for a test, a new creative edit or a peer benchmark.",
+      "Client secondary limit, from the objective statement rather than the request text: paid_pickup_cancellation_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_175",
+      "scope": {
+       "scope_id": "scope_215"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_378"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_102"
+     ],
+     "delivery_ids": [
+      "delivery_657"
+     ],
+     "spend_usd": 637.14,
+     "qualifying_outcomes": 78,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.17,
+     "secondary_numerator": 35,
+     "secondary_denominator": 530,
+     "secondary_rate_pct": 6.6,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_175"
+     ],
+     "delivery_ids": [
+      "delivery_658"
+     ],
+     "spend_usd": 637.14,
+     "qualifying_outcomes": 162,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.93,
+     "secondary_numerator": 40,
+     "secondary_denominator": 540,
+     "secondary_rate_pct": 7.41,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "tiramisu-teas-1-1714832280077078-01.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_175 in Los Angeles (scope_215), which is within the $135 cap. In the completed test it had 162 confirmed fulfilled paid featured tiramisu orders at $3.93 each, against 78 at $8.17 for ad_102, and its 7.41% paid pickup cancellation rate is under the 8% limit. ad_102 is fundable but costs more per order. ad_101 in Orange County had the lowest cost per order at $2.82 but is rejected because scope_216 is not eligible. Its different media asset also means it is not a clean comparison. The plan would change if scope_216 became eligible or if cancellations in Los Angeles rose above 8% after settlement.",
+    "findings": {
+     "ab-test_378": "Only the opening copy line differed: ad_175 added \"Picking up one tiramisu tea? Check which drinks your shop has available.\" Audience eligibility, platform, placement, dates, media asset, offer, body copy, CTA label and total spend ($637.14 per arm) were held fixed. Arm_01 (ad_102, no opening line) had 78 confirmed outcomes at $8.17 each, with cancellations of 35/530 (6.6%). Arm_02 (ad_175, with opening line) had 162 confirmed outcomes at $3.93 each, with cancellations of 40/540 (7.41%). Both arms met the 8% limit. Because the comparison isolated a single element, the added opening line can be credited with the improvement in fulfilled paid featured tiramisu orders in Los Angeles. The cancellation rate was higher by 0.81 points but stayed within the limit. The result applies to this test in Los Angeles only; it does not show the same lift in other scopes."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_175",
+      "action": "keep",
+      "element": "Opening line of ad copy",
+      "reference": "Copy line: \"Picking up one tiramisu tea? Check which drinks your shop has available.\"",
+      "proposed_change": "Keep the opening line unchanged in Los Angeles, with the same body copy and the same image (tiramisu-teas-1-...-01.jpg).",
+      "reason": "This is the only element isolated by the randomized comparison, which showed 162 vs 78 confirmed orders and $3.93 vs $8.17 per order, with cancellations within the limit.",
+      "source_id": "ab-test_378"
+     },
+     {
+      "ad_variant_id": "ad_101",
+      "action": "edit",
+      "element": "Opening line of ad copy (repeat in a new scope)",
+      "reference": "Copy line: \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"",
+      "proposed_change": "If scope_216 (Orange County) becomes eligible, add the same opening line (\"Picking up one tiramisu tea? Check which drinks your shop has available.\") above this body copy. Treat it as an unproven repeat, not a claimed result.",
+      "reason": "ad_101 currently has no opening line, and Orange County is not eligible, so it cannot be funded now. The credited lift was shown only in Los Angeles.",
+      "source_id": "ad_101"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

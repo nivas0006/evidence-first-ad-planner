@@ -1,0 +1,276 @@
+{
+ "case_id": "case_557",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_557"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-17",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_557"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1017",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_1018",
+     "region": "Midwest",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operatin..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled order for an eligible playset that the customer keeps through the return window (retained_eligible_playset_order).",
+     "Objective is net contribution (net_value); funding should be judged on retained orders, not gross orders.",
+     "Secondary limit: late_gift_delivery_rate <= 8.0%.",
+     "Spend must be usable before the next operating cutoff; decision cutoff is 2026-12-17.",
+     "The request text states no minimum outcome count, unit values, shared caps, test terms, creative requirement, or ad exclusions, so none are reported."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1017",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1864"
+     ],
+     "spend": 1175.07,
+     "outcomes": 286,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      675,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1017"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_428",
+     "ad_id": "ad_50",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-11",
+     "reported_on": "2026-12-11"
+    },
+    {
+     "limit_id": "ad-limit_429",
+     "ad_id": "ad_50",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    },
+    {
+     "limit_id": "ad-limit_430",
+     "ad_id": "ad_50",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-21",
+     "reported_on": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1018",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1865"
+     ],
+     "spend": 1175.07,
+     "outcomes": 208,
+     "outcome_status": "confirmed",
+     "secondary": [
+      31,
+      558,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1018"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_431",
+     "ad_id": "ad_51",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome is a paid, fulfilled order for an eligible playset that the customer keeps through the return window (retained_eligible_playset_order).",
+      "Objective is net contribution (net_value); funding should be judged on retained orders, not gross orders.",
+      "Secondary limit: late_gift_delivery_rate <= 8.0%.",
+      "Spend must be usable before the next operating cutoff; decision cutoff is 2026-12-17.",
+      "The request text states no minimum outcome count, unit values, shared caps, test terms, creative requirement, or ad exclusions, so none are reported."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_1018"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated": 63
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "dfa9769907_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_51 in scope_1018 (Midwest) with $62, the full amount of its signed spend clearance. It has confirmed outcomes (208 at $5.65 per order) and a confirmed late-delivery rate of 5.56% (31/558), which is within the 8% limit. ad_50 in scope_1017 (Northeast) has slightly better confirmed results (286 outcomes, $4.11 per order, 5.19% late) but no spend clearance (cap $0), so it cannot be funded. The remaining $63 stays unallocated because no other candidate is cleared. This plan would change if scope_1017 received spend clearance, which would make ad_50 fundable, or if the late-delivery rate for ad_51 rose above 8% after more orders settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Copy line and product focus",
+      "reference": "\"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "Keep the copy and the Country Home hero shot as they are for the funded spend. Do not credit any single element, because no completed comparison isolated one.",
+      "reason": "The ad is within the late-delivery limit and cleared for spend. With no completed comparison, we cannot say which creative element drives its results.",
+      "source_id": "outcome-report_3921"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "edit",
+      "element": "Delivery expectation in copy",
+      "reference": "Copy line: \"See what comes in the set at Barnes & Noble.\" with the red-roofed Country Home shown on a tabletop under the holiday snowflake frame",
+      "proposed_change": "Consider adding a short delivery-timing cue, similar to the \"check delivery before you order\" wording in ad_50's copy, as a future test candidate rather than a change to the funded ad.",
+      "reason": "The objective counts orders that are kept and the goal is to hold late gift deliveries under 8%. Setting delivery expectations could help, but this is unproven, and ad_50's 5.19% late rate cannot be credited to its delivery wording without an isolating test.",
+      "source_id": "secondary-report_1934"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

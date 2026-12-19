@@ -1,0 +1,274 @@
+{
+ "case_id": "case_247",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_247"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-27",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_247"
+   },
+   "result": [
+    {
+     "scope_id": "scope_451",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_452",
+     "region": "Sydney",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "LinkedIn can buy one Texas placement block for the next Campaign Manager exercise. Which signed block should it reserve ..."
+   },
+   "result": {
+    "single_block": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Reserve at most one signed Texas placement block, booked complete at its signed amount; no partial blocks.",
+     "Projected outcomes per block = quoted budget / historical spend on that ad * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+     "Count each eligible organization once, at the time its first sandbox campaign is verified as published.",
+     "Eligibility check uses the settled historical first_sandbox_publish_failure_rate (limit <= 10.0%)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_451",
+    "as_of": "2026-08-27"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1000"
+     ],
+     "spend": 590.1,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      202,
+      "confirmed"
+     ],
+     "cap": 53.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_1001"
+     ],
+     "spend": 590.1,
+     "outcomes": 98,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      426,
+      "confirmed"
+     ],
+     "cap": 107.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_451"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_732",
+     "ad_id": "ad_131",
+     "max_spend_usd": 59.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-24",
+     "reported_on": "2026-08-24"
+    },
+    {
+     "limit_id": "ad-limit_731",
+     "ad_id": "ad_131",
+     "max_spend_usd": 53.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-26",
+     "reported_on": "2026-08-26"
+    },
+    {
+     "limit_id": "ad-limit_733",
+     "ad_id": "ad_132",
+     "max_spend_usd": 107.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-26",
+     "reported_on": "2026-08-26"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_452",
+    "as_of": "2026-08-27"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1002"
+     ],
+     "spend": 590.1,
+     "outcomes": 175,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      280,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 120.0,
+    "constraints": {
+     "single_block": true,
+     "notes": [
+      "Reserve at most one signed Texas placement block, booked complete at its signed amount; no partial blocks.",
+      "Projected outcomes per block = quoted budget / historical spend on that ad * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+      "Count each eligible organization once, at the time its first sandbox campaign is verified as published.",
+      "Eligibility check uses the settled historical first_sandbox_publish_failure_rate (limit <= 10.0%)."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_451"
+      },
+      "allocation_usd": 107
+     }
+    ],
+    "unallocated": 13
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "views-without-conversions-1132163459198338.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Reserve the full $107 Texas block for ad_132 at scope_451. By the request's projection rule it yields about 17 verified first sandbox publishes, against about 12 for ad_131's $53 Texas block. Its settled failure rate of 7.04% is within the 10% limit. ad_131 in Sydney has the best cost per outcome, but scope_452 is not eligible, so it cannot be booked. ad_131 in Texas is fundable but projects fewer outcomes. The remaining $13 stays unallocated because only one complete block can be booked. The plan would change if ad_131 got a larger signed Texas block or if the settled failure rates moved past 10%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_132",
+      "action": "keep",
+      "element": "Image headline and hook",
+      "reference": "Image overlay 'Cut the bullspend.' with the LinkedIn logo; copy line '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads'",
+      "proposed_change": "Keep the headline and hook as they are for the reserved block.",
+      "reason": "This ad is the funded variant and projects the most outcomes in the eligible Texas scope. No completed comparison isolated the hook, so it should not be credited for the result.",
+      "source_id": "outcome-report_2058"
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "action": "edit",
+      "element": "Body copy outcome clarity",
+      "reference": "Copy line '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads' versus ad_131's 'take your first campaign from draft to published'",
+      "proposed_change": "After the hook, add a short line that the exercise takes a first sandbox campaign from draft to published, borrowing ad_131's wording. Keep the CTA 'Try the campaign exercise'.",
+      "reason": "The current copy never mentions publishing, which is the outcome being counted. ad_131's copy does state it. Treat this as an untested idea and run it as a separate randomized comparison, not a change inside the booked block.",
+      "source_id": "outcome-report_2056"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

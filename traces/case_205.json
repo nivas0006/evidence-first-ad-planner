@@ -1,0 +1,307 @@
+{
+ "case_id": "case_205",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_205"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-09-15",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "install_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_205"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1392",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Eligible adults viewing the lineup guide for a first contest",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1393",
+     "region": "designated area B",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Eligible adults viewing the lineup guide for a first contest",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the propos..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Total budget to allocate is $140, split across the two approved markets.",
+     "The proposed creative test is still awaiting approval, so it should not change today's spend. The request asks for the current rollout allocation.",
+     "A comparison should be recommended only if it addresses the draft question: would explaining the first session more plainly improve verified opens?",
+     "The outcome counts one eligible first app open after a new install attributed to the ad.",
+     "The client's secondary limit is install_eligibility_rejection_rate <= 5.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1392",
+    "as_of": "2026-09-15"
+   },
+   "result": [
+    {
+     "ad": "ad_164",
+     "deliveries": [
+      "delivery_2392"
+     ],
+     "spend": 860.97,
+     "outcomes": 363,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      470,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 9.57% fails <= 5%"
+     ]
+    },
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_2390"
+     ],
+     "spend": 860.97,
+     "outcomes": 275,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      642,
+      "confirmed"
+     ],
+     "cap": 85.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1392"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_509",
+     "ad_id": "ad_63",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-08",
+     "reported_on": "2026-09-08"
+    },
+    {
+     "limit_id": "ad-limit_510",
+     "ad_id": "ad_63",
+     "max_spend_usd": 85.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-14",
+     "reported_on": "2026-09-14"
+    },
+    {
+     "limit_id": "ad-limit_512",
+     "ad_id": "ad_63",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-18",
+     "reported_on": "2026-09-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1393",
+    "as_of": "2026-09-15"
+   },
+   "result": [
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_2391"
+     ],
+     "spend": 860.97,
+     "outcomes": 198,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      565,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1393"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_511",
+     "ad_id": "ad_64",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-14",
+     "reported_on": "2026-09-14"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Total budget to allocate is $140, split across the two approved markets.",
+      "The proposed creative test is still awaiting approval, so it should not change today's spend. The request asks for the current rollout allocation.",
+      "A comparison should be recommended only if it addresses the draft question: would explaining the first session more plainly improve verified opens?",
+      "The outcome counts one eligible first app open after a new install attributed to the ad.",
+      "The client's secondary limit is install_eligibility_rejection_rate <= 5.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope": {
+       "scope_id": "scope_1392"
+      },
+      "allocation_usd": 85
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_1393"
+      },
+      "allocation_usd": 55
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_63"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_63 as approved",
+     "B: ad_63 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "designated area A audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible designated area A audience at random. After both arms settle, switch to B only if it lowers cost per eligible attributed first app open and install eligibility rejection rate stays <= 5%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "battle-royale-app-1697032385453118.jpg",
+     "football-season-app-1321092556798997.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

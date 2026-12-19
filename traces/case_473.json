@@ -1,0 +1,272 @@
+{
+ "case_id": "case_473",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_473"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-11-05",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary": "invalid_estimate_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "chars": 701,
+    "title": "# Apple \u00b7 Get more shoppers to price a phone trade-in"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_473"
+   },
+   "result": [
+    {
+     "scope_id": "scope_951",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 70.0,
+     "audience": "Phone owners comparing the upgrade price after trade-in",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_952",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Phone owners comparing the upgrade price after trade-in",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cut..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request defines the countable outcome as the first completed trade-in estimate for a supported device and condition.",
+     "Request asks which additional spend can be used before the next operating cutoff, but it states no minimum outcomes, unit values, shared caps, test terms, creative requirements, or excluded ads.",
+     "Client secondary limit: invalid_estimate_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_951",
+    "as_of": "2026-11-05"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_1769"
+     ],
+     "spend": 789.53,
+     "outcomes": 98,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      609,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_951"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_370",
+     "ad_id": "ad_37",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-30",
+     "reported_on": "2026-10-30"
+    },
+    {
+     "limit_id": "ad-limit_371",
+     "ad_id": "ad_37",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-11-04",
+     "reported_on": "2026-11-04"
+    },
+    {
+     "limit_id": "ad-limit_372",
+     "ad_id": "ad_37",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-10",
+     "reported_on": "2026-11-05"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_952",
+    "as_of": "2026-11-05"
+   },
+   "result": [
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_1770"
+     ],
+     "spend": 789.53,
+     "outcomes": 56,
+     "outcome_status": "confirmed",
+     "secondary": [
+      34,
+      646,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_952"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_373",
+     "ad_id": "ad_38",
+     "max_spend_usd": 77.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-04",
+     "reported_on": "2026-11-04"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Request defines the countable outcome as the first completed trade-in estimate for a supported device and condition.",
+      "Request asks which additional spend can be used before the next operating cutoff, but it states no minimum outcomes, unit values, shared caps, test terms, creative requirements, or excluded ads.",
+      "Client secondary limit: invalid_estimate_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_38",
+      "scope": {
+       "scope_id": "scope_952"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated": 78
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "iphone-trade-in-1446205074020714.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We fund $77 on ad_38 in New York (scope_952), the only candidate with spend clearance: it has a $77 cap, 56 confirmed outcomes at $14.10 per outcome, and an invalid-estimate rate of 5.26% (34/646), inside the 8% limit. The remaining $78 stays unallocated because no other eligible, cleared candidate exists. ad_37 in California (scope_951) is cheaper at $8.06 per outcome with a 4.6% invalid rate, but its spend cap is $0, so it cannot take additional spend. The plan would change if California clearance is granted, which would make ad_37 the lower-cost place for the unallocated $78, or if New York's cap is raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_38",
+      "action": "edit",
+      "element": "CTA label",
+      "reference": "cta=Shop Now; copy line \"Check the trade-in estimate for your current iPhone based on its model and condition.\"",
+      "proposed_change": "Replace the \"Shop Now\" CTA with \"Check trade-in value\", the wording ad_37 uses, so the button matches the copy's promise of an estimate rather than a purchase.",
+      "reason": "The copy asks for a trade-in estimate but the button says shop, which may send people to browse instead of start an estimate. No completed comparison isolates the CTA, so this is a hypothesis to test, not a proven driver of ad_37's lower cost per outcome.",
+      "source_id": "ad_38"
+     },
+     {
+      "ad_variant_id": "ad_38",
+      "action": "keep",
+      "element": "Copy line naming model and condition",
+      "reference": "\"Check the trade-in estimate for your current iPhone based on its model and condition.\"",
+      "proposed_change": "Keep this line unchanged in the funded New York placement.",
+      "reason": "It tells people which inputs the estimate needs (model and condition), which matches the countable outcome of a completed estimate for a supported device and condition. The invalid rate of 5.26% is within the 8% limit.",
+      "source_id": "secondary-report_1839"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

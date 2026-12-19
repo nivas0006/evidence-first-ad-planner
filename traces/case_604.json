@@ -1,0 +1,206 @@
+{
+ "case_id": "case_604",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_604"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-21",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_604"
+   },
+   "result": [
+    {
+     "scope_id": "scope_643",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "iPadOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_644",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_645",
+     "region": "nonparticipating parlour catchment",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one elig..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_643",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_1295"
+     ],
+     "spend": 165.21,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      200,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_644",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_1296"
+     ],
+     "spend": 165.21,
+     "outcomes": 42,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      225,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_645",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_1297"
+     ],
+     "spend": 165.21,
+     "outcomes": 75,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      297,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {}
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_71",
+      "scope": {
+       "scope_id": "scope_644"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "nashik-scooping-parlour-1931441694681199.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

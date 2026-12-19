@@ -1,0 +1,305 @@
+{
+ "case_id": "case_541",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_541"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-11-14",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary": "workflow_verification_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "chars": 752,
+    "title": "# GitHub \u00b7 Get more teams to complete a first GitHub Copilot app workflow"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_541"
+   },
+   "result": [
+    {
+     "scope_id": "scope_250",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Developers working through their first Copilot app workflow",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_251",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Developers working through their first Copilot app workflow",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_252",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Open prospecting outside the assigned eligibility cohort",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_250",
+    "as_of": "2026-11-14"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_711"
+     ],
+     "spend": 425.85,
+     "outcomes": 65,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      276,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_187",
+     "deliveries": [
+      "delivery_712"
+     ],
+     "spend": 255.5,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      270,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_251",
+    "as_of": "2026-11-14"
+   },
+   "result": [
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_714"
+     ],
+     "spend": 362.05,
+     "outcomes": 145,
+     "outcome_status": "confirmed",
+     "secondary": [
+      52,
+      460,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_252",
+    "as_of": "2026-11-14"
+   },
+   "result": [
+    {
+     "ad": "ad_187",
+     "deliveries": [
+      "delivery_713"
+     ],
+     "spend": 170.35,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      255,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_250"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_541"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_139"
+     ],
+     "delivery_ids": [
+      "delivery_711"
+     ],
+     "spend_usd": 425.85,
+     "qualifying_outcomes": 65,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.55,
+     "secondary_numerator": 30,
+     "secondary_denominator": 276,
+     "secondary_rate_pct": 10.87,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_187"
+     ],
+     "delivery_ids": [
+      "delivery_712"
+     ],
+     "spend_usd": 255.5,
+     "qualifying_outcomes": 30,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.52,
+     "secondary_numerator": 30,
+     "secondary_denominator": 270,
+     "secondary_rate_pct": 11.11,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_139"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_139 as approved",
+     "B: ad_139 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per first verified assigned workflow after install and workflow verification failure rate stays <= 12%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "95aadc288e_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

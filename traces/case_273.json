@@ -1,0 +1,292 @@
+{
+ "case_id": "case_273",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_273"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-20",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_273"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1198",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Playset shoppers checking delivery before the holiday",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1199",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Playset shoppers checking delivery before the holiday",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1200",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Playset shoppers checking delivery before the holiday",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2128"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Reference extract to use for this review: delivery_2128.",
+     "Qualifying outcome: paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "Objective is net contribution from retained eligible playset orders.",
+     "Secondary limit: late_gift_delivery_rate <= 8.0%.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. It does not provide any figures or terms for that report and does not request a peer or competitor benchmark."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1198",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_2128"
+     ],
+     "spend": 1924.0,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1199",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_2125"
+     ],
+     "spend": 2037.12,
+     "outcomes": 288,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      720,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_2126"
+     ],
+     "spend": 2037.12,
+     "outcomes": 224,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      736,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1200",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_2127"
+     ],
+     "spend": 2399.2,
+     "outcomes": 448,
+     "outcome_status": "confirmed",
+     "secondary": [
+      112,
+      2032,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "reference_delivery": "delivery_2128",
+     "notes": [
+      "Reference extract to use for this review: delivery_2128.",
+      "Qualifying outcome: paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+      "Objective is net contribution from retained eligible playset orders.",
+      "Secondary limit: late_gift_delivery_rate <= 8.0%.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. It does not provide any figures or terms for that report and does not request a peer or competitor benchmark."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_1199"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2128"
+   },
+   "result": "delivery_2128 (Barnes & Noble, campaign, ad_50) ran 2026-11-18 in Northeast: $1924, 122272 impressions, 3200 clicks; reports: landing_engaged_session=512 (Engaged sessions. The final day is a partial export. Reporting window 2026-11-12 through 2026-11-18.); landing_page_session=15552 (Session denominator for this dashboard. The final day is incomplete.). Comparable benchmark: no because it reports landing_engaged_session, landing_page_session rather than retained eligible playset order; its scope (Northeast, Playset shoppers checking delivery before the holiday) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_50 in scope_1199 (Northeast, eligible, cap $125). It has the lowest confirmed cost per retained eligible order in a fundable scope (7.07 vs 9.09 for ad_51) and its late-delivery rate is 4.44%, inside the 8% limit. ad_51 in scope_1199 is fundable but costs more per order and has a 6.52% late rate, so it gets nothing. ad_50 in scope_1198 is rejected because the scope is not eligible and its outcome and secondary data are unavailable at cutoff. ad_51 in scope_1200 looks cheapest (5.36) but is rejected because Midwest is not eligible. This ranking is an observational comparison, not a test, so it does not show that the creative caused the difference. Confirmed retained-order data for scope_1198 or eligibility for scope_1200 would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Delivery-check copy line",
+      "reference": "copy: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "proposed_change": "Keep the copy and the Shop now CTA as they are for the funded run.",
+      "reason": "This is the funded ad. It speaks to the late-delivery concern, and scope_1199 confirmed a 4.44% late rate, within the 8% limit. No completed comparison isolates the copy, so it is not credited as the cause.",
+      "source_id": "secondary-report_2173"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "edit",
+      "reference": "copy: \"See what comes in the set at Barnes & Noble.\"",
+      "element": "Delivery reassurance in copy",
+      "proposed_change": "Add a delivery-timing cue to the copy, such as the \"check delivery before you order\" idea from ad_50, and leave the rest as is. Treat it as a hypothesis, not a proven fix.",
+      "reason": "ad_51 had a higher late rate (6.52%) and higher cost per order in scope_1199. Its copy has no delivery cue, but no test shows that this is the reason.",
+      "source_id": "secondary-report_2174"
+     }
+    ],
+    "peer_note": "No: delivery_2128 reports engaged sessions (512 of 15,552 sessions) rather than retained eligible playset orders, and its Northeast scope (playset shoppers checking delivery before the holiday) is not bookable for this client, so it is not a fair benchmark."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

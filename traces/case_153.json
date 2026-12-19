@@ -1,0 +1,359 @@
+{
+ "case_id": "case_153",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result": {
+    "budget": 196.0,
+    "as_of": "2026-01-13",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_153"
+   },
+   "result": [
+    {
+     "scope_id": "scope_309",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 98.0,
+     "audience": "qualified finance and operations teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_310",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 73.0,
+     "audience": "qualified finance and operations teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Ramp wants more qualified demo attendees from finance teams. Design a comparison that tests whether a concrete cost-owne..."
+   },
+   "result": {
+    "test_min_per_arm": 24.0,
+    "test_setup_fee": 12.0,
+    "test_scope_hint": "Northeast",
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": 24,
+    "test_setup_fee": 12,
+    "test_scope_hint": "Northeast",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund approved rollout placements in Northeast and West Coast first, up to their applicable caps. The request gives no cap numbers.",
+     "The separate Northeast test slot is funded only from the balance left after the rollout allocations.",
+     "A valid comparison needs at least $24 of media per arm plus a one-time $12 setup fee.",
+     "Count one attended Token Spend Management demo per qualifying company.",
+     "The hypothesis to test is whether a concrete cost-ownership example makes the offer clearer.",
+     "The request names no review date and gives no total budget figure."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_309",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_783"
+     ],
+     "spend": 102.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      52,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_785"
+     ],
+     "spend": 102.0,
+     "outcomes": 32,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      60,
+      "confirmed"
+     ],
+     "cap": 98.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 23.33% fails <= 20%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_309"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_42",
+     "ad_id": "ad_54",
+     "max_spend_usd": 90.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-08",
+     "reported_on": "2026-01-08"
+    },
+    {
+     "limit_id": "ad-limit_43",
+     "ad_id": "ad_54",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-12",
+     "reported_on": "2026-01-12"
+    },
+    {
+     "limit_id": "ad-limit_44",
+     "ad_id": "ad_54",
+     "max_spend_usd": 55.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-14",
+     "reported_on": "2026-01-14"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_310",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_784"
+     ],
+     "spend": 102.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      50,
+      "confirmed"
+     ],
+     "cap": 73.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 196.0,
+    "constraints": {
+     "test_min_per_arm": 24.0,
+     "test_setup_fee": 12.0,
+     "test_scope_hint": "Northeast",
+     "wants_test": true,
+     "notes": [
+      "Fund approved rollout placements in Northeast and West Coast first, up to their applicable caps. The request gives no cap numbers.",
+      "The separate Northeast test slot is funded only from the balance left after the rollout allocations.",
+      "A valid comparison needs at least $24 of media per arm plus a one-time $12 setup fee.",
+      "Count one attended Token Spend Management demo per qualifying company.",
+      "The hypothesis to test is whether a concrete cost-ownership example makes the offer clearer.",
+      "The request names no review date and gives no total budget figure."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_54",
+      "scope": {
+       "scope_id": "scope_309"
+      },
+      "allocation_usd": 80
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_310"
+      },
+      "allocation_usd": 73
+     }
+    ],
+    "unallocated": 43
+   }
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_54"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_54 as approved (\"Need to know which teams own your AI spend?...\")",
+     "B: ad_54 with one rewritten first line that gives a concrete cost-ownership example and states the qualifying next step, with the rest of the copy unchanged"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA (Learn More)",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Switch to B only if it lowers cost per attended qualified token spend demo and the qualified demo no-show rate stays <= 20% after both arms settle; otherwise keep A. Not fundable now: it needs $60 against $43 available, a $17 shortfall, and the request names no review date.",
+    "estimated_cost_usd": 60,
+    "cost_breakdown": {
+     "media_per_arm_usd": 24,
+     "arms": 2,
+     "one_time_fees_usd": 12
+    },
+    "available_for_test_usd": 43,
+    "fits_budget": false,
+    "shortfall_usd": 17
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-cost-ownership-2699190287187759.jpg",
+     "ai-spend-visibility-29895819873336825.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_54 in Northeast (scope_309) at $80 and ad_55 in West Coast (scope_310) at $73. Both have confirmed outcomes and meet the 20% no-show limit (17.31% and 18.0%). ad_55 in Northeast had the lowest cost per outcome (3.19) but is rejected because its no-show rate of 23.33% fails the 20% limit. That leaves $43 unallocated. The proposed Northeast test needs $60 ($24 media x 2 arms + $12 setup), which is $17 more than the balance, so it is not fundable as designed. It could go ahead if $17 more budget is approved or if the rollout allocations are reduced, and that would need sign-off. The request gives no review date, so none can be cited.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of copy: a concrete cost-ownership example vs. the current abstract question",
+     "arms": [
+      "A: ad_54 as approved (\"Need to know which teams own your AI spend?...\")",
+      "B: ad_54 with one rewritten first line that gives a concrete cost-ownership example and states the qualifying next step, with the rest of the copy unchanged"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Northeast audience",
+      "placement",
+      "offer",
+      "CTA (Learn More)",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Switch to B only if it lowers cost per attended qualified token spend demo and the qualified demo no-show rate stays <= 20% after both arms settle; otherwise keep A. Not fundable now: it needs $60 against $43 available, a $17 shortfall, and the request names no review date."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_54",
+      "action": "edit",
+      "element": "First line of copy (test arm B)",
+      "reference": "\"Need to know which teams own your AI spend?\"",
+      "proposed_change": "Open with one concrete ownership example, such as a named team's spend traced to its project, as the image already shows in the \"$884K spent this week\" card, and then state the demo next step.",
+      "reason": "This is the stated hypothesis. The current line asks a question and gives no example. No completed comparison exists, so no creative element can be credited yet.",
+      "source_id": "ad_54"
+     },
+     {
+      "ad_variant_id": "ad_54",
+      "action": "keep",
+      "element": "Image headline and dashboard card",
+      "reference": "Image: \"AI costs. Clearer ownership.\" with the \"$884K spent this week\" card",
+      "proposed_change": "Keep unchanged in both arms so only the first line of copy varies.",
+      "reason": "It already shows the ownership idea visually, and holding it fixed keeps the comparison clean.",
+      "source_id": "ad_54"
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "action": "keep",
+      "element": "CTA and offer line",
+      "reference": "\"Explore it in a demo.\" with CTA Request a demo",
+      "proposed_change": "No change in West Coast. Keep the placement as is.",
+      "reason": "Its 18.0% no-show rate meets the limit, with confirmed outcomes at a cost per outcome of 5.1. It is not isolated as the cause of that result.",
+      "source_id": "secondary-report_853"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

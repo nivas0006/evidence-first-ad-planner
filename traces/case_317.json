@@ -1,0 +1,270 @@
+{
+ "case_id": "case_317",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_317"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-14",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_317"
+   },
+   "result": [
+    {
+     "scope_id": "scope_148",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Households checking whether four unlocked phones can switch",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_149",
+     "region": "Houston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households checking whether four unlocked phones can switch",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed p..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_148",
+    "as_of": "2026-03-14"
+   },
+   "result": [
+    {
+     "ad": "ad_151",
+     "deliveries": [
+      "delivery_556"
+     ],
+     "spend": 475.56,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      504,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_555"
+     ],
+     "spend": 475.56,
+     "outcomes": 52,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      280,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_149",
+    "as_of": "2026-03-14"
+   },
+   "result": [
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_557"
+     ],
+     "spend": 404.24,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      376,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_151",
+      "scope": {
+       "scope_id": "scope_148"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_317"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_28"
+     ],
+     "delivery_ids": [
+      "delivery_555"
+     ],
+     "spend_usd": 475.56,
+     "qualifying_outcomes": 52,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 9.15,
+     "secondary_numerator": 24,
+     "secondary_denominator": 280,
+     "secondary_rate_pct": 8.57,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_151"
+     ],
+     "delivery_ids": [
+      "delivery_556"
+     ],
+     "spend_usd": 475.56,
+     "qualifying_outcomes": 108,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 4.4,
+     "secondary_numerator": 44,
+     "secondary_denominator": 504,
+     "secondary_rate_pct": 8.73,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bring-your-phone-still-1448495016928983.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_151 in Dallas\u2013Fort Worth (scope_148), the only fundable candidate with the best confirmed cost per outcome ($4.40 vs $9.15 for ad_28) and a transfer failure rate of 8.73%, within the 10% limit; $145 is exactly the scope cap, so nothing is left unallocated. ad_28 is also eligible and within limit but is clearly more expensive, so it gets no budget. ad_29 in Houston (scope_149) shows the lowest cost per outcome ($3.16) but is rejected because scope_149 is not eligible, and it is a different asset (video) and copy anyway, so it is not comparable. The plan would change if scope_149 became eligible or if a later comparison showed the ad_151 lift failing to hold in new scopes.",
+    "findings": {
+     "ab-test_317": "Randomized arms with equal spend ($475.56 each); the only difference was an added opening line on the existing copy. Arm_01 (ad_28, no opener): 52 qualifying outcomes, $9.15 per outcome, transfer failure 24/280 (8.57%). Arm_02 (ad_151, with opener): 108 outcomes, $4.40 per outcome, transfer failure 44/504 (8.73%). Both arms met the 10% limit and the failure rates are essentially the same. Because audience, platform, placement, dates, media asset, offer, body copy, CTA and spend were held fixed, the lift can be credited to the single added opening line, \"Check all four devices before you start switching your household.\" The test covers Dallas\u2013Fort Worth only."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_151",
+      "action": "keep",
+      "element": "Opening line of the copy",
+      "reference": "\"Check all four devices before you start switching your household.\"",
+      "proposed_change": "Keep this opener unchanged on the funded ad_151 in scope_148.",
+      "reason": "This is the only element isolated by a completed comparison; it came with 108 vs 52 outcomes at equal spend and an in-limit transfer failure rate.",
+      "source_id": "ab-test_317"
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "action": "edit",
+      "element": "Opening copy line on the video ad",
+      "reference": "\"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\"",
+      "proposed_change": "If scope_149 becomes eligible, test an opener in the style of ad_151's \"Check all four devices...\" line against this current copy, with the video and CTA held fixed.",
+      "reason": "The ab-test_317 result is for the still-image ad in Dallas\u2013Fort Worth; whether it carries over to video and Houston is untested, so it must be checked rather than assumed."
+     },
+     {
+      "ad_variant_id": "ad_151",
+      "action": "edit",
+      "element": "Image: four-lines price block and fine print",
+      "reference": "Still image: \"$25 mo per line for 4 lines\" with fine print \"Taxes & fees extra. Terms & rest'apply.\" under the headline",
+      "proposed_change": "Treat any change to the price block or fine print as a separate future test; do not credit it for the current improvement.",
+      "reason": "The image was held fixed in ab-test_317, so no image element has evidence behind it.",
+      "source_id": "ab-test_317"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

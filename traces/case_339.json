@@ -1,0 +1,238 @@
+{
+ "case_id": "case_339",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_339"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-18",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_339"
+   },
+   "result": [
+    {
+     "scope_id": "scope_498",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_499",
+     "region": "Toronto",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome counts only paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order).",
+     "Client asks why playset carts and orders placed differ from the final result, so carts and placed orders should not be treated as qualifying outcomes.",
+     "Decision is where to allocate the next $125.",
+     "Secondary limit: late_gift_delivery_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_498",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1072"
+     ],
+     "spend": 1368.15,
+     "outcomes": 390,
+     "outcome_status": "confirmed",
+     "secondary": [
+      91,
+      1703,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1073"
+     ],
+     "spend": 1368.15,
+     "outcomes": 300,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      1125,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_499",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1074"
+     ],
+     "spend": 1368.15,
+     "outcomes": 465,
+     "outcome_status": "confirmed",
+     "secondary": [
+      70,
+      1274,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "notes": [
+      "Qualifying outcome counts only paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order).",
+      "Client asks why playset carts and orders placed differ from the final result, so carts and placed orders should not be treated as qualifying outcomes.",
+      "Decision is where to allocate the next $125.",
+      "Secondary limit: late_gift_delivery_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_498"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_50 in scope_498 (Northeast). It is eligible, has a $125 cap, and has confirmed outcomes (390 retained eligible orders, cpo 3.51). Its late-delivery rate of 5.34% (91/1703) is within the 8% limit. ad_51 in the same scope is also fundable but has fewer confirmed outcomes (300) and a higher cpo (4.56), so it gets nothing. ad_50 in scope_499 (Toronto) has the best cpo (2.94) but is rejected because the scope is not eligible. No comparison has been completed, so the ad_50 vs ad_51 gap cannot be credited to any single creative element: the two ads differ in product, copy and media. The plan would change if Toronto became eligible or a randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Copy: delivery-check prompt",
+      "reference": "\"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "proposed_change": "Keep the line unchanged while the $125 runs. It is the funded ad and the line is consistent with a late-delivery rate of 5.34%, but this is not a credited cause.",
+      "reason": "No completed comparison isolated the copy, so no causal credit is claimed. Changing it now would also muddy the read on retained orders.",
+      "source_id": "secondary-report_1141"
+     },
+     {
+      "ad_variant_id": "ad_50",
+      "action": "edit",
+      "element": "Opening frame / brand lockup",
+      "reference": "Opening frame: the 'Calico Critters' banner over the red-roofed cottage, with the critter family lined up on the lawn in front of the door.",
+      "proposed_change": "Add a short on-screen line such as 'Check delivery date before you order' next to the cottage, repeating the copy's delivery prompt visually.",
+      "reason": "Delivery timing is the secondary limit and a gift-purchase risk, and the cottage and family are the clearest visual in the frame. This is a hypothesis to test later, not an established effect.",
+      "source_id": "outcome-report_2223"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

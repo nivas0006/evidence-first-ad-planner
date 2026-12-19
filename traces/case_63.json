@@ -1,0 +1,280 @@
+{
+ "case_id": "case_63",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-13",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_63"
+   },
+   "result": [
+    {
+     "scope_id": "scope_345",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Shoppers checking whether all four phones can switch together",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_346",
+     "region": "Monterrey",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers checking whether all four phones can switch together",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "AT&T can book just one activation block in Dallas\u2013Fort Worth. Which produces more completed four-line households before ..."
+   },
+   "result": {
+    "single_block": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Only one activation block can be booked in Dallas\u2013Fort Worth; book at most one complete block at its signed amount; no partial blocks.",
+     "Objective: choose the block producing more completed four-line households before the 2026-03-13 cutoff.",
+     "Use the signed block quotes.",
+     "Qualifying outcome: one eligible household is credited when four distinct lines are active and required number transfers finish within seven days of the ad click.",
+     "Keep the household transfer-failure ceiling (number_transfer_failure_rate <= 10.0%); use the settled historical secondary rate to check eligibility.",
+     "Projection: for each block, quoted budget divided by historical spend on that ad, multiplied by qualifying outcomes from that same delivery; round projected count down to a whole outcome."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_345",
+    "as_of": "2026-03-13"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_837"
+     ],
+     "spend": 414.16,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      468,
+      "confirmed"
+     ],
+     "cap": 131.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_838"
+     ],
+     "spend": 414.16,
+     "outcomes": 64,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      268,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_345"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_708",
+     "ad_id": "ad_28",
+     "max_spend_usd": 137.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-10",
+     "reported_on": "2026-03-10"
+    },
+    {
+     "limit_id": "ad-limit_707",
+     "ad_id": "ad_28",
+     "max_spend_usd": 131.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-12",
+     "reported_on": "2026-03-12"
+    },
+    {
+     "limit_id": "ad-limit_709",
+     "ad_id": "ad_29",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-12",
+     "reported_on": "2026-03-12"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_346",
+    "as_of": "2026-03-13"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_839"
+     ],
+     "spend": 414.16,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      372,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 145.0,
+    "constraints": {
+     "single_block": true,
+     "wants_creative": true,
+     "notes": [
+      "Only one activation block can be booked in Dallas\u2013Fort Worth; book at most one complete block at its signed amount; no partial blocks.",
+      "Objective: choose the block producing more completed four-line households before the 2026-03-13 cutoff.",
+      "Use the signed block quotes.",
+      "Qualifying outcome: one eligible household is credited when four distinct lines are active and required number transfers finish within seven days of the ad click.",
+      "Keep the household transfer-failure ceiling (number_transfer_failure_rate <= 10.0%); use the settled historical secondary rate to check eligibility.",
+      "Projection: for each block, quoted budget divided by historical spend on that ad, multiplied by qualifying outcomes from that same delivery; round projected count down to a whole outcome."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope": {
+       "scope_id": "scope_345"
+      },
+      "allocation_usd": 131
+     }
+    ],
+    "unallocated": 14
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bring-your-phone-still-1448495016928983.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The single Dallas\u2013Fort Worth block is booked on ad_28 in scope_345 at its signed $131, and $14 stays unallocated because partial blocks are not allowed. ad_28 passes the transfer-failure ceiling (36/468 confirmed, 7.69%, against the 10% limit). Under the projection rule (quoted budget \u00f7 historical spend \u00d7 qualifying outcomes, rounded down) its larger signed block yields more completed four-line households than ad_29's block. ad_29 also passes the limit and has the lower cost per outcome, but its signed cap is only $62, so it loses on projected volume rather than on eligibility. ad_28 in Monterrey (scope_346) is rejected because that scope is not eligible, despite its strong outcomes. The plan would change if ad_29 had a larger signed block or if the outcome or secondary reports were revised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "action": "keep",
+      "element": "Primary copy and still image",
+      "reference": "Copy line: \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\"",
+      "proposed_change": "Run the funded block with this creative unchanged, so the booked result stays comparable to the confirmed outcome and secondary reports.",
+      "reason": "It carries the confirmed result behind the allocation. No completed comparison isolates any single element, so none can be credited for it.",
+      "source_id": "outcome-report_1682"
+     },
+     {
+      "ad_variant_id": "ad_28",
+      "action": "edit",
+      "element": "Transfer guidance in the copy (hypothesis only, not a credited finding)",
+      "reference": "Copy line: \"Review the terms before transferring your numbers.\" The ad_29 line \"Check which of your household's unlocked phones work with the offer before you switch\" is a possible model.",
+      "proposed_change": "For a future flight, not this block, draft a variant that replaces the generic terms reminder with a concrete pre-switch check of phone compatibility. Test it as a randomized single-element comparison before rolling it out.",
+      "reason": "Required transfers must finish for a household to count, and ad_29's confirmed secondary rate is also within the limit. Any benefit from this wording is untested and should not be assumed.",
+      "source_id": "secondary-report_907"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

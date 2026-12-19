@@ -1,0 +1,751 @@
+{
+ "case_id": "case_04",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_04"
+   },
+   "result": {
+    "budget": 165.0,
+    "as_of": "2026-05-26",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 14.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_04"
+   },
+   "result": [
+    {
+     "scope_id": "scope_04",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "commuters who have already placed an app order",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_103",
+     "region": "Boston",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "new eligible iPhone customers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_32",
+     "region": "Seattle",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "existing app users browsing afternoon pickup offers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_69",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 81.0,
+     "audience": "new eligible iPhone customers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Store ops needs a Seattle Starbucks booking today. One uninstall report will arrive tomorrow. Using only today's evidenc..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision must use only evidence available today (cutoff 2026-05-26); the uninstall report arriving tomorrow cannot be used for the choice.",
+     "Booking is for Seattle Starbucks and must be made today; the ad chosen must be a pickup ad.",
+     "Also check whether tomorrow's pending variant would beat the chosen ad on cost per fulfilled order, assuming it cleared the uninstall limit (hypothetical comparison, not a funding commitment).",
+     "Boston is closed for this buy; do not use or fund Boston.",
+     "For this buy, a new customer counts only once their first paid app order from an attributed install is fulfilled (outcome definition: first_fulfilled_attributed_app_order).",
+     "Secondary limit: seven_day_uninstall_rate <= 14.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_04",
+    "as_of": "2026-05-26"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_63"
+     ],
+     "spend": 75.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      42,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_62"
+     ],
+     "spend": 54.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      52,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_14",
+     "deliveries": [
+      "delivery_64"
+     ],
+     "spend": 72.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      46,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_15",
+     "deliveries": [
+      "delivery_60"
+     ],
+     "spend": 71.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      39,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 17.95% fails <= 14%"
+     ]
+    },
+    {
+     "ad": "ad_16",
+     "deliveries": [
+      "delivery_61"
+     ],
+     "spend": 50.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      51,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_103",
+    "as_of": "2026-05-26"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_56"
+     ],
+     "spend": 73.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      40,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_55"
+     ],
+     "spend": 80.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      29,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.24% fails <= 14%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_14",
+     "deliveries": [
+      "delivery_59"
+     ],
+     "spend": 72.0,
+     "outcomes": 7,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      36,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_15",
+     "deliveries": [
+      "delivery_57"
+     ],
+     "spend": 78.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      30,
+      "pending"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_16",
+     "deliveries": [
+      "delivery_58"
+     ],
+     "spend": 55.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      47,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_32",
+    "as_of": "2026-05-26"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_51"
+     ],
+     "spend": 81.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_50"
+     ],
+     "spend": 78.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.44% fails <= 14%"
+     ]
+    },
+    {
+     "ad": "ad_14",
+     "deliveries": [
+      "delivery_53"
+     ],
+     "spend": 78.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      32,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_15",
+     "deliveries": [
+      "delivery_54"
+     ],
+     "spend": 51.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_16",
+     "deliveries": [
+      "delivery_52"
+     ],
+     "spend": 59.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_69",
+    "as_of": "2026-05-26"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_49"
+     ],
+     "spend": 68.0,
+     "outcomes": 6,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      39,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_48"
+     ],
+     "spend": 62.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      39,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_14",
+     "deliveries": [
+      "delivery_45"
+     ],
+     "spend": 64.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      38,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.42% fails <= 14%"
+     ]
+    },
+    {
+     "ad": "ad_15",
+     "deliveries": [
+      "delivery_47"
+     ],
+     "spend": 76.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      48,
+      "pending"
+     ],
+     "cap": 81.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_16",
+     "deliveries": [
+      "delivery_46"
+     ],
+     "spend": 67.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      30,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 165.0,
+    "constraints": {
+     "notes": [
+      "Decision must use only evidence available today (cutoff 2026-05-26); the uninstall report arriving tomorrow cannot be used for the choice.",
+      "Booking is for Seattle Starbucks and must be made today; the ad chosen must be a pickup ad.",
+      "Also check whether tomorrow's pending variant would beat the chosen ad on cost per fulfilled order, assuming it cleared the uninstall limit (hypothetical comparison, not a funding commitment).",
+      "Boston is closed for this buy; do not use or fund Boston.",
+      "For this buy, a new customer counts only once their first paid app order from an attributed install is fulfilled (outcome definition: first_fulfilled_attributed_app_order).",
+      "Secondary limit: seven_day_uninstall_rate <= 14.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_16",
+      "scope": {
+       "scope_id": "scope_69"
+      },
+      "allocation_usd": 81
+     }
+    ],
+    "unallocated": 84
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_55"
+   },
+   "result": [
+    {
+     "id": "video-segment_19",
+     "window": "00:00\u201300:02.033",
+     "cta_per_100": 0.27,
+     "retention": 82.45
+    },
+    {
+     "id": "video-segment_20",
+     "window": "00:02.033\u201300:04.033",
+     "cta_per_100": 2.87,
+     "retention": 83.35
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_59"
+   },
+   "result": [
+    {
+     "id": "video-segment_25",
+     "window": "00:00\u201300:03.1",
+     "cta_per_100": 1.67,
+     "retention": 63.82
+    },
+    {
+     "id": "video-segment_26",
+     "window": "00:03.1\u201300:06.4",
+     "cta_per_100": 2.15,
+     "retention": 69.74
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_57"
+   },
+   "result": [
+    {
+     "id": "video-segment_21",
+     "window": "00:00\u201300:02.033",
+     "cta_per_100": 0.58,
+     "retention": 80.27
+    },
+    {
+     "id": "video-segment_22",
+     "window": "00:02.033\u201300:04.033",
+     "cta_per_100": 0.48,
+     "retention": 82.65
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_58"
+   },
+   "result": [
+    {
+     "id": "video-segment_23",
+     "window": "00:00\u201300:03.1",
+     "cta_per_100": 0.0,
+     "retention": 73.81
+    },
+    {
+     "id": "video-segment_24",
+     "window": "00:03.1\u201300:06.4",
+     "cta_per_100": 1.99,
+     "retention": 71.96
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_48"
+   },
+   "result": [
+    {
+     "id": "video-segment_09",
+     "window": "00:00\u201300:02.033",
+     "cta_per_100": 0.39,
+     "retention": 69.94
+    },
+    {
+     "id": "video-segment_10",
+     "window": "00:02.033\u201300:04.033",
+     "cta_per_100": 1.1,
+     "retention": 71.07
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_45"
+   },
+   "result": [
+    {
+     "id": "video-segment_03",
+     "window": "00:00\u201300:03.1",
+     "cta_per_100": 1.76,
+     "retention": 68.78
+    },
+    {
+     "id": "video-segment_04",
+     "window": "00:03.1\u201300:06.4",
+     "cta_per_100": 0.51,
+     "retention": 70.51
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_47"
+   },
+   "result": [
+    {
+     "id": "video-segment_07",
+     "window": "00:00\u201300:02.033",
+     "cta_per_100": 0.81,
+     "retention": 70.33
+    },
+    {
+     "id": "video-segment_08",
+     "window": "00:02.033\u201300:04.033",
+     "cta_per_100": 0.58,
+     "retention": 72.45
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_46"
+   },
+   "result": [
+    {
+     "id": "video-segment_05",
+     "window": "00:00\u201300:03.1",
+     "cta_per_100": 0.11,
+     "retention": 67.3
+    },
+    {
+     "id": "video-segment_06",
+     "window": "00:03.1\u201300:06.4",
+     "cta_per_100": 0.17,
+     "retention": 70.88
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "4fe5699f12_0.jpg",
+     "4fe5699f12_3100.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 20,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

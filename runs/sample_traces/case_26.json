@@ -1,0 +1,703 @@
+{
+ "case_id": "case_26",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_26"
+   },
+   "result": {
+    "budget": 162.0,
+    "as_of": "2026-07-23",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary": "soundgear_clips_return_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "chars": 622,
+    "title": "# JBL \u00b7 Sell Soundgear Clips for everyday plans"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_26"
+   },
+   "result": [
+    {
+     "scope_id": "scope_107",
+     "region": "Osaka",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "commuters comparing open-ear headphones",
+     "os": "web",
+     "language": "ja-JP",
+     "age_band": "20\u201349"
+    },
+    {
+     "scope_id": "scope_113",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 87.0,
+     "audience": "eligible Soundgear Clips shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_56",
+     "region": "Cape Town",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "shoppers comparing earbuds for outdoor exercise",
+     "os": "web",
+     "language": "en-ZA",
+     "age_band": "25\u201344"
+    },
+    {
+     "scope_id": "scope_70",
+     "region": "Florida",
+     "eligible": 1,
+     "max_spend_usd": 105.0,
+     "audience": "eligible Soundgear Clips shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "JBL's Florida stock note limits one Clips variant, and another buyer wants to move all the money to California. Show a s..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "A Florida stock note limits one Soundgear Clips variant. The request gives no numeric stock level and does not say which ad or variant is affected.",
+     "The Florida ad cap should be used once. No cap value, ad list or effective date is given, so no shared cap is recorded.",
+     "Requested spending order: use the Florida ad cap once, fill the best California slot, then put the remaining balance on the Florida delivery that can actually take it.",
+     "Another buyer wants to move all the money to California. The request does not endorse this and asks for the ordered split instead.",
+     "Qualifying outcome: a paid, fulfilled Soundgear Clips order that the customer keeps through the return window.",
+     "Secondary limit from the client objective: Soundgear Clips return rate must be 12.0% or lower."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_107",
+    "as_of": "2026-07-23"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_427"
+     ],
+     "spend": 67.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_426"
+     ],
+     "spend": 76.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_120",
+     "deliveries": [
+      "delivery_428"
+     ],
+     "spend": 52.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_121",
+     "deliveries": [
+      "delivery_425"
+     ],
+     "spend": 66.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      35,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 20.00% fails <= 12%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_113",
+    "as_of": "2026-07-23"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_423"
+     ],
+     "spend": 82.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      15,
+      "pending"
+     ],
+     "cap": 87.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_424"
+     ],
+     "spend": 56.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      12,
+      "confirmed"
+     ],
+     "cap": 87.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_120",
+     "deliveries": [
+      "delivery_422"
+     ],
+     "spend": 82.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": 87.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_121",
+     "deliveries": [
+      "delivery_421"
+     ],
+     "spend": 57.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      22,
+      "confirmed"
+     ],
+     "cap": 87.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.18% fails <= 12%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_56",
+    "as_of": "2026-07-23"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_433"
+     ],
+     "spend": 76.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      35,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 20.00% fails <= 12%"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_436"
+     ],
+     "spend": 68.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_120",
+     "deliveries": [
+      "delivery_435"
+     ],
+     "spend": 75.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_121",
+     "deliveries": [
+      "delivery_434"
+     ],
+     "spend": 52.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_70",
+    "as_of": "2026-07-23"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_432"
+     ],
+     "spend": 64.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      10,
+      "confirmed"
+     ],
+     "cap": 105.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_431"
+     ],
+     "spend": 60.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      15,
+      "pending"
+     ],
+     "cap": 105.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_120",
+     "deliveries": [
+      "delivery_430"
+     ],
+     "spend": 72.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      17,
+      "confirmed"
+     ],
+     "cap": 25.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_121",
+     "deliveries": [
+      "delivery_429"
+     ],
+     "spend": 52.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      23,
+      "confirmed"
+     ],
+     "cap": 105.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.39% fails <= 12%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_70"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_06",
+     "ad_id": "ad_120",
+     "max_spend_usd": 25.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 162.0,
+    "constraints": {
+     "notes": [
+      "A Florida stock note limits one Soundgear Clips variant. The request gives no numeric stock level and does not say which ad or variant is affected.",
+      "The Florida ad cap should be used once. No cap value, ad list or effective date is given, so no shared cap is recorded.",
+      "Requested spending order: use the Florida ad cap once, fill the best California slot, then put the remaining balance on the Florida delivery that can actually take it.",
+      "Another buyer wants to move all the money to California. The request does not endorse this and asks for the ordered split instead.",
+      "Qualifying outcome: a paid, fulfilled Soundgear Clips order that the customer keeps through the return window.",
+      "Secondary limit from the client objective: Soundgear Clips return rate must be 12.0% or lower."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_120",
+      "scope": {
+       "scope_id": "scope_70"
+      },
+      "allocation_usd": 25
+     },
+     {
+      "ad_variant_id": "ad_120",
+      "scope": {
+       "scope_id": "scope_113"
+      },
+      "allocation_usd": 87
+     },
+     {
+      "ad_variant_id": "ad_117",
+      "scope": {
+       "scope_id": "scope_70"
+      },
+      "allocation_usd": 50
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_423"
+   },
+   "result": [
+    {
+     "id": "video-segment_303",
+     "window": "00:00\u201300:02.433",
+     "cta_per_100": 1.32,
+     "retention": 80.0
+    },
+    {
+     "id": "video-segment_304",
+     "window": "00:02.433\u201300:04.367",
+     "cta_per_100": 0.55,
+     "retention": 89.52
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_424"
+   },
+   "result": [
+    {
+     "id": "video-segment_305",
+     "window": "00:00\u201300:04.4",
+     "cta_per_100": 1.48,
+     "retention": 53.87
+    },
+    {
+     "id": "video-segment_306",
+     "window": "00:04.4\u201300:10.2",
+     "cta_per_100": 0.0,
+     "retention": 59.84
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_422"
+   },
+   "result": [
+    {
+     "id": "video-segment_301",
+     "window": "00:00\u201300:04.4",
+     "cta_per_100": 0.53,
+     "retention": 62.17
+    },
+    {
+     "id": "video-segment_302",
+     "window": "00:04.4\u201300:10.2",
+     "cta_per_100": 0.0,
+     "retention": 61.71
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_421"
+   },
+   "result": [
+    {
+     "id": "video-segment_299",
+     "window": "00:00\u201300:02.433",
+     "cta_per_100": 0.0,
+     "retention": 79.92
+    },
+    {
+     "id": "video-segment_300",
+     "window": "00:02.433\u201300:04.367",
+     "cta_per_100": 0.12,
+     "retention": 86.57
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_432"
+   },
+   "result": [
+    {
+     "id": "video-segment_321",
+     "window": "00:00\u201300:02.433",
+     "cta_per_100": 0.19,
+     "retention": 74.18
+    },
+    {
+     "id": "video-segment_322",
+     "window": "00:02.433\u201300:04.367",
+     "cta_per_100": 0.39,
+     "retention": 85.01
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_431"
+   },
+   "result": [
+    {
+     "id": "video-segment_319",
+     "window": "00:00\u201300:04.4",
+     "cta_per_100": 0.13,
+     "retention": 57.16
+    },
+    {
+     "id": "video-segment_320",
+     "window": "00:04.4\u201300:10.2",
+     "cta_per_100": 0.89,
+     "retention": 73.6
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_430"
+   },
+   "result": [
+    {
+     "id": "video-segment_317",
+     "window": "00:00\u201300:04.4",
+     "cta_per_100": 0.81,
+     "retention": 69.23
+    },
+    {
+     "id": "video-segment_318",
+     "window": "00:04.4\u201300:10.2",
+     "cta_per_100": 0.92,
+     "retention": 70.72
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_429"
+   },
+   "result": [
+    {
+     "id": "video-segment_315",
+     "window": "00:00\u201300:02.433",
+     "cta_per_100": 1.3,
+     "retention": 85.23
+    },
+    {
+     "id": "video-segment_316",
+     "window": "00:02.433\u201300:04.367",
+     "cta_per_100": 5.02,
+     "retention": 86.17
+    }
+   ]
+  },
+  {
+   "step": 20,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "cc29a79840_0.jpg",
+     "7d79869250_0.jpg",
+     "7d79869250_2433.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 21,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+{
+ "case_id": "case_216",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_216"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-03-26",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "eligible_fold8_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_216"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1169",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Phone switchers comparing the Fold8 with their current model",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1170",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Phone switchers comparing the Fold8 with their current model",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback wind..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_194",
+    "scope_id": "scope_1169",
+    "limit_id": "ad-limit_784"
+   },
+   "result": {
+    "limit_id": "ad-limit_784",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The \u201cSamsung presents\u201d introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     7800,
+     12000
+    ],
+    "frames_ms": [
+     8100,
+     9900,
+     11700
+    ],
+    "verdict": null,
+    "observed": "The three frames from the served window (00:07.8\u201300:12) show a foldable phone in hand, a Quick Share demo with on-screen text and legal disclaimer, and a shirtless man on a sofa. None show a 'Samsung presents' introduction. That introduction would most likely appear at the start of the ad, which falls outside the provided window, so the frames neither confirm nor rule out it appearing in the served window.",
+    "reference": "00:07.8\u201300:12 frames: no 'Samsung presents' text visible; only 'Quick Share' title and disclaimer footer"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_195",
+    "scope_id": "scope_1169",
+    "limit_id": "ad-limit_783"
+   },
+   "result": {
+    "limit_id": "ad-limit_783",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The \u201cSamsung presents\u201d introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     0,
+     5200
+    ],
+    "frames_ms": [
+     300,
+     2600,
+     4900
+    ],
+    "verdict": true,
+    "observed": "The first frame of the served window shows the white 'SAMSUNG presents' introduction text overlaid on the cast (woman on a blue sofa with a man in the foreground), so the cast-led opening carries the required intro; the later frames show only the cast with no conflicting content.",
+    "reference": "First frame (~00:00): 'SAMSUNG presents' overlay text"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1169",
+    "as_of": "2026-03-26"
+   },
+   "result": [
+    {
+     "ad": "ad_194",
+     "deliveries": [
+      "delivery_2084"
+     ],
+     "spend": 775.44,
+     "outcomes": 69,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      536,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_195",
+     "deliveries": [
+      "delivery_2083"
+     ],
+     "spend": 775.44,
+     "outcomes": 93,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      427,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1169"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_779",
+     "ad_id": "ad_195",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-23",
+     "reported_on": "2026-03-23"
+    },
+    {
+     "limit_id": "ad-limit_781",
+     "ad_id": "ad_194",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-23",
+     "reported_on": "2026-03-23"
+    },
+    {
+     "limit_id": "ad-limit_783",
+     "ad_id": "ad_195",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-25",
+     "reported_on": "2026-03-25"
+    },
+    {
+     "limit_id": "ad-limit_784",
+     "ad_id": "ad_194",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-25",
+     "reported_on": "2026-03-25"
+    },
+    {
+     "limit_id": "ad-limit_780",
+     "ad_id": "ad_195",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-27",
+     "reported_on": "2026-03-27"
+    },
+    {
+     "limit_id": "ad-limit_782",
+     "ad_id": "ad_194",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-27",
+     "reported_on": "2026-03-27"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1170",
+    "as_of": "2026-03-26"
+   },
+   "result": [
+    {
+     "ad": "ad_45",
+     "deliveries": [
+      "delivery_2085"
+     ],
+     "spend": 898.47,
+     "outcomes": 162,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      927,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_195",
+      "scope": {
+       "scope_id": "scope_1169"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_216"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_194"
+     ],
+     "delivery_ids": [
+      "delivery_2084"
+     ],
+     "spend_usd": 775.44,
+     "qualifying_outcomes": 69,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 11.24,
+     "secondary_numerator": 40,
+     "secondary_denominator": 536,
+     "secondary_rate_pct": 7.46,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_195"
+     ],
+     "delivery_ids": [
+      "delivery_2083"
+     ],
+     "spend_usd": 775.44,
+     "qualifying_outcomes": 93,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.34,
+     "secondary_numerator": 28,
+     "secondary_denominator": 427,
+     "secondary_rate_pct": 6.56,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2084"
+   },
+   "result": [
+    {
+     "id": "video-segment_519",
+     "window": "00:07.8\u201300:09.147",
+     "cta_per_100": 0.36,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_520",
+     "window": "00:09.147\u201300:10.789",
+     "cta_per_100": 0.77,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_521",
+     "window": "00:10.789\u201300:12",
+     "cta_per_100": 0.79,
+     "retention": 88.7
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2083"
+   },
+   "result": [
+    {
+     "id": "video-segment_522",
+     "window": "00:00\u201300:01.667",
+     "cta_per_100": 0.4,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_523",
+     "window": "00:01.667\u201300:03.7",
+     "cta_per_100": 0.83,
+     "retention": 78.47
+    },
+    {
+     "id": "video-segment_524",
+     "window": "00:03.7\u201300:05.2",
+     "cta_per_100": 0.84,
+     "retention": 88.72
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_195"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_195 as approved",
+     "B: ad_195 with the 00:03.7\u201300:05.2 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible fold8 switcher order and eligible fold8 return rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "eb5388475a_0.jpg",
+     "eb5388475a_3700.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

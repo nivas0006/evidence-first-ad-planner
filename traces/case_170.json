@@ -1,0 +1,257 @@
+{
+ "case_id": "case_170",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_170"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-25",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "live_mode_misrouting_rate <= 2.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_170"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1149",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Merchants setting up a first test checkout",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1150",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Merchants setting up a first test checkout",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Square to set an engagement target for the next creative test? Which client spend still makes sense for first..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2057",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2057 as the reference extract for this review.",
+     "Credit only the merchant's first completed checkout on the assigned Payment Link in test mode.",
+     "The request asks whether Square can set an engagement target for the next creative test, but gives no target value.",
+     "The peer-creative idea must cite the specific detail that inspired it."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1149",
+    "as_of": "2026-10-25"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_2054"
+     ],
+     "spend": 427.85,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      175,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_2055"
+     ],
+     "spend": 427.85,
+     "outcomes": 70,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      230,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1150",
+    "as_of": "2026-10-25"
+   },
+   "result": [
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_2056"
+     ],
+     "spend": 503.95,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      368,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "reference_delivery": "delivery_2057",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Use delivery_2057 as the reference extract for this review.",
+      "Credit only the merchant's first completed checkout on the assigned Payment Link in test mode.",
+      "The request asks whether Square can set an engagement target for the next creative test, but gives no target value.",
+      "The peer-creative idea must cite the specific detail that inspired it."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope": {
+       "scope_id": "scope_1149"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2057"
+   },
+   "result": "delivery_2057 (Square, peer, ad_110) ran 2026-10-14 in US Eastern: $675.5, 63960 impressions, 2140 clicks; reports: outbound_click=2140 (Paid outbound clicks. Reporting window 2026-10-08 through 2026-10-14.); verified_first_merchant_payment=90 (Square campaign outcome. A merchant received its first verified payment.). Comparable benchmark: no because it is a Square peer ad; it reports outbound_click, verified_first_merchant_payment rather than first completed assigned test mode checkout; its scope (US Eastern, Merchants setting up a first test checkout) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_107"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_107 as approved",
+     "B: ad_107 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. After both arms settle, switch to B only if it lowers cost per first completed assigned test mode checkout and live mode misrouting rate stays <= 2%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "b36b10f9f3_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,538 @@
+{
+ "case_id": "case_22",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_22"
+   },
+   "result": {
+    "budget": 200.0,
+    "as_of": "2026-10-16",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary": "seven_day_uninstall_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "chars": 682,
+    "title": "# PUMA \u00b7 Turn early-access interest into a first PUMA app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_22"
+   },
+   "result": [
+    {
+     "scope_id": "scope_106",
+     "region": "Dubai",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "mobile shoppers browsing sportswear and early-access drops",
+     "os": "iOS",
+     "language": "en",
+     "age_band": "18\u201344"
+    },
+    {
+     "scope_id": "scope_109",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 78.0,
+     "audience": "eligible first-time app shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_23",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 78.0,
+     "audience": "eligible first-time app shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_87",
+     "region": "Melbourne",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "recreational runners and casual sportswear shoppers",
+     "os": "Android",
+     "language": "en-AU",
+     "age_band": "25\u201344"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "PUMA's early-access report ranks ads by installs. Find the variant with the most installs in each approved market and ch..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The early-access report ranks ads by installs; the request asks to find the install leader in each approved market and check whether those leaders qualify for a first-order buy.",
+     "The remaining budget is to be allocated using the settled Texas and Colorado results.",
+     "A qualifying outcome is the first paid app order after an ad-attributed new install, counted once the order is fulfilled."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_106",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    {
+     "ad": "ad_100",
+     "deliveries": [
+      "delivery_359"
+     ],
+     "spend": 67.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_357"
+     ],
+     "spend": 58.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      48,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.75% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_358"
+     ],
+     "spend": 71.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      34,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_99",
+     "deliveries": [
+      "delivery_360"
+     ],
+     "spend": 65.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      52,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_109",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    {
+     "ad": "ad_100",
+     "deliveries": [
+      "delivery_356"
+     ],
+     "spend": 52.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      39,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_355"
+     ],
+     "spend": 68.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      48,
+      "pending"
+     ],
+     "cap": 78.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_353"
+     ],
+     "spend": 59.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      44,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.18% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_99",
+     "deliveries": [
+      "delivery_354"
+     ],
+     "spend": 74.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      45,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_23",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    {
+     "ad": "ad_100",
+     "deliveries": [
+      "delivery_361"
+     ],
+     "spend": 69.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      49,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.37% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_363"
+     ],
+     "spend": 65.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      47,
+      "pending"
+     ],
+     "cap": 78.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_364"
+     ],
+     "spend": 54.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      51,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_99",
+     "deliveries": [
+      "delivery_362"
+     ],
+     "spend": 66.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      32,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_87",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    {
+     "ad": "ad_100",
+     "deliveries": [
+      "delivery_365"
+     ],
+     "spend": 73.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      42,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.05% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_366"
+     ],
+     "spend": 71.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      46,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_368"
+     ],
+     "spend": 53.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      34,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_99",
+     "deliveries": [
+      "delivery_367"
+     ],
+     "spend": 57.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      40,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 200.0,
+    "constraints": {
+     "notes": [
+      "The early-access report ranks ads by installs; the request asks to find the install leader in each approved market and check whether those leaders qualify for a first-order buy.",
+      "The remaining budget is to be allocated using the settled Texas and Colorado results.",
+      "A qualifying outcome is the first paid app order after an ad-attributed new install, counted once the order is fulfilled."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_99",
+      "scope": {
+       "scope_id": "scope_23"
+      },
+      "allocation_usd": 78
+     },
+     {
+      "ad_variant_id": "ad_100",
+      "scope": {
+       "scope_id": "scope_109"
+      },
+      "allocation_usd": 78
+     }
+    ],
+    "unallocated": 44
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "app-early-access-1829335934289583.jpg",
+     "app-exclusive-drops-1080446293931056.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We fund ad_99 in Texas (scope_23) at $78 and ad_100 in Colorado (scope_109) at $78. Both passed the 8% seven-day uninstall limit with confirmed data (ad_99 in Texas at 3.12%, ad_100 in Colorado at 2.56%), and both are within the $78 cap. $44 stays unallocated. Not funded: ad_98 in Colorado (18.18%) and ad_100 in Texas (18.37%) fail the uninstall limit; ad_97 in both Texas and Colorado has its uninstall metric still pending; ad_98 in Texas passes the limit but has the weakest cost per outcome of the passing options (5.40); ad_99 in Colorado passes but would be a second buy in an already-filled market; every Dubai and Melbourne row is excluded because the scope is not eligible, even where cost per outcome looks lower. Note the request asks for install leaders, but the pack does not report installs, so we ranked on the qualifying outcome (fulfilled first app order from a new install) and the uninstall limit, not installs. The plan would change if ad_97's pending uninstall reads settle within 8%, or if Dubai or Melbourne become eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_99",
+      "action": "keep",
+      "element": "Copy line",
+      "reference": "\"Shop the PUMA App for exclusive drops, offers, and more. It's Better On The App\"",
+      "proposed_change": "Keep as is in Texas; no change until a randomized comparison isolates a single element.",
+      "reason": "It cleared the uninstall limit in Texas (3.12%) with confirmed outcomes, but no completed comparison isolates the copy, so no creative element gets credit for the result.",
+      "source_id": "outcome-report_724"
+     },
+     {
+      "ad_variant_id": "ad_100",
+      "action": "keep",
+      "element": "Copy line",
+      "reference": "\"Early Access and much more are waiting for you on the PUMA App PUMA APP\"",
+      "proposed_change": "Keep running in Colorado; separately, fix the duplicated \"PUMA APP\" at the end of the line in the next copy refresh.",
+      "reason": "It passed the uninstall limit in Colorado (2.56%). The duplicated brand wording is a copy-quality fix, not a performance claim.",
+      "source_id": "secondary-report_398"
+     },
+     {
+      "ad_variant_id": "ad_97",
+      "action": "keep",
+      "element": "Copy line",
+      "reference": "\"Looking for early-access drops? Check what\u2019s available in the PUMA app before placing your first order.\"",
+      "proposed_change": "Hold the current copy and re-review once the pending uninstall reads settle.",
+      "reason": "Uninstall data is pending in both Texas and Colorado, so it cannot be funded or ruled out yet.",
+      "source_id": "secondary-report_405"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

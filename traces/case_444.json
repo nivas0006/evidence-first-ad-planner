@@ -1,0 +1,272 @@
+{
+ "case_id": "case_444",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_444"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-18",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_444"
+   },
+   "result": [
+    {
+     "scope_id": "scope_925",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 60.0,
+     "audience": "New app shoppers who saved an eligible clothing item",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_926",
+     "region": "Pune",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "New app shoppers who saved an eligible clothing item",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we f..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: a first app order counts after an attributed ad click only if the order is paid, delivered, and eligible.",
+     "Account note: use the available room in each approved market where the delivery-level results support it.",
+     "Secondary limit: first_order_delivery_failure_rate <= 10.0%.",
+     "The request asks which creative version to fund, where, and how much. It questions the deck's credit to one creative, so funding should rest on delivery-level results rather than on the deck's attribution."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_925",
+    "as_of": "2026-11-18"
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_1728"
+     ],
+     "spend": 562.73,
+     "outcomes": 147,
+     "outcome_status": "confirmed",
+     "secondary": [
+      91,
+      1190,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_1727"
+     ],
+     "spend": 562.73,
+     "outcomes": 105,
+     "outcome_status": "confirmed",
+     "secondary": [
+      54,
+      756,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_925"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_350",
+     "ad_id": "ad_86",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-17",
+     "reported_on": "2026-11-17"
+    },
+    {
+     "limit_id": "ad-limit_351",
+     "ad_id": "ad_85",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-17",
+     "reported_on": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_926",
+    "as_of": "2026-11-18"
+   },
+   "result": [
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_1729"
+     ],
+     "spend": 597.94,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      567,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: a first app order counts after an attributed ad click only if the order is paid, delivered, and eligible.",
+      "Account note: use the available room in each approved market where the delivery-level results support it.",
+      "Secondary limit: first_order_delivery_failure_rate <= 10.0%.",
+      "The request asks which creative version to fund, where, and how much. It questions the deck's credit to one creative, so funding should rest on delivery-level results rather than on the deck's attribution."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope": {
+       "scope_id": "scope_925"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_86",
+      "scope": {
+       "scope_id": "scope_926"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 25
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apparel-first-order-2747340085716616.jpg",
+     "pet-accessory-first-order-4829636330599991.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_85 in Hyderabad (scope_925) at $60, the full cap, and ad_86 in Pune (scope_926) at $35, the full cap. Both are confirmed at the delivery level and within the 10% first-order delivery-failure limit. In Hyderabad ad_85 had the lower cost per outcome (3.83 vs 5.36 for ad_86), so it took the room. ad_86 is the only candidate in Pune, and it is within the limit at 7.41%. The remaining $25 is unallocated because both approved markets are at cap, and no candidate was rejected for the limit, a pending report or eligibility. The deck's credit to one creative is not supported: no comparison has been completed, so ad_85's lead in Hyderabad cannot be attributed to any single creative element. Completed randomized results, or more cap room in an approved market, would change this plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_85",
+      "action": "keep",
+      "element": "Copy and product image pairing",
+      "reference": "Copy line: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"; image: black polo with small white logo on the chest",
+      "proposed_change": "Keep the copy and image as they are while funded in Hyderabad. Do not describe the copy or the image as the cause of the lower cost per outcome, since no comparison isolated either.",
+      "reason": "It has the lowest confirmed cost per outcome (3.83) with a delivery-failure rate of 7.65%, within the 10% limit. The copy's \"shop styles\" promise matches the apparel image.",
+      "source_id": "outcome-report_3632"
+     },
+     {
+      "ad_variant_id": "ad_86",
+      "action": "edit",
+      "element": "Image-to-copy match",
+      "reference": "Copy line: \"Start with something for your home.\"; media file is named pet-accessory, but the image shows a red twist disc with foot-shaped dotted tread",
+      "proposed_change": "Make the image, file label and copy describe the same product. Either use an image of a home item that fits the copy line, or rewrite the line to name what the image actually shows. Keep the \"Check delivery to your PIN code\" and first-order offer wording.",
+      "reason": "The copy, file name and visible product do not agree, which may confuse shoppers. The edit is a tidy-up, not a proven lift, because no test isolated this element. The funded Pune run (cost per outcome 7.12, delivery-failure rate 7.41%) can continue meanwhile.",
+      "source_id": "outcome-report_3634"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

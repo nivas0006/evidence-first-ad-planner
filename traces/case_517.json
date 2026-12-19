@@ -1,0 +1,279 @@
+{
+ "case_id": "case_517",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_517"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-17",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary": "eligible_case_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "chars": 681,
+    "title": "# DailyObjects \u00b7 Sell the Stack Leatherette case"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_517"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1327",
+     "region": "Mumbai",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Compatible iPhone owners checking delivery by PIN code",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1328",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Compatible iPhone owners checking delivery by PIN code",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1329",
+     "region": "Delhi NCR",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Compatible iPhone owners checking delivery by PIN code",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2304"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Reference extract to use for this review is delivery_2304.",
+     "Qualifying outcome counts only eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+     "Secondary limit: eligible case return rate must be at most 10.0%.",
+     "Request questions whether a past campaign report that looks stronger is a usable benchmark for this client; no benchmark figures are given in the request."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1327",
+    "as_of": "2026-05-17"
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_2304"
+     ],
+     "spend": 622.08,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1328",
+    "as_of": "2026-05-17"
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_2301"
+     ],
+     "spend": 658.62,
+     "outcomes": 180,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      297,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_2302"
+     ],
+     "spend": 658.62,
+     "outcomes": 144,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      396,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1329",
+    "as_of": "2026-05-17"
+   },
+   "result": [
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_2303"
+     ],
+     "spend": 775.71,
+     "outcomes": 270,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      963,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "reference_delivery": "delivery_2304",
+     "notes": [
+      "Reference extract to use for this review is delivery_2304.",
+      "Qualifying outcome counts only eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+      "Secondary limit: eligible case return rate must be at most 10.0%.",
+      "Request questions whether a past campaign report that looks stronger is a usable benchmark for this client; no benchmark figures are given in the request."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_1328"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2304"
+   },
+   "result": "delivery_2304 (DailyObjects, campaign, ad_33) ran 2026-04-15 in Mumbai: $622.08, 150822 impressions, 2781 clicks; reports: landing_engaged_session=324 (Engaged sessions. The final day is a partial export. Reporting window 2026-04-09 through 2026-04-15.); landing_page_session=12258 (Session denominator for this dashboard. The final day is incomplete.). Comparable benchmark: no because it reports landing_engaged_session, landing_page_session rather than retained eligible stack case order; its scope (Mumbai, Compatible iPhone owners checking delivery by PIN code) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_33 in scope_1328 (Mumbai, eligible, cap $150). It has confirmed results: 180 retained eligible case orders at $3.66 each, with a 6.06% return rate (18/297), inside the 10% limit. ad_34 in the same scope is also fundable but costs more per outcome ($4.57, 6.82% return rate), so it gets nothing. ad_34 in scope_1329 (Delhi NCR) looks cheaper at $2.87 but is rejected because the scope is not eligible. ad_33 in scope_1327 is rejected because the scope is not eligible and its outcome and return data are unavailable at cutoff. The plan would change if scope_1329 or scope_1327 became eligible, or if completed comparisons isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_33",
+      "action": "keep",
+      "element": "Image carousel and copy",
+      "reference": "Copy line: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"; eight-image fit-and-finish set (\u2026-01.jpg to \u2026-08.jpg)",
+      "proposed_change": "Keep the creative as is for the funded allocation. No completed comparison exists, so the carousel, the single-image ad_34 or the copy cannot be credited for the lower cost per outcome.",
+      "reason": "ad_33 has the lowest confirmed cost per retained eligible order ($3.66) among fundable candidates with a return rate within the limit. The ad_33 vs ad_34 gap also mixes different media and delivery, so it is not an isolated effect.",
+      "source_id": "outcome-report_4833"
+     }
+    ],
+    "peer_note": "delivery_2304 is not a fair benchmark: it reports engaged landing sessions rather than retained eligible case orders, covers a partial final day, and ran in a Mumbai audience scope not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

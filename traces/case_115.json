@@ -1,0 +1,288 @@
+{
+ "case_id": "case_115",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-17",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result": [
+    {
+     "scope_id": "scope_704",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Gift buyers checking local pickup dates for Apple products",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_705",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Gift buyers checking local pickup dates for Apple products",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff? Coun..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is counted per individual featured Apple unit that was paid for and fulfilled, with canceled or returned units deducted (net basis).",
+     "Client secondary limit: late_gift_fulfillment_rate <= 6.0%.",
+     "Request sets a decision cutoff of 2026-12-17 and asks about spend usable before the next operating cutoff, but states no dates, caps, minimums, per-unit values, or creative requirements."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_09",
+    "scope_id": "scope_704",
+    "limit_id": "ad-limit_155"
+   },
+   "result": {
+    "limit_id": "ad-limit_155",
+    "requirement": "Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null,
+    "observed": "The creative shows an Apple Watch Series 12 with a heart-rate accuracy claim, a 'New' badge, a disclaimer about iPhone/iOS compatibility, and copy about 5% savings with Target Circle Card; nothing mentions a holiday pickup promise, eligible SKU units, local availability, non-transferability, or operations approval, and these cannot be verified from a visual or copy standpoint.",
+    "reference": "Copy: 'Buy now & save 5% with Target Circle Card. Restrictions apply.' and the image disclaimer 'Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later.' \u2014 no holiday pickup language present."
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_704",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_1391"
+     ],
+     "spend": 801.44,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      408,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_704"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_154",
+     "ad_id": "ad_09",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-11",
+     "reported_on": "2026-12-11"
+    },
+    {
+     "limit_id": "ad-limit_155",
+     "ad_id": "ad_09",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    },
+    {
+     "limit_id": "ad-limit_156",
+     "ad_id": "ad_09",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-21",
+     "reported_on": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_705",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_1392"
+     ],
+     "spend": 801.44,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      553,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_705"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_157",
+     "ad_id": "ad_11",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome is counted per individual featured Apple unit that was paid for and fulfilled, with canceled or returned units deducted (net basis).",
+      "Client secondary limit: late_gift_fulfillment_rate <= 6.0%.",
+      "Request sets a decision cutoff of 2026-12-17 and asks about spend usable before the next operating cutoff, but states no dates, caps, minimums, per-unit values, or creative requirements."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_704"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apple-watch-series-12-1413050974101019.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_09 in scope_704 (Twin Cities): it has 128 confirmed net fulfilled units at a $6.26 cost per outcome, a late-gift rate of 1.96% against the 6% limit, and a $125 cap that matches the allocation exactly. ad_11 in scope_705 (Chicago) is also fundable (80 units, $10.02 cost per outcome, 2.53% late rate) but costs more per unit, so it gets nothing and $0 is left unallocated. The ad-limit_155 clearance for ad_09 covers a holiday pickup promise and local, non-transferable availability, but the creative shows none of that and it cannot be checked from the image or copy, so treat the local-availability condition as an operations confirmation rather than a creative claim. The plan would change if ad_09's late-gift rate rose toward 6%, if operations withdrew the clearance, or if the scope_704 cap changed.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "action": "keep",
+      "element": "Offer line and CTA",
+      "reference": "Copy line: \"Buy now & save 5% with Target Circle Card.\" with CTA \"Shop Now\"",
+      "proposed_change": "Keep the copy and CTA unchanged for the funded flight. Do not add holiday pickup or local-availability wording unless operations confirms it under ad-limit_155.",
+      "reason": "No completed comparison isolated any creative element, so no change can be credited. The ad's results come from its delivery and scope, and adding unverified fulfillment claims would go beyond what the clearance lets us verify.",
+      "source_id": "ad-limit_155"
+     },
+     {
+      "ad_variant_id": "ad_09",
+      "action": "edit",
+      "element": "Featured product and compatibility disclaimer",
+      "reference": "Image: the 'New' badge and the small-print line \"requires iPhone 11 or later with iOS 27 or later\"",
+      "proposed_change": "Enlarge the small-print compatibility line, or move it nearer the product, so buyers see the iPhone requirement before purchase.",
+      "reason": "Returns are deducted from the net-fulfilled outcome, so setting compatibility expectations clearly may reduce returns. This is a hypothesis, not a tested result.",
+      "source_id": "outcome-report_2930"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

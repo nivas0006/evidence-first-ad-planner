@@ -1,0 +1,355 @@
+{
+ "case_id": "case_579",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_579"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-20",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_579"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1342",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Engineering managers planning an API governance review",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1343",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Engineering managers planning an API governance review",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. ..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_210",
+    "scope_id": "scope_1342",
+    "limit_id": "ad-limit_886"
+   },
+   "result": {
+    "limit_id": "ad-limit_886",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_211",
+    "scope_id": "scope_1342",
+    "limit_id": "ad-limit_885"
+   },
+   "result": {
+    "limit_id": "ad-limit_885",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1342",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    {
+     "ad": "ad_210",
+     "deliveries": [
+      "delivery_2323"
+     ],
+     "spend": 558.46,
+     "outcomes": 92,
+     "outcome_status": "confirmed",
+     "secondary": [
+      17,
+      289,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_211",
+     "deliveries": [
+      "delivery_2322"
+     ],
+     "spend": 558.46,
+     "outcomes": 68,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      360,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1342"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_881",
+     "ad_id": "ad_211",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-17",
+     "reported_on": "2026-02-17"
+    },
+    {
+     "limit_id": "ad-limit_883",
+     "ad_id": "ad_210",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-17",
+     "reported_on": "2026-02-17"
+    },
+    {
+     "limit_id": "ad-limit_885",
+     "ad_id": "ad_211",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-19",
+     "reported_on": "2026-02-19"
+    },
+    {
+     "limit_id": "ad-limit_886",
+     "ad_id": "ad_210",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-19",
+     "reported_on": "2026-02-19"
+    },
+    {
+     "limit_id": "ad-limit_882",
+     "ad_id": "ad_211",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-21",
+     "reported_on": "2026-02-21"
+    },
+    {
+     "limit_id": "ad-limit_884",
+     "ad_id": "ad_210",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-21",
+     "reported_on": "2026-02-21"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1343",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    {
+     "ad": "ad_26",
+     "deliveries": [
+      "delivery_2324"
+     ],
+     "spend": 466.15,
+     "outcomes": 125,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      665,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_210",
+      "scope": {
+       "scope_id": "scope_1342"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_579"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_211"
+     ],
+     "delivery_ids": [
+      "delivery_2322"
+     ],
+     "spend_usd": 558.46,
+     "qualifying_outcomes": 68,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.21,
+     "secondary_numerator": 20,
+     "secondary_denominator": 360,
+     "secondary_rate_pct": 5.56,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_210"
+     ],
+     "delivery_ids": [
+      "delivery_2323"
+     ],
+     "spend_usd": 558.46,
+     "qualifying_outcomes": 92,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.07,
+     "secondary_numerator": 17,
+     "secondary_denominator": 289,
+     "secondary_rate_pct": 5.88,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_210"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_210 as approved",
+     "B: ad_210 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "United States audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible United States audience at random. After both arms settle, switch to B only if it lowers cost per unique confirmed intended guide download and failed guide delivery rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 14,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-finserv-guide-4126846444292440.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 15,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

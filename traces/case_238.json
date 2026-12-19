@@ -1,0 +1,219 @@
+{
+ "case_id": "case_238",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_238"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-10-14",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "chars": 682,
+    "title": "# PUMA \u00b7 Turn early-access interest into a first PUMA app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_238"
+   },
+   "result": [
+    {
+     "scope_id": "scope_444",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Early-access subscribers with no PUMA app purchase",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadl..."
+   },
+   "result": {
+    "min_outcomes": 9
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 9,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether to commit the last $130 today (cutoff 2026-10-14), before the booking deadline (no date given).",
+     "Require at least 9 confirmed outcomes before funding an unproven option.",
+     "Outcome definition: the first paid app order after an ad-attributed new install, counted only once the order is fulfilled.",
+     "Client wants a plan before the booking deadline."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_444",
+    "as_of": "2026-10-14"
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_989"
+     ],
+     "spend": 120.13,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      69,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_990"
+     ],
+     "spend": 120.13,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      88,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_444"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_95",
+     "ad_id": "ad_98",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-13",
+     "reported_on": "2026-10-13"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "min_outcomes": 9,
+     "notes": [
+      "Decision is whether to commit the last $130 today (cutoff 2026-10-14), before the booking deadline (no date given).",
+      "Require at least 9 confirmed outcomes before funding an unproven option.",
+      "Outcome definition: the first paid app order after an ad-attributed new install, counted only once the order is fulfilled.",
+      "Client wants a plan before the booking deadline."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_444"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "app-early-access-1829335934289583.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_97 in scope_444 (Colorado). It has 20 confirmed fulfilled first app orders, above the 9-order minimum, at $6.01 per outcome. Its seven-day uninstall rate is 7.25% (5/69, confirmed), within the 10% limit. The $130 equals its cap, so nothing is left unallocated. ad_98 in the same scope is also fundable, with 11 confirmed outcomes at $10.92 and 7.95% uninstalls. It was not funded because its cost per outcome is higher and its cap is only $65, so it could not take the full amount. The plan would change if ad_97's cap were lowered, its uninstall rate rose above 10% as more installs settle, or new confirmed results showed ad_98 at a lower cost per outcome.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "Copy line: \"Looking for early-access drops? Check what\u2019s available in the PUMA app before placing your first order.\"",
+      "proposed_change": "Run as is. Don't change the copy, CTA or image while the $130 is spent, so the confirmed results stay valid.",
+      "reason": "It has the best confirmed cost per outcome ($6.01) and stays within the uninstall limit. No completed comparison isolated any single element, so the early-access framing cannot be credited for the result.",
+      "source_id": "outcome-report_2035"
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "action": "keep",
+      "element": "Copy",
+      "reference": "Copy line: \"Shopping PUMA on your phone? Open the app to browse what\u2019s available and place your first app order.\"",
+      "proposed_change": "Leave unfunded for now. If a later test is wanted, compare its browse-oriented copy with ad_97's early-access copy, holding the image, CTA and scope fixed.",
+      "reason": "It is eligible and within the uninstall limit (7.95%), but its cost per outcome is higher ($10.92) and its cap is $65. The two ads differ in both copy and image, so the gap can't be attributed to either one.",
+      "source_id": "outcome-report_2033"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

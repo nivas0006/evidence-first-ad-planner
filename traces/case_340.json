@@ -1,0 +1,322 @@
+{
+ "case_id": "case_340",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_340"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-02-07",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "post_publish_verification_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_340"
+   },
+   "result": [
+    {
+     "scope_id": "scope_854",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "First-time Lovable users checking whether their starter project works",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_855",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "First-time Lovable users checking whether their starter project works",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_856",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time Lovable users checking whether their starter project works",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working proje..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: count one first published project per builder, only after its URL and prescribed workflow are verified.",
+     "The request asks which breakdown matters for directing the next spend toward the most efficient qualified delivery; no specific breakdown, market, or budget figures are stated.",
+     "Client secondary limit: post_publish_verification_failure_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_854",
+    "as_of": "2026-02-07"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1621"
+     ],
+     "spend": 902.96,
+     "outcomes": 152,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      496,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_1622"
+     ],
+     "spend": 902.96,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      64,
+      840,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_855",
+    "as_of": "2026-02-07"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1623"
+     ],
+     "spend": 902.96,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      712,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_1624"
+     ],
+     "spend": 902.96,
+     "outcomes": 184,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      360,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_856",
+    "as_of": "2026-02-07"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_1625"
+     ],
+     "spend": 2407.84,
+     "outcomes": 176,
+     "outcome_status": "confirmed",
+     "secondary": [
+      96,
+      1168,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_1626"
+     ],
+     "spend": 1705.52,
+     "outcomes": 248,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      272,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "notes": [
+      "Outcome counting rule: count one first published project per builder, only after its URL and prescribed workflow are verified.",
+      "The request asks which breakdown matters for directing the next spend toward the most efficient qualified delivery; no specific breakdown, market, or budget figures are stated.",
+      "Client secondary limit: post_publish_verification_failure_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope": {
+       "scope_id": "scope_854"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_113 in scope_854 (Northeast). It is the cheapest fundable option at 5.94 per verified first published project, and its post-publish verification failure rate of 6.45% is within the 10% limit. ad_114 in scope_854 is also fundable but costs 10.26 per outcome. ad_114 in scope_855 is cheaper at 4.91 and within the limit, but it has no spend clearance (cap $0), as does ad_113 in scope_855. Both scope_856 candidates are rejected because the scope is not eligible. The breakdown that matters is ad by scope: ad_113 is cheaper in scope_854, while ad_114 is cheaper in scope_855 and scope_856. If scope_855 gets clearance, ad_114 there would become the lead candidate, and that would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_113",
+      "action": "keep",
+      "element": "Primary copy",
+      "reference": "\"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\"",
+      "proposed_change": "Keep this copy unchanged in the funded scope_854 delivery.",
+      "reason": "It is the funded line and its verification instruction matches the counting rule. No completed comparison isolates copy, so the cost gap versus ad_114 cannot be credited to it.",
+      "source_id": "outcome-report_3410"
+     },
+     {
+      "ad_variant_id": "ad_113",
+      "action": "edit",
+      "element": "CTA",
+      "reference": "cta=None on ad_113; the copy ends on \"check the URL.\"",
+      "proposed_change": "Add an explicit CTA button or end line that names the next step (start building), so the ad ends on an action rather than on the verification instruction.",
+      "reason": "No CTA is set today. A clear action step may help qualified builders start, but this is a hypothesis to test later, not a credited result.",
+      "source_id": "ad_113"
+     },
+     {
+      "ad_variant_id": "ad_114",
+      "action": "edit",
+      "element": "Video opening and chat-card story",
+      "reference": "Frame with the headline \"Still\" above the chat card \"Damson & Rye crew \u00b7 10\" showing \"Anyone take my Thu close?\", \"Running 10 late\" and \"Off Fri\u2013Mon?\"",
+      "proposed_change": "Finish the \"Still\" headline with a line that links the scheduling chat to building a working version from the example brief. This ties the visual to ad_114's copy \"Start with the example brief and build a working version in Lovable.\"",
+      "reason": "The shift-swap chat is the visual hook, but neither ad's copy mentions it. Both ads share the same media, so any change here is a new test variable, not a known driver of the cost gap.",
+      "source_id": "ad_114"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

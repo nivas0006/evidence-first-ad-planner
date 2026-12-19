@@ -1,0 +1,274 @@
+{
+ "case_id": "case_335",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_335"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-14",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary": "eligible_case_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "chars": 681,
+    "title": "# DailyObjects \u00b7 Sell the Stack Leatherette case"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_335"
+   },
+   "result": [
+    {
+     "scope_id": "scope_852",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Compatible iPhone owners checking delivery by PIN code",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_853",
+     "region": "Delhi NCR",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Compatible iPhone owners checking delivery by PIN code",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for retained eligible case orders before the next operating cutoff? Count eli..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is an eligible Stack Leatherette case order that is paid, fulfilled, and retained after the return window (retained_eligible_stack_case_order).",
+     "Secondary limit: eligible_case_return_rate must be <= 10.0%.",
+     "Funding is only useful if the spend can be used before the next operating cutoff; the decision cutoff is 2026-05-14.",
+     "The request states no minimum outcome count, unit values, shared caps, test terms, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_852",
+    "as_of": "2026-05-14"
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_1619"
+     ],
+     "spend": 530.74,
+     "outcomes": 119,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      245,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_852"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_282",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-08",
+     "reported_on": "2026-05-08"
+    },
+    {
+     "limit_id": "ad-limit_283",
+     "ad_id": "ad_33",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-05-13",
+     "reported_on": "2026-05-13"
+    },
+    {
+     "limit_id": "ad-limit_284",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-17",
+     "reported_on": "2026-05-14"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_853",
+    "as_of": "2026-05-14"
+   },
+   "result": [
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_1620"
+     ],
+     "spend": 530.74,
+     "outcomes": 77,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      490,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_853"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_285",
+     "ad_id": "ad_34",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-13",
+     "reported_on": "2026-05-13"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome is an eligible Stack Leatherette case order that is paid, fulfilled, and retained after the return window (retained_eligible_stack_case_order).",
+      "Secondary limit: eligible_case_return_rate must be <= 10.0%.",
+      "Funding is only useful if the spend can be used before the next operating cutoff; the decision cutoff is 2026-05-14.",
+      "The request states no minimum outcome count, unit values, shared caps, test terms, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_34",
+      "scope": {
+       "scope_id": "scope_853"
+      },
+      "allocation_usd": 75
+     }
+    ],
+    "unallocated": 75
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "stack-leatherette-fit-and-finish-2566306807184176-03.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $75 cleared for ad_34 in scope_853 (Delhi NCR) is allocated there. It has 77 confirmed retained eligible orders at a $6.89 cost per outcome, and its return rate of 14/... is not the stated figure: the confirmed secondary report shows 35/490 (7.14%), within the 10% limit. ad_33 in scope_852 (Mumbai) has a lower cost per outcome ($4.46) and a 5.71% return rate, but it has no spend clearance (cap $0), so it cannot be funded. The remaining $75 is unallocated because no other candidate is fundable. The plan would change if scope_852 received spend clearance before the 2026-05-14 cutoff, or if the cap on ad_34 were raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_34",
+      "action": "keep",
+      "element": "Single-image creative with the woman holding the burgundy Stack Leatherette case, camera cutout and lens ring in view",
+      "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg; copy line \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"",
+      "proposed_change": "Keep the image and copy unchanged for the funded $75. No completed comparison isolates any creative element, so nothing here should be credited or changed on performance grounds.",
+      "reason": "ad_34 is within the return limit (7.14%) and is the only fundable candidate. Changing it now would add an untested variable to a small spend.",
+      "source_id": "secondary-report_1689"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "CTA line (currently none on either ad)",
+      "reference": "Copy line \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" with cta=None",
+      "proposed_change": "Draft a variant that adds an explicit CTA after the existing copy line, with the image and copy otherwise unchanged, to run only when a test is requested and funded.",
+      "reason": "Neither ad has a CTA, so this is the clearest single element to isolate in a future randomized comparison. No test is requested or costed in this plan.",
+      "source_id": "outcome-report_3408"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

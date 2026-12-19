@@ -1,0 +1,307 @@
+{
+ "case_id": "case_628",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_628"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-01",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_628"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1449",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "New Amazon Grocery customers checking ZIP-code delivery",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_1450",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 100.0,
+     "audience": "New Amazon Grocery customers checking ZIP-code delivery",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "How should we split $160 across the two approved markets for fulfilled first grocery orders? Say whether the proposed cr..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Total budget to allocate is $160, split across the two approved markets only.",
+     "Count one paid and fulfilled first grocery order per eligible customer; repeat orders by the same customer do not count.",
+     "The proposed creative comparison is still awaiting approval, so the request asks whether it should affect today's spend. The current rollout allocation should be given as the baseline.",
+     "Draft creative question: should the ZIP availability check appear before the basket example? Recommend a comparison only if it addresses this question.",
+     "The request states no minimum outcomes, caps, per-unit values, test costs, review date, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1449",
+    "as_of": "2026-07-01"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_2462"
+     ],
+     "spend": 898.9,
+     "outcomes": 230,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      525,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_84",
+     "deliveries": [
+      "delivery_2464"
+     ],
+     "spend": 898.9,
+     "outcomes": 310,
+     "outcome_status": "confirmed",
+     "secondary": [
+      80,
+      535,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 14.95% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1449"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_617",
+     "ad_id": "ad_81",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-24",
+     "reported_on": "2026-06-24"
+    },
+    {
+     "limit_id": "ad-limit_618",
+     "ad_id": "ad_81",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-30",
+     "reported_on": "2026-06-30"
+    },
+    {
+     "limit_id": "ad-limit_620",
+     "ad_id": "ad_81",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-06",
+     "reported_on": "2026-07-01"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1450",
+    "as_of": "2026-07-01"
+   },
+   "result": [
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_2463"
+     ],
+     "spend": 898.9,
+     "outcomes": 160,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      608,
+      "confirmed"
+     ],
+     "cap": 90.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1450"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_619",
+     "ad_id": "ad_82",
+     "max_spend_usd": 90.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-30",
+     "reported_on": "2026-06-30"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Total budget to allocate is $160, split across the two approved markets only.",
+      "Count one paid and fulfilled first grocery order per eligible customer; repeat orders by the same customer do not count.",
+      "The proposed creative comparison is still awaiting approval, so the request asks whether it should affect today's spend. The current rollout allocation should be given as the baseline.",
+      "Draft creative question: should the ZIP availability check appear before the basket example? Recommend a comparison only if it addresses this question.",
+      "The request states no minimum outcomes, caps, per-unit values, test costs, review date, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope": {
+       "scope_id": "scope_1449"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_82",
+      "scope": {
+       "scope_id": "scope_1450"
+      },
+      "allocation_usd": 90
+     }
+    ],
+    "unallocated": 10
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_81"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_81 as approved",
+     "B: ad_81 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Atlanta audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Atlanta audience at random. After both arms settle, switch to B only if it lowers cost per fulfilled eligible first grocery order and substitution rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7383d45c4e_0.jpg",
+     "d07ec03fbe_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

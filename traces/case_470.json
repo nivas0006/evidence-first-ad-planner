@@ -1,0 +1,265 @@
+{
+ "case_id": "case_470",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-24",
+    "objective": "net_value",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": [
+    {
+     "scope_id": "scope_564",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Customers choosing between the oolong and matcha pickup drinks",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_565",
+     "region": "Ho Chi Minh City",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Customers choosing between the oolong and matcha pickup drinks",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order con..."
+   },
+   "result": {
+    "reservation_mode": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective is net value: the campaign must pay back its own media cost, so compare the signed whole-order contribution for each approved booking.",
+     "Credit only one paid and fulfilled featured tiramisu drink order per order ID.",
+     "The reservations are full-budget alternatives. Use at most one, and leave the budget unallocated if neither offers positive net value.",
+     "Projected outcomes = floor(reservation price \u00d7 historical outcomes per historical ad dollar), counting whole qualifying outcomes only.",
+     "Net value = projected orders \u00d7 (signed contribution per qualifying order before incentives \u2212 per-order incentive stated in this request) \u2212 reservation price.",
+     "Use the settled historical paid pickup cancellation rate to check eligibility against the limit of 8.0% or less.",
+     "The request text gives no specific contribution, incentive, price, or rate figures, so no unit values or caps are reported."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_564",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_1173"
+     ],
+     "spend": 988.47,
+     "outcomes": 144,
+     "outcome_status": "confirmed",
+     "secondary": [
+      54,
+      873,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_1172"
+     ],
+     "spend": 988.47,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      595,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_564"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_740",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    },
+    {
+     "limit_id": "ad-limit_742",
+     "ad_id": "ad_102",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    },
+    {
+     "limit_id": "ad-limit_741",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-25",
+     "reported_on": "2026-07-25"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_565",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_1174"
+     ],
+     "spend": 988.47,
+     "outcomes": 243,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      837,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 135.0,
+    "constraints": {
+     "unit_values": {
+      "ad_101": 5.25,
+      "ad_102": 6.5
+     },
+     "reservation_mode": true,
+     "notes": [
+      "Objective is net value: the campaign must pay back its own media cost, so compare the signed whole-order contribution for each approved booking.",
+      "Credit only one paid and fulfilled featured tiramisu drink order per order ID.",
+      "The reservations are full-budget alternatives. Use at most one, and leave the budget unallocated if neither offers positive net value.",
+      "Projected outcomes = floor(reservation price \u00d7 historical outcomes per historical ad dollar), counting whole qualifying outcomes only.",
+      "Net value = projected orders \u00d7 (signed contribution per qualifying order before incentives \u2212 per-order incentive stated in this request) \u2212 reservation price.",
+      "Use the settled historical paid pickup cancellation rate to check eligibility against the limit of 8.0% or less.",
+      "The request text gives no specific contribution, incentive, price, or rate figures, so no unit values or caps are reported."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [],
+    "unallocated": 135
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "Nothing is funded and the full $135 stays unallocated. The request gives no signed contribution per qualifying order and no per-order incentive, so net value after the reservation price cannot be shown to be positive for either booking. Both Los Angeles candidates (ad_101 and ad_102 at scope_564) are eligible and within the 8% cancellation limit (6.19% and 5.88%), so the limit is not the blocker. The Ho Chi Minh City booking (ad_102 at scope_565) is rejected because the scope is not eligible. Reserving one Los Angeles booking becomes worthwhile if signed contribution and incentive figures show projected orders times net contribution exceeds $135. ad_101 has the lower historical cost per order and would be the first one to check.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "action": "keep",
+      "element": "copy question and product choice",
+      "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+      "proposed_change": "Keep the copy unchanged. If a reservation is later approved, do not credit any creative element for results, because no completed comparison isolates one.",
+      "reason": "ad_101 and ad_102 use identical copy and differ only in the image file, and no randomized comparison exists, so the cost-per-order gap between them cannot be attributed to the image.",
+      "source_id": "ad_101"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

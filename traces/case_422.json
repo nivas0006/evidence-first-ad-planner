@@ -1,0 +1,219 @@
+{
+ "case_id": "case_422",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_422"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-01-27",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary": "kit_eligibility_rejection_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "chars": 644,
+    "title": "# IKEA \u00b7 Get the free wall-anchoring kit"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_422"
+   },
+   "result": [
+    {
+     "scope_id": "scope_547",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Dresser owners who opened the model checker",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking d..."
+   },
+   "result": {
+    "min_outcomes": 9
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 9,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether to commit the last $120 today, ahead of a booking deadline (no specific date stated).",
+     "Funding an unproven option requires at least 9 confirmed outcomes first.",
+     "Each eligible wall-anchoring kit request counts once, and only after fulfillment confirms it.",
+     "Client needs verified eligible kit requests as the qualifying outcome."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_547",
+    "as_of": "2026-01-27"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_1146"
+     ],
+     "spend": 83.53,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      10,
+      105,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_1147"
+     ],
+     "spend": 83.53,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      81,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_547"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_111",
+     "ad_id": "ad_05",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-26",
+     "reported_on": "2026-01-26"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "min_outcomes": 9,
+     "notes": [
+      "Decision is whether to commit the last $120 today, ahead of a booking deadline (no specific date stated).",
+      "Funding an unproven option requires at least 9 confirmed outcomes first.",
+      "Each eligible wall-anchoring kit request counts once, and only after fulfillment confirms it.",
+      "Client needs verified eligible kit requests as the qualifying outcome."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope": {
+       "scope_id": "scope_547"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "free-kit-family-context-1336231831609815.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_01 in scope_547 (New York City). It has 20 confirmed outcomes at $4.18 per outcome, and its kit-request rejection rate is 9.52% (10/105), inside the 12% limit. ad_05 is also fundable (11 confirmed outcomes at $7.59, rejection rate 9.88%), but it costs more per outcome and has a $60 cap, so it is not funded. No comparison has completed, so the gap between the two ads cannot be credited to any single creative element. The plan would change if a completed randomized comparison showed ad_05 beating ad_01 on cost per confirmed outcome with the rejection rate still within 12%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_01",
+      "action": "keep",
+      "element": "Eligibility-check copy with the free-kit request prompt",
+      "reference": "Copy line: \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"",
+      "proposed_change": "Keep the copy and the family-context image as they are while the $120 runs. Do not attribute the cost advantage to either one, because no isolated test has been completed.",
+      "reason": "This ad has the lowest cost per confirmed outcome (4.18) with the rejection rate within the limit (9.52%). The copy states the eligibility condition up front, which is consistent with the rejection rate staying under 12%, though that link is not proven.",
+      "source_id": "outcome-report_2393"
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "action": "edit",
+      "element": "Headline and on-image text",
+      "reference": "Image text: \"Anchoring furniture keeps homes safer\" and copy line: \"Safer homes start here\"",
+      "proposed_change": "Add a specific action and the eligibility condition to the copy, for example a line asking people to check their IKEA dresser model and request the free kit. Keep the image of the woman with the drill and the child playing beside the dresser.",
+      "reason": "The current copy repeats a general safety message three times and never mentions the free kit or who qualifies. That may explain the higher cost per outcome (7.59), but this is a hypothesis only. Any edit should be run as a randomized test before it is credited.",
+      "source_id": "outcome-report_2391"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

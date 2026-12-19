@@ -1,0 +1,265 @@
+{
+ "case_id": "case_77",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_77"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-22",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_77"
+   },
+   "result": [
+    {
+     "scope_id": "scope_167",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Infrastructure leads planning their first AI factory build",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_168",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Infrastructure leads planning their first AI factory build",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {
+     "ad_158": false,
+     "ad_46": false,
+     "ad_47": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "Only unique confirmed AI factory guide downloads count as the qualifying outcome.",
+     "Secondary limit: failed_guide_delivery_rate must be <= 8.0%.",
+     "The request does not state any minimum outcome count, unit values, shared caps, test terms, review date or required creative. creative_match is false for every ad because no creative requirement is stated."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_167",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_158",
+     "deliveries": [
+      "delivery_585"
+     ],
+     "spend": 720.12,
+     "outcomes": 162,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      672,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_584"
+     ],
+     "spend": 720.12,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      504,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_168",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_586"
+     ],
+     "spend": 612.12,
+     "outcomes": 192,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      594,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+      "Only unique confirmed AI factory guide downloads count as the qualifying outcome.",
+      "Secondary limit: failed_guide_delivery_rate must be <= 8.0%.",
+      "The request does not state any minimum outcome count, unit values, shared caps, test terms, review date or required creative. creative_match is false for every ad because no creative requirement is stated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_158",
+      "scope": {
+       "scope_id": "scope_167"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_77"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_46"
+     ],
+     "delivery_ids": [
+      "delivery_584"
+     ],
+     "spend_usd": 720.12,
+     "qualifying_outcomes": 78,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 9.23,
+     "secondary_numerator": 36,
+     "secondary_denominator": 504,
+     "secondary_rate_pct": 7.14,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_158"
+     ],
+     "delivery_ids": [
+      "delivery_585"
+     ],
+     "spend_usd": 720.12,
+     "qualifying_outcomes": 162,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 4.45,
+     "secondary_numerator": 48,
+     "secondary_denominator": 672,
+     "secondary_rate_pct": 7.14,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-build-1713723466935127.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

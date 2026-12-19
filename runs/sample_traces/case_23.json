@@ -1,0 +1,605 @@
+{
+ "case_id": "case_23",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_23"
+   },
+   "result": {
+    "budget": 137.0,
+    "as_of": "2026-07-19",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 9.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_23"
+   },
+   "result": [
+    {
+     "scope_id": "scope_06",
+     "region": "Singapore",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "office workers considering a takeaway tea pickup",
+     "os": "iOS",
+     "language": "en-SG",
+     "age_band": "21\u201344"
+    },
+    {
+     "scope_id": "scope_59",
+     "region": "Orange County",
+     "eligible": 1,
+     "max_spend_usd": 77.0,
+     "audience": "adults in participating shops\u2019 pickup areas",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_79",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "adults in participating shops\u2019 pickup areas",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_98",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "adults in participating shops\u2019 pickup areas",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "CHAGEE has run out of Los Angeles pickup slots. In Orange County, the apparent winner on fulfilled volume lost customers..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Los Angeles pickup slots are exhausted; only the available pickup window can receive part of the $137 budget.",
+     "In Orange County, the ad that looks best on fulfilled volume had customers cancel after ordering; compare its cancellations with those of the ad that would actually be bought.",
+     "Count a paid order for a featured tiramisu drink only once it is fulfilled.",
+     "Count each order ID once (deduplicate by order ID).",
+     "Secondary limit: paid pickup cancellation rate must be at most 9.0%.",
+     "Total budget is $137; the request asks how much of it can go into the available pickup window."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_06",
+    "as_of": "2026-07-19"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_378"
+     ],
+     "spend": 68.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_376"
+     ],
+     "spend": 75.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_103",
+     "deliveries": [
+      "delivery_377"
+     ],
+     "spend": 72.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_104",
+     "deliveries": [
+      "delivery_374"
+     ],
+     "spend": 81.0,
+     "outcomes": 33,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      41,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.51% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_106",
+     "deliveries": [
+      "delivery_375"
+     ],
+     "spend": 73.0,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      32,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_59",
+    "as_of": "2026-07-19"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_383"
+     ],
+     "spend": 75.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_379"
+     ],
+     "spend": 75.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      31,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 19.35% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_103",
+     "deliveries": [
+      "delivery_380"
+     ],
+     "spend": 73.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_104",
+     "deliveries": [
+      "delivery_381"
+     ],
+     "spend": 63.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      18,
+      "pending"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_106",
+     "deliveries": [
+      "delivery_382"
+     ],
+     "spend": 81.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      16,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_79",
+    "as_of": "2026-07-19"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_373"
+     ],
+     "spend": 64.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      13,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_370"
+     ],
+     "spend": 77.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_103",
+     "deliveries": [
+      "delivery_372"
+     ],
+     "spend": 79.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      17,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_104",
+     "deliveries": [
+      "delivery_369"
+     ],
+     "spend": 53.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      28,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.86% fails <= 9%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_106",
+     "deliveries": [
+      "delivery_371"
+     ],
+     "spend": 51.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      20,
+      "pending"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff",
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_98",
+    "as_of": "2026-07-19"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_387"
+     ],
+     "spend": 79.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_388"
+     ],
+     "spend": 70.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_103",
+     "deliveries": [
+      "delivery_385"
+     ],
+     "spend": 65.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      31,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_104",
+     "deliveries": [
+      "delivery_384"
+     ],
+     "spend": 74.0,
+     "outcomes": 33,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      41,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.51% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_106",
+     "deliveries": [
+      "delivery_386"
+     ],
+     "spend": 51.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 137.0,
+    "constraints": {
+     "notes": [
+      "Los Angeles pickup slots are exhausted; only the available pickup window can receive part of the $137 budget.",
+      "In Orange County, the ad that looks best on fulfilled volume had customers cancel after ordering; compare its cancellations with those of the ad that would actually be bought.",
+      "Count a paid order for a featured tiramisu drink only once it is fulfilled.",
+      "Count each order ID once (deduplicate by order ID).",
+      "Secondary limit: paid pickup cancellation rate must be at most 9.0%.",
+      "Total budget is $137; the request asks how much of it can go into the available pickup window."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_103",
+      "scope": {
+       "scope_id": "scope_59"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated": 60
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "Of the $137, $77 goes to ad_103 in Orange County (scope_59), the full signed cap for the available pickup window. Its paid pickup cancellation rate is 4.55% (1/22), within the 9% limit, at $3.48 per fulfilled paid featured tiramisu drink order. The other $60 stays unallocated: Los Angeles (scope_79) has a $0 cap because pickup slots are exhausted, and the other eligible Orange County options either fail the limit or are unverified. ad_102 in scope_59 looks best on volume (25 orders, $3.00 per order) but 19.35% (6/31) of its paid pickup orders were cancelled, over twice the limit. ad_104 in scope_59 is pending on cancellations, so it can't be funded. ad_101 and ad_106 in scope_59 pass the limit but cost $5.77 and $5.40 per order. Scope_06 and scope_98 are not eligible. The plan would change if ad_104's cancellation data settles within 9% or if Los Angeles pickup slots reopen with a cap.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_103",
+      "action": "keep",
+      "element": "Choice-led copy line",
+      "reference": "\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"",
+      "proposed_change": "Keep this copy unchanged while the budget runs in Orange County. Its pickup framing matches the pickup-window objective.",
+      "reason": "ad_103 is the only fundable ad that combines a low cost per order ($3.48) with a cancellation rate within the limit (4.55%). No completed comparison isolates the copy or images, so none of this result can be credited to a specific creative element.",
+      "source_id": "outcome-report_760"
+     },
+     {
+      "ad_variant_id": "ad_102",
+      "action": "edit",
+      "element": "Cancellation-prone pickup promise",
+      "reference": "\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"",
+      "proposed_change": "Do not buy this ad in Orange County until the cancellations are explained. Check whether pickup readiness or shop availability is being overpromised, then re-review before any spend.",
+      "reason": "It leads on volume but 6 of 31 paid pickup orders (19.35%) were cancelled, over the 9% limit. This ad shares its copy with ad_103, which cancelled far less, so the cause is not established and should not be attributed to the copy.",
+      "source_id": "secondary-report_423"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

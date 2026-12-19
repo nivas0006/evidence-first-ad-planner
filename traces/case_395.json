@@ -1,0 +1,246 @@
+{
+ "case_id": "case_395",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_395"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-21",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_395"
+   },
+   "result": [
+    {
+     "scope_id": "scope_530",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "First-time Flipkart customers checking the offer against their postcode",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_531",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time Flipkart customers checking the offer against their postcode",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps t..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {
+     "ad_85": false,
+     "ad_86": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget in question is the next $120, to be allocated to one creative.",
+     "Objective is cost per outcome, where the outcome is a first paid, delivered, eligible app order after an attributed ad click.",
+     "Secondary limit: first-order delivery failure rate must be at most 10%.",
+     "An order counts only if it follows an attributed ad click and is paid, delivered, and eligible."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_530",
+    "as_of": "2026-11-21"
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_1121"
+     ],
+     "spend": 826.54,
+     "outcomes": 221,
+     "outcome_status": "confirmed",
+     "secondary": [
+      143,
+      1300,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 11.00% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_1122"
+     ],
+     "spend": 826.54,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      104,
+      1300,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_531",
+    "as_of": "2026-11-21"
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_1123"
+     ],
+     "spend": 1033.24,
+     "outcomes": 299,
+     "outcome_status": "confirmed",
+     "secondary": [
+      117,
+      1300,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Budget in question is the next $120, to be allocated to one creative.",
+      "Objective is cost per outcome, where the outcome is a first paid, delivered, eligible app order after an attributed ad click.",
+      "Secondary limit: first-order delivery failure rate must be at most 10%.",
+      "An order counts only if it follows an attributed ad click and is paid, delivered, and eligible."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_86",
+      "scope": {
+       "scope_id": "scope_530"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "pet-accessory-first-order-4829636330599991.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_86 in Hyderabad (scope_530). It is the only fundable candidate: 104 of 1,300 first orders failed delivery (8.0%, within the 10% limit), at a confirmed cost per outcome of 5.3. ad_85 in Hyderabad is cheaper at 3.74, but its failure rate is 11.0% (143/1,300), which breaks the cap. ad_85 in Pune has a failure rate of 9.0% and the lowest cost per outcome (3.46), but Pune (scope_531) is not eligible and has no cap, so it cannot be funded. Nothing is unallocated. The plan would change if ad_85's Hyderabad failure rate came back under 10% on settled orders, or if Pune became eligible with a cap.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_86",
+      "action": "keep",
+      "element": "copy",
+      "reference": "Exact copy line: \"Check delivery to your PIN code and review the first-order offer in the Flipkart app.\"",
+      "proposed_change": "Keep the PIN-code delivery check and first-order offer wording unchanged while the spend runs.",
+      "reason": "This ad meets the delivery failure limit (8.0%) in the funded scope. No completed comparison isolated the copy, so it cannot be credited for the lower failure rate.",
+      "source_id": "secondary-report_1191"
+     },
+     {
+      "ad_variant_id": "ad_85",
+      "action": "edit",
+      "element": "copy",
+      "reference": "Exact copy line: \"shop styles that can be delivered to your PIN code.\"",
+      "proposed_change": "Make the PIN-code delivery check an explicit step before purchase, as ad_86's copy does (\"Check delivery to your PIN code\"), then re-measure the failure rate in Hyderabad before any funding.",
+      "reason": "ad_85 has a lower cost per outcome (3.74) but fails the cap at 11.0% in Hyderabad. This is a hypothesis to test, not a credited cause, since the two ads differ in several ways, including their images.",
+      "source_id": "secondary-report_1190"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

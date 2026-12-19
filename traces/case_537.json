@@ -1,0 +1,281 @@
+{
+ "case_id": "case_537",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_537"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-01-14",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_537"
+   },
+   "result": [
+    {
+     "scope_id": "scope_996",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 65.0,
+     "audience": "Finance teams reviewing AI vendor bills this month",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_997",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Finance teams reviewing AI vendor bills this month",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Use the available room in each approved market where delivery-level results support it.",
+     "Count one attended Token Spend Management demo per qualifying company (deduplicate by company).",
+     "Secondary limit: qualified_demo_no_show_rate <= 20.0%.",
+     "The deck credits one creative for attended qualified demos; the request asks to verify at delivery level which version to fund, where, and how much."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_996",
+    "as_of": "2026-01-14"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_1829"
+     ],
+     "spend": 480.15,
+     "outcomes": 35,
+     "outcome_status": "confirmed",
+     "secondary": [
+      46,
+      256,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_1830"
+     ],
+     "spend": 480.15,
+     "outcomes": 65,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      135,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_996"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_414",
+     "ad_id": "ad_54",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-13",
+     "reported_on": "2026-01-13"
+    },
+    {
+     "limit_id": "ad-limit_415",
+     "ad_id": "ad_55",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-13",
+     "reported_on": "2026-01-13"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_997",
+    "as_of": "2026-01-14"
+   },
+   "result": [
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_1831"
+     ],
+     "spend": 510.15,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      51,
+      288,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Use the available room in each approved market where delivery-level results support it.",
+      "Count one attended Token Spend Management demo per qualifying company (deduplicate by company).",
+      "Secondary limit: qualified_demo_no_show_rate <= 20.0%.",
+      "The deck credits one creative for attended qualified demos; the request asks to verify at delivery level which version to fund, where, and how much."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_996"
+      },
+      "allocation_usd": 65
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_997"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 30
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-spend-visibility-29895819873336825.jpg",
+     "ai-spend-visibility-29895819873336825.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_55 in both approved markets: $65 in Northeast (scope_996), which fills the cap, and $35 in West Coast (scope_997), which fills the cap. In Northeast ad_55 delivered 65 confirmed attended demos at $7.39 per outcome with a 15.56% no-show rate, against ad_54's 35 at $13.72 and 17.97%. West Coast is the weaker market for ad_55, at $25.51 per outcome and 17.71% no-show, but it is within the limit and the account note asks us to use available room where delivery-level results support it. ad_54 is not funded because ad_55 is cheaper per outcome in the only market where both ran, and the Northeast cap is already full. The $30 left over stays unallocated because both approved markets are at their caps. The plan would change if a completed randomized comparison isolated a creative element, or if West Coast cost per outcome or no-show rate moved materially.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_55",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "copy line: \"Explore it in a demo.\" with CTA \"Request a demo\"",
+      "proposed_change": "Keep the demo-oriented copy and CTA as they are in the funded placements.",
+      "reason": "ad_55 has the lowest cost per attended qualified demo in Northeast (7.39, 65 outcomes) and stays within the no-show limit (15.56%). No completed comparison isolated the copy or CTA, so the result belongs to the ad as a whole and not to one element.",
+      "source_id": "outcome-report_3846"
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "action": "edit",
+      "element": "Image headline",
+      "reference": "Image headline \"AI spend changed. Know why.\" with subline \"Trace changes by provider and model.\"",
+      "proposed_change": "Next iteration: pair the image with copy that names the same provider-and-model tracing the image promises (for example the Cursor $1,090 card), then run it as a separate randomized test before crediting it.",
+      "reason": "West Coast cost per outcome is $25.51, much higher than Northeast. Aligning the copy with the image is a hypothesis for improving that, not a proven effect.",
+      "source_id": "outcome-report_3848"
+     },
+     {
+      "ad_variant_id": "ad_54",
+      "action": "keep",
+      "element": "Paused as a reference only",
+      "reference": "copy line: \"Need to know which teams own your AI spend?\" with CTA \"Learn More\"",
+      "proposed_change": "Do not fund now. Keep it as a challenger for a future randomized test against ad_55.",
+      "reason": "It is within the no-show limit (17.97%) but costs $13.72 per outcome against $7.39 for ad_55 in the same market, and the Northeast cap is already used.",
+      "source_id": "outcome-report_3844"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

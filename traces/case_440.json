@@ -1,0 +1,278 @@
+{
+ "case_id": "case_440",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-13",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_440"
+   },
+   "result": [
+    {
+     "scope_id": "scope_556",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Shoppers checking whether all four phones can switch together",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_557",
+     "region": "Monterrey",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers checking whether all four phones can switch together",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Dallas\u2013Fort Worth AT&T team has competing activation windows and wants the higher completed-household count for this..."
+   },
+   "result": {
+    "single_block": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Book at most one complete block at its signed amount; no partial blocks.",
+     "Fixed quotes are to be taken from the live account note, which is not included in the request text, so no quoted budgets are stated here.",
+     "Projected outcomes per block = quoted budget / historical spend on that ad x qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+     "Eligible household counts only after four lines are active and the required number transfers settle within seven days of the ad click.",
+     "Eligibility check uses the settled historical number transfer failure rate, which must be <= 10.0%.",
+     "Objective is the higher completed-household count (max confirmed outcomes) for this booking."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_556",
+    "as_of": "2026-03-13"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1160"
+     ],
+     "spend": 447.08,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      468,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_1161"
+     ],
+     "spend": 447.08,
+     "outcomes": 64,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      268,
+      "confirmed"
+     ],
+     "cap": 138.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_556"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_711",
+     "ad_id": "ad_28",
+     "max_spend_usd": 71.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-10",
+     "reported_on": "2026-03-10"
+    },
+    {
+     "limit_id": "ad-limit_710",
+     "ad_id": "ad_28",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-12",
+     "reported_on": "2026-03-12"
+    },
+    {
+     "limit_id": "ad-limit_712",
+     "ad_id": "ad_29",
+     "max_spend_usd": 138.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-12",
+     "reported_on": "2026-03-12"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_557",
+    "as_of": "2026-03-13"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1162"
+     ],
+     "spend": 447.08,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      372,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 145.0,
+    "constraints": {
+     "single_block": true,
+     "notes": [
+      "Book at most one complete block at its signed amount; no partial blocks.",
+      "Fixed quotes are to be taken from the live account note, which is not included in the request text, so no quoted budgets are stated here.",
+      "Projected outcomes per block = quoted budget / historical spend on that ad x qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+      "Eligible household counts only after four lines are active and the required number transfers settle within seven days of the ad click.",
+      "Eligibility check uses the settled historical number transfer failure rate, which must be <= 10.0%.",
+      "Objective is the higher completed-household count (max confirmed outcomes) for this booking."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_556"
+      },
+      "allocation_usd": 138
+     }
+    ],
+    "unallocated": 7
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1e64dc3399_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $138 block goes to ad_29 in Dallas\u2013Fort Worth (scope_556), leaving $7 unallocated because only one complete block can be booked and partial blocks are not allowed. ad_29 is eligible, its confirmed outcome report (outcome-report_2426) shows qualifying households, and its settled number-transfer failure rate of 7.46% (secondary-report_1230) is within the 10% limit. ad_28 in scope_556 also passes the limit, but its block is capped at a smaller signed amount, so it does not beat ad_29's block on projected completed households. ad_28 in Monterrey (scope_557) is rejected because the scope is not eligible, despite its strong raw outcome count. The quoted budgets come from the live account note, which is not in the request text. The plan should be re-run if that note's signed amounts differ from the caps used here.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_29",
+      "action": "keep",
+      "element": "Opening copy line",
+      "reference": "\"Moving four lines to AT&T?\"",
+      "proposed_change": "Keep the four-line framing, which matches the qualifying outcome of four active lines with completed transfers.",
+      "reason": "The line speaks directly to the household-level goal. No completed comparison isolated it, so it is not credited with the result.",
+      "source_id": "outcome-report_2426"
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "action": "edit",
+      "element": "Copy ending",
+      "reference": "\"Check which of your household's unlocked phones work with the offer before you switch.\"",
+      "proposed_change": "Add a short clause reminding people to have their number-transfer details ready for all four lines.",
+      "reason": "A qualifying household needs the required number transfers to settle, so setting this expectation in the ad could reduce failed transfers. This is a hypothesis, not a tested result. It should go through a randomized comparison before being credited.",
+      "source_id": "secondary-report_1230"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

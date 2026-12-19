@@ -1,0 +1,293 @@
+{
+ "case_id": "case_429",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-23",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "first_attempt_assigned_test_link_share >= 94.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_429"
+   },
+   "result": [
+    {
+     "scope_id": "scope_548",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Merchant teams preparing a first checkout in test mode",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_549",
+     "region": "S\u00e3o Paulo",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Merchant teams preparing a first checkout in test mode",
+     "os": "ChromeOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Before releasing the US Eastern Stripe budget, confirm whether either ad clears the first-attempt routing requirement. S..."
+   },
+   "result": {
+    "zero_review": "live-mode misroutes",
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Before releasing the US Eastern Stripe budget, confirm whether either ad clears the first-attempt routing requirement.",
+     "Spend only if both safety checks pass: the first-attempt check and the live-mode misroute check.",
+     "First-attempt check: audited rate must be at least 94%, computed as audited merchants whose first checkout attempt used their assigned test-mode link divided by all audited merchants who attempted a checkout.",
+     "A corrected retry can count as an eventual qualifying checkout but cannot pass the first-attempt check.",
+     "Live-mode routing review is separate and requires zero live-mode misroutes.",
+     "The first-attempt floor and the zero-misroute requirement apply separately; passing one does not offset failing the other.",
+     "Among approved ads, prefer lower cost per merchant's first completed checkout on the assigned test-mode link."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_548",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_1148"
+     ],
+     "spend": 479.85,
+     "outcomes": 115,
+     "outcome_status": "confirmed",
+     "secondary": [
+      93,
+      100,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 93.00% fails >= 94%"
+     ]
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_1149"
+     ],
+     "spend": 479.85,
+     "outcomes": 85,
+     "outcome_status": "confirmed",
+     "secondary": [
+      92,
+      100,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 92.00% fails >= 94%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_549",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_1150"
+     ],
+     "spend": 479.85,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "zero_review": "live-mode misroutes",
+     "wants_test": true,
+     "notes": [
+      "Before releasing the US Eastern Stripe budget, confirm whether either ad clears the first-attempt routing requirement.",
+      "Spend only if both safety checks pass: the first-attempt check and the live-mode misroute check.",
+      "First-attempt check: audited rate must be at least 94%, computed as audited merchants whose first checkout attempt used their assigned test-mode link divided by all audited merchants who attempted a checkout.",
+      "A corrected retry can count as an eventual qualifying checkout but cannot pass the first-attempt check.",
+      "Live-mode routing review is separate and requires zero live-mode misroutes.",
+      "The first-attempt floor and the zero-misroute requirement apply separately; passing one does not offset failing the other.",
+      "Among approved ads, prefer lower cost per merchant's first completed checkout on the assigned test-mode link."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [],
+    "unallocated": 140
+   }
+  },
+  {
+   "step": 9,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_107"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_107 as approved",
+     "B: ad_107 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first completed assigned test-mode checkout and first-attempt assigned test link share stays >= 94% after both arms settle; otherwise keep A. Neither arm is fundable for ongoing spend unless it clears the 94% floor and the separate zero live-mode misroute review."
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "No budget is released: the full $140 stays unallocated. In US Eastern, ad_107 (93/100, 93.0%) and ad_108 (92/100, 92.0%) both fall below the 94% first-attempt floor, so neither clears the first safety check. The pack also contains no live-mode misroute review result, so the second check is unconfirmed for both. ad_107 in S\u00e3o Paulo (scope_549) is rejected because the scope is not eligible and its secondary metric is unavailable at cutoff, so its lower cost per outcome of 3.43 cannot be used. Funding could resume only if an ad reaches at least 94% first-attempt on an audited rate and also shows zero live-mode misroutes. If both pass, the lower-cost approved ad should get the budget.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of ad_107 copy, rewritten to state the qualifying next step (open your assigned test-mode link first)",
+     "arms": [
+      "A: ad_107 as approved",
+      "B: ad_107 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "US Eastern audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first completed assigned test-mode checkout and first-attempt assigned test link share stays >= 94% after both arms settle; otherwise keep A. Neither arm is fundable for ongoing spend unless it clears the 94% floor and the separate zero live-mode misroute review."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_107",
+      "action": "edit",
+      "element": "First line of copy",
+      "reference": "\"Try the Payment Link workflow in test mode.\"",
+      "proposed_change": "Replace the opening with a line that names the assigned test-mode link as the required first step, e.g. \"Open your assigned test-mode Payment Link first, then complete your first test checkout.\"",
+      "reason": "ad_107 reached 93.0% first-attempt use of the assigned link, below the 94% floor. The current opening does not say which link to use. This is a hypothesis for the A/B test, not a credited effect, since no comparison has completed.",
+      "source_id": "secondary-report_2524"
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "action": "edit",
+      "element": "Closing instruction in copy",
+      "reference": "\"Create a link and try a payment in Stripe test mode.\"",
+      "proposed_change": "Replace \"Create a link\" with an instruction to use the assigned test-mode link, so merchants are not prompted to make their own.",
+      "reason": "ad_108 scored lowest on first-attempt routing (92.0%). Telling merchants to create a link may send some first attempts to the wrong link. This is untested and should not be funded until it clears both checks.",
+      "source_id": "secondary-report_2525"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

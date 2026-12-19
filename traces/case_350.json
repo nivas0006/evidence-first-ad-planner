@@ -1,0 +1,290 @@
+{
+ "case_id": "case_350",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_350"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-05",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_350"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1248",
+     "region": "Atlanta",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time shoppers pricing their weekly grocery basket",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1249",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "First-time shoppers pricing their weekly grocery basket",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1250",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time shoppers pricing their weekly grocery basket",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2195"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Request asks whether a past campaign report that looks stronger is a usable benchmark for this client; it states no benchmark figures or comparability details.",
+     "Use delivery_2195 as the reference extract for this review.",
+     "Count one paid and fulfilled first grocery order per eligible customer (one outcome per eligible customer).",
+     "Client's secondary limit: substitution_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1248",
+    "as_of": "2026-07-05"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_2195"
+     ],
+     "spend": 907.14,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1249",
+    "as_of": "2026-07-05"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_2192"
+     ],
+     "spend": 960.57,
+     "outcomes": 273,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      416,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_2193"
+     ],
+     "spend": 960.57,
+     "outcomes": 221,
+     "outcome_status": "confirmed",
+     "secondary": [
+      65,
+      819,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1250",
+    "as_of": "2026-07-05"
+   },
+   "result": [
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_2194"
+     ],
+     "spend": 1131.26,
+     "outcomes": 403,
+     "outcome_status": "confirmed",
+     "secondary": [
+      117,
+      1547,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "reference_delivery": "delivery_2195",
+     "notes": [
+      "Request asks whether a past campaign report that looks stronger is a usable benchmark for this client; it states no benchmark figures or comparability details.",
+      "Use delivery_2195 as the reference extract for this review.",
+      "Count one paid and fulfilled first grocery order per eligible customer (one outcome per eligible customer).",
+      "Client's secondary limit: substitution_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope": {
+       "scope_id": "scope_1249"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2195"
+   },
+   "result": "delivery_2195 (Amazon, campaign, ad_81) ran 2026-06-03 in Atlanta: $907.14, 94575 impressions, 3770 clicks; reports: outbound_click=3770 (Paid outbound clicks. Reporting window 2026-05-28 through 2026-06-03.). Comparable benchmark: no because it reports outbound_click rather than fulfilled eligible first grocery order; its scope (Atlanta, First-time shoppers pricing their weekly grocery basket) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7383d45c4e_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_81 in scope_1249 (Atlanta), the only eligible scope with a cap of $160. It has the lowest confirmed cost per outcome among fundable options ($3.52 vs $4.35 for ad_82) and substitution of 6.25%, within the 10% limit. ad_82 in scope_1249 is fundable but costs more per outcome, so it gets nothing. ad_82 in scope_1250 (Chicago) looks cheaper at $2.81 but is not an eligible scope, and ad_81 in scope_1248 is ineligible with no outcome or substitution data at cutoff. This plan would change if scope_1248 or Chicago became eligible with confirmed outcomes, or if a completed randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_81",
+      "action": "keep",
+      "element": "Copy line anchored on weekly dinner planning with a ZIP-code delivery check",
+      "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+      "proposed_change": "Keep the copy and Shop Now CTA unchanged for the funded flight. Do not attribute its lower cost per outcome to the copy, because no comparison has isolated it.",
+      "reason": "ad_81 delivered the best confirmed cost per outcome ($3.52) with substitution at 6.25%, but the difference from ad_82 is not isolated to any single creative element.",
+      "source_id": "outcome-report_4606"
+     },
+     {
+      "ad_variant_id": "ad_81",
+      "action": "edit",
+      "element": "Image detail: delivery bags on the doorstep",
+      "reference": "Image: amazon grocery paper bags stacked on the doormat just outside the open door, with the woman stepping out",
+      "proposed_change": "In any new cut, hold on the bags at the doorstep as the closing frame and overlay the existing ZIP-code delivery check line, so the visual lands on the delivery promise the copy makes.",
+      "reason": "The bags are the clearest proof of delivery in the frame and match the 'check delivery for your ZIP code' call to action. This is a creative idea to test, not a credited driver.",
+      "source_id": "ad_81"
+     }
+    ],
+    "peer_note": "delivery_2195 is not a fair benchmark: it reports paid outbound clicks (3770), not fulfilled eligible first grocery orders, and its Atlanta first-time-shopper scope is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

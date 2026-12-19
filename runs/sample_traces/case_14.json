@@ -1,0 +1,577 @@
+{
+ "case_id": "case_14",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_14"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-04-01",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publish_success_rate >= 89.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_14"
+   },
+   "result": [
+    {
+     "scope_id": "scope_108",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "marketing workspaces with one connected publishing channel",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_14",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 88.0,
+     "audience": "eligible small marketing workspaces",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_37",
+     "region": "US Eastern",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "experienced marketing workspaces that have published to both channels",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_57",
+     "region": "US Pacific",
+     "eligible": 1,
+     "max_spend_usd": 69.0,
+     "audience": "eligible small marketing workspaces",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Fanout's onboarding team sees a high number of scheduled announcements and wants to boost the prompts. Find the Pacific ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "New inventory is reserved only for prompts that clear the publication floor in the Eastern and Pacific audiences. No numeric floor is stated in the request.",
+     "Identify the Pacific promo with the most confirmed two-channel publishes and check whether it qualifies. No qualification threshold is stated.",
+     "A workspace counts as an outcome once its first announcement is confirmed live on both assigned channels, and it counts only once."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_108",
+    "as_of": "2026-04-01"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_236"
+     ],
+     "spend": 69.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      19,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_59",
+     "deliveries": [
+      "delivery_235"
+     ],
+     "spend": 79.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_60",
+     "deliveries": [
+      "delivery_232"
+     ],
+     "spend": 52.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      29,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 80.56% fails >= 89%"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_233"
+     ],
+     "spend": 77.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_62",
+     "deliveries": [
+      "delivery_234"
+     ],
+     "spend": 59.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_14",
+    "as_of": "2026-04-01"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_217"
+     ],
+     "spend": 55.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      23,
+      "confirmed"
+     ],
+     "cap": 88.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 82.61% fails >= 89%"
+     ]
+    },
+    {
+     "ad": "ad_59",
+     "deliveries": [
+      "delivery_219"
+     ],
+     "spend": 51.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      13,
+      "pending"
+     ],
+     "cap": 88.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_60",
+     "deliveries": [
+      "delivery_218"
+     ],
+     "spend": 69.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      17,
+      "confirmed"
+     ],
+     "cap": 88.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_221"
+     ],
+     "spend": 54.0,
+     "outcomes": 7,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      8,
+      "confirmed"
+     ],
+     "cap": 88.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 87.50% fails >= 89%"
+     ]
+    },
+    {
+     "ad": "ad_62",
+     "deliveries": [
+      "delivery_220"
+     ],
+     "spend": 55.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      10,
+      "confirmed"
+     ],
+     "cap": 88.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_37",
+    "as_of": "2026-04-01"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_223"
+     ],
+     "spend": 70.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_59",
+     "deliveries": [
+      "delivery_225"
+     ],
+     "spend": 75.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_60",
+     "deliveries": [
+      "delivery_226"
+     ],
+     "spend": 67.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      17,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_222"
+     ],
+     "spend": 63.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      29,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 80.56% fails >= 89%"
+     ]
+    },
+    {
+     "ad": "ad_62",
+     "deliveries": [
+      "delivery_224"
+     ],
+     "spend": 63.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      23,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_57",
+    "as_of": "2026-04-01"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_227"
+     ],
+     "spend": 62.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      25,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 80.00% fails >= 89%"
+     ]
+    },
+    {
+     "ad": "ad_59",
+     "deliveries": [
+      "delivery_228"
+     ],
+     "spend": 73.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      17,
+      18,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_60",
+     "deliveries": [
+      "delivery_230"
+     ],
+     "spend": 77.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      11,
+      12,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_231"
+     ],
+     "spend": 62.0,
+     "outcomes": 7,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      8,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 87.50% fails >= 89%"
+     ]
+    },
+    {
+     "ad": "ad_62",
+     "deliveries": [
+      "delivery_229"
+     ],
+     "spend": 79.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      15,
+      "pending"
+     ],
+     "cap": 69.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "notes": [
+      "New inventory is reserved only for prompts that clear the publication floor in the Eastern and Pacific audiences. No numeric floor is stated in the request.",
+      "Identify the Pacific promo with the most confirmed two-channel publishes and check whether it qualifies. No qualification threshold is stated.",
+      "A workspace counts as an outcome once its first announcement is confirmed live on both assigned channels, and it counts only once."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_59",
+      "scope": {
+       "scope_id": "scope_57"
+      },
+      "allocation_usd": 69
+     },
+     {
+      "ad_variant_id": "ad_60",
+      "scope": {
+       "scope_id": "scope_14"
+      },
+      "allocation_usd": 88
+     }
+    ],
+    "unallocated": 3
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

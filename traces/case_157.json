@@ -1,0 +1,266 @@
+{
+ "case_id": "case_157",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_157"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-10-16",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "chars": 682,
+    "title": "# PUMA \u00b7 Turn early-access interest into a first PUMA app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_157"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1141",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "First-time PUMA app shoppers comparing items in the drop",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_1142",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time PUMA app shoppers comparing items in the drop",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first..."
+   },
+   "result": {
+    "required_creative": "first app order browsing wording and visual",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98",
+     "ad_99"
+    ]
+   },
+   "result": {
+    "images": [
+     "app-early-access-1829335934289583.jpg",
+     "app-exclusive-drops-1080446293931056.jpg",
+     "app-exclusive-drops-1080446293931056.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "first app order browsing wording and visual"
+   },
+   "result": {
+    "ad_97": false,
+    "ad_98": true,
+    "ad_99": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1141",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_2044"
+     ],
+     "spend": 513.18,
+     "outcomes": 114,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      324,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'first app order browsing wording and visual'"
+     ]
+    },
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_2045"
+     ],
+     "spend": 513.18,
+     "outcomes": 114,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      342,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1142",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    {
+     "ad": "ad_99",
+     "deliveries": [
+      "delivery_2046"
+     ],
+     "spend": 625.02,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      55,
+      759,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'first app order browsing wording and visual'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "required_creative": "first app order browsing wording and visual",
+     "creative_match": {
+      "ad_97": false,
+      "ad_98": true,
+      "ad_99": false
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_98",
+      "scope": {
+       "scope_id": "scope_1141"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "app-exclusive-drops-1080446293931056.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_98 in Colorado (scope_1141). It is the only candidate that is eligible, under its cap, and shows the required first-app-order browsing wording and visual. Its CPO is $4.50 on 114 confirmed outcomes, and its seven-day uninstall rate is 7.02%, inside the 10% limit. ad_97 has identical spend, outcomes and CPO but is rejected because its creative lacks the required wording and visual. ad_99 has a lower CPO but is rejected because Texas (scope_1142) is not eligible and its creative lacks the required wording. This plan would change if ad_97 or ad_99 were edited to carry the required wording and visual, or if Texas became eligible.",
+    "findings": {
+     "none": "No comparison has completed at cutoff, so the question about moving the first-order cue earlier cannot be answered from this evidence. ad_97, ad_98 and ad_99 differ in several elements at once (copy, image, scope), so no single element can be credited for any difference in install quality. The uninstall rates (7.41%, 7.02%, 7.25%) all meet the limit, but they come from different ads and scopes, not randomized arms."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_98",
+      "action": "keep",
+      "element": "First-app-order browsing copy",
+      "reference": "Exact copy line: \"Open the app to browse what's available and place your first app order.\"",
+      "proposed_change": "Keep this line unchanged and visible in the shipped creative, since it is the wording that satisfies placement approval.",
+      "reason": "Placement requires first app order browsing wording, and ad_98 is the only matching ad, with 114 confirmed outcomes at $4.50 CPO and 7.02% uninstall.",
+      "source_id": "outcome-report_4297"
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "action": "keep",
+      "element": "Phone-in-hand visual",
+      "reference": "Image media/puma/app-exclusive-drops-1080446293931056.jpg: woman in a black-and-white PUMA track jacket holding a phone toward the camera, with the PUMA logo at top right",
+      "proposed_change": "Keep the phone held up and in focus so the app browsing action stays visible. Do not crop the phone out or the logo.",
+      "reason": "The phone is the visual cue for browsing in the app and supports the 'Shopping PUMA on your phone?' opener. This is a placement-compliance judgment, not a credited performance effect, because no comparison isolated the image.",
+      "source_id": "secondary-report_2102"
+     },
+     {
+      "ad_variant_id": "ad_97",
+      "action": "edit",
+      "element": "Copy and visual lacking first-order browsing cue",
+      "reference": "Exact copy line: \"Check what's available in the PUMA app before placing your first order.\"",
+      "proposed_change": "Reword toward browsing in the app and placing a first app order, as in ad_98, and use a visual that shows this, before any resubmission for placement review.",
+      "reason": "It was rejected for not showing the required wording and visual, so it cannot be funded as shipped.",
+      "source_id": "outcome-report_4295"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

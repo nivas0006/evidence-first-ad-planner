@@ -1,0 +1,222 @@
+{
+ "case_id": "case_118",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_118"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-11-04",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary": "invalid_estimate_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "chars": 701,
+    "title": "# Apple \u00b7 Get more shoppers to price a phone trade-in"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_118"
+   },
+   "result": [
+    {
+     "scope_id": "scope_376",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "iPhone shoppers who opened a trade-in quote",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before ..."
+   },
+   "result": {
+    "min_outcomes": 8
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 8,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client asks whether the last $155 can be committed today, before the booking deadline (no deadline date stated).",
+     "Outcome definition: first completed trade-in estimate for a supported device and condition.",
+     "Require at least 8 confirmed outcomes before funding an unproven option.",
+     "Client objective is cost per outcome with invalid_estimate_rate <= 8.0% as a secondary limit."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_376",
+    "as_of": "2026-11-04"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_885"
+     ],
+     "spend": 103.95,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      6,
+      97,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 8 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_886"
+     ],
+     "spend": 103.95,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      91,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_376"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_81",
+     "ad_id": "ad_38",
+     "max_spend_usd": 77.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-03",
+     "reported_on": "2026-11-03"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "min_outcomes": 8,
+     "notes": [
+      "Client asks whether the last $155 can be committed today, before the booking deadline (no deadline date stated).",
+      "Outcome definition: first completed trade-in estimate for a supported device and condition.",
+      "Require at least 8 confirmed outcomes before funding an unproven option.",
+      "Client objective is cost per outcome with invalid_estimate_rate <= 8.0% as a secondary limit."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_38",
+      "scope": {
+       "scope_id": "scope_376"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated": 78
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "iphone-trade-in-1446205074020714.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Commit $77 today to ad_38 in California (scope_376), not the full $155. ad_38 has 10 confirmed first completed trade-in estimates at a cost per outcome of 10.39, and its invalid-estimate rate of 5.49% is inside the 8% limit. $77 is its cap. ad_37 in the same scope is rejected for now: its qualifying outcome is still pending at cutoff and it has fewer than 8 confirmed outcomes, so it cannot be funded as an unproven option, even though its 6.19% invalid rate is within the limit. The remaining $78 stays unallocated because no other candidate is fundable. The plan would change if ad_37's outcomes confirm at 8 or more with the invalid rate still within 8%, or if ad_38's cap is raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_38",
+      "action": "keep",
+      "element": "Primary copy",
+      "reference": "\"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\"",
+      "proposed_change": "Keep the copy unchanged in the funded placement. It names the model-and-condition estimate the client counts as an outcome.",
+      "reason": "This ad is the only one with confirmed results (10 outcomes, invalid rate within limit). No completed comparison isolated the copy, so it is not credited as the cause of that result.",
+      "source_id": "outcome-report_1792"
+     },
+     {
+      "ad_variant_id": "ad_38",
+      "action": "edit",
+      "element": "CTA label",
+      "reference": "CTA \"Shop Now\" sits under copy that asks people to \"Check the trade-in estimate\"",
+      "proposed_change": "Change the CTA to \"Check trade-in value\" (the label ad_37 already uses) so the button matches the estimate action being counted. Treat this as an untested idea and do not apply it to the funded ad mid-flight without a controlled comparison.",
+      "reason": "The CTA promises a purchase while the outcome is a completed estimate. This mismatch could pull in clicks that do not become estimates, but no test has shown it.",
+      "source_id": "ad_38"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

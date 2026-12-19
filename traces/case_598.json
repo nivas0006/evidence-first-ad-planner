@@ -1,0 +1,348 @@
+{
+ "case_id": "case_598",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_598"
+   },
+   "result": {
+    "budget": 207.0,
+    "as_of": "2026-05-13",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary": "eligible_case_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "chars": 681,
+    "title": "# DailyObjects \u00b7 Sell the Stack Leatherette case"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_598"
+   },
+   "result": [
+    {
+     "scope_id": "scope_303",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 106.0,
+     "audience": "shoppers with compatible iPhones",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_304",
+     "region": "Delhi NCR",
+     "eligible": 1,
+     "max_spend_usd": 82.0,
+     "audience": "shoppers with compatible iPhones",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "DailyObjects wants buyers to check their phone model before picking a colour. What A/B test would show whether leading w..."
+   },
+   "result": {
+    "test_min_per_arm": 20.0,
+    "test_setup_fee": 16.0,
+    "test_scope_hint": "Mumbai",
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": 20,
+    "test_setup_fee": 16,
+    "test_scope_hint": "Mumbai",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund the approved rollout placements in Mumbai and Delhi NCR from mature evidence, up to their applicable caps. The request gives no cap values or dates.",
+     "The Mumbai test slot is funded only from the balance left after the rollout allocations. The total budget is not stated.",
+     "A valid comparison needs at least $20 of media per arm plus a one-time $16 setup fee.",
+     "Count only Stack Leatherette orders that were eligible, paid for, fulfilled, and kept after the return window.",
+     "The request asks what would justify switching and whether any stated review date supports the test. No review date is stated.",
+     "The request names no required creative for the placement approval, so creative matching for ad_33 and ad_34 cannot be assessed."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_303",
+    "as_of": "2026-05-13"
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_774"
+     ],
+     "spend": 100.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      47,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_776"
+     ],
+     "spend": 100.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      55,
+      "confirmed"
+     ],
+     "cap": 106.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 12.73% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_303"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_33",
+     "ad_id": "ad_33",
+     "max_spend_usd": 98.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-08",
+     "reported_on": "2026-05-08"
+    },
+    {
+     "limit_id": "ad-limit_34",
+     "ad_id": "ad_33",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-12",
+     "reported_on": "2026-05-12"
+    },
+    {
+     "limit_id": "ad-limit_35",
+     "ad_id": "ad_33",
+     "max_spend_usd": 55.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-14",
+     "reported_on": "2026-05-14"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_304",
+    "as_of": "2026-05-13"
+   },
+   "result": [
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_775"
+     ],
+     "spend": 100.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      44,
+      "confirmed"
+     ],
+     "cap": 82.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 207.0,
+    "constraints": {
+     "test_min_per_arm": 20.0,
+     "test_setup_fee": 16.0,
+     "test_scope_hint": "Mumbai",
+     "wants_test": true,
+     "notes": [
+      "Fund the approved rollout placements in Mumbai and Delhi NCR from mature evidence, up to their applicable caps. The request gives no cap values or dates.",
+      "The Mumbai test slot is funded only from the balance left after the rollout allocations. The total budget is not stated.",
+      "A valid comparison needs at least $20 of media per arm plus a one-time $16 setup fee.",
+      "Count only Stack Leatherette orders that were eligible, paid for, fulfilled, and kept after the return window.",
+      "The request asks what would justify switching and whether any stated review date supports the test. No review date is stated.",
+      "The request names no required creative for the placement approval, so creative matching for ad_33 and ad_34 cannot be assessed."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_303"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_34",
+      "scope": {
+       "scope_id": "scope_304"
+      },
+      "allocation_usd": 82
+     }
+    ],
+    "unallocated": 65
+   }
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_33"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_33 as approved, with the copy line \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"",
+     "B: ad_33 with one rewritten first line that states the qualifying next step, checking your phone model before choosing a colour"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Mumbai audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Mumbai audience at random. Switch to B only if it lowers cost per retained eligible Stack Leatherette order (paid, fulfilled, kept after the return window) and the eligible case return rate stays within 10% after both arms settle; otherwise keep A. Estimated cost is $56 ($40 media plus the $16 one-time setup fee), within the $65 balance.",
+    "estimated_cost_usd": 56,
+    "cost_breakdown": {
+     "media_per_arm_usd": 20,
+     "arms": 2,
+     "one_time_fees_usd": 16
+    },
+    "available_for_test_usd": 65,
+    "fits_budget": true
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "stack-leatherette-fit-and-finish-2566306807184176-03.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Funded ad_33 in Mumbai (scope_303) at $60, its full cap, and ad_34 in Delhi NCR (scope_304) at $82, its full cap. Both have confirmed outcomes and stay within the 10% return limit (6.38% and 6.82%). ad_34 in Mumbai had the lowest cost per outcome but was rejected because its return rate of 12.73% fails the 10% limit. The $65 left over covers the proposed Mumbai test of $56 ($20 media per arm for two arms plus the $16 setup fee), so the test fits the budget. No review date is stated, so none can be cited as support for the test timing. The plan would change if a completed comparison isolates the first line, or if ad_34's Mumbai return rate comes back within 10%.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of copy: lead with phone-model compatibility as the qualifying next step",
+     "arms": [
+      "A: ad_33 as approved, with the copy line \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"",
+      "B: ad_33 with one rewritten first line that states the qualifying next step, checking your phone model before choosing a colour"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Mumbai audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Mumbai audience at random. Switch to B only if it lowers cost per retained eligible Stack Leatherette order (paid, fulfilled, kept after the return window) and the eligible case return rate stays within 10% after both arms settle; otherwise keep A. Estimated cost is $56 ($40 media plus the $16 one-time setup fee), within the $65 balance."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_33",
+      "action": "edit",
+      "element": "First line of copy",
+      "reference": "Copy line: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"",
+      "proposed_change": "In arm B only, open with a first line that tells the buyer to check their phone model first, then choose the colour. Keep the rest of the ad unchanged.",
+      "reason": "The current line mentions the phone model and the colour together, so compatibility is not clearly the first step. This is the one element the test isolates.",
+      "source_id": "ad_33"
+     },
+     {
+      "ad_variant_id": "ad_34",
+      "action": "keep",
+      "element": "Single image paired with the same copy",
+      "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg (burgundy case held in hand, camera cutout and case logo visible)",
+      "proposed_change": "No change. Keep running in Delhi NCR within its cap.",
+      "reason": "It is within the return limit in Delhi NCR at 6.82%. No completed comparison credits the image or the copy for the result.",
+      "source_id": "ad_34"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

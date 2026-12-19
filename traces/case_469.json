@@ -1,0 +1,288 @@
+{
+ "case_id": "case_469",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_469"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-11-08",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary": "invalid_estimate_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "chars": 701,
+    "title": "# Apple \u00b7 Get more shoppers to price a phone trade-in"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_469"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1308",
+     "region": "California",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone shoppers comparing trade-in values for an upgrade",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1309",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "iPhone shoppers comparing trade-in values for an upgrade",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1310",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone shoppers comparing trade-in values for an upgrade",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2278"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2278 as the reference extract for this review.",
+     "Count only the first completed trade-in estimate for a supported device and condition.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1308",
+    "as_of": "2026-11-08"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_2278"
+     ],
+     "spend": 752.3,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1309",
+    "as_of": "2026-11-08"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_2275"
+     ],
+     "spend": 796.6,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      370,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_2276"
+     ],
+     "spend": 796.6,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      476,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1310",
+    "as_of": "2026-11-08"
+   },
+   "result": [
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_2277"
+     ],
+     "spend": 938.2,
+     "outcomes": 250,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      429,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "reference_delivery": "delivery_2278",
+     "notes": [
+      "Use delivery_2278 as the reference extract for this review.",
+      "Count only the first completed trade-in estimate for a supported device and condition.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope": {
+       "scope_id": "scope_1309"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2278"
+   },
+   "result": "delivery_2278 (Apple, campaign, ad_37) ran 2026-10-07 in California: $752.3, 76410 impressions, 3340 clicks; reports: outbound_click=3340 (Paid outbound clicks. Reporting window 2026-10-01 through 2026-10-07.). Comparable benchmark: no because it reports outbound_click rather than first completed eligible trade in estimate; its scope (California, iPhone shoppers comparing trade-in values for an upgrade) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "android-trade-in-1059952120380116.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_37 in scope_1309 (California). It is eligible, confirmed at 150 qualifying outcomes and a 5.31 cost per outcome, and its invalid-estimate rate of 5.41% is within the 8% limit. The $155 cap uses the whole budget, so nothing is left unallocated. ad_38 in scope_1309 is also fundable but costs more per outcome (7.24 vs 5.31), so it gets nothing. ad_38 in scope_1310 (New York) has the lowest cost per outcome (3.75) but the scope is not eligible, so it cannot be funded. ad_37 in scope_1308 is rejected because the scope is not eligible and its outcome and secondary metrics were unavailable at cutoff. The plan would change if scope_1310 became eligible or if a completed randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_37",
+      "action": "keep",
+      "element": "copy and CTA",
+      "reference": "copy line: \"Save on a new iPhone 18 Pro by trading in your Android phone.\" with CTA \"Check trade-in value\"",
+      "proposed_change": "Keep the copy and CTA unchanged in scope_1309 while it is the funded ad.",
+      "reason": "It has the best confirmed cost per outcome among fundable candidates (5.31) with invalid-estimate rate within limit (5.41%). No completed comparison isolated copy, CTA or image, so none of them can be credited for the result.",
+      "source_id": "outcome-report_4779"
+     },
+     {
+      "ad_variant_id": "ad_38",
+      "action": "edit",
+      "element": "CTA",
+      "reference": "CTA \"Shop Now\" alongside copy \"Check the trade-in estimate for your current iPhone based on its model and condition.\"",
+      "proposed_change": "Replace \"Shop Now\" with a trade-in-specific CTA such as \"Check trade-in value\", so the button matches the estimate-focused copy. Treat this as a hypothesis to test later, not a proven fix.",
+      "reason": "The CTA points to shopping while the copy and the outcome are about getting a trade-in estimate. ad_38 trails ad_37 in scope_1309 (7.24 vs 5.31), but the two ads differ in several elements, so the gap cannot be attributed to the CTA.",
+      "source_id": "outcome-report_4781"
+     }
+    ],
+    "peer_note": "delivery_2278 is not a fair benchmark: it reports paid outbound clicks (3340) rather than first completed eligible trade-in estimates, and its California scope (scope_1308) is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "case_id": "case_437",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_437"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-05-08",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary": "featured_bar_substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# Hershey\u2019s \u00b7 Sell the new HERSHEY\u2019S Creme Bars"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_437"
+   },
+   "result": [
+    {
+     "scope_id": "scope_237",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Shoppers looking for Creme Bars at participating retailers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_238",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers looking for Creme Bars at participating retailers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Count an order as a qualifying outcome only if it is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+     "The request asks whether the proposed creative edit can be applied in Northeast before the next flight. It gives no date for the flight.",
+     "The request asks for a review of the existing A/B report, not for a new test.",
+     "Client secondary limit: featured_bar_substitution_rate must be <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_237",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_690"
+     ],
+     "spend": 652.88,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      64,
+      728,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_183",
+     "deliveries": [
+      "delivery_691"
+     ],
+     "spend": 652.88,
+     "outcomes": 184,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      798,
+      "pending"
+     ],
+     "cap": 160.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_238",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_692"
+     ],
+     "spend": 554.96,
+     "outcomes": 224,
+     "outcome_status": "confirmed",
+     "secondary": [
+      64,
+      680,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Count an order as a qualifying outcome only if it is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+      "The request asks whether the proposed creative edit can be applied in Northeast before the next flight. It gives no date for the flight.",
+      "The request asks for a review of the existing A/B report, not for a new test.",
+      "Client secondary limit: featured_bar_substitution_rate must be <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope": {
+       "scope_id": "scope_237"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_437"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_127"
+     ],
+     "delivery_ids": [
+      "delivery_690"
+     ],
+     "spend_usd": 652.88,
+     "qualifying_outcomes": 112,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.83,
+     "secondary_numerator": 64,
+     "secondary_denominator": 728,
+     "secondary_rate_pct": 8.79,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_183"
+     ],
+     "delivery_ids": [
+      "delivery_691"
+     ],
+     "spend_usd": 652.88,
+     "qualifying_outcomes": 184,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.55,
+     "secondary_numerator": null,
+     "secondary_denominator": null,
+     "secondary_rate_pct": null,
+     "secondary_status": "pending",
+     "meets_limit": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_127"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_127 as approved",
+     "B: ad_127 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per retained order with featured creme bar and featured bar substitution rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "13682384a8_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

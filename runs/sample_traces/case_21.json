@@ -1,0 +1,510 @@
+{
+ "case_id": "case_21",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_21"
+   },
+   "result": {
+    "budget": 154.0,
+    "as_of": "2026-09-30",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "air_monarch_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_21"
+   },
+   "result": [
+    {
+     "scope_id": "scope_08",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 71.0,
+     "audience": "eligible Air Monarch IV shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_68",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 99.0,
+     "audience": "eligible Air Monarch IV shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_89",
+     "region": "Guadalajara",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "gym members and recreational sports shoppers",
+     "os": "web",
+     "language": "es-MX",
+     "age_band": "25\u201344"
+    },
+    {
+     "scope_id": "scope_97",
+     "region": "S\u00e3o Paulo",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "shoppers looking for sneakers for everyday wear",
+     "os": "web",
+     "language": "pt-BR",
+     "age_band": "18\u201334"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Nike wants to know how close the Air Monarch IV recommendations are to the return ceiling before it repeats either buy. ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund two ads: one in California and one in New York.",
+     "For each recommended ad, calculate the percentage-point cushion between its return rate and the return ceiling.",
+     "Judge spend using retained orders.",
+     "An Air Monarch IV order counts only if it is paid for, fulfilled, and kept through the return window (qualifying outcome: retained_eligible_air_monarch_iv_order).",
+     "Secondary limit: Air Monarch IV return rate must be <= 10.0%.",
+     "Decision cutoff is 2026-09-30."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_08",
+    "as_of": "2026-09-30"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_348"
+     ],
+     "spend": 55.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      10,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_345"
+     ],
+     "spend": 80.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      23,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.39% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_94",
+     "deliveries": [
+      "delivery_346"
+     ],
+     "spend": 80.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_96",
+     "deliveries": [
+      "delivery_347"
+     ],
+     "spend": 77.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      14,
+      "pending"
+     ],
+     "cap": 71.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_68",
+    "as_of": "2026-09-30"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_338"
+     ],
+     "spend": 63.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      17,
+      "confirmed"
+     ],
+     "cap": 99.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_339"
+     ],
+     "spend": 63.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      15,
+      "pending"
+     ],
+     "cap": 99.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_94",
+     "deliveries": [
+      "delivery_340"
+     ],
+     "spend": 80.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      12,
+      "confirmed"
+     ],
+     "cap": 99.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_96",
+     "deliveries": [
+      "delivery_337"
+     ],
+     "spend": 60.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      22,
+      "confirmed"
+     ],
+     "cap": 99.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.18% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_89",
+    "as_of": "2026-09-30"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_349"
+     ],
+     "spend": 50.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.92% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_351"
+     ],
+     "spend": 79.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_94",
+     "deliveries": [
+      "delivery_352"
+     ],
+     "spend": 63.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_96",
+     "deliveries": [
+      "delivery_350"
+     ],
+     "spend": 55.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_97",
+    "as_of": "2026-09-30"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_343"
+     ],
+     "spend": 51.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_342"
+     ],
+     "spend": 56.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_94",
+     "deliveries": [
+      "delivery_344"
+     ],
+     "spend": 57.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_96",
+     "deliveries": [
+      "delivery_341"
+     ],
+     "spend": 72.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.92% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 154.0,
+    "constraints": {
+     "notes": [
+      "Fund two ads: one in California and one in New York.",
+      "For each recommended ad, calculate the percentage-point cushion between its return rate and the return ceiling.",
+      "Judge spend using retained orders.",
+      "An Air Monarch IV order counts only if it is paid for, fulfilled, and kept through the return window (qualifying outcome: retained_eligible_air_monarch_iv_order).",
+      "Secondary limit: Air Monarch IV return rate must be <= 10.0%.",
+      "Decision cutoff is 2026-09-30."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_68"
+      },
+      "allocation_usd": 99
+     },
+     {
+      "ad_variant_id": "ad_94",
+      "scope": {
+       "scope_id": "scope_08"
+      },
+      "allocation_usd": 55
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-on-and-off-field-1362780035846833.jpg",
+     "air-monarch-on-and-off-field-1362780035846833.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

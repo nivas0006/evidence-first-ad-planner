@@ -1,0 +1,313 @@
+{
+ "case_id": "case_464",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_464"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-19",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_464"
+   },
+   "result": [
+    {
+     "scope_id": "scope_942",
+     "region": "Twin Cities",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Target Circle members who saved an Apple item for later",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_943",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Target Circle members who saved an Apple item for later",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_944",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Target Circle members who saved an Apple item for later",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for net fulfilled featured Apple units? Ex..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net of cancellations/returns).",
+     "Client secondary limit: late_gift_fulfillment_rate <= 6.0%.",
+     "Request asks which breakdown matters for efficiency of qualified delivery; it does not state any minimum outcomes, caps, unit values, test terms, creative requirements, or exclusions."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_942",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_1756"
+     ],
+     "spend": 388.4,
+     "outcomes": 76,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      427,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_1757"
+     ],
+     "spend": 388.4,
+     "outcomes": 44,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      357,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_943",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_1758"
+     ],
+     "spend": 388.4,
+     "outcomes": 40,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      432,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_1759"
+     ],
+     "spend": 388.4,
+     "outcomes": 92,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      360,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_944",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_1760"
+     ],
+     "spend": 1035.76,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      368,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_1761"
+     ],
+     "spend": 733.64,
+     "outcomes": 124,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      232,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "notes": [
+      "Outcome definition: count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net of cancellations/returns).",
+      "Client secondary limit: late_gift_fulfillment_rate <= 6.0%.",
+      "Request asks which breakdown matters for efficiency of qualified delivery; it does not state any minimum outcomes, caps, unit values, test terms, creative requirements, or exclusions."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope": {
+       "scope_id": "scope_943"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "airpods-max-sound-waves-3648227128660176.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_11 in scope_943 (Twin Cities, eligible, cap $125). It has the lowest cost per net fulfilled featured Apple unit among fundable options (4.22 on 92 confirmed units) and its late gift fulfillment rate is 3.33% (12/360), well inside the 6% limit. ad_09 in scope_943 is also fundable but is less efficient (9.71 cost per unit, 40 units), so it gets nothing. Every scope_942 and scope_944 candidate is rejected because the scope is not eligible, even though ad_09 and ad_11 in scope_942 and ad_11 in scope_944 show attractive costs. The breakdown that matters is ad by scope: in the same eligible scope, ad_11 delivered more than twice the units of ad_09 at less than half the cost per unit. No completed comparison isolated a creative element, so the gap cannot be credited to any single element such as the product, copy or image. This plan would change if scope_942 or scope_944 became eligible, or if a randomized test isolated what drives the ad_11 advantage.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_11",
+      "action": "keep",
+      "element": "Headline copy and AirPods Max 2 sound-wave image",
+      "reference": "copy line: \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\"; image: concentric colored headband arcs around the AirPods Max 2 headphones",
+      "proposed_change": "Keep the current copy and image unchanged while it is funded in scope_943.",
+      "reason": "It is the most efficient fundable ad (cost per unit 4.22, 92 confirmed units, late rate 3.33%), though no randomized comparison isolated which element drives this.",
+      "source_id": "outcome-report_3697"
+     },
+     {
+      "ad_variant_id": "ad_09",
+      "action": "keep",
+      "element": "Apple Watch Series 12 creative (unfunded)",
+      "reference": "copy line: \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\"",
+      "proposed_change": "Leave unchanged and unfunded for now; no edit is justified by the evidence.",
+      "reason": "It trails ad_11 in the same eligible scope (cost per unit 9.71 vs 4.22), but the pack has no isolated comparison showing the copy or image is the cause.",
+      "source_id": "outcome-report_3695"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

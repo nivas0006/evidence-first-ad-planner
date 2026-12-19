@@ -1,0 +1,222 @@
+{
+ "case_id": "case_139",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-03-24",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "eligible_fold8_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_139"
+   },
+   "result": [
+    {
+     "scope_id": "scope_386",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Fold8 shoppers who opened the Smart Switch guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking d..."
+   },
+   "result": {
+    "min_outcomes": 9
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 9,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether to commit the last $160 today, ahead of the booking deadline.",
+     "Require at least 9 confirmed outcomes before funding an unproven option.",
+     "An outcome is one paid and fulfilled Fold8 switcher order per eligible household, counted only if the order is kept through the return window.",
+     "Client secondary limit: eligible Fold8 return rate must be at most 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_386",
+    "as_of": "2026-03-24"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_901"
+     ],
+     "spend": 72.82,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      2,
+      28,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 9 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_902"
+     ],
+     "spend": 72.82,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      2,
+      27,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_386"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_85",
+     "ad_id": "ad_42",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-23",
+     "reported_on": "2026-03-23"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "min_outcomes": 9,
+     "notes": [
+      "Decision is whether to commit the last $160 today, ahead of the booking deadline.",
+      "Require at least 9 confirmed outcomes before funding an unproven option.",
+      "An outcome is one paid and fulfilled Fold8 switcher order per eligible household, counted only if the order is kept through the return window.",
+      "Client secondary limit: eligible Fold8 return rate must be at most 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_42",
+      "scope": {
+       "scope_id": "scope_386"
+      },
+      "allocation_usd": 80
+     }
+    ],
+    "unallocated": 80
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "eb5388475a_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_42 at scope_386 (California) with $80, its cap, because it has 11 confirmed retained eligible Fold8 switcher orders at $6.62 per outcome and a 7.41% return rate, within the 10% limit and above the 9-outcome minimum. ad_41 at the same scope is rejected: its qualifying outcome is still pending at cutoff and it has fewer than 9 confirmed outcomes, even though its 7.14% return rate is within the limit. The remaining $80 stays unallocated because ad_42 is capped at $80 and no other candidate is fundable. The plan would change if ad_41's outcomes confirm at 9 or more with returns still within 10%, or if ad_42's cap is raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_42",
+      "action": "keep",
+      "element": "Copy and offer framing",
+      "reference": "\"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\"",
+      "proposed_change": "No change. Keep the Quick Share message and the Learn More CTA as they are in the funded ad.",
+      "reason": "This ad has 11 confirmed outcomes and a return rate within the limit. No completed comparison isolated any single element, so we cannot credit the copy or the video for the result.",
+      "source_id": "outcome-report_1831"
+     },
+     {
+      "ad_variant_id": "ad_41",
+      "action": "keep",
+      "element": "Overall ad, held for later review",
+      "reference": "\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"",
+      "proposed_change": "Do not fund or edit now. Re-evaluate once its qualifying outcome report is confirmed.",
+      "reason": "Its outcome is pending at cutoff, so it cannot be judged yet. Its return rate of 2/28 is within the limit.",
+      "source_id": "outcome-report_1832"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

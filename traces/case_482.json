@@ -1,0 +1,276 @@
+{
+ "case_id": "case_482",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_482"
+   },
+   "result": [
+    {
+     "scope_id": "scope_574",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Nearby tea shoppers who checked the pickup menu",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_575",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Nearby tea shoppers who checked the pickup menu",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink order..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_102",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero.",
+     "Outcome counting rule: count a paid order for a featured tiramisu drink once it is fulfilled, and count each order ID once.",
+     "Client objective is cost_per_outcome, with secondary limit paid_pickup_cancellation_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_574",
+    "as_of": "2026-07-22"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_1188"
+     ],
+     "spend": 540.0,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      303,
+      "confirmed"
+     ],
+     "cap": 67.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_1187"
+     ],
+     "spend": 454.72,
+     "outcomes": 0,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      324,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": false,
+     "why_not": [
+      "zero confirmed qualifying outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_574"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_113",
+     "ad_id": "ad_101",
+     "max_spend_usd": 67.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-21",
+     "reported_on": "2026-07-21"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_575",
+    "as_of": "2026-07-22"
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_1189"
+     ],
+     "spend": 227.36,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      276,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_102",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Account note: recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero.",
+      "Outcome counting rule: count a paid order for a featured tiramisu drink once it is fulfilled, and count each order ID once.",
+      "Client objective is cost_per_outcome, with secondary limit paid_pickup_cancellation_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope": {
+       "scope_id": "scope_574"
+      },
+      "allocation_usd": 67
+     }
+    ],
+    "unallocated": 68
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_102"
+   },
+   "result": {
+    "settled_zero": true
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_102"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_102 as approved",
+     "B: ad_102 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Los Angeles audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Los Angeles audience at random. After both arms settle, switch to B only if it lowers cost per fulfilled paid featured tiramisu drink order and paid pickup cancellation rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "tiramisu-teas-1-1714832280077078-02.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

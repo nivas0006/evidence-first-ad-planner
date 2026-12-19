@@ -1,0 +1,683 @@
+{
+ "case_id": "case_30",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_30"
+   },
+   "result": {
+    "budget": 188.0,
+    "as_of": "2026-10-21",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "starter_review_test_failure_rate <= 16.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_30"
+   },
+   "result": [
+    {
+     "scope_id": "scope_03",
+     "region": "Singapore",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "internal developer-tooling and platform engineering teams",
+     "os": "web",
+     "language": "en-SG",
+     "age_band": "25\u201349"
+    },
+    {
+     "scope_id": "scope_116",
+     "region": "Munich",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "software teams reviewing embedded systems code",
+     "os": "web",
+     "language": "en",
+     "age_band": "25\u201354"
+    },
+    {
+     "scope_id": "scope_27",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 81.0,
+     "audience": "eligible developers using the starter repo",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_71",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 71.0,
+     "audience": "eligible developers using the starter repo",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Cursor wants a Northeast and West Coast booking before the current review window ends. Find a contrasting pair of cleari..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_03",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_498"
+     ],
+     "spend": 55.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_499"
+     ],
+     "spend": 75.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_137",
+     "deliveries": [
+      "delivery_497"
+     ],
+     "spend": 53.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.44% fails <= 16%"
+     ]
+    },
+    {
+     "ad": "ad_138",
+     "deliveries": [
+      "delivery_500"
+     ],
+     "spend": 52.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_116",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_489"
+     ],
+     "spend": 55.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      35,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 20.00% fails <= 16%"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_492"
+     ],
+     "spend": 74.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_137",
+     "deliveries": [
+      "delivery_491"
+     ],
+     "spend": 82.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_138",
+     "deliveries": [
+      "delivery_490"
+     ],
+     "spend": 61.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_27",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_485"
+     ],
+     "spend": 66.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      21,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 19.05% fails <= 16%"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_487"
+     ],
+     "spend": 79.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      12,
+      "pending"
+     ],
+     "cap": 81.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_137",
+     "deliveries": [
+      "delivery_486"
+     ],
+     "spend": 55.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      15,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_138",
+     "deliveries": [
+      "delivery_488"
+     ],
+     "spend": 53.0,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      9,
+      "confirmed"
+     ],
+     "cap": 81.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_71",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_494"
+     ],
+     "spend": 58.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      17,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_493"
+     ],
+     "spend": 53.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      21,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 19.05% fails <= 16%"
+     ]
+    },
+    {
+     "ad": "ad_137",
+     "deliveries": [
+      "delivery_496"
+     ],
+     "spend": 56.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      11,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_138",
+     "deliveries": [
+      "delivery_495"
+     ],
+     "spend": 77.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      12,
+      "pending"
+     ],
+     "cap": 71.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 188.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_71"
+      },
+      "allocation_usd": 71
+     },
+     {
+      "ad_variant_id": "ad_137",
+      "scope": {
+       "scope_id": "scope_27"
+      },
+      "allocation_usd": 81
+     }
+    ],
+    "unallocated": 36
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_485"
+   },
+   "result": [
+    {
+     "id": "video-segment_379",
+     "window": "00:00\u201300:03.212",
+     "cta_per_100": 0.0,
+     "retention": 73.62
+    },
+    {
+     "id": "video-segment_380",
+     "window": "00:03.212\u201300:07.132",
+     "cta_per_100": 0.2,
+     "retention": 70.45
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_487"
+   },
+   "result": [
+    {
+     "id": "video-segment_383",
+     "window": "00:00\u201300:03.712",
+     "cta_per_100": 0.49,
+     "retention": 56.33
+    },
+    {
+     "id": "video-segment_384",
+     "window": "00:03.712\u201300:10.26",
+     "cta_per_100": 0.17,
+     "retention": 33.45
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_486"
+   },
+   "result": [
+    {
+     "id": "video-segment_381",
+     "window": "00:00\u201300:03.712",
+     "cta_per_100": 0.38,
+     "retention": 50.13
+    },
+    {
+     "id": "video-segment_382",
+     "window": "00:03.712\u201300:10.26",
+     "cta_per_100": 1.5,
+     "retention": 43.11
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_488"
+   },
+   "result": [
+    {
+     "id": "video-segment_385",
+     "window": "00:00\u201300:03.212",
+     "cta_per_100": 0.7,
+     "retention": 67.56
+    },
+    {
+     "id": "video-segment_386",
+     "window": "00:03.212\u201300:07.132",
+     "cta_per_100": 0.42,
+     "retention": 68.19
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_494"
+   },
+   "result": [
+    {
+     "id": "video-segment_397",
+     "window": "00:00\u201300:03.212",
+     "cta_per_100": 0.33,
+     "retention": 69.35
+    },
+    {
+     "id": "video-segment_398",
+     "window": "00:03.212\u201300:07.132",
+     "cta_per_100": 0.47,
+     "retention": 81.97
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_493"
+   },
+   "result": [
+    {
+     "id": "video-segment_395",
+     "window": "00:00\u201300:03.712",
+     "cta_per_100": 0.43,
+     "retention": 55.43
+    },
+    {
+     "id": "video-segment_396",
+     "window": "00:03.712\u201300:10.26",
+     "cta_per_100": 1.18,
+     "retention": 64.71
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_496"
+   },
+   "result": [
+    {
+     "id": "video-segment_401",
+     "window": "00:00\u201300:03.712",
+     "cta_per_100": 1.61,
+     "retention": 53.67
+    },
+    {
+     "id": "video-segment_402",
+     "window": "00:03.712\u201300:10.26",
+     "cta_per_100": 2.35,
+     "retention": 43.38
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_495"
+   },
+   "result": [
+    {
+     "id": "video-segment_399",
+     "window": "00:00\u201300:03.212",
+     "cta_per_100": 0.72,
+     "retention": 80.71
+    },
+    {
+     "id": "video-segment_400",
+     "window": "00:03.212\u201300:07.132",
+     "cta_per_100": 1.35,
+     "retention": 69.14
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_137"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_137 as approved",
+     "B: ad_137 with the 00:03.712\u201300:10.26 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per first submitted review of passing agent change and starter review test failure rate stays <= 16%; otherwise keep A."
+   }
+  },
+  {
+   "step": 20,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "85554f548a_0.jpg",
+     "85554f548a_3712.jpg",
+     "54019046b5_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 21,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

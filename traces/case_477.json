@@ -1,0 +1,276 @@
+{
+ "case_id": "case_477",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-04",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_477"
+   },
+   "result": [
+    {
+     "scope_id": "scope_568",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "New iPhone customers checking the Starbucks Rewards offer",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_569",
+     "region": "Vancouver",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New iPhone customers checking the Starbucks Rewards offer",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Seattle has two fixed Starbucks pickup bookings and can reserve only one. Pick the block expected to support the most fu..."
+   },
+   "result": {
+    "single_block": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Seattle has two fixed Starbucks pickup bookings and only one can be reserved (mutually exclusive choice).",
+     "Book at most one complete block at its signed amount; no partial blocks.",
+     "Qualifying outcome: first paid app order per new customer after an attributed install, counted once a participating store fulfills it.",
+     "Projection per block: quoted budget divided by historical spend on that ad, multiplied by qualifying outcomes from that same delivery; round projected count down to a whole outcome.",
+     "Eligibility check uses the settled historical seven-day uninstall rate, which must be <= 10.0%.",
+     "Select the eligible block with the highest projected fulfilled first app orders."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_568",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_1179"
+     ],
+     "spend": 1183.49,
+     "outcomes": 187,
+     "outcome_status": "confirmed",
+     "secondary": [
+      55,
+      770,
+      "confirmed"
+     ],
+     "cap": 116.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_1178"
+     ],
+     "spend": 1183.49,
+     "outcomes": 253,
+     "outcome_status": "confirmed",
+     "secondary": [
+      99,
+      1254,
+      "confirmed"
+     ],
+     "cap": 57.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_568"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_720",
+     "ad_id": "ad_12",
+     "max_spend_usd": 122.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-01",
+     "reported_on": "2026-06-01"
+    },
+    {
+     "limit_id": "ad-limit_719",
+     "ad_id": "ad_12",
+     "max_spend_usd": 116.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    },
+    {
+     "limit_id": "ad-limit_721",
+     "ad_id": "ad_13",
+     "max_spend_usd": 57.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_569",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_1180"
+     ],
+     "spend": 1183.49,
+     "outcomes": 308,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      968,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 130.0,
+    "constraints": {
+     "single_block": true,
+     "notes": [
+      "Seattle has two fixed Starbucks pickup bookings and only one can be reserved (mutually exclusive choice).",
+      "Book at most one complete block at its signed amount; no partial blocks.",
+      "Qualifying outcome: first paid app order per new customer after an attributed install, counted once a participating store fulfills it.",
+      "Projection per block: quoted budget divided by historical spend on that ad, multiplied by qualifying outcomes from that same delivery; round projected count down to a whole outcome.",
+      "Eligibility check uses the settled historical seven-day uninstall rate, which must be <= 10.0%.",
+      "Select the eligible block with the highest projected fulfilled first app orders."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_568"
+      },
+      "allocation_usd": 116
+     }
+    ],
+    "unallocated": 14
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "Reserve the Seattle block for ad_12 in scope_568 at its signed $116 and leave $14 unallocated, since partial blocks are not allowed. ad_12 has a confirmed 7.14% seven-day uninstall rate, inside the 10% ceiling, and its larger signed amount gives it the highest projected fulfilled first app orders among eligible blocks. ad_13 in Seattle is also eligible (7.89% uninstall rate) and has a better historical cost per outcome, but its signed cap is only $57, so its projection comes out lower. ad_13 in Vancouver has the strongest raw results but is rejected because the scope is not eligible, and it is not a Seattle booking anyway. The plan would change if ad_13's Seattle signed amount rose above its $57 cap, or if ad_12's settled uninstall rate moved above 10%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_12",
+      "action": "keep",
+      "element": "copy",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "proposed_change": "Run the funded block with this copy and CTA unchanged so delivery matches the historical delivery used for the projection.",
+      "reason": "The projection rests on delivery_1179 with this exact copy, and no completed comparison supports changing it.",
+      "source_id": "outcome-report_2464"
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "action": "edit",
+      "element": "media",
+      "reference": "media=none (text only); ad_13 uses media/starbucks/scheduled-pickup-1094349916323568.mp4 with identical copy and 'Install Now' CTA",
+      "proposed_change": "In a later, separate randomized test, add the scheduled-pickup video to the text-only ad with copy and CTA held fixed. Do not change it in this booking.",
+      "reason": "ad_13 had more confirmed outcomes at the same historical spend, but the data comes from different deliveries and scopes and no randomized comparison isolated the video, so the lift cannot be credited to it.",
+      "source_id": "outcome-report_2462"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

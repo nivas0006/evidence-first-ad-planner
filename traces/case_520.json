@@ -1,0 +1,276 @@
+{
+ "case_id": "case_520",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_520"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-04",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_520"
+   },
+   "result": [
+    {
+     "scope_id": "scope_596",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "New iPhone customers checking the Starbucks Rewards offer",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_597",
+     "region": "Vancouver",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New iPhone customers checking the Starbucks Rewards offer",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Starbucks needs to turn one Seattle placement booking into as many fulfilled first orders as possible. Check the booked ..."
+   },
+   "result": {
+    "single_block": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Book at most one complete block at its signed amount; no partial blocks.",
+     "Projected outcomes per block = (quoted budget / historical spend on that ad) * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+     "Qualifying outcome: one first paid, fulfilled app order at a participating store per attributed new install.",
+     "Eligibility: use the settled historical seven-day uninstall rate; must be <= 10.0%.",
+     "Check booked amounts and the seven-day uninstall rate before committing."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_596",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_1222"
+     ],
+     "spend": 811.3,
+     "outcomes": 119,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      490,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_1221"
+     ],
+     "spend": 811.3,
+     "outcomes": 91,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      798,
+      "confirmed"
+     ],
+     "cap": 123.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_596"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_723",
+     "ad_id": "ad_12",
+     "max_spend_usd": 66.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-01",
+     "reported_on": "2026-06-01"
+    },
+    {
+     "limit_id": "ad-limit_722",
+     "ad_id": "ad_12",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    },
+    {
+     "limit_id": "ad-limit_724",
+     "ad_id": "ad_13",
+     "max_spend_usd": 123.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_597",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_1223"
+     ],
+     "spend": 811.3,
+     "outcomes": 196,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      616,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 130.0,
+    "constraints": {
+     "single_block": true,
+     "notes": [
+      "Book at most one complete block at its signed amount; no partial blocks.",
+      "Projected outcomes per block = (quoted budget / historical spend on that ad) * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+      "Qualifying outcome: one first paid, fulfilled app order at a participating store per attributed new install.",
+      "Eligibility: use the settled historical seven-day uninstall rate; must be <= 10.0%.",
+      "Check booked amounts and the seven-day uninstall rate before committing."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_596"
+      },
+      "allocation_usd": 123
+     }
+    ],
+    "unallocated": 7
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "22122b5677_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $123 block goes to ad_13 in Seattle (scope_596). It is eligible, its confirmed seven-day uninstall rate is 63/798 (7.89%), under the 10% limit, and its confirmed 91 first fulfilled orders on $811.3 of spend project to more whole outcomes than the alternative. ad_12 in Seattle also passes the limit (35/490, 7.14%), but its signed block is capped at $60, so the same projection formula yields fewer outcomes than ad_13's $123 block. ad_13 in Vancouver has the lowest cost per order, but scope_597 is not eligible, so it cannot be booked. The remaining $7 stays unallocated because partial blocks are not allowed. The plan would change if Vancouver became eligible or if a larger signed block were offered for ad_12.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "action": "edit",
+      "element": "On-screen text overlay on the video",
+      "reference": "Frame showing the 'STARBUCKS REWARDS' wordmark at the top while the smiling customer holds the green cup toward the camera",
+      "proposed_change": "Keep the cup-to-camera moment and add a short overlay in the empty dark area at the top, reusing the existing copy: 'Choose a pickup time at a participating store.' This ties the Rewards-branded frame to the scheduled-pickup action that counts as the first fulfilled order.",
+      "reason": "The frame sells the drink and the brand, but the pickup-time message sits only in the caption copy. Putting it on screen links the visual to the qualifying action. This is an untested idea, not a credited effect.",
+      "source_id": "ad_13"
+     },
+     {
+      "ad_variant_id": "ad_13",
+      "action": "keep",
+      "element": "Primary copy and CTA",
+      "reference": "'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' with CTA 'Install Now'",
+      "proposed_change": "Leave the copy and CTA unchanged.",
+      "reason": "This copy is identical across ad_12 and ad_13, and no completed comparison isolated any creative element. Changing it now would confuse the Seattle results, and the uninstall rate is within the limit.",
+      "source_id": "outcome-report_2558"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

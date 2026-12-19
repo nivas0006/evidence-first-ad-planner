@@ -1,0 +1,248 @@
+{
+ "case_id": "case_235",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-01-13",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result": [
+    {
+     "scope_id": "scope_442",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Finance teams reviewing AI vendor bills this month",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_443",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Finance teams reviewing AI vendor bills this month",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can ..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_54",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_442",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_986"
+     ],
+     "spend": 415.25,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      30,
+      170,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_987"
+     ],
+     "spend": 493.1,
+     "outcomes": 50,
+     "outcome_status": "confirmed",
+     "secondary": [
+      52,
+      288,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_442"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_94",
+     "ad_id": "ad_55",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-12",
+     "reported_on": "2026-01-12"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_443",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_988"
+     ],
+     "spend": 207.6,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      159,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_54",
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_442"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated": 65
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_54"
+   },
+   "result": {
+    "settled_zero": false
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-spend-visibility-29895819873336825.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We can commit $65 to ad_55 in scope_442 (Northeast). It is the only fundable candidate: 50 confirmed attended qualified demos at a cost per outcome of 9.86, and a no-show rate of 18.06%, inside the 20% limit. That is also its cap, so the other $65 stays unallocated. ad_54 in scope_442 is rejected because its qualifying outcome is still pending at cutoff, even though its no-show rate of 17.65% is within the limit. ad_54 in scope_443 (West Coast) is rejected because the scope is not eligible. The plan would change if ad_54's scope_442 outcome report settles; if it settles at zero, the account note's condition is met and a follow-up test for ad_54 can be proposed.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_55",
+      "action": "keep",
+      "element": "Copy and CTA as a package",
+      "reference": "Exact copy line: \"Explore it in a demo.\" with CTA \"Request a demo\"",
+      "proposed_change": "Keep the creative unchanged for the funded $65. Do not revise the copy or CTA on the strength of the launch result.",
+      "reason": "ad_55 is the only fundable candidate, with confirmed outcomes and a no-show rate within the limit. No completed comparison isolates any element, so no single element can be credited or blamed.",
+      "source_id": "outcome-report_2025"
+     },
+     {
+      "ad_variant_id": "ad_54",
+      "action": "keep",
+      "element": "Copy and CTA, unchanged while the outcome is pending",
+      "reference": "Exact copy line: \"Need to know which teams own your AI spend?\" with CTA \"Learn More\"",
+      "proposed_change": "Make no edits and start no follow-up test until the scope_442 qualifying outcome settles. Reassess then against the account note's zero-count condition.",
+      "reason": "The qualifying outcome is pending, not settled at zero, so the condition for recommending a follow-up test is not met. Revising now would be guesswork.",
+      "source_id": "outcome-report_2026"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

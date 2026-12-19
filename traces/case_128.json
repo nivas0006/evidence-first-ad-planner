@@ -1,0 +1,351 @@
+{
+ "case_id": "case_128",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-19",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result": [
+    {
+     "scope_id": "scope_133",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Holiday shoppers browsing Apple gifts at Target",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_134",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Holiday shoppers browsing Apple gifts at Target",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Citi..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": "Twin Cities",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net fulfilled featured Apple units).",
+     "The request asks whether the proposed creative edit can be applied in Twin Cities before the next flight, based on the A/B report; the request does not specify what the edit is.",
+     "Client secondary limit: late_gift_fulfillment_rate <= 6.0%.",
+     "The decision cutoff is 2026-12-19."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_133",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_532"
+     ],
+     "spend": 814.87,
+     "outcomes": 91,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      637,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_145",
+     "deliveries": [
+      "delivery_533"
+     ],
+     "spend": 814.87,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      784,
+      "pending"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_134",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_534"
+     ],
+     "spend": 692.65,
+     "outcomes": 189,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      868,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "test_scope_hint": "Twin Cities",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net fulfilled featured Apple units).",
+      "The request asks whether the proposed creative edit can be applied in Twin Cities before the next flight, based on the A/B report; the request does not specify what the edit is.",
+      "Client secondary limit: late_gift_fulfillment_rate <= 6.0%.",
+      "The decision cutoff is 2026-12-19."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_133"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_128"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_09"
+     ],
+     "delivery_ids": [
+      "delivery_532"
+     ],
+     "spend_usd": 814.87,
+     "qualifying_outcomes": 91,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.95,
+     "secondary_numerator": 35,
+     "secondary_denominator": 637,
+     "secondary_rate_pct": 5.49,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_145"
+     ],
+     "delivery_ids": [
+      "delivery_533"
+     ],
+     "spend_usd": 814.87,
+     "qualifying_outcomes": 154,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.29,
+     "secondary_numerator": null,
+     "secondary_denominator": null,
+     "secondary_rate_pct": null,
+     "secondary_status": "pending",
+     "meets_limit": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_09"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_09 as approved",
+     "B: ad_09 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Twin Cities audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Switch to B only if it adds confirmed net fulfilled featured Apple units per dollar and late gift fulfillment rate stays within the 6% limit after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apple-watch-series-12-1413050974101019.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_09 in Twin Cities (scope_133), the only candidate that is eligible, within its cap, and has both its primary and secondary results confirmed (91 outcomes, 5.49% late gift fulfillment, under the 6% limit). ad_145 is not funded despite a stronger primary result (154 outcomes, $5.29 per outcome) because its late-gift secondary was still pending at cutoff, so it cannot be cleared against the 6% limit. ad_11 (Chicago) is rejected because scope_134 is not eligible, even though its numbers look strong. The plan would change if ad_145's secondary report (secondary-report_622) confirms a rate at or under 6%, which would support applying the edit in Twin Cities.",
+    "findings": {
+     "ab-test_128": "The test added an opening line to the existing copy, with audience eligibility, platform, placement, delivery dates, media asset, offer, body copy, CTA and total arm spend all held fixed. Arm 1 (ad_09, without the line) had 91 confirmed net fulfilled featured Apple units at $8.95 each and a 5.49% late gift fulfillment rate (35 of 637), which meets the 6% limit. Arm 2 (ad_145, with the line) had 154 confirmed units at $5.29 each, but its late gift rate is pending (denominator 784), so it has not been shown to meet the limit. Because only the opening line varied, the primary gain can be credited to that line. The edit cannot be cleared for Twin Cities until the secondary result is confirmed."
+    },
+    "proposed_test": {
+     "element": "Opening line of the copy, rewritten as a replacement for the ad_145 line, to be tested once the pending secondary result settles",
+     "arms": [
+      "A: ad_09 as approved",
+      "B: ad_09 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Twin Cities audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Switch to B only if it adds confirmed net fulfilled featured Apple units per dollar and late gift fulfillment rate stays within the 6% limit after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "action": "keep",
+      "element": "Body copy and offer line",
+      "reference": "\"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\"",
+      "proposed_change": "Run unchanged as the funded control in Twin Cities.",
+      "reason": "It is the only candidate with confirmed primary and secondary results within the limit (5.49% vs 6%).",
+      "source_id": "outcome-report_1120"
+     },
+     {
+      "ad_variant_id": "ad_145",
+      "action": "edit",
+      "element": "Opening line on holiday pickup",
+      "reference": "\"Check holiday pickup availability for this Apple Watch before you order.\"",
+      "proposed_change": "Hold this line out of spend until the late gift rate is confirmed. If it clears 6%, adopt it in Twin Cities. If it does not, rewrite it to state the next step without raising late-fulfillment risk.",
+      "reason": "The test isolated this line and arm 2 had more confirmed units at a lower cost per outcome, but its late gift secondary is still pending.",
+      "source_id": "ab-test_128"
+     },
+     {
+      "ad_variant_id": "ad_09",
+      "action": "edit",
+      "element": "Headline on the Series 12 image",
+      "reference": "Image headline \"The most accurate heart rate sensing in a wearable.\" with the \"New\" badge, in the Apple Watch Series 12 media asset",
+      "proposed_change": "Keep the image as is for now. Test any change to it separately, not alongside the opening line.",
+      "reason": "The image was held fixed in ab-test_128, so no effect can be credited to it and changing it now would confuse the next comparison.",
+      "source_id": "secondary-report_621"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

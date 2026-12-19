@@ -1,0 +1,270 @@
+{
+ "case_id": "case_116",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-23",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result": [
+    {
+     "scope_id": "scope_373",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "iPadOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_374",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_375",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and ca..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision: allocate the next $150 to one creative (ad_71 or ad_72).",
+     "Client optimizes for cost per receipt-verified eligible in-store purchase.",
+     "Secondary limit: invalid campaign-code rate must be at most 10%.",
+     "Counting rule: one eligible paid parlour purchase per campaign code, verified by the store receipt."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_373",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_882"
+     ],
+     "spend": 586.98,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      600,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_374",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_883"
+     ],
+     "spend": 586.98,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      600,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_375",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_884"
+     ],
+     "spend": 733.68,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      500,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Decision: allocate the next $150 to one creative (ad_71 or ad_72).",
+      "Client optimizes for cost per receipt-verified eligible in-store purchase.",
+      "Secondary limit: invalid campaign-code rate must be at most 10%.",
+      "Counting rule: one eligible paid parlour purchase per campaign code, verified by the store receipt."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_373"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "parbhani-parlour-1705825387657865.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_72 in Parbhani (scope_373). It has the lowest cost per verified eligible purchase among fundable candidates ($6.52 vs $9.78 for ad_71 in Nashik). Its invalid campaign-code rate is 10.0%, which sits exactly at the cap and meets the \u226410% limit. ad_71 @ scope_374 also passes its limit (8.0%) but costs more per outcome, so it gets no budget. ad_72 @ scope_375 has the lowest cost per outcome ($5.82) but is rejected because that scope is not eligible. The plan would change if the invalid-code rate at scope_373 rose above 10%, or if scope_375 became eligible. Because ad_72 has no headroom on the limit, any new code-rate data should be checked before further spend.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_72",
+      "action": "edit",
+      "element": "CTA and code instruction",
+      "reference": "CTA \"Learn more\" and copy line \"Drop in to see the scoops and treats available in store.\"",
+      "proposed_change": "Test replacing \"Learn more\" with a visit-oriented CTA and adding a short line telling shoppers to quote the campaign code at the counter and keep the receipt. Run it as a separate randomized test, not inside this allocation.",
+      "reason": "ad_72 sits exactly at the 10.0% invalid-code limit (60/600). Clearer code instructions may reduce invalid codes, but no completed comparison has isolated this element, so no effect is claimed.",
+      "source_id": "secondary-report_951"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "keep",
+      "element": "Local, place-specific hook and store image",
+      "reference": "Image: red Amul parlour kiosk with the \"Amul Parlour now open at Vidya Nagar, Nandkhed Road, Parbhani\" address block; copy \"Near a participating Amul parlour in Parbhani?\"",
+      "proposed_change": "Keep the Parbhani location framing and the address block as they are in the funded ad.",
+      "reason": "This is the creative behind the lowest-cost fundable result (90 confirmed outcomes at $6.52 per outcome). No comparison isolated the location framing, so it is not credited as the cause.",
+      "source_id": "outcome-report_1785"
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "action": "keep",
+      "element": "Nashik copy and offer framing",
+      "reference": "Copy: \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\"",
+      "proposed_change": "No change and no spend now. Hold it as a fallback, since it has a lower invalid-code rate (8.0%) but a higher cost per outcome ($9.78).",
+      "reason": "It passes the limit but is less cost-efficient than ad_72 @ scope_373, so it is not funded in this round.",
+      "source_id": "outcome-report_1787"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

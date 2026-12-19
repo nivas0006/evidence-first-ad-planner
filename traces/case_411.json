@@ -1,0 +1,259 @@
+{
+ "case_id": "case_411",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_411"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-20",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_411"
+   },
+   "result": [
+    {
+     "scope_id": "scope_202",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New Flipkart app shoppers checking PIN-code delivery",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_203",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New Flipkart app shoppers checking PIN-code delivery",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What ca..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: a first app order counts only after an attributed ad click, and only if the order is paid, delivered, and eligible.",
+     "Secondary limit from the client objective: first_order_delivery_failure_rate <= 10.0%.",
+     "The request asks what can be claimed from a single creative edit and where it could be repeated. It states no budget, cap, unit-value, test-design, date, or exclusion rules."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_202",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    {
+     "ad": "ad_171",
+     "deliveries": [
+      "delivery_638"
+     ],
+     "spend": 640.8,
+     "outcomes": 168,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      726,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_637"
+     ],
+     "spend": 640.8,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      660,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_203",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_639"
+     ],
+     "spend": 544.62,
+     "outcomes": 198,
+     "outcome_status": "confirmed",
+     "secondary": [
+      54,
+      582,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: a first app order counts only after an attributed ad click, and only if the order is paid, delivered, and eligible.",
+      "Secondary limit from the client objective: first_order_delivery_failure_rate <= 10.0%.",
+      "The request asks what can be claimed from a single creative edit and where it could be repeated. It states no budget, cap, unit-value, test-design, date, or exclusion rules."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_171",
+      "scope": {
+       "scope_id": "scope_202"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_411"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_85"
+     ],
+     "delivery_ids": [
+      "delivery_637"
+     ],
+     "spend_usd": 640.8,
+     "qualifying_outcomes": 84,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.63,
+     "secondary_numerator": 60,
+     "secondary_denominator": 660,
+     "secondary_rate_pct": 9.09,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_171"
+     ],
+     "delivery_ids": [
+      "delivery_638"
+     ],
+     "spend_usd": 640.8,
+     "qualifying_outcomes": 168,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.81,
+     "secondary_numerator": 66,
+     "secondary_denominator": 726,
+     "secondary_rate_pct": 9.09,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apparel-first-order-2747340085716616.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

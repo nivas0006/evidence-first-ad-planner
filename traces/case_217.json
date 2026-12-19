@@ -1,0 +1,288 @@
+{
+ "case_id": "case_217",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_217"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-29",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_217"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1171",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New advertiser teams preparing a first sandbox campaign",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1172",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New advertiser teams preparing a first sandbox campaign",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1173",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New advertiser teams preparing a first sandbox campaign",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2089"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Use delivery_2089 as the reference extract for this review.",
+     "Count each eligible organization once, when its first campaign is verified as published in the sandbox.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. This concerns the client's own past report, not a peer comparison, so asks_for_peer_benchmark is false."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1171",
+    "as_of": "2026-08-29"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_2089"
+     ],
+     "spend": 488.16,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1172",
+    "as_of": "2026-08-29"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_2086"
+     ],
+     "spend": 516.88,
+     "outcomes": 72,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      192,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_2087"
+     ],
+     "spend": 516.88,
+     "outcomes": 56,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      208,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1173",
+    "as_of": "2026-08-29"
+   },
+   "result": [
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_2088"
+     ],
+     "spend": 608.76,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      400,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "reference_delivery": "delivery_2089",
+     "notes": [
+      "Use delivery_2089 as the reference extract for this review.",
+      "Count each eligible organization once, when its first campaign is verified as published in the sandbox.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. This concerns the client's own past report, not a peer comparison, so asks_for_peer_benchmark is false."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_1172"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2089"
+   },
+   "result": "delivery_2089 (LinkedIn, campaign, ad_131) ran 2026-07-28 in Texas: $488.16, 43884 impressions, 1012 clicks; reports: outbound_click=1012 (Paid outbound clicks. Reporting window 2026-07-22 through 2026-07-28.). Comparable benchmark: no because it reports outbound_click rather than verified first sandbox campaign published; its scope (Texas, New advertiser teams preparing a first sandbox campaign) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "designed-to-work-1117316390974202.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_131 in scope_1172 (Texas), the only eligible, fundable option with the lowest confirmed cost per outcome ($7.18, 72 outcomes) and a publish failure rate of 8.33% (16/192), inside the 10% limit. ad_132 in scope_1172 is also eligible and within the limit (7.69% failure) but costs more per outcome ($9.23), so it gets nothing. ad_132 in scope_1173 (New York) has the best cost per outcome ($5.44) but the scope is not eligible, so it cannot be funded. ad_131 in scope_1171 is rejected because the scope is not eligible and its outcome and secondary data are unavailable at cutoff. The plan would change if scope_1173 became eligible, or if a completed randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"",
+      "proposed_change": "Keep the copy as is. Consider changing the CTA from \"Learn More\" to \"Try the campaign exercise\", the CTA ad_132 uses, but only as a separate randomized test, not as an assumed improvement.",
+      "reason": "The copy names the exact outcome being measured (first campaign from draft to published). ad_131 has the lowest confirmed cost per outcome among fundable options, but no completed comparison isolates any single element, so no credit is given to the copy or the CTA.",
+      "source_id": "outcome-report_4383"
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "action": "edit",
+      "element": "Copy",
+      "reference": "\"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"",
+      "proposed_change": "Add a line that points to the sandbox action, such as \"Take your first campaign from draft to published in the sandbox\", after the bullspend hook.",
+      "reason": "The hook speaks to the problem but never mentions publishing a first campaign. ad_132 cost more per outcome than ad_131 in the same scope ($9.23 vs $7.18). The ads differ in several ways, so this is a hypothesis, not a finding.",
+      "source_id": "outcome-report_4385"
+     }
+    ],
+    "peer_note": "delivery_2089 is not a fair benchmark: it reports paid outbound clicks (1012) rather than verified first sandbox campaigns published, and its scope (Texas, scope_1171) is not eligible for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

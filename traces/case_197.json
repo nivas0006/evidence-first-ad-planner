@@ -1,0 +1,276 @@
+{
+ "case_id": "case_197",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_197"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-04-24",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary": "dealer_no_show_rate <= 18.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "chars": 661,
+    "title": "# Renault \u00b7 Get small fleets to a Kangoo test drive"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_197"
+   },
+   "result": [
+    {
+     "scope_id": "scope_417",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Small fleet buyers who opened a participating dealer page",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_418",
+     "region": "Lyon",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small fleet buyers who opened a participating dealer page",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Greater London Renault dealers have room for one paid media reservation. Use the signed booking windows to estimate whic..."
+   },
+   "result": {
+    "single_block": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Only one paid media reservation is available (Greater London Renault dealers); choose the block likely to bring in more eligible businesses.",
+     "Book at most one complete block at its signed amount; no partial blocks.",
+     "Projected outcomes per block = quoted block budget / historical spend on that ad \u00d7 qualifying outcomes from that same delivery, rounded down to a whole number.",
+     "A qualifying outcome is one attended drive in the featured Kangoo E-Tech electric trim per eligible business (one per business).",
+     "Check eligibility using the settled historical secondary rate (dealer_no_show_rate, limit <= 18.0% per client objective)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_417",
+    "as_of": "2026-04-24"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_949"
+     ],
+     "spend": 432.6,
+     "outcomes": 130,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      249,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_76",
+     "deliveries": [
+      "delivery_950"
+     ],
+     "spend": 432.6,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      196,
+      "confirmed"
+     ],
+     "cap": 142.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_417"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_726",
+     "ad_id": "ad_75",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-21",
+     "reported_on": "2026-04-21"
+    },
+    {
+     "limit_id": "ad-limit_725",
+     "ad_id": "ad_75",
+     "max_spend_usd": 69.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-23",
+     "reported_on": "2026-04-23"
+    },
+    {
+     "limit_id": "ad-limit_727",
+     "ad_id": "ad_76",
+     "max_spend_usd": 142.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-23",
+     "reported_on": "2026-04-23"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_418",
+    "as_of": "2026-04-24"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_951"
+     ],
+     "spend": 432.6,
+     "outcomes": 155,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      312,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 155.0,
+    "constraints": {
+     "single_block": true,
+     "notes": [
+      "Only one paid media reservation is available (Greater London Renault dealers); choose the block likely to bring in more eligible businesses.",
+      "Book at most one complete block at its signed amount; no partial blocks.",
+      "Projected outcomes per block = quoted block budget / historical spend on that ad \u00d7 qualifying outcomes from that same delivery, rounded down to a whole number.",
+      "A qualifying outcome is one attended drive in the featured Kangoo E-Tech electric trim per eligible business (one per business).",
+      "Check eligibility using the settled historical secondary rate (dealer_no_show_rate, limit <= 18.0% per client objective)."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "scope": {
+       "scope_id": "scope_417"
+      },
+      "allocation_usd": 142
+     }
+    ],
+    "unallocated": 13
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "kangoo-electric-test-drive-958576530566999.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $142 signed block goes to ad_76 in Greater London (scope_417), the only reservation allowed. It is eligible and its settled dealer no-show rate (15.31%) is within the 18% limit. Its larger signed block than ad_75's $69 block in the same scope should bring more attended eligible drives, even though ad_75 had more historical outcomes (130 vs 100) on identical spend. ad_75 in Greater London also passed the limit (15.66%) but loses on the size of its block. ad_75 in Lyon (scope_418) has the best cost per outcome but is rejected because the scope is not eligible. The remaining $13 stays unallocated because only one complete block can be booked and partial blocks are not allowed. The plan would change if a different signed block size or a settled result for ad_75 in Greater London shifted the projected counts.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_76",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\" / CTA: Book Now",
+      "proposed_change": "Keep the copy and CTA unchanged for the funded run. The fleet-owner opener and the direct booking ask fit an eligible-business attended-drive goal.",
+      "reason": "No completed comparison isolates any creative element, so nothing here is credited as a driver. Changing the funded ad would add risk without evidence.",
+      "source_id": "ad_76"
+     },
+     {
+      "ad_variant_id": "ad_76",
+      "action": "edit",
+      "element": "Image headline placement",
+      "reference": "Image: the \"RENAULT KANGOO E-TECH ELECTRIC\" headline sits at the top right against the blue building, with the last letters of \"KANGOO\" and \"ELECTRIC\" running into the edge of the brick wall.",
+      "proposed_change": "Move the headline onto the sky area with a small margin so the model name reads fully. Use the empty dark lower half of the frame for a short line such as \"Book a fleet test drive\".",
+      "reason": "A fully legible model name and a visible booking cue in the image support the copy's Book Now CTA. This is an untested design suggestion, not a measured effect.",
+      "source_id": "ad_76"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

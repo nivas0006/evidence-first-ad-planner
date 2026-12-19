@@ -1,0 +1,326 @@
+{
+ "case_id": "case_143",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-02-04",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "post_publish_verification_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1385",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 110.0,
+     "audience": "New Lovable users with a draft they have yet to publish",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1386",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 90.0,
+     "audience": "New Lovable users with a draft they have yet to publish",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client has $145 left. How many dollars can go into next week\u2019s budget to support verified first published working pr..."
+   },
+   "result": {
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_113",
+       "ad_114"
+      ],
+      "cap": 145.0,
+      "effective_on": "2026-02-03"
+     }
+    ],
+    "wants_test": true,
+    "wants_creative": true,
+    "notes": [
+     "Shared cap for ad_113, ad_114 is $145 (effective 2026-02-03).",
+     "The shared cap of $145 covers ad_113 and ad_114 together; it superseded the $153 cap effective 2026-01-28.",
+     "The client has $145 left, which matches the current shared cap.",
+     "Count one first published project per builder, only after its URL and the prescribed workflow are verified.",
+     "The second-variant test (draft question: when should the workflow check appear in the ad?) is awaiting approval, so it is a later recommendation and not a current allocation.",
+     "The request gives no per-outcome values, minimum outcomes, test minimums, setup fee, review date, or exclusions."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_113",
+       "ad_114"
+      ],
+      "cap": 145,
+      "effective_on": "2026-02-03"
+     }
+    ],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The shared cap of $145 covers ad_113 and ad_114 together; it superseded the $153 cap effective 2026-01-28.",
+     "The client has $145 left, which matches the current shared cap.",
+     "Count one first published project per builder, only after its URL and the prescribed workflow are verified.",
+     "The second-variant test (draft question: when should the workflow check appear in the ad?) is awaiting approval, so it is a later recommendation and not a current allocation.",
+     "The request gives no per-outcome values, minimum outcomes, test minimums, setup fee, review date, or exclusions."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1385",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_2381"
+     ],
+     "spend": 516.95,
+     "outcomes": 85,
+     "outcome_status": "confirmed",
+     "secondary": [
+      34,
+      442,
+      "confirmed"
+     ],
+     "cap": 82.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1385"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_497",
+     "ad_id": "ad_113",
+     "max_spend_usd": 94.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-28",
+     "reported_on": "2026-01-28"
+    },
+    {
+     "limit_id": "ad-limit_498",
+     "ad_id": "ad_113",
+     "max_spend_usd": 82.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-03",
+     "reported_on": "2026-02-03"
+    },
+    {
+     "limit_id": "ad-limit_500",
+     "ad_id": "ad_113",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-08",
+     "reported_on": "2026-02-04"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1386",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_2382"
+     ],
+     "spend": 516.95,
+     "outcomes": 55,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      470,
+      "confirmed"
+     ],
+     "cap": 63.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1386"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_499",
+     "ad_id": "ad_114",
+     "max_spend_usd": 63.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-03",
+     "reported_on": "2026-02-03"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "shared_caps": [
+      {
+       "ads": [
+        "ad_113",
+        "ad_114"
+       ],
+       "cap": 145.0,
+       "effective_on": "2026-02-03"
+      }
+     ],
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Shared cap for ad_113, ad_114 is $145 (effective 2026-02-03).",
+      "The shared cap of $145 covers ad_113 and ad_114 together; it superseded the $153 cap effective 2026-01-28.",
+      "The client has $145 left, which matches the current shared cap.",
+      "Count one first published project per builder, only after its URL and the prescribed workflow are verified.",
+      "The second-variant test (draft question: when should the workflow check appear in the ad?) is awaiting approval, so it is a later recommendation and not a current allocation.",
+      "The request gives no per-outcome values, minimum outcomes, test minimums, setup fee, review date, or exclusions."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope": {
+       "scope_id": "scope_1385"
+      },
+      "allocation_usd": 82
+     },
+     {
+      "ad_variant_id": "ad_114",
+      "scope": {
+       "scope_id": "scope_1386"
+      },
+      "allocation_usd": 63
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_113"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_113 as approved",
+     "B: ad_113 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per verified first published working project and post publish verification failure rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg",
+     "a246e8ca56_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

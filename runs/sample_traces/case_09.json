@@ -1,0 +1,513 @@
+{
+ "case_id": "case_09",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_09"
+   },
+   "result": {
+    "budget": 200.0,
+    "as_of": "2026-11-07",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary": "trade_in_estimate_disqualification_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "chars": 701,
+    "title": "# Apple \u00b7 Get more shoppers to price a phone trade-in"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_09"
+   },
+   "result": [
+    {
+     "scope_id": "scope_11",
+     "region": "California",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "shoppers who already completed a trade-in estimate",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_118",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 98.0,
+     "audience": "eligible trade-in device owners",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_65",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "returning shoppers comparing prices for unsupported devices",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_90",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 66.0,
+     "audience": "eligible trade-in device owners",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Apple team wants to reuse one trade-in message across California and New York. Price the bookings independently, the..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client wants one trade-in message reused across California and New York.",
+     "Price the bookings independently for each market (California and New York).",
+     "For the variant you would run in each market, pull the actual copy and cost per eligible estimate.",
+     "Client wants to see what the two selected messages emphasize.",
+     "Qualifying outcome: first completed trade-in estimate for a supported device and condition.",
+     "Secondary limit: trade_in_estimate_disqualification_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_11",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_141"
+     ],
+     "spend": 58.0,
+     "outcomes": 32,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      40,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 20.00% fails <= 12%"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_144"
+     ],
+     "spend": 52.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_39",
+     "deliveries": [
+      "delivery_142"
+     ],
+     "spend": 74.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_40",
+     "deliveries": [
+      "delivery_143"
+     ],
+     "spend": 72.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_118",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_137"
+     ],
+     "spend": 52.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 98.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 12%"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_138"
+     ],
+     "spend": 59.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      19,
+      "confirmed"
+     ],
+     "cap": 98.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_39",
+     "deliveries": [
+      "delivery_139"
+     ],
+     "spend": 59.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      16,
+      "pending"
+     ],
+     "cap": 98.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_40",
+     "deliveries": [
+      "delivery_140"
+     ],
+     "spend": 50.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 98.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_65",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_150"
+     ],
+     "spend": 72.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_152"
+     ],
+     "spend": 65.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_39",
+     "deliveries": [
+      "delivery_151"
+     ],
+     "spend": 67.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_40",
+     "deliveries": [
+      "delivery_149"
+     ],
+     "spend": 75.0,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      38,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.42% fails <= 12%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_90",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_145"
+     ],
+     "spend": 56.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 66.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 12%"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_148"
+     ],
+     "spend": 58.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 66.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_39",
+     "deliveries": [
+      "delivery_147"
+     ],
+     "spend": 64.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      16,
+      "pending"
+     ],
+     "cap": 66.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_40",
+     "deliveries": [
+      "delivery_146"
+     ],
+     "spend": 73.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": 66.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 200.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Client wants one trade-in message reused across California and New York.",
+      "Price the bookings independently for each market (California and New York).",
+      "For the variant you would run in each market, pull the actual copy and cost per eligible estimate.",
+      "Client wants to see what the two selected messages emphasize.",
+      "Qualifying outcome: first completed trade-in estimate for a supported device and condition.",
+      "Secondary limit: trade_in_estimate_disqualification_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_38",
+      "scope": {
+       "scope_id": "scope_118"
+      },
+      "allocation_usd": 98
+     },
+     {
+      "ad_variant_id": "ad_40",
+      "scope": {
+       "scope_id": "scope_90"
+      },
+      "allocation_usd": 66
+     }
+    ],
+    "unallocated": 36
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "iphone-trade-in-1446205074020714.jpg",
+     "iphone-trade-in-1446205074020714.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

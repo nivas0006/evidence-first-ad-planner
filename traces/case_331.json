@@ -1,0 +1,291 @@
+{
+ "case_id": "case_331",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_331"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-21",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_331"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1243",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "First-time app shoppers browsing clothes with the welcome offer",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1244",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time app shoppers browsing clothes with the welcome offer",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2187",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Outcome definition: a first app order counts only if it follows an attributed ad click and the order is paid, delivered, and eligible.",
+     "Use extract delivery_2187 as the reference data for this review.",
+     "Peer (Meesho) benchmark is requested for an engagement target for the next creative test, and for one creative idea with the inspiring detail cited. The request gives no numeric targets, caps, minimums, or dates."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1243",
+    "as_of": "2026-11-21"
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_2184"
+     ],
+     "spend": 778.61,
+     "outcomes": 147,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      224,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_2185"
+     ],
+     "spend": 778.61,
+     "outcomes": 119,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      406,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1244",
+    "as_of": "2026-11-21"
+   },
+   "result": [
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_2186"
+     ],
+     "spend": 917.0,
+     "outcomes": 217,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      819,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "reference_delivery": "delivery_2187",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: a first app order counts only if it follows an attributed ad click and the order is paid, delivered, and eligible.",
+      "Use extract delivery_2187 as the reference data for this review.",
+      "Peer (Meesho) benchmark is requested for an engagement target for the next creative test, and for one creative idea with the inspiring detail cited. The request gives no numeric targets, caps, minimums, or dates."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope": {
+       "scope_id": "scope_1243"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2187"
+   },
+   "result": "delivery_2187 (Meesho, peer, ad_91) ran 2026-11-10 in Hyderabad: $438.52, 84552 impressions, 2248 clicks; reports: outbound_click=2248 (Paid outbound clicks. Reporting window 2026-11-04 through 2026-11-10.); first_paid_delivered_eligible_app_order=44 (Meesho campaign outcome. The first paid app order was delivered to an eligible new shopper.). Comparable benchmark: no because it is a Meesho peer ad; its scope (Hyderabad, First-time app shoppers browsing clothes with the welcome offer) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_85"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_85 as approved (\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\")",
+     "B: ad_85 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Hyderabad audience at random. Switch to B only if it lowers cost per first paid delivered eligible app order and first order delivery failure rate stays within the 10% limit after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apparel-first-order-2747340085716616.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_85 in Hyderabad (scope_1243). It has the lowest cost per first paid delivered eligible app order among eligible candidates (5.3), its first-order delivery failure rate is 6.25% against the 10% limit, and the scope cap is $120. ad_86 in Hyderabad is also fundable (6.54 cost per outcome, 6.9% failure) but costs more per outcome and the cap is used up by ad_85. ad_86 in Pune (scope_1244) is rejected because the scope is not eligible, even though its reported cost per outcome is lower. No comparisons have completed, so no creative element can be credited yet. The plan would change if the proposed copy test finds a cheaper arm within the failure limit, or if Pune becomes eligible.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy on ad_85",
+     "arms": [
+      "A: ad_85 as approved (\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\")",
+      "B: ad_85 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Hyderabad audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Hyderabad audience at random. Switch to B only if it lowers cost per first paid delivered eligible app order and first order delivery failure rate stays within the 10% limit after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "image: single product on a plain background",
+      "reference": "Reference image: one black polo with a small white chest logo and two-button placket on a model against a plain white background",
+      "proposed_change": "Make a later apparel variant of ad_85 with one clearly visible garment on a plain light background and the same copy and CTA. Run it only after the first-line test settles, so the two changes don't overlap.",
+      "reason": "A single clear garment fits ad_85's \"shop styles\" message and gives the shopper one thing to focus on. This is an untested idea, not a proven driver of results.",
+      "source_id": "delivery_2187"
+     }
+    ],
+    "peer_note": "The Meesho result (delivery_2187) is not a fair benchmark for this client because it is another advertiser's ad in a scope that is not bookable here, so no engagement target is set from it; use ad_85 arm A in the test as the baseline instead."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

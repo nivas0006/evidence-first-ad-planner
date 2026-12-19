@@ -1,0 +1,272 @@
+{
+ "case_id": "case_201",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_201"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-03-25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "eligible_fold8_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_201"
+   },
+   "result": [
+    {
+     "scope_id": "scope_760",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 80.0,
+     "audience": "Fold8 shoppers who opened the Smart Switch guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_761",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Fold8 shoppers who opened the Smart Switch guide",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count one paid and fulfilled Fold8 switcher order per eligible household, only if the order is kept through the return window.",
+     "Funding should use the available room in each approved market, where delivery-level results support it.",
+     "Secondary limit: eligible_fold8_return_rate <= 10.0%.",
+     "The request asks which creative version to fund, where, and how much. It credits one creative in the latest performance deck but does not name it."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_760",
+    "as_of": "2026-03-25"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_1476"
+     ],
+     "spend": 1242.56,
+     "outcomes": 224,
+     "outcome_status": "confirmed",
+     "secondary": [
+      84,
+      1190,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_1477"
+     ],
+     "spend": 1242.56,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      64,
+      1024,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_760"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_208",
+     "ad_id": "ad_41",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-24",
+     "reported_on": "2026-03-24"
+    },
+    {
+     "limit_id": "ad-limit_209",
+     "ad_id": "ad_42",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-24",
+     "reported_on": "2026-03-24"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_761",
+    "as_of": "2026-03-25"
+   },
+   "result": [
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_1478"
+     ],
+     "spend": 1320.16,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      75,
+      1035,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count one paid and fulfilled Fold8 switcher order per eligible household, only if the order is kept through the return window.",
+      "Funding should use the available room in each approved market, where delivery-level results support it.",
+      "Secondary limit: eligible_fold8_return_rate <= 10.0%.",
+      "The request asks which creative version to fund, where, and how much. It credits one creative in the latest performance deck but does not name it."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_760"
+      },
+      "allocation_usd": 80
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "scope": {
+       "scope_id": "scope_761"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 45
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1adf41c724_0.jpg",
+     "eb5388475a_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_41 (\"keep group chats\") in California (scope_760) at $80, its full cap, and ad_42 (\"Quick Share\") in Texas (scope_761) at $35, its full cap. Both ads are fundable in California, but ad_41 has the lower cost per outcome there (5.55 vs 9.71, outcome-report_3105 vs outcome-report_3107) and all return rates are within the 10% limit. ad_42 is the only candidate for Texas, so it takes that room. $45 stays unallocated because California is capped at $80 and Texas at $35. No completed comparison exists, so the deck's credit to one creative is not backed by an isolated test: the ads differ in copy, media and likely audience response, and ad_41's California lead is an observed delivery-level difference, not proof that any single element caused it. A randomized test, or confirmed outcomes for ad_41 in Texas, would be needed to change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_41",
+      "action": "keep",
+      "element": "Copy line focused on group-chat continuity",
+      "reference": "\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"",
+      "proposed_change": "No change; keep the copy as the funded California version.",
+      "reason": "Lowest confirmed cost per outcome in California (5.55, 224 outcomes) with a 7.06% return rate, inside the 10% limit. This is an observed delivery-level result, not an isolated creative effect.",
+      "source_id": "outcome-report_3105"
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "action": "keep",
+      "element": "Quick Share copy for the Texas delivery",
+      "reference": "\"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\"",
+      "proposed_change": "No change; keep as the Texas version at its $35 cap.",
+      "reason": "Confirmed 80 outcomes at 16.5 cost per outcome with a 7.25% return rate (within limit). It is the only Texas candidate, so it fills that room.",
+      "source_id": "outcome-report_3109"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

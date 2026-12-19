@@ -1,0 +1,650 @@
+{
+ "case_id": "case_25",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_25"
+   },
+   "result": {
+    "budget": 171.0,
+    "as_of": "2026-02-15",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "published_workflow_verification_rate >= 94.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_25"
+   },
+   "result": [
+    {
+     "scope_id": "scope_15",
+     "region": "Gothenburg",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "designers at small agencies prototyping customer portals",
+     "os": "iOS",
+     "language": "en",
+     "age_band": "25\u201344"
+    },
+    {
+     "scope_id": "scope_53",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "eligible first-time builders",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_85",
+     "region": "Melbourne",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "first-time founders building a prototype",
+     "os": "Android",
+     "language": "en-AU",
+     "age_band": "21\u201344"
+    },
+    {
+     "scope_id": "scope_94",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 65.0,
+     "audience": "eligible first-time builders",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Lovable's West Coast reviewer is treating a result exactly at the quality floor as a rejection. Apply the operator in th..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_15",
+    "as_of": "2026-02-15"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_411"
+     ],
+     "spend": 50.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_409"
+     ],
+     "spend": 75.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      35,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 80.00% fails >= 94%"
+     ]
+    },
+    {
+     "ad": "ad_115",
+     "deliveries": [
+      "delivery_412"
+     ],
+     "spend": 81.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      19,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_116",
+     "deliveries": [
+      "delivery_410"
+     ],
+     "spend": 71.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_53",
+    "as_of": "2026-02-15"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_405"
+     ],
+     "spend": 64.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      23,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 82.61% fails >= 94%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_408"
+     ],
+     "spend": 76.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      10,
+      11,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 90.91% fails >= 94%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_115",
+     "deliveries": [
+      "delivery_406"
+     ],
+     "spend": 60.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      16,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 93.75% fails >= 94%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_116",
+     "deliveries": [
+      "delivery_407"
+     ],
+     "spend": 54.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      14,
+      "pending"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff",
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_85",
+    "as_of": "2026-02-15"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_417"
+     ],
+     "spend": 70.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      33,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 81.82% fails >= 94%"
+     ]
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_418"
+     ],
+     "spend": 52.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_115",
+     "deliveries": [
+      "delivery_419"
+     ],
+     "spend": 59.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      23,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_116",
+     "deliveries": [
+      "delivery_420"
+     ],
+     "spend": 53.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      20,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_94",
+    "as_of": "2026-02-15"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_414"
+     ],
+     "spend": 50.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      47,
+      50,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_415"
+     ],
+     "spend": 57.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      14,
+      "pending"
+     ],
+     "cap": 65.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_115",
+     "deliveries": [
+      "delivery_413"
+     ],
+     "spend": 70.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      17,
+      21,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 80.95% fails >= 94%"
+     ]
+    },
+    {
+     "ad": "ad_116",
+     "deliveries": [
+      "delivery_416"
+     ],
+     "spend": 53.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      10,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 90.00% fails >= 94%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 171.0,
+    "constraints": {}
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope": {
+       "scope_id": "scope_94"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated": 106
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_405"
+   },
+   "result": [
+    {
+     "id": "video-segment_267",
+     "window": "00:00\u201300:01",
+     "cta_per_100": 0.19,
+     "retention": 88.86
+    },
+    {
+     "id": "video-segment_268",
+     "window": "00:01\u201300:05.733",
+     "cta_per_100": 1.05,
+     "retention": 65.12
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_408"
+   },
+   "result": [
+    {
+     "id": "video-segment_273",
+     "window": "00:00\u201300:01",
+     "cta_per_100": 0.3,
+     "retention": 93.0
+    },
+    {
+     "id": "video-segment_274",
+     "window": "00:01\u201300:05.733",
+     "cta_per_100": 1.06,
+     "retention": 66.21
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_406"
+   },
+   "result": [
+    {
+     "id": "video-segment_269",
+     "window": "00:00\u201300:06.867",
+     "cta_per_100": 1.72,
+     "retention": 72.09
+    },
+    {
+     "id": "video-segment_270",
+     "window": "00:06.867\u201300:08.667",
+     "cta_per_100": 0.92,
+     "retention": 92.66
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_407"
+   },
+   "result": [
+    {
+     "id": "video-segment_271",
+     "window": "00:00\u201300:01",
+     "cta_per_100": 0.46,
+     "retention": 91.48
+    },
+    {
+     "id": "video-segment_272",
+     "window": "00:01\u201300:05.733",
+     "cta_per_100": 1.33,
+     "retention": 69.72
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_414"
+   },
+   "result": [
+    {
+     "id": "video-segment_285",
+     "window": "00:00\u201300:01",
+     "cta_per_100": 0.16,
+     "retention": 91.74
+    },
+    {
+     "id": "video-segment_286",
+     "window": "00:01\u201300:05.733",
+     "cta_per_100": 0.68,
+     "retention": 62.65
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_415"
+   },
+   "result": [
+    {
+     "id": "video-segment_287",
+     "window": "00:00\u201300:01",
+     "cta_per_100": 0.35,
+     "retention": 87.35
+    },
+    {
+     "id": "video-segment_288",
+     "window": "00:01\u201300:05.733",
+     "cta_per_100": 3.05,
+     "retention": 63.35
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_413"
+   },
+   "result": [
+    {
+     "id": "video-segment_283",
+     "window": "00:00\u201300:06.867",
+     "cta_per_100": 1.61,
+     "retention": 66.89
+    },
+    {
+     "id": "video-segment_284",
+     "window": "00:06.867\u201300:08.667",
+     "cta_per_100": 0.85,
+     "retention": 89.82
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_416"
+   },
+   "result": [
+    {
+     "id": "video-segment_289",
+     "window": "00:00\u201300:01",
+     "cta_per_100": 0.11,
+     "retention": 83.15
+    },
+    {
+     "id": "video-segment_290",
+     "window": "00:01\u201300:05.733",
+     "cta_per_100": 0.27,
+     "retention": 56.27
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg",
+     "a246e8ca56_1000.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 20,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

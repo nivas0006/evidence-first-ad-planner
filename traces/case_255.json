@@ -1,0 +1,302 @@
+{
+ "case_id": "case_255",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_255"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-04-10",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_255"
+   },
+   "result": [
+    {
+     "scope_id": "scope_797",
+     "region": "US Eastern",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small teams with a launch post saved in their workspace",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_798",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Small teams with a launch post saved in their workspace",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_799",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small teams with a launch post saved in their workspace",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: a workspace counts once its first announcement is confirmed live on both assigned channels.",
+     "Request asks which breakdown matters for allocating the next spend by efficiency of qualified delivery.",
+     "Client secondary limit: two_channel_publication_failure_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_797",
+    "as_of": "2026-04-10"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_1539"
+     ],
+     "spend": 256.68,
+     "outcomes": 76,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      309,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_1540"
+     ],
+     "spend": 256.68,
+     "outcomes": 44,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      228,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_798",
+    "as_of": "2026-04-10"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_1541"
+     ],
+     "spend": 256.68,
+     "outcomes": 40,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      256,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_1542"
+     ],
+     "spend": 256.68,
+     "outcomes": 92,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      324,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_799",
+    "as_of": "2026-04-10"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_1543"
+     ],
+     "spend": 684.52,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      448,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_1544"
+     ],
+     "spend": 484.84,
+     "outcomes": 124,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      632,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "notes": [
+      "Outcome definition: a workspace counts once its first announcement is confirmed live on both assigned channels.",
+      "Request asks which breakdown matters for allocating the next spend by efficiency of qualified delivery.",
+      "Client secondary limit: two_channel_publication_failure_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_61",
+      "scope": {
+       "scope_id": "scope_798"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_61 in scope_798. It is eligible there, has the lowest cost per confirmed two-channel cross-post of the eligible options (2.79 vs 6.42 for ad_58 in the same scope), and its failure rate of 9.88% is inside the 12% limit. The $135 cap in scope_798 absorbs the whole budget, so nothing is left unallocated. Every candidate in scope_797 and scope_799 was rejected as 'scope not eligible', including ad_58 in scope_797 (3.38) and ad_61 in scope_799 (3.91), so their efficiency cannot be funded. The plan would change if those scopes became eligible, or if a completed randomized comparison showed something different.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_61",
+      "action": "keep",
+      "element": "Ad copy structure with the preview and checklist lines",
+      "reference": "copy lines \"Open on the scheduled post preview\" and \"Scheduling checklist\"",
+      "proposed_change": "Run ad_61 unchanged in scope_798. Do not credit the extra copy lines for the lower cost, because no completed comparison isolated them from the other differences between the ads.",
+      "reason": "ad_61 delivered 92 confirmed outcomes at 2.79 in scope_798, against 40 at 6.42 for ad_58, and its failure rate of 9.88% is within the limit. The ranking of the two ads flips by scope (ad_58 is better in scope_797), so scope drives the result more than the copy does.",
+      "source_id": "outcome-report_3242"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "case_id": "case_586",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_586"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-04-24",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary": "dealer_no_show_rate <= 18.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "chars": 661,
+    "title": "# Renault \u00b7 Get small fleets to a Kangoo test drive"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_586"
+   },
+   "result": [
+    {
+     "scope_id": "scope_638",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Small fleet buyers who opened a participating dealer page",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_639",
+     "region": "Lyon",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small fleet buyers who opened a participating dealer page",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Renault dealer group wants more attended test drives in Greater London. Which of the two fixed reservations yields t..."
+   },
+   "result": {
+    "single_block": true,
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Choose between two fixed reservations; book at most one complete block at its signed amount, no partial blocks.",
+     "Projected outcomes per block = (quoted budget / historical spend on that ad) * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+     "Qualifying outcome: an eligible business attending a test drive in the featured electric trim (Kangoo E-Tech); credited once per eligible business.",
+     "Secondary limit: dealer no-show rate must be <= 18.0%, checked using the settled historical secondary rate.",
+     "Objective: maximize confirmed qualifying outcomes in Greater London."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_638",
+    "as_of": "2026-04-24"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_1287"
+     ],
+     "spend": 454.8,
+     "outcomes": 96,
+     "outcome_status": "confirmed",
+     "secondary": [
+      65,
+      415,
+      "confirmed"
+     ],
+     "cap": 139.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_76",
+     "deliveries": [
+      "delivery_1288"
+     ],
+     "spend": 454.8,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      392,
+      "confirmed"
+     ],
+     "cap": 73.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_638"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_729",
+     "ad_id": "ad_75",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-21",
+     "reported_on": "2026-04-21"
+    },
+    {
+     "limit_id": "ad-limit_728",
+     "ad_id": "ad_75",
+     "max_spend_usd": 139.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-23",
+     "reported_on": "2026-04-23"
+    },
+    {
+     "limit_id": "ad-limit_730",
+     "ad_id": "ad_76",
+     "max_spend_usd": 73.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-23",
+     "reported_on": "2026-04-23"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_639",
+    "as_of": "2026-04-24"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_1289"
+     ],
+     "spend": 454.8,
+     "outcomes": 186,
+     "outcome_status": "confirmed",
+     "secondary": [
+      84,
+      546,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 155.0,
+    "constraints": {
+     "single_block": true,
+     "wants_test": true,
+     "notes": [
+      "Choose between two fixed reservations; book at most one complete block at its signed amount, no partial blocks.",
+      "Projected outcomes per block = (quoted budget / historical spend on that ad) * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+      "Qualifying outcome: an eligible business attending a test drive in the featured electric trim (Kangoo E-Tech); credited once per eligible business.",
+      "Secondary limit: dealer no-show rate must be <= 18.0%, checked using the settled historical secondary rate.",
+      "Objective: maximize confirmed qualifying outcomes in Greater London."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope": {
+       "scope_id": "scope_638"
+      },
+      "allocation_usd": 139
+     }
+    ],
+    "unallocated": 16
+   }
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_75"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_75 as approved",
+     "B: ad_75 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it adds confirmed attended eligible kangoo e tech test drive per dollar and dealer no show rate stays <= 18%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "discover-kangoo-28046608111677272.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

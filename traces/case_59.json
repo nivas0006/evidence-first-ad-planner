@@ -1,0 +1,286 @@
+{
+ "case_id": "case_59",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_59"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-24",
+    "objective": "net_value",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_59"
+   },
+   "result": [
+    {
+     "scope_id": "scope_340",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Customers choosing between the oolong and matcha pickup drinks",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_341",
+     "region": "Ho Chi Minh City",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Customers choosing between the oolong and matcha pickup drinks",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket. Use t..."
+   },
+   "result": {
+    "reservation_mode": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The request refers to signed contribution terms for each ad, but gives no numeric values, so unit_values is left empty.",
+     "The request refers to a cancellation ceiling, and the client brief gives it as paid_pickup_cancellation_rate <= 8.0%, but the request states no historical rate. Eligibility is checked against the settled historical secondary rate.",
+     "The request refers to a per-order incentive but gives no amount, so none is reported.",
+     "Qualifying outcome: count each paid featured tiramisu drink order once, after fulfillment.",
+     "The reservations are full-budget alternatives. Use at most one, and leave the budget unallocated if neither offers positive net value.",
+     "Projected outcomes = floor(reservation price \u00d7 historical outcomes per historical ad dollar).",
+     "Net value = projected outcomes \u00d7 (signed contribution per order \u2212 per-order incentive) \u2212 reservation price.",
+     "There is one Los Angeles pickup placement, and finance counts contribution from the whole pickup basket."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_340",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_832"
+     ],
+     "spend": 1024.2,
+     "outcomes": 160,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      970,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_831"
+     ],
+     "spend": 1024.2,
+     "outcomes": 220,
+     "outcome_status": "confirmed",
+     "secondary": [
+      47,
+      799,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_340"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_737",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    },
+    {
+     "limit_id": "ad-limit_739",
+     "ad_id": "ad_102",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    },
+    {
+     "limit_id": "ad-limit_738",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-25",
+     "reported_on": "2026-07-25"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_341",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_833"
+     ],
+     "spend": 1024.2,
+     "outcomes": 270,
+     "outcome_status": "confirmed",
+     "secondary": [
+      50,
+      930,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 135.0,
+    "constraints": {
+     "unit_values": {
+      "ad_101": 8.649999999999999,
+      "ad_102": 5.75
+     },
+     "reservation_mode": true,
+     "notes": [
+      "The request refers to signed contribution terms for each ad, but gives no numeric values, so unit_values is left empty.",
+      "The request refers to a cancellation ceiling, and the client brief gives it as paid_pickup_cancellation_rate <= 8.0%, but the request states no historical rate. Eligibility is checked against the settled historical secondary rate.",
+      "The request refers to a per-order incentive but gives no amount, so none is reported.",
+      "Qualifying outcome: count each paid featured tiramisu drink order once, after fulfillment.",
+      "The reservations are full-budget alternatives. Use at most one, and leave the budget unallocated if neither offers positive net value.",
+      "Projected outcomes = floor(reservation price \u00d7 historical outcomes per historical ad dollar).",
+      "Net value = projected outcomes \u00d7 (signed contribution per order \u2212 per-order incentive) \u2212 reservation price.",
+      "There is one Los Angeles pickup placement, and finance counts contribution from the whole pickup basket."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope": {
+       "scope_id": "scope_340"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "tiramisu-teas-1-1714832280077078-02.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_101 at scope_340 (Los Angeles), the single pickup placement. It is eligible, its confirmed cancellation rate of 6.19% (60/970) is inside the 8% ceiling, and the reservation is within its cap. ad_102 at scope_340 also passed the limit (5.88%), but the reservations are full-budget alternatives and only one can be booked. The pack does not show the signed per-ad contribution values or the per-order incentive, so I cannot show the net-value comparison here. The fixed allocation reflects that comparison, and I have not changed it. ad_102 at scope_341 (Ho Chi Minh City) is rejected because the scope is not eligible. The plan would change if the signed contribution terms or incentive differ from what the allocation used, or if cancellations settle above 8%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "action": "edit",
+      "element": "call to action",
+      "reference": "Copy line: \"Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\" (cta=None)",
+      "proposed_change": "Add an explicit pickup CTA, such as \"Order for pickup\", after the choice line so the ad ends with an action that leads to a paid, fulfilled featured tiramisu drink order.",
+      "reason": "The ad has no CTA. This is a clarity fix, not a performance claim, because no completed comparison has isolated any creative element.",
+      "source_id": "ad_101"
+     },
+     {
+      "ad_variant_id": "ad_101",
+      "action": "edit",
+      "element": "image and copy alignment",
+      "reference": "Poster visual: \"tea'ramisu Matcha Latte\" with \"Matcha tea base\", \"tiramisu base\" and \"Silky cap\" handwritten labels, against the copy offering oolong or matcha",
+      "proposed_change": "Make the image and copy offer the same drinks. Either name the matcha latte and its cap in the copy, or add a Da Hong Pao oolong tiramisu drink to the visual.",
+      "reason": "The visual shows only the matcha drinks, while the copy asks the viewer to choose between oolong and matcha. A mismatch could confuse which drink counts as the featured tiramisu order.",
+      "source_id": "ad_101"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

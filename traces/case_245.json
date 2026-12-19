@@ -1,0 +1,280 @@
+{
+ "case_id": "case_245",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-15",
+    "objective": "net_value",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary": "eligible_case_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "chars": 681,
+    "title": "# DailyObjects \u00b7 Sell the Stack Leatherette case"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result": [
+    {
+     "scope_id": "scope_449",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "DailyObjects visitors comparing Stack case finishes",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_450",
+     "region": "Dubai",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "DailyObjects visitors comparing Stack case finishes",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contrib..."
+   },
+   "result": {
+    "reservation_mode": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective is net value on kept Stack Leatherette orders; qualifying orders must be eligible Stack Leatherette orders that are paid, fulfilled, and kept after the return window.",
+     "The reservations are full-budget alternatives; use at most one, and leave the budget unallocated if neither offers positive net value.",
+     "Projected outcomes = floor(reservation price x historical outcomes per historical ad dollar).",
+     "Net value = projected qualifying orders x (signed contribution per qualifying order before incentives minus the per-order incentive in this request) minus the reservation price.",
+     "Eligibility check uses the settled historical secondary rate (eligible_case_return_rate must be <= 10.0%).",
+     "The request refers to a signed contribution per ad form and an offer credit/per-order incentive, but states no numeric values, so none are reported."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_449",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_997"
+     ],
+     "spend": 661.25,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      472,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_998"
+     ],
+     "spend": 661.25,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      345,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_449"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_743",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-14",
+     "reported_on": "2026-05-14"
+    },
+    {
+     "limit_id": "ad-limit_745",
+     "ad_id": "ad_34",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-14",
+     "reported_on": "2026-05-14"
+    },
+    {
+     "limit_id": "ad-limit_744",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-16",
+     "reported_on": "2026-05-16"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_450",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_999"
+     ],
+     "spend": 661.25,
+     "outcomes": 165,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      508,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 150.0,
+    "constraints": {
+     "unit_values": {
+      "ad_33": 9.75,
+      "ad_34": 6.65
+     },
+     "reservation_mode": true,
+     "notes": [
+      "Objective is net value on kept Stack Leatherette orders; qualifying orders must be eligible Stack Leatherette orders that are paid, fulfilled, and kept after the return window.",
+      "The reservations are full-budget alternatives; use at most one, and leave the budget unallocated if neither offers positive net value.",
+      "Projected outcomes = floor(reservation price x historical outcomes per historical ad dollar).",
+      "Net value = projected qualifying orders x (signed contribution per qualifying order before incentives minus the per-order incentive in this request) minus the reservation price.",
+      "Eligibility check uses the settled historical secondary rate (eligible_case_return_rate must be <= 10.0%).",
+      "The request refers to a signed contribution per ad form and an offer credit/per-order incentive, but states no numeric values, so none are reported."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_449"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_33 at scope_449 (Mumbai), as the allocation is fixed. That scope is eligible with a $150 cap, and its settled return rate of 36/472 (7.63%) is within the 10% limit. The pack does not state the signed contribution per order or the per-order incentive, so I cannot restate the net-value figure and the plan relies on the pre-checked allocation. The ad_33 and ad_34 forms differ (eight-image set versus a single image), and the net-value rule uses a separate signed contribution for each form. ad_34 at scope_449 also passed the limit (25/345, 7.25%) and shows more historical outcomes (110 vs 90), so the plan depends on the form-level contribution favoring ad_33. ad_33 at scope_450 (Dubai) is rejected because the scope is not eligible, despite 165 outcomes and a 7.09% return rate. The plan would change if the signed contribution minus the incentive no longer covers the $150 reservation, in which case the budget should stay unallocated.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_33",
+      "action": "edit",
+      "element": "call to action",
+      "reference": "copy line: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" (cta=None)",
+      "proposed_change": "Add an explicit CTA such as \"Find your phone model\" after this line, keeping the copy otherwise unchanged. Treat it as an untested hypothesis, not a proven lift.",
+      "reason": "The ad currently has no CTA. The copy already points to model fit, which matters for kept orders. No completed comparison isolates any creative element, so no effect can be credited.",
+      "source_id": "ad_33"
+     },
+     {
+      "ad_variant_id": "ad_33",
+      "action": "keep",
+      "element": "image set order and fit-and-finish imagery",
+      "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through -08.jpg",
+      "proposed_change": "Keep the eight-image set and sequence as is while the budget runs, so the funded form stays the one the allocation was based on.",
+      "reason": "The allocation rests on this form's signed contribution. Changing the images mid-flight would alter the form and undermine the basis for funding it. Its return rate of 7.63% (36/472) is within the 10% limit.",
+      "source_id": "secondary-report_1066"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

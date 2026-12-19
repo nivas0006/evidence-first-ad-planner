@@ -1,0 +1,308 @@
+{
+ "case_id": "case_287",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_287"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-23",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_287"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1215",
+     "region": "Parbhani",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People checking directions to the local Amul parlour",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1216",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "People checking directions to the local Amul parlour",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1217",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "People checking directions to the local Amul parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1218",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People checking directions to the local Amul parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2151"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2151 as the reference extract for this review.",
+     "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client; this is a benchmark-validity question, and no benchmark figures are given in the request."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1215",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_2151"
+     ],
+     "spend": 312.76,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1216",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_2148"
+     ],
+     "spend": 331.12,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      160,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1217",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_2149"
+     ],
+     "spend": 331.12,
+     "outcomes": 44,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      247,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1218",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_2150"
+     ],
+     "spend": 390.04,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      480,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "reference_delivery": "delivery_2151",
+     "notes": [
+      "Use delivery_2151 as the reference extract for this review.",
+      "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client; this is a benchmark-validity question, and no benchmark figures are given in the request."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_1216"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2151"
+   },
+   "result": "delivery_2151 (Amul, campaign, ad_72) ran 2026-04-21 in Parbhani: $312.76, 50740 impressions, 876 clicks; reports: landing_engaged_session=228 (Engaged sessions. The final day is a partial export. Reporting window 2026-04-15 through 2026-04-21.); landing_page_session=4344 (Session denominator for this dashboard. The final day is incomplete.). Comparable benchmark: no because it reports landing_engaged_session, landing_page_session rather than verified eligible in store purchase; its scope (Parbhani, People checking directions to the local Amul parlour) is not bookable for this client."
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "parbhani-parlour-1705825387657865.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_72 in scope_1216 (Parbhani). It is eligible, has a $150 cap, and has confirmed results: 60 verified purchases at $5.52 each, with an invalid campaign code rate of 7.5%, inside the 10% limit. ad_71 in scope_1217 (Nashik) is also fundable but costs more per purchase at $7.53, so it gets nothing. ad_71 in scope_1218 shows the lowest cost at $3.90, but the scope is not eligible, so it cannot be funded. ad_72 in scope_1215 is rejected because the scope is not eligible and has no confirmed purchase or code-validity data. The plan would change if scope_1218 became eligible, or if new confirmed results shifted the cost gap between Parbhani and Nashik.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_72",
+      "action": "edit",
+      "element": "copy",
+      "reference": "\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"",
+      "proposed_change": "Add a line telling buyers to keep their store receipt and use their campaign code at purchase, so that the purchase can be verified.",
+      "reason": "The outcome only counts if the receipt is verified against a campaign code. The current copy only invites people to look around and never mentions the code or receipt. This is a suggestion, not a tested result, and no comparison has isolated any creative element.",
+      "source_id": "outcome-report_4511"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "keep",
+      "element": "image",
+      "reference": "media/amul/parbhani-parlour-1705825387657865.jpg",
+      "proposed_change": "Keep the Parbhani parlour image unchanged while the spend runs.",
+      "reason": "This ad and scope have confirmed purchases at $5.52 each and a 7.5% invalid code rate. Changing several things at once would make it harder to read the next results.",
+      "source_id": "secondary-report_2191"
+     }
+    ],
+    "peer_note": "delivery_2151 is not a fair benchmark: it reports engaged landing sessions rather than verified eligible in-store purchases, and its Parbhani directions-checking scope is not bookable for this client."
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

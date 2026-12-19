@@ -1,0 +1,292 @@
+{
+ "case_id": "case_134",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_134"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-12-12",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_134"
+   },
+   "result": [
+    {
+     "scope_id": "scope_142",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Adults near participating Secret Santa posters",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_143",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Adults near participating Secret Santa posters",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: a gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+     "The account team attributes the improvement in confirmed gift claims to a single creative edit. The request asks what can be claimed and where it could be repeated, but sets no budget, cap, test, or approval rules."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_142",
+    "as_of": "2026-12-12"
+   },
+   "result": [
+    {
+     "ad": "ad_148",
+     "deliveries": [
+      "delivery_547"
+     ],
+     "spend": 506.16,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      642,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_546"
+     ],
+     "spend": 506.16,
+     "outcomes": 66,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      660,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_143",
+    "as_of": "2026-12-12"
+   },
+   "result": [
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_548"
+     ],
+     "spend": 430.2,
+     "outcomes": 180,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      498,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: a gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+      "The account team attributes the improvement in confirmed gift claims to a single creative edit. The request asks what can be claimed and where it could be repeated, but sets no budget, cap, test, or approval rules."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_148",
+      "scope": {
+       "scope_id": "scope_142"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_134"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_21"
+     ],
+     "delivery_ids": [
+      "delivery_546"
+     ],
+     "spend_usd": 506.16,
+     "qualifying_outcomes": 66,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.67,
+     "secondary_numerator": 48,
+     "secondary_denominator": 660,
+     "secondary_rate_pct": 7.27,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_148"
+     ],
+     "delivery_ids": [
+      "delivery_547"
+     ],
+     "spend_usd": 506.16,
+     "qualifying_outcomes": 150,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.37,
+     "secondary_numerator": 42,
+     "secondary_denominator": 642,
+     "secondary_rate_pct": 6.54,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bc260a3dd4_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_148 in Greater London (scope_142), the only eligible and fundable candidate with the lowest cost per confirmed claim ($3.37) and a rejected-area-claim rate of 6.54%, inside the 8% limit. ad_21 is fundable but cost $7.67 per claim, so it gets nothing. ad_23 has the lowest CPO ($2.39) but is rejected because West Midlands is not an eligible scope. The plan would change if a clean single-element test were completed or if West Midlands became eligible.",
+    "findings": {
+     "ab-test_134": "ad_21 (Learn More) produced 66 confirmed claims at $7.67 each with a 7.27% rejected-area rate (48/660). ad_148 (See Details) produced 150 confirmed claims at $3.37 each with a 6.54% rate (42/642). Both arms met the 8% limit and had equal spend ($506.16). The test is not a single-element isolation (isolates_single_element is false): ad_148 changed the CTA and also added the opening body-copy line \"Find a participating Secret Santa poster to start your gift claim.\" So the improvement cannot be credited to the CTA edit alone. The supportable claim is that the combined ad_148 variant (new CTA plus added copy line) beat ad_21 in Greater London on the same media asset. Repeating it elsewhere is untested, and ad_23 (different media, not eligible) is not a valid comparison."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_148",
+      "action": "keep",
+      "element": "Combined copy and CTA: 'Find a participating Secret Santa poster to start your gift claim.' with 'See Details'",
+      "reference": "Copy line: \"Find a participating Secret Santa poster to start your gift claim.\"",
+      "proposed_change": "Keep ad_148 as is in scope_142 and describe the result as coming from the combined copy and CTA change, not the CTA alone.",
+      "reason": "ab-test_134 shows ad_148 at $3.37 per claim against $7.67 for ad_21, with the secondary rate within limit, but two elements changed together.",
+      "source_id": "ab-test_134"
+     },
+     {
+      "ad_variant_id": "ad_21",
+      "action": "edit",
+      "element": "CTA label and opening copy line, tested separately",
+      "reference": "ad_21 CTA \"Learn More\" and copy starting \"What if you could send a free gift, in secret, to someone special?\"",
+      "proposed_change": "If the team wants to credit one element, run a follow-up where only the CTA or only the added line is changed against ad_21, with media, offer and spend held fixed.",
+      "reason": "The completed comparison changed both the CTA and the body copy, so neither can be credited individually.",
+      "source_id": "ab-test_134"
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "action": "keep",
+      "element": "Shushing Santa 10s media on ad_23",
+      "reference": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+      "proposed_change": "Do not fund or use as a benchmark until West Midlands is an eligible scope; then test it on its own.",
+      "reason": "Its low CPO ($2.39) comes from an ineligible scope with different media, so it says nothing about the CTA or copy edit."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

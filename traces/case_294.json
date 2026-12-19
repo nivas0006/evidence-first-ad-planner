@@ -1,0 +1,286 @@
+{
+ "case_id": "case_294",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_294"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-14",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_294"
+   },
+   "result": [
+    {
+     "scope_id": "scope_150",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Households checking whether four unlocked phones can switch",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_151",
+     "region": "Houston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households checking whether four unlocked phones can switch",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed p..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Crediting rule: one eligible household is credited when four distinct lines are active and the required number transfers are complete within seven days of the ad click.",
+     "The request asks what can be claimed for a single creative edit and where it could be repeated. It names no market, test design, budget, cap, unit value, or review date.",
+     "The client's secondary limit is a number-transfer failure rate of 10.0% or less."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_150",
+    "as_of": "2026-03-14"
+   },
+   "result": [
+    {
+     "ad": "ad_152",
+     "deliveries": [
+      "delivery_559"
+     ],
+     "spend": 621.54,
+     "outcomes": 162,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      381,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_558"
+     ],
+     "spend": 621.54,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      245,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_151",
+    "as_of": "2026-03-14"
+   },
+   "result": [
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_560"
+     ],
+     "spend": 528.3,
+     "outcomes": 192,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      564,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Crediting rule: one eligible household is credited when four distinct lines are active and the required number transfers are complete within seven days of the ad click.",
+      "The request asks what can be claimed for a single creative edit and where it could be repeated. It names no market, test design, budget, cap, unit value, or review date.",
+      "The client's secondary limit is a number-transfer failure rate of 10.0% or less."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_152",
+      "scope": {
+       "scope_id": "scope_150"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_294"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_28"
+     ],
+     "delivery_ids": [
+      "delivery_558"
+     ],
+     "spend_usd": 621.54,
+     "qualifying_outcomes": 78,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.97,
+     "secondary_numerator": 21,
+     "secondary_denominator": 245,
+     "secondary_rate_pct": 8.57,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_152"
+     ],
+     "delivery_ids": [
+      "delivery_559"
+     ],
+     "spend_usd": 621.54,
+     "qualifying_outcomes": 162,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.84,
+     "secondary_numerator": 33,
+     "secondary_denominator": 381,
+     "secondary_rate_pct": 8.66,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bring-your-phone-still-1448495016928983.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_152 in Dallas\u2013Fort Worth (scope_150), which is eligible, within its $145 cap, and has confirmed results: 162 qualifying households at $3.84 each, with a 8.66% number-transfer failure rate against the 10% limit. ad_28 in the same scope also meets the limit but costs $7.97 per outcome, so it is not funded. ad_29 in Houston has a lower cost per outcome ($2.75) but is rejected because scope_151 is not eligible. A clean test that changes only one element would be needed before crediting or repeating any single edit elsewhere.",
+    "findings": {
+     "ab-test_294": "ad_28 (Shop Now) had 78 qualifying households at $7.97 each, with a 8.57% transfer failure rate (21/245). ad_152 (Learn More) had 162 at $3.84 each, with 8.66% (33/381). Both arms had equal spend of $621.54 and both met the 10% limit. The comparison is flagged as not isolating a single element. The CTA changed from Shop Now to Learn More, but ad_152 also adds the opening line \"Check all four devices before you start switching your household.\" So the improvement cannot be credited to the CTA edit alone. What can be claimed is that the ad_152 package (new opening line plus Learn More CTA) beat ad_28 in Dallas\u2013Fort Worth, with the transfer failure rate within the limit. Do not claim the CTA as the cause or promise the same lift in other markets."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_152",
+      "action": "keep",
+      "element": "Opening copy line plus Learn More CTA (as one package)",
+      "reference": "Copy line: \"Check all four devices before you start switching your household.\"",
+      "proposed_change": "Keep running unchanged in scope_150. Describe the result as a package win, not a CTA win.",
+      "reason": "It has the lowest cost per outcome among eligible candidates, and its transfer failure rate stays within the limit.",
+      "source_id": "ab-test_294"
+     },
+     {
+      "ad_variant_id": "ad_28",
+      "action": "edit",
+      "element": "CTA label only, for a future isolating comparison",
+      "reference": "ad_28 copy \"Bring four eligible phones and see whether your household qualifies...\" with CTA Shop Now",
+      "proposed_change": "If the client wants the CTA credited, run ad_28's identical copy and the same still (four hands holding phones) with Learn More as the only change, with equal spend and dates.",
+      "reason": "The completed test changed both the opening line and the CTA, so neither can be credited separately. A one-element comparison is the only way to support a claim about the CTA.",
+      "source_id": "ab-test_294"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

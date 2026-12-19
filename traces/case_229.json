@@ -1,0 +1,276 @@
+{
+ "case_id": "case_229",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_229"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-12-13",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_229"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1177",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Christmas gift shoppers checking how to claim a bar",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1178",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Christmas gift shoppers checking how to claim a bar",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confir..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2096",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1177",
+    "as_of": "2026-12-13"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_2093"
+     ],
+     "spend": 1011.24,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      400,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_2094"
+     ],
+     "spend": 1011.24,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      468,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1178",
+    "as_of": "2026-12-13"
+   },
+   "result": [
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_2095"
+     ],
+     "spend": 1190.97,
+     "outcomes": 216,
+     "outcome_status": "confirmed",
+     "secondary": [
+      54,
+      1026,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "reference_delivery": "delivery_2096",
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_1177"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2096"
+   },
+   "result": "delivery_2096 (Lindt, peer, ad_20) ran 2026-12-02 in Greater London: $895.7, 59260 impressions, 1420 clicks; reports: engagement_interaction=1710 (All counted interactions, including clicks and reactions. Reporting window 2026-11-19 through 2026-12-02.); fulfilled_paid_chocolate_gift_order=80 (Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.). Comparable benchmark: no because it is a Lindt peer ad; it reports engagement_interaction, fulfilled_paid_chocolate_gift_order rather than confirmed eligible gift claim; its scope (Greater London, Christmas gift shoppers checking how to claim a bar) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_21"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_21 as approved",
+     "B: ad_21 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. Switch to B only if it lowers cost per confirmed eligible gift claim and rejected eligible area claim rate stays <= 8% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bc260a3dd4_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_21 in Greater London (scope_1177). It has the lowest cost per confirmed eligible gift claim of the fundable options at $8.03 (126 confirmed outcomes), and its rejected eligible-area claim rate is 4.0%, within the 8% limit. ad_23 in Greater London is also fundable but costs more per claim ($11.24) and has a higher rejection rate (5.77%), so it gets no budget. ad_23 in West Midlands looks cheapest at $5.51, but scope_1178 is not eligible and has no cap, so it cannot be funded. Lindt's delivery_2096 is not a usable benchmark for the target. This plan would change if West Midlands became eligible or if the test shows a better first line.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_21 as approved",
+      "B: ad_21 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Greater London audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Greater London audience at random. Switch to B only if it lowers cost per confirmed eligible gift claim and rejected eligible area claim rate stays <= 8% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_21",
+      "action": "edit",
+      "element": "first line of copy (test arm B)",
+      "reference": "\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\"",
+      "proposed_change": "Rewrite the opening so it states the qualifying next step, such as scanning the QR code on the poster to claim, instead of the open-ended question. Keep the offer and CTA unchanged.",
+      "reason": "The current line does not say how a claim is confirmed. The test isolates whether a clearer first line lowers cost per confirmed eligible gift claim without raising rejections.",
+      "source_id": "ad_21"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "Postal-window visual, drawing on the Lindt peer's 'checking how to claim a bar' scope",
+      "reference": "Cadbury Secret Santa Postal Service window frame with the shushing Santa and fairy lights, shown in the reference frame",
+      "proposed_change": "Create a new variant for a later test that adds a short on-screen 'Scan the QR code to claim' line on the postal window pane, and keep the shushing Santa sign above it. This idea comes from the peer's claim-checking audience and is not a proven result.",
+      "reason": "The peer's scope shows shoppers actively looking for how to claim. The postal window is a clear place to state the step visually, in line with the 'Scan QR code' fine print.",
+      "source_id": "delivery_2096"
+     }
+    ],
+    "peer_note": "Not a fair benchmark: Lindt's delivery_2096 reports engagement interactions and paid gift orders rather than confirmed eligible gift claims, and its scope is not bookable for this client, so it cannot set the engagement target."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

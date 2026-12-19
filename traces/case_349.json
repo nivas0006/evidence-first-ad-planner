@@ -1,0 +1,250 @@
+{
+ "case_id": "case_349",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_349"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-20",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "intended_audience_share_of_delivered_guides >= 80.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_349"
+   },
+   "result": [
+    {
+     "scope_id": "scope_507",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "API architects comparing ways to manage duplicate services",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_508",
+     "region": "Berlin",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "API architects comparing ways to manage duplicate services",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Postman\u2019s acquisition lead needs to justify the next US guide buy. Minimize cost per confirmed intended-guide download a..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective: minimize cost per unique confirmed intended-guide download (first confirmed delivery of the version advertised to that person is credited).",
+     "Secondary limit: audited intended-audience share of delivered guides must be at least 80%.",
+     "Audited rate = audited successful PDF deliveries to people whose role fits the advertised guide divided by all audited successful PDF deliveries; failed deliveries are excluded from the denominator.",
+     "Audit combines role verification with the guide's audience list."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_507",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_1086"
+     ],
+     "spend": 631.08,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      93,
+      120,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 77.50% fails >= 80%"
+     ]
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_1087"
+     ],
+     "spend": 631.08,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      104,
+      130,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_508",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_1088"
+     ],
+     "spend": 631.08,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "notes": [
+      "Objective: minimize cost per unique confirmed intended-guide download (first confirmed delivery of the version advertised to that person is credited).",
+      "Secondary limit: audited intended-audience share of delivered guides must be at least 80%.",
+      "Audited rate = audited successful PDF deliveries to people whose role fits the advertised guide divided by all audited successful PDF deliveries; failed deliveries are excluded from the denominator.",
+      "Audit combines role verification with the guide's audience list."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_25",
+      "scope": {
+       "scope_id": "scope_507"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-finserv-guide-4126846444292440.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_25 in scope_507 (United States). It is the only fundable candidate: it has 90 confirmed outcomes at a cost per outcome of 7.01, and its audited intended-audience share is 80.0% (104/130), which just meets the 80% limit. ad_24 in scope_507 has a lower cost per outcome of 5.01, but its audited share is 77.5% (93/120), so it fails the limit. ad_24 in scope_508 (Berlin) is not eligible and has no secondary metric at cutoff, so it was rejected. The plan would change if ad_25's audited share drops below 80% or if ad_24's audited share is shown to reach 80%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_25",
+      "action": "keep",
+      "element": "Audience-qualifying copy line",
+      "reference": "\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"",
+      "proposed_change": "Keep the financial-services qualifier at the start of the copy and keep the FinServ guide image.",
+      "reason": "This is the only variant that passes the audience limit, at 80.0% (104/130). No completed comparison isolated the copy or image, so this is a hypothesis rather than a credited cause. The margin over the limit is thin.",
+      "source_id": "secondary-report_2502"
+     },
+     {
+      "ad_variant_id": "ad_24",
+      "action": "edit",
+      "element": "Opening copy line",
+      "reference": "\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+      "proposed_change": "Name the intended reader's role or industry in the first sentence, as ad_25 does with \"Building APIs in financial services?\", so that fewer off-fit people download the guide.",
+      "reason": "ad_24 has a lower cost per outcome of 5.01 but a 77.5% audited share (93/120), below the limit. A broad opening line may attract off-fit readers, but this is untested.",
+      "source_id": "secondary-report_2501"
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "action": "edit",
+      "element": "Image title text",
+      "reference": "Guide cover title \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\" in media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+      "proposed_change": "Make the cover title larger so the financial-services audience cue is readable at small sizes, and keep the \"Read the guide\" button as is.",
+      "reason": "A clearer audience cue on the image could help keep the audited share above 80% while the cost per outcome is 7.01. Treat it as a hypothesis to test later.",
+      "source_id": "outcome-report_2258"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

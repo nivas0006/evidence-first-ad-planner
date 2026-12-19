@@ -1,0 +1,319 @@
+{
+ "case_id": "case_479",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_479"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-07-17",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary": "eligible_soundgear_clips_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "chars": 622,
+    "title": "# JBL \u00b7 Sell Soundgear Clips for everyday plans"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_479"
+   },
+   "result": [
+    {
+     "scope_id": "scope_227",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Shoppers comparing open-ear clips for daily use",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_228",
+     "region": "Florida",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers comparing open-ear clips for daily use",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California b..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The request asks whether the proposed creative edit from the existing A/B report can be applied in California before the next flight. It does not ask for a new test.",
+     "A qualifying outcome is a paid, fulfilled Soundgear Clips order that the customer keeps through the return window.",
+     "The client's secondary limit is an eligible Soundgear Clips return rate of 10.0% or lower. This comes from the client objective, not the request text.",
+     "The request states no minimum outcome count, unit values, shared caps, test fees, review date, required creative or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_227",
+    "as_of": "2026-07-17"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_675"
+     ],
+     "spend": 1109.88,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      472,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_181",
+     "deliveries": [
+      "delivery_676"
+     ],
+     "spend": 1109.88,
+     "outcomes": 189,
+     "outcome_status": "confirmed",
+     "secondary": [
+      54,
+      618,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_228",
+    "as_of": "2026-07-17"
+   },
+   "result": [
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_677"
+     ],
+     "spend": 943.38,
+     "outcomes": 234,
+     "outcome_status": "confirmed",
+     "secondary": [
+      64,
+      704,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "The request asks whether the proposed creative edit from the existing A/B report can be applied in California before the next flight. It does not ask for a new test.",
+      "A qualifying outcome is a paid, fulfilled Soundgear Clips order that the customer keeps through the return window.",
+      "The client's secondary limit is an eligible Soundgear Clips return rate of 10.0% or lower. This comes from the client objective, not the request text.",
+      "The request states no minimum outcome count, unit values, shared caps, test fees, review date, required creative or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_181",
+      "scope": {
+       "scope_id": "scope_227"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_479"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_117"
+     ],
+     "delivery_ids": [
+      "delivery_675"
+     ],
+     "spend_usd": 1109.88,
+     "qualifying_outcomes": 108,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 10.28,
+     "secondary_numerator": 44,
+     "secondary_denominator": 472,
+     "secondary_rate_pct": 9.32,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_181"
+     ],
+     "delivery_ids": [
+      "delivery_676"
+     ],
+     "spend_usd": 1109.88,
+     "qualifying_outcomes": 189,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.87,
+     "secondary_numerator": 54,
+     "secondary_denominator": 618,
+     "secondary_rate_pct": 8.74,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_181"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_181 as approved",
+     "B: ad_181 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible soundgear clips order and eligible soundgear clips return rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7d79869250_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_181 in California (scope_227), which is eligible and at its $150 cap. It has the lowest eligible cost per retained order (5.87 vs 10.28 for ad_117) and its return rate of 8.74% is inside the 10% limit. ad_117 is fundable but costs more per outcome, so it gets nothing. ad_118 in Florida (scope_228) has the lowest cost per outcome (4.03) but is rejected because the scope is not eligible. The plan would change if California eligibility or the cap changed, or if a later test showed the added first line no longer lowers cost per retained order while returns stay within the limit.",
+    "findings": {
+     "ab-test_479": "Randomized arms held audience eligibility, platform, placement, dates, media asset, offer, original body copy, CTA label and total arm spend fixed. Only the caption opener varied. Arm 1 (ad_117, original copy) had 108 confirmed retained eligible orders at 10.28 cost per outcome, with a return rate of 9.32% (44/472). Arm 2 (ad_181, opener 'See how the clip sits around your ear before choosing a pair.') had 189 confirmed retained eligible orders at 5.87, with a return rate of 8.74% (54/618). Both arms met the 10% limit. Because a single element was isolated, the lower cost per retained order and the slightly lower return rate can be credited to the added first line. The edit can be applied in California before the next flight."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_181",
+      "action": "keep",
+      "element": "Caption opening line",
+      "reference": "Copy line: \"See how the clip sits around your ear before choosing a pair.\"",
+      "proposed_change": "Keep the line as the first line of the caption in California, with the rest of the copy, 'Shop now' CTA and media unchanged.",
+      "reason": "It is the only element that differed in the completed randomized comparison. It cut cost per retained eligible order and stayed within the return limit.",
+      "source_id": "ab-test_479"
+     },
+     {
+      "ad_variant_id": "ad_181",
+      "action": "new",
+      "element": "Video framing (untested idea)",
+      "reference": "Image detail: the frame of the woman walking through the airport terminal, with curly hair around her ears and the clips hard to see at full-frame distance",
+      "proposed_change": "Add a brief close-up of the clip on the ear, so the visual delivers what the caption promises ('how the clip sits around your ear').",
+      "reason": "The caption sets up a fit check, but the wide airport shot shows little ear detail. This is a hypothesis with no test result behind it, so it should not be applied without its own comparison.",
+      "source_id": "ad_181"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

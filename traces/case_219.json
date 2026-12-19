@@ -1,0 +1,305 @@
+{
+ "case_id": "case_219",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_219"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-05",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_219"
+   },
+   "result": [
+    {
+     "scope_id": "scope_137",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "iPhone users browsing pickup at nearby Starbucks stores",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_138",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone users browsing pickup at nearby Starbucks stores",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_139",
+     "region": "Seattle",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Open prospecting outside the assigned eligibility cohort",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the rep..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_137",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_539"
+     ],
+     "spend": 880.16,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      88,
+      1008,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_146",
+     "deliveries": [
+      "delivery_540"
+     ],
+     "spend": 528.08,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      400,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_138",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_542"
+     ],
+     "spend": 748.0,
+     "outcomes": 232,
+     "outcome_status": "confirmed",
+     "secondary": [
+      88,
+      960,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_139",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    {
+     "ad": "ad_146",
+     "deliveries": [
+      "delivery_541"
+     ],
+     "spend": 352.08,
+     "outcomes": 144,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      320,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_137"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_219"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_13"
+     ],
+     "delivery_ids": [
+      "delivery_539"
+     ],
+     "spend_usd": 880.16,
+     "qualifying_outcomes": 104,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.46,
+     "secondary_numerator": 88,
+     "secondary_denominator": 1008,
+     "secondary_rate_pct": 8.73,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_146"
+     ],
+     "delivery_ids": [
+      "delivery_540"
+     ],
+     "spend_usd": 528.08,
+     "qualifying_outcomes": 48,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 11.0,
+     "secondary_numerator": 32,
+     "secondary_denominator": 400,
+     "secondary_rate_pct": 8.0,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_13"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_13 as approved",
+     "B: ad_13 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Seattle audience at random. After both arms settle, switch to B only if it lowers cost per first fulfilled attributed app order and seven day uninstall rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "22122b5677_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

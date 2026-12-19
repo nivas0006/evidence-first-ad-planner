@@ -1,0 +1,299 @@
+{
+ "case_id": "case_468",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_468"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-18",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_468"
+   },
+   "result": [
+    {
+     "scope_id": "scope_947",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Audio shoppers checking whether the Coastal finish can ship locally",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_948",
+     "region": "Massachusetts",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Audio shoppers checking whether the Coastal finish can ship locally",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, counted net of returns (retained_eligible_coastal_collection_order).",
+     "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+     "Objective is net_value (net contribution); spend must be usable before the next operating cutoff (decision cutoff 2026-06-18).",
+     "The request text states no minimum outcome count, per-unit values, shared caps, test terms, creative requirement, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_123",
+    "scope_id": "scope_947",
+    "limit_id": "ad-limit_365"
+   },
+   "result": {
+    "limit_id": "ad-limit_365",
+    "requirement": "Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null,
+    "observed": "The image shows a Bose Sport Open Earbuds ad with the headline 'Flex a cool hue' and the copy invites users to check availability in the Coastal Collection, but nothing visible or in the copy mentions operations approval, stock or contribution by SKU, or that availability is local and non-transferable.",
+    "reference": "Copy line: 'Check availability for Bose Sport Open Earbuds in the Coastal Collection.' The image text reads 'Flex a cool hue' / 'Sport Open Earbuds'."
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_947",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_1764"
+     ],
+     "spend": 804.1,
+     "outcomes": 253,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      336,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_947"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_364",
+     "ad_id": "ad_123",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-12",
+     "reported_on": "2026-06-12"
+    },
+    {
+     "limit_id": "ad-limit_365",
+     "ad_id": "ad_123",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-17",
+     "reported_on": "2026-06-17"
+    },
+    {
+     "limit_id": "ad-limit_366",
+     "ad_id": "ad_123",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-22",
+     "reported_on": "2026-06-18"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_948",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1765"
+     ],
+     "spend": 804.1,
+     "outcomes": 187,
+     "outcome_status": "confirmed",
+     "secondary": [
+      11,
+      253,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_948"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_367",
+     "ad_id": "ad_124",
+     "max_spend_usd": 77.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-17",
+     "reported_on": "2026-06-17"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, counted net of returns (retained_eligible_coastal_collection_order).",
+      "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+      "Objective is net_value (net contribution); spend must be usable before the next operating cutoff (decision cutoff 2026-06-18).",
+      "The request text states no minimum outcome count, per-unit values, shared caps, test terms, creative requirement, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_947"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "coastal-sport-open-earbuds-2400310990780695.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_123 in scope_947 (New York), which is exactly its cap, so nothing is left unallocated. It has confirmed outcomes (253 at a cost per outcome of 3.18) and a confirmed return rate of 4.76%, inside the 8% limit (outcome-report_3707, secondary-report_1833). ad_124 in scope_948 (Massachusetts) also passed its checks (4.35% return rate) but is not funded: it has fewer outcomes (187) at a higher cost per outcome (4.3), and the budget is used up. The plan would change if the budget grew, in which case ad_124 could take up to its 77 cap. It would also change if a confirmed report showed ad_123's return rate rising toward 8%, or if operations stock approval (ad-limit_365) lapsed, since availability is local and cannot be moved between scopes.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_123",
+      "action": "edit",
+      "element": "CTA label",
+      "reference": "cta=Shop Now vs copy line \"Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"",
+      "proposed_change": "Change the CTA from \"Shop Now\" to \"Check availability\" so it matches the copy and the local-stock constraint.",
+      "reason": "Stock is local and non-transferable, so a purchase-style CTA may send clicks to buyers who can't be fulfilled, which hurts retained orders. This is an untested hypothesis, as no completed comparison isolates the CTA.",
+      "source_id": "ad-limit_365"
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "action": "edit",
+      "element": "Image text overlay",
+      "reference": "Image overlay \"Flex a cool hue\" with \"Sport Open Earbuds\" under the BOSE logo",
+      "proposed_change": "Add a short \"Coastal Collection\" line to the image next to \"Sport Open Earbuds\".",
+      "reason": "The qualifying outcome requires a featured Coastal Collection product, but the image never names the collection; only the copy does. Naming it in the image ties the visual to the product being measured.",
+      "source_id": "outcome-report_3707"
+     },
+     {
+      "ad_variant_id": "ad_124",
+      "action": "edit",
+      "element": "Primary copy",
+      "reference": "\"Limited-edition Coastal Collection. Limited-edition Coastal Collection\"",
+      "proposed_change": "Remove the duplicated sentence and replace it with one line on availability, e.g. \"Check availability for QuietComfort Headphones (2nd Gen) in the Coastal Collection.\"",
+      "reason": "The repeated line wastes copy space. Fix it before any future spend on this ad, which is currently unfunded.",
+      "source_id": "outcome-report_3709"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

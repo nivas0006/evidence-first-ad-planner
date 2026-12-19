@@ -1,0 +1,365 @@
+{
+ "case_id": "case_611",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_611"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-10-09",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "first_exercise_test_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_611"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1058",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Developers who cloned the starter repo and opened setup",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_1059",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Developers who cloned the starter repo and opened setup",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_1060",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Developers who cloned the starter repo and opened setup",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first submitted reviews of passing age..."
+   },
+   "result": {
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome crediting rule: one credited review per eligible developer, counted only once the assigned change passes the tests and the developer submits the review.",
+     "The request asks which breakdown matters for efficient qualified delivery, so the answer should include an explanation of the relevant breakdown.",
+     "Client secondary limit from the brief: first_exercise_test_failure_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1058",
+    "as_of": "2026-10-09"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_1926"
+     ],
+     "spend": 297.16,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      116,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_1927"
+     ],
+     "spend": 297.16,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      336,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1059",
+    "as_of": "2026-10-09"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_1928"
+     ],
+     "spend": 297.16,
+     "outcomes": 44,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      244,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_1929"
+     ],
+     "spend": 297.16,
+     "outcomes": 96,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      340,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1060",
+    "as_of": "2026-10-09"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_1930"
+     ],
+     "spend": 792.44,
+     "outcomes": 92,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      296,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_1931"
+     ],
+     "spend": 561.28,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      192,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "wants_test": true,
+     "notes": [
+      "Outcome crediting rule: one credited review per eligible developer, counted only once the assigned change passes the tests and the developer submits the review.",
+      "The request asks which breakdown matters for efficient qualified delivery, so the answer should include an explanation of the relevant breakdown.",
+      "Client secondary limit from the brief: first_exercise_test_failure_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_1058"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_135"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_135 as approved",
+     "B: ad_135 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays <= 12% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "54019046b5_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_135 in scope_1058 (Northeast). It is eligible, has a $125 cap, and has the lowest cost per outcome among fundable candidates: $3.71 per first submitted review of a passing change (80 confirmed outcomes), with a first-exercise test failure rate of 10.34% (12/116), inside the 12% limit. ad_136 in scope_1058 is fundable but costlier at $6.19. ad_136 in scope_1059 shows $3.10 and ad_135 in scope_1059 shows $6.75, but both have a $0 cap and no spend clearance, so neither can be funded. Both West Coast candidates in scope_1060 are not eligible, regardless of their results. The breakdown that matters is ad by scope (region and eligibility/clearance): the same ad performs very differently across scopes, and only scope_1058 combines eligibility with spend clearance. The plan would change if scope_1059 gets a cap above $0 or scope_1060 becomes eligible, or if the proposed test shows a better first line.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_135 as approved",
+      "B: ad_135 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Northeast audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays <= 12% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_135",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "exact copy line: \"Run one prompt across multiple models.\"",
+      "proposed_change": "Open with the qualifying next step, e.g. start the starter exercise and submit a review once the assigned change passes the tests, then keep the rest of the copy unchanged.",
+      "reason": "The current opener describes a multi-model feature rather than the credited action (a submitted review of a passing change). This is the single element isolated in the proposed test, and no completed comparison has credited it yet.",
+      "source_id": "ad_135"
+     },
+     {
+      "ad_variant_id": "ad_136",
+      "action": "keep",
+      "element": "copy line about passing tests",
+      "reference": "exact copy line: \"Check that the assigned change passes the exercise tests before submitting your first review.\"",
+      "proposed_change": "No change now; reuse this wording as the basis for the test's arm B first line, rather than as a claim that it drives results.",
+      "reason": "It already states the qualifying condition. ad_136 is not crediting any element because no completed comparison isolated it.",
+      "source_id": "ad_136"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

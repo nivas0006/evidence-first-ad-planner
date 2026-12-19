@@ -1,0 +1,321 @@
+{
+ "case_id": "case_168",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_168"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-11",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_168"
+   },
+   "result": [
+    {
+     "scope_id": "scope_404",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Households that priced four lines on the plan calculator",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_405",
+     "region": "Houston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households that priced four lines on the plan calculator",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines a..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_28",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero; otherwise no test is recommended.",
+     "Crediting rule: one eligible household is credited when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+     "Secondary limit: number_transfer_failure_rate must be <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_404",
+    "as_of": "2026-03-11"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_929"
+     ],
+     "spend": 470.7,
+     "outcomes": 0,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      254,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "zero confirmed qualifying outcomes"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_930"
+     ],
+     "spend": 558.95,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      318,
+      "confirmed"
+     ],
+     "cap": 72.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_404"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_87",
+     "ad_id": "ad_29",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-10",
+     "reported_on": "2026-03-10"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_405",
+    "as_of": "2026-03-11"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_931"
+     ],
+     "spend": 235.35,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      146,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_28",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Account note: recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero; otherwise no test is recommended.",
+      "Crediting rule: one eligible household is credited when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+      "Secondary limit: number_transfer_failure_rate must be <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_404"
+      },
+      "allocation_usd": 72
+     }
+    ],
+    "unallocated": 73
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_28"
+   },
+   "result": {
+    "settled_zero": true
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_28"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_28 as approved (\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\")",
+     "B: ad_28 with a rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Dallas\u2013Fort Worth audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Dallas\u2013Fort Worth audience at random. Switch to B only if it lowers cost per four distinct lines active and ports complete and number transfer failure rate stays within 10% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1e64dc3399_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We commit $72 to ad_29 in Dallas\u2013Fort Worth (scope_404), which is its cap. It has 60 confirmed qualifying outcomes at a $9.32 cost per outcome, and its number transfer failure rate is 7.55%, inside the 10% limit. ad_28 in scope_404 is not funded because it has zero confirmed qualifying outcomes. ad_28 in Houston (scope_405) is not funded because that scope is not eligible, even though it shows 10 confirmed outcomes. The remaining $73 stays unallocated. The plan would change if ad_28 gets confirmed outcomes in an eligible scope, if ad_29's cap is raised, or if Houston becomes eligible.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of ad_28 copy",
+     "arms": [
+      "A: ad_28 as approved (\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\")",
+      "B: ad_28 with a rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Dallas\u2013Fort Worth audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Dallas\u2013Fort Worth audience at random. Switch to B only if it lowers cost per four distinct lines active and ports complete and number transfer failure rate stays within 10% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\"",
+      "proposed_change": "Test a first line that names the concrete next step for a four-line household, such as checking which phones are eligible to transfer, instead of asking the household to see whether it qualifies. Run it only as arm B of the randomized test.",
+      "reason": "ad_28 has zero confirmed qualifying outcomes in Dallas\u2013Fort Worth, which is why the account note calls for a follow-up test. No completed comparison isolates any element, so this is a hypothesis to test, not a proven fix.",
+      "source_id": "outcome-report_1895"
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "action": "keep",
+      "element": "current creative",
+      "reference": "\"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\"",
+      "proposed_change": "No change while it is funded.",
+      "reason": "It has confirmed outcomes and is within the transfer-failure limit. It differs from ad_28 in media, copy and CTA at once, so we cannot credit any single element for the gap.",
+      "source_id": "outcome-report_1893"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "case_id": "case_316",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_316"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-21",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_316"
+   },
+   "result": [
+    {
+     "scope_id": "scope_840",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_841",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_842",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_843",
+     "region": "Canada",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "web",
+     "language": "en-CA",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome crediting rule: one download credited per eligible person, only when delivery of the guide advertised to that person is confirmed (unique, confirmed, intended guide download).",
+     "Request asks which breakdown matters for judging efficiency; it does not specify a breakdown, so none is reported as a rule.",
+     "The request states no minimum outcomes, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_840",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_1604"
+     ],
+     "spend": 269.55,
+     "outcomes": 115,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      315,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_841",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_1605"
+     ],
+     "spend": 269.55,
+     "outcomes": 75,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      450,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_842",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_1606"
+     ],
+     "spend": 269.55,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      468,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_843",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_1607"
+     ],
+     "spend": 269.55,
+     "outcomes": 105,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      500,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "notes": [
+      "Outcome crediting rule: one download credited per eligible person, only when delivery of the guide advertised to that person is confirmed (unique, confirmed, intended guide download).",
+      "Request asks which breakdown matters for judging efficiency; it does not specify a breakdown, so none is reported as a rule.",
+      "The request states no minimum outcomes, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_25",
+      "scope": {
+       "scope_id": "scope_843"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-finserv-guide-4126846444292440.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_25 in scope_843 (Canada, eligible, $140 cap). It has the lowest cost per confirmed intended download among fundable candidates ($2.57 on 105 confirmed outcomes), and its failed-delivery rate is 5.0% (25/500), within the 8% limit. ad_24 @ scope_840 has a lower cpo ($2.34) but no spend clearance (cap $0), so it cannot be funded. ad_25 @ scope_842 is not eligible, and ad_24 @ scope_841 is fundable but costs more per download ($3.59). The breakdown that matters is ad by scope, because the same ad is priced differently across scopes: ad_25 costs $3.00 in scope_842 versus $2.57 in scope_843, and ad_24 costs $2.34 in scope_840 versus $3.59 in scope_841. Eligibility and cap decide which of these can be funded. The plan would change if scope_840 gets spend clearance, or if a completed comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_25",
+      "action": "keep",
+      "element": "Audience-specific copy line",
+      "reference": "\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"",
+      "proposed_change": "Keep the copy and Download CTA unchanged in the funded scope.",
+      "reason": "It has the best cpo among fundable candidates ($2.57) with failed delivery at 5.0%. No completed comparison isolates the copy or image, so the result cannot be credited to either.",
+      "source_id": "outcome-report_3379"
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "action": "edit",
+      "element": "Guide cover image",
+      "reference": "Cover of the guide in the image, titled \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\", with the \"Read the guide\" button",
+      "proposed_change": "Align the button wording with the ad's \"Download\" CTA, for example \"Download the guide\", so the promise of a PDF is explicit.",
+      "reason": "The intended-download outcome depends on people expecting a PDF. Treat this as an untested idea, not a proven driver.",
+      "source_id": "secondary-report_1676"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,512 @@
+{
+ "case_id": "case_11",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_11"
+   },
+   "result": {
+    "budget": 200.0,
+    "as_of": "2026-08-07",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "ai_factory_guide_delivery_success_rate >= 92.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_11"
+   },
+   "result": [
+    {
+     "scope_id": "scope_17",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 78.0,
+     "audience": "infrastructure architects and engineering leads",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_21",
+     "region": "Frankfurt",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "data center operations and capacity planning teams",
+     "os": "web",
+     "language": "de-DE",
+     "age_band": "30\u201354"
+    },
+    {
+     "scope_id": "scope_44",
+     "region": "Tokyo",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "infrastructure architects at enterprise IT providers",
+     "os": "web",
+     "language": "ja-JP",
+     "age_band": "25\u201354"
+    },
+    {
+     "scope_id": "scope_96",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 66.0,
+     "audience": "infrastructure architects and engineering leads",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "NVIDIA's Northeast lead brief cites the largest number of confirmed guide downloads, while the account contract imposes ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account contract imposes a delivery-success floor: ai_factory_guide_delivery_success_rate >= 92.0% (per client objective).",
+     "Request asks for the percentage-point gap between the Northeast volume leader's delivery-success rate and the floor; no rate figure is given in the request text, so the gap cannot be computed from it.",
+     "Next buy goes only to qualifying Northeast and West Coast placements with the strongest cost evidence; placements failing the delivery-success floor do not qualify.",
+     "Attribution: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click (one credited outcome per unique download).",
+     "Request names no specific required creative, excluded ads, caps, minimums, or per-unit values."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_17",
+    "as_of": "2026-08-07"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_171"
+     ],
+     "spend": 56.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      14,
+      "pending"
+     ],
+     "cap": 78.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_170"
+     ],
+     "spend": 56.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      16,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_48",
+     "deliveries": [
+      "delivery_169"
+     ],
+     "spend": 81.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      25,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 80.00% fails >= 92%"
+     ]
+    },
+    {
+     "ad": "ad_49",
+     "deliveries": [
+      "delivery_172"
+     ],
+     "spend": 68.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      10,
+      11,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 90.91% fails >= 92%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_21",
+    "as_of": "2026-08-07"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_182"
+     ],
+     "spend": 69.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_184"
+     ],
+     "spend": 59.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_48",
+     "deliveries": [
+      "delivery_183"
+     ],
+     "spend": 58.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_49",
+     "deliveries": [
+      "delivery_181"
+     ],
+     "spend": 77.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      35,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 80.00% fails >= 92%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_44",
+    "as_of": "2026-08-07"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_176"
+     ],
+     "spend": 52.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      20,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_174"
+     ],
+     "spend": 52.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_48",
+     "deliveries": [
+      "delivery_175"
+     ],
+     "spend": 82.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_49",
+     "deliveries": [
+      "delivery_173"
+     ],
+     "spend": 77.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 81.08% fails >= 92%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_96",
+    "as_of": "2026-08-07"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_179"
+     ],
+     "spend": 61.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      15,
+      "pending"
+     ],
+     "cap": 66.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_177"
+     ],
+     "spend": 81.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      23,
+      "confirmed"
+     ],
+     "cap": 66.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 82.61% fails >= 92%"
+     ]
+    },
+    {
+     "ad": "ad_48",
+     "deliveries": [
+      "delivery_178"
+     ],
+     "spend": 74.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      17,
+      "confirmed"
+     ],
+     "cap": 66.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_49",
+     "deliveries": [
+      "delivery_180"
+     ],
+     "spend": 77.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      10,
+      11,
+      "confirmed"
+     ],
+     "cap": 66.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 90.91% fails >= 92%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 200.0,
+    "constraints": {
+     "notes": [
+      "Account contract imposes a delivery-success floor: ai_factory_guide_delivery_success_rate >= 92.0% (per client objective).",
+      "Request asks for the percentage-point gap between the Northeast volume leader's delivery-success rate and the floor; no rate figure is given in the request text, so the gap cannot be computed from it.",
+      "Next buy goes only to qualifying Northeast and West Coast placements with the strongest cost evidence; placements failing the delivery-success floor do not qualify.",
+      "Attribution: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click (one credited outcome per unique download).",
+      "Request names no specific required creative, excluded ads, caps, minimums, or per-unit values."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_17"
+      },
+      "allocation_usd": 78
+     },
+     {
+      "ad_variant_id": "ad_48",
+      "scope": {
+       "scope_id": "scope_96"
+      },
+      "allocation_usd": 66
+     }
+    ],
+    "unallocated": 56
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-roi-1124811817134233.jpg",
+     "ai-factory-roi-1124811817134233.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

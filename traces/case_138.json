@@ -1,0 +1,396 @@
+{
+ "case_id": "case_138",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result": {
+    "budget": 181.0,
+    "as_of": "2026-12-09",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result": [
+    {
+     "scope_id": "scope_295",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 76.0,
+     "audience": "eligible Secret Santa participants",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_296",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 77.0,
+     "audience": "eligible Secret Santa participants",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Cadbury\u2019s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and..."
+   },
+   "result": {
+    "review_date": "2026-12-13",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": "London",
+    "review_date": "2026-12-13",
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund the supported London and West Midlands rollout first, before the test.",
+     "The London video experiment is to be priced from the signed production note, but the request text does not give the minimum per arm or the setup fee, so these are null.",
+     "The request asks whether both test arms can settle by December 13, so that date is the review date.",
+     "A qualifying outcome is counted once an eligible participant receives confirmation that their bar will be sent.",
+     "The test concerns an earlier prompt to find a participating poster.",
+     "The secondary limit is rejected_eligible_area_claim_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_295",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_762"
+     ],
+     "spend": 112.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      51,
+      "confirmed"
+     ],
+     "cap": 58.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_764"
+     ],
+     "spend": 112.0,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      59,
+      "confirmed"
+     ],
+     "cap": 76.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 10.17% fails <= 8%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_295"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_21",
+     "ad_id": "ad_21",
+     "max_spend_usd": 68.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-04",
+     "reported_on": "2026-12-04"
+    },
+    {
+     "limit_id": "ad-limit_22",
+     "ad_id": "ad_21",
+     "max_spend_usd": 58.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-08",
+     "reported_on": "2026-12-08"
+    },
+    {
+     "limit_id": "ad-limit_23",
+     "ad_id": "ad_21",
+     "max_spend_usd": 53.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-10",
+     "reported_on": "2026-12-10"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_296",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_763"
+     ],
+     "spend": 112.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      48,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 181.0,
+    "constraints": {
+     "test_scope_hint": "London",
+     "review_date": "2026-12-13",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Fund the supported London and West Midlands rollout first, before the test.",
+      "The London video experiment is to be priced from the signed production note, but the request text does not give the minimum per arm or the setup fee, so these are null.",
+      "The request asks whether both test arms can settle by December 13, so that date is the review date.",
+      "A qualifying outcome is counted once an eligible participant receives confirmation that their bar will be sent.",
+      "The test concerns an earlier prompt to find a participating poster.",
+      "The secondary limit is rejected_eligible_area_claim_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_295"
+      },
+      "allocation_usd": 58
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_296"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated": 46
+   }
+  },
+  {
+   "step": 10,
+   "tool": "parse_signed_test_quote",
+   "args": {
+    "limit_id": "ad-limit_22"
+   },
+   "result": {
+    "start": "2026-12-10",
+    "media_per_arm": 23.0,
+    "setup_fee": 0.0,
+    "required_per_arm": 19,
+    "available_per_arm": 24,
+    "per_day": 21,
+    "review_days": 2,
+    "source_id": "ad-limit_22"
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_21"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_21 as approved",
+     "B: ad_21 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. Switch to B only if it lowers cost per confirmed eligible gift claim and rejected eligible area claim rate stays <= 8% after both arms settle; otherwise keep A. Start is December 10 with one delivery day and two review days, so both arms settle by December 13. Cost is $46 ($23 media per arm, no setup fee), per the signed quote ad-limit_22.",
+    "estimated_cost_usd": 46,
+    "cost_breakdown": {
+     "media_per_arm_usd": 23,
+     "arms": 2,
+     "one_time_fees_usd": 0
+    },
+    "available_for_test_usd": 46,
+    "fits_budget": true,
+    "signed_quote": {
+     "start": "2026-12-10",
+     "media_per_arm": 23.0,
+     "setup_fee": 0.0,
+     "required_per_arm": 19,
+     "available_per_arm": 24,
+     "per_day": 21,
+     "review_days": 2
+    },
+    "quote_source_id": "ad-limit_22",
+    "sample_per_arm_required": 19,
+    "sample_per_arm_available": 24,
+    "fits_sample": true,
+    "timing": {
+     "start": "2026-12-10",
+     "delivery_days": 1,
+     "review_days": 2,
+     "result_date": "2026-12-13",
+     "deadline": "2026-12-13",
+     "method": "start is day zero; add full delivery days, then review days"
+    },
+    "fits_deadline": true
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bc260a3dd4_0.jpg",
+     "96d41a017d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We fund the supported rollout first: $58 to ad_21 in Greater London (scope_295, capped at $58) and $77 to ad_23 in West Midlands (scope_296, capped at $77), for $135 in total. Both candidates meet the 8% rejected-eligible-area-claim limit, at 5.88% and 6.25%. ad_23 in Greater London had the lowest cost per outcome at 3.61, but its 10.17% rejected-claim rate fails the limit, so it gets no budget. The remaining $46 pays for the London copy test, which has a signed quote and fits the sample, so both arms can settle by December 13. A completed test showing that the rewritten first line lowers cost per claim within the limit would change the plan. So would a London rejection rate for ad_21 that rises above 8%.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of copy in Greater London on ad_21, stating the qualifying next step to find a participating poster",
+     "arms": [
+      "A: ad_21 as approved",
+      "B: ad_21 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Greater London audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Greater London audience at random. Switch to B only if it lowers cost per confirmed eligible gift claim and rejected eligible area claim rate stays <= 8% after both arms settle; otherwise keep A. Start is December 10 with one delivery day and two review days, so both arms settle by December 13. Cost is $46 ($23 media per arm, no setup fee), per the signed quote ad-limit_22."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_21",
+      "action": "edit",
+      "element": "First line of copy",
+      "reference": "Copy line: \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\"",
+      "proposed_change": "Lead with the qualifying next step, for example finding a participating Secret Santa poster to scan, and keep the secret-gift idea in the second line. This is the test's Arm B.",
+      "reason": "The current line sells the idea but leaves the poster-finding step to the trailing 'Look out for a poster near you\u2026'. The test will show whether moving that step to the front lowers cost per confirmed claim.",
+      "source_id": "ad-limit_22"
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "action": "edit",
+      "element": "End-card search prompt and eligibility text",
+      "reference": "End card: 'Search Cadbury Secret Santa' above the small-print 'UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/mobile number.'",
+      "proposed_change": "Enlarge the 'UK 18+' and 'Scan QR code' eligibility lines, or move them above the search prompt, so people who cannot claim are less likely to try.",
+      "reason": "ad_23 in Greater London had a 10.17% rejected-eligible-area-claim rate (6/59), over the 8% limit. This is an untested idea and no element is credited, because no comparison has completed.",
+      "source_id": "secondary-report_833"
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "action": "keep",
+      "element": "Opening frame with the Secret Santa Postal Service window",
+      "reference": "Opening frame: 'Cadbury Secret Santa Postal Service' sign with the shushing Santa above a glowing postal window",
+      "proposed_change": "No change for the West Midlands rollout.",
+      "reason": "West Midlands met the limit at 6.25% (3/48), with 18 confirmed outcomes at a cost per outcome of 6.22. The pack has no completed comparison, so the frame cannot be credited for that result.",
+      "source_id": "outcome-report_1525"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "case_id": "case_522",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_522"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-09-23",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_522"
+   },
+   "result": [
+    {
+     "scope_id": "scope_600",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Air Monarch IV visitors who opened the size guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the ..."
+   },
+   "result": {
+    "min_outcomes": 8
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 8,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether to commit the last $125 today (cutoff 2026-09-23), ahead of a booking deadline whose date is not stated.",
+     "Require at least 8 confirmed outcomes before funding an unproven option.",
+     "An outcome counts only when the Air Monarch IV order is paid for, fulfilled, and kept through the return window.",
+     "Client objective is cost per outcome, with a secondary limit of eligible Air Monarch IV return rate of 10.0% or less."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_600",
+    "as_of": "2026-09-23"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_1227"
+     ],
+     "spend": 81.98,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      6,
+      76,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 8 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_1228"
+     ],
+     "spend": 81.98,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      52,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_600"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_116",
+     "ad_id": "ad_93",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-22",
+     "reported_on": "2026-09-22"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "min_outcomes": 8,
+     "notes": [
+      "Decision is whether to commit the last $125 today (cutoff 2026-09-23), ahead of a booking deadline whose date is not stated.",
+      "Require at least 8 confirmed outcomes before funding an unproven option.",
+      "An outcome counts only when the Air Monarch IV order is paid for, fulfilled, and kept through the return window.",
+      "Client objective is cost per outcome, with a secondary limit of eligible Air Monarch IV return rate of 10.0% or less."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_600"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated": 63
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-work-3422506447952881.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_93 in scope_600 (California) at $62, which is its cap. It has 10 confirmed retained eligible orders (above the 8-outcome minimum), a cost per outcome of 8.2, and a confirmed return rate of 7.69% (4/52), inside the 10% limit. The other $63 stays unallocated because ad_92 has pending qualifying outcomes and fewer than 8 confirmed, so it cannot be funded as an unproven option, and ad_93 cannot take more than its cap. The plan would change if ad_93's cap is raised or if ad_92's outcome report confirms at least 8 retained orders with returns still at or under 10%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_93",
+      "action": "keep",
+      "element": "Copy and CTA as a pair",
+      "reference": "Copy: \"Get the gear not afraid to put in the work. Nike Air Monarch IV\"; CTA: \"See available sizes\"; image: all-black Air Monarch IV side profile",
+      "proposed_change": "Keep the current copy, CTA and image unchanged while the funded budget runs.",
+      "reason": "It has 10 confirmed retained orders and a 7.69% return rate. No completed comparison isolated any single element, so none can be credited for the result.",
+      "source_id": "outcome-report_2569"
+     },
+     {
+      "ad_variant_id": "ad_92",
+      "action": "hold",
+      "element": "Pending outcome evidence",
+      "reference": "Copy: \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA: Shop Now",
+      "proposed_change": "Do not fund or edit it now. Revisit once outcome-report_2570 confirms at least 8 retained orders.",
+      "reason": "Its qualifying outcome is pending. Its 7.89% return rate (6/76) is within the limit, but that does not satisfy the 8-outcome requirement.",
+      "source_id": "outcome-report_2570"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

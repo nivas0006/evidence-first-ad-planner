@@ -1,0 +1,243 @@
+{
+ "case_id": "case_231",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-22",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_231"
+   },
+   "result": [
+    {
+     "scope_id": "scope_438",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "API owners who visited the governance guide page",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_439",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "API owners who visited the governance guide page",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $140 when the client is optimizing for unique intended PDF downloads and caps the failed g..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision: allocate the next $140 to the creative with the lowest cost per unique confirmed intended guide download.",
+     "Secondary limit: failed guide delivery rate must be at most 8.0%.",
+     "Crediting rule: one download per eligible person, counted only when delivery of the guide advertised to that person is confirmed.",
+     "Intended guide means the guide advertised in the ad the person saw: ad_24 advertises the platform engineering guide, ad_25 advertises the FinServ edition."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_438",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_980"
+     ],
+     "spend": 251.19,
+     "outcomes": 63,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      200,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "secondary 9.00% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_981"
+     ],
+     "spend": 251.19,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      200,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_439",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_982"
+     ],
+     "spend": 313.98,
+     "outcomes": 81,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      300,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Decision: allocate the next $140 to the creative with the lowest cost per unique confirmed intended guide download.",
+      "Secondary limit: failed guide delivery rate must be at most 8.0%.",
+      "Crediting rule: one download per eligible person, counted only when delivery of the guide advertised to that person is confirmed.",
+      "Intended guide means the guide advertised in the ad the person saw: ad_24 advertises the platform engineering guide, ad_25 advertises the FinServ edition."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_25",
+      "scope": {
+       "scope_id": "scope_438"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-finserv-guide-4126846444292440.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_25 in scope_438 (United States). It is the only fundable candidate: 48 confirmed intended downloads at $5.23 per download, with a failed guide delivery rate of 6.0% (12/200), inside the 8% limit. ad_24 in scope_438 has the lower cost per download ($3.99), but its failed delivery rate is 9.0% (18/200), which breaks the limit. ad_24 in scope_439 (Canada) is excluded because that scope is not eligible, even though its delivery rate is 7.0%. The plan would change if ad_24's delivery failures were fixed and it came back under 8%, since it would then win on cost per download.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_25",
+      "action": "keep",
+      "element": "headline and body copy naming the audience and the pain point",
+      "reference": "\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"",
+      "proposed_change": "Keep the copy and the Download CTA as they are for the funded run.",
+      "reason": "This ad is the only one that meets both the cost objective and the 6.0% failed delivery rate, and the copy names the exact FinServ edition that is delivered. No completed comparison isolates the copy as the driver, so it is not credited for the result.",
+      "source_id": "outcome-report_2012"
+     },
+     {
+      "ad_variant_id": "ad_24",
+      "action": "edit",
+      "element": "guide delivery fulfilment for the advertised platform engineering guide",
+      "reference": "\"Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+      "proposed_change": "Investigate why 18 of 200 guide deliveries failed and fix the delivery path before this ad is considered for funding again. Leave the creative unchanged.",
+      "reason": "The ad has the lowest cost per download in the US ($3.99) but a 9.0% failed delivery rate, over the 8% limit. The cause of the failures is not established in the pack, so the fix is a delivery check rather than a creative change.",
+      "source_id": "secondary-report_1049"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

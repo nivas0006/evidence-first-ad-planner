@@ -1,0 +1,193 @@
+{
+ "case_id": "case_43",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_43"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-03-24",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "eligible_fold8_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_43"
+   },
+   "result": [
+    {
+     "scope_id": "scope_333",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Fold8 shoppers who opened the Smart Switch guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking d..."
+   },
+   "result": {
+    "min_outcomes": 9
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_333",
+    "as_of": "2026-03-24"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_820"
+     ],
+     "spend": 82.98,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      56,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_821"
+     ],
+     "spend": 82.98,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      81,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_333"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_71",
+     "ad_id": "ad_42",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-23",
+     "reported_on": "2026-03-23"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "min_outcomes": 9
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_333"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1adf41c724_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_41 in scope_333 (California). It has 20 confirmed retained outcomes at $4.15 per outcome, well above the 9-outcome threshold. Its return rate is 4/56 (7.14%), inside the 10% limit. ad_42 in the same scope also passed the checks, with 11 confirmed outcomes at $7.54 and a 6/81 (7.41%) return rate. It was not funded because its cost per outcome is higher, and its $80 cap would leave part of the budget unplaced. Both ads ran at the same spend ($82.98) but are different creatives with no completed comparison, so the gap cannot be credited to any single element. A randomized head-to-head, or a change in the confirmed outcome or return-rate reports, would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_41",
+      "action": "keep",
+      "element": "Copy hook about group chats carrying over",
+      "reference": "\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"",
+      "proposed_change": "Leave the copy and Learn More CTA unchanged while the $160 runs.",
+      "reason": "It leads on confirmed results (20 outcomes, $4.15 per outcome, 7.14% returns). No isolated comparison exists, so the group-chat hook is not credited as the cause.",
+      "source_id": "outcome-report_1643"
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "action": "keep",
+      "element": "Quick Share copy line",
+      "reference": "\"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\"",
+      "proposed_change": "Do not edit now. Keep it as the comparison reference for a later randomized test against the group-chat copy.",
+      "reason": "It is fundable but weaker (11 outcomes, $7.54 per outcome, 7.41% returns). The ads differ in both copy and video, so the cause is unknown.",
+      "source_id": "outcome-report_1641"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

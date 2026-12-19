@@ -1,0 +1,533 @@
+{
+ "case_id": "case_293",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-06-02",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result": [
+    {
+     "scope_id": "scope_291",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 80.0,
+     "audience": "new eligible iPhone customers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_292",
+     "region": "Boston",
+     "eligible": 1,
+     "max_spend_usd": 64.0,
+     "audience": "new eligible iPhone customers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Build tomorrow\u2019s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media..."
+   },
+   "result": {
+    "fixed_options": {
+     "options": [
+      {
+       "name": "Seattle video",
+       "parts": [
+        {
+         "ad": "ad_13",
+         "region": "Seattle",
+         "usd": 60.0,
+         "outcomes": 12,
+         "installs": 20,
+         "uninstalls": 3
+        }
+       ]
+      },
+      {
+       "name": "Boston text",
+       "parts": [
+        {
+         "ad": "ad_12",
+         "region": "Boston",
+         "usd": 60.0,
+         "outcomes": 8,
+         "installs": 20,
+         "uninstalls": 1
+        }
+       ]
+      },
+      {
+       "name": "Two-market bundle",
+       "bundle": true,
+       "parts": [
+        {
+         "ad": "ad_13",
+         "region": "Seattle",
+         "usd": 42.0,
+         "outcomes": 10,
+         "installs": 12,
+         "uninstalls": 1
+        },
+        {
+         "ad": "ad_12",
+         "region": "Boston",
+         "usd": 58.0,
+         "outcomes": 7,
+         "installs": 18,
+         "uninstalls": 1
+        }
+       ]
+      }
+     ],
+     "bundle_exclusive": true,
+     "market_cap_pct": null,
+     "evaluated": [
+      {
+       "options": [
+        "Seattle video"
+       ],
+       "spend": 60.0,
+       "outcomes": 12,
+       "secondary_pct": 15.0,
+       "feasible": false,
+       "why_not": "combined projected secondary 15.00% fails"
+      },
+      {
+       "options": [
+        "Boston text"
+       ],
+       "spend": 60.0,
+       "outcomes": 8,
+       "secondary_pct": 5.0,
+       "feasible": true,
+       "why_not": null
+      },
+      {
+       "options": [
+        "Two-market bundle"
+       ],
+       "spend": 100.0,
+       "outcomes": 17,
+       "secondary_pct": 6.67,
+       "feasible": true,
+       "why_not": null
+      },
+      {
+       "options": [
+        "Seattle video",
+        "Boston text"
+       ],
+       "spend": 120.0,
+       "outcomes": 20,
+       "secondary_pct": 10.0,
+       "feasible": true,
+       "why_not": null
+      }
+     ],
+     "chosen": [
+      "Seattle video",
+      "Boston text"
+     ]
+    },
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_291",
+    "as_of": "2026-06-02"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_758"
+     ],
+     "spend": 105.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      58,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 12.07% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_756"
+     ],
+     "spend": 105.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      50,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_291"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_15",
+     "ad_id": "ad_13",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-28",
+     "reported_on": "2026-05-28"
+    },
+    {
+     "limit_id": "ad-limit_16",
+     "ad_id": "ad_13",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-01",
+     "reported_on": "2026-06-01"
+    },
+    {
+     "limit_id": "ad-limit_17",
+     "ad_id": "ad_13",
+     "max_spend_usd": 57.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_292",
+    "as_of": "2026-06-02"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_757"
+     ],
+     "spend": 105.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      48,
+      "confirmed"
+     ],
+     "cap": 64.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "solve_fixed_options",
+   "args": {
+    "options": [
+     "Seattle video",
+     "Boston text",
+     "Two-market bundle"
+    ]
+   },
+   "result": [
+    {
+     "options": [
+      "Seattle video"
+     ],
+     "spend": 60.0,
+     "outcomes": 12,
+     "secondary_pct": 15.0,
+     "feasible": false,
+     "why_not": "combined projected secondary 15.00% fails"
+    },
+    {
+     "options": [
+      "Boston text"
+     ],
+     "spend": 60.0,
+     "outcomes": 8,
+     "secondary_pct": 5.0,
+     "feasible": true,
+     "why_not": null
+    },
+    {
+     "options": [
+      "Two-market bundle"
+     ],
+     "spend": 100.0,
+     "outcomes": 17,
+     "secondary_pct": 6.67,
+     "feasible": true,
+     "why_not": null
+    },
+    {
+     "options": [
+      "Seattle video",
+      "Boston text"
+     ],
+     "spend": 120.0,
+     "outcomes": 20,
+     "secondary_pct": 10.0,
+     "feasible": true,
+     "why_not": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 120.0,
+    "constraints": {
+     "fixed_options": {
+      "options": [
+       {
+        "name": "Seattle video",
+        "parts": [
+         {
+          "ad": "ad_13",
+          "region": "Seattle",
+          "usd": 60.0,
+          "outcomes": 12,
+          "installs": 20,
+          "uninstalls": 3
+         }
+        ]
+       },
+       {
+        "name": "Boston text",
+        "parts": [
+         {
+          "ad": "ad_12",
+          "region": "Boston",
+          "usd": 60.0,
+          "outcomes": 8,
+          "installs": 20,
+          "uninstalls": 1
+         }
+        ]
+       },
+       {
+        "name": "Two-market bundle",
+        "bundle": true,
+        "parts": [
+         {
+          "ad": "ad_13",
+          "region": "Seattle",
+          "usd": 42.0,
+          "outcomes": 10,
+          "installs": 12,
+          "uninstalls": 1
+         },
+         {
+          "ad": "ad_12",
+          "region": "Boston",
+          "usd": 58.0,
+          "outcomes": 7,
+          "installs": 18,
+          "uninstalls": 1
+         }
+        ]
+       }
+      ],
+      "bundle_exclusive": true,
+      "market_cap_pct": null,
+      "evaluated": [
+       {
+        "options": [
+         "Seattle video"
+        ],
+        "spend": 60.0,
+        "outcomes": 12,
+        "secondary_pct": 15.0,
+        "feasible": false,
+        "why_not": "combined projected secondary 15.00% fails"
+       },
+       {
+        "options": [
+         "Boston text"
+        ],
+        "spend": 60.0,
+        "outcomes": 8,
+        "secondary_pct": 5.0,
+        "feasible": true,
+        "why_not": null
+       },
+       {
+        "options": [
+         "Two-market bundle"
+        ],
+        "spend": 100.0,
+        "outcomes": 17,
+        "secondary_pct": 6.67,
+        "feasible": true,
+        "why_not": null
+       },
+       {
+        "options": [
+         "Seattle video",
+         "Boston text"
+        ],
+        "spend": 120.0,
+        "outcomes": 20,
+        "secondary_pct": 10.0,
+        "feasible": true,
+        "why_not": null
+       }
+      ],
+      "chosen": [
+       "Seattle video",
+       "Boston text"
+      ]
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_291"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_292"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_756"
+   },
+   "result": [
+    {
+     "id": "video-segment_445",
+     "window": "00:00\u201300:03",
+     "cta_per_100": 1.54,
+     "retention": 57.91
+    },
+    {
+     "id": "video-segment_446",
+     "window": "00:03\u201300:04",
+     "cta_per_100": 5.31,
+     "retention": 87.8
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "22122b5677_0.jpg",
+     "22122b5677_3000.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Book the two standalone options: Seattle video ad_13 for $60 (12 qualifying orders from 20 installs) and Boston text ad_12 for $60 (8 orders from 20 installs). That uses the full $120 for 20 planned first fulfilled app orders and 4 expected uninstalls on 40 installs, which is exactly 10% and within the account-wide limit. The two-market bundle is not booked because it overlaps both standalone buys and projects only 17 orders (10 + 7), though its uninstall rate is lower (2 of 30). Both allocations fit their current caps (ad_13 Seattle $62, ad_12 Boston $64). ad_12 in Seattle was rejected because its confirmed uninstall rate of 12.07% (7/58) fails the 10% limit. The plan would change if the projected uninstalls rose above 4 on 40 installs, since the combined rate would then breach 10%, or if the signed plan allowed the bundle to be combined with a standalone buy.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "action": "edit",
+      "element": "opening seconds of the video",
+      "reference": "video-segment_445 00:00\u201300:03 (1.54 CTA per 100 playbacks) vs video-segment_446 00:03\u201300:04 (5.31); the 'Order ahead in the app' text card",
+      "proposed_change": "Bring the 'Order ahead in the app' text card and the app-in-hand shot (phone with keys) into the first three seconds, in place of the opening shot of the woman holding the green drink with only the Starbucks Rewards logo on screen.",
+      "reason": "The CTA rate is much higher in the final second, where the order-ahead message and phone are shown, than across the opening three seconds. This is an observation only: no completed comparison isolates any element, so it is not credited as a cause. Treat the edit as a hypothesis to test later.",
+      "source_id": "video-segment_446"
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "action": "keep",
+      "element": "text-only copy for Boston",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "proposed_change": "Keep the copy and the Install Now CTA unchanged for this booking.",
+      "reason": "It is fundable in Boston with a confirmed 8.33% uninstall rate (4/48) and 18 confirmed outcomes. The pack has no completed comparison against the video version, and the two ads also differ in market, so media cannot be credited.",
+      "source_id": "outcome-report_1513"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

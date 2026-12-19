@@ -1,0 +1,245 @@
+{
+ "case_id": "case_189",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_189"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-11-13",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary": "correct_practice_org_share_of_workflow_starts >= 82.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "chars": 752,
+    "title": "# GitHub \u00b7 Get more teams to complete a first GitHub Copilot app workflow"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_189"
+   },
+   "result": [
+    {
+     "scope_id": "scope_415",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Maintainers trying the assigned workflow in a practice organization",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_416",
+     "region": "Warsaw",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Maintainers trying the assigned workflow in a practice organization",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion. Check the practice-organ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective: fund the Northeast workflow with the lowest cost per verified first completion.",
+     "Check the practice-organization audit before booking; use its latest published snapshot even if reconciliation is pending.",
+     "Qualifying outcome: a new install's first verified assigned workflow, counted only if its output matches the expected result.",
+     "Audited correct-practice-organization rate must be at least 82%.",
+     "Rate = audited first workflow starts in the developer's assigned practice organization divided by all audited first workflow starts after attributed installs; the denominator includes starts that never reach verification.",
+     "If the latest audit is pending, defer that ad and use the settled eligible alternative if one is available."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_415",
+    "as_of": "2026-11-13"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_946"
+     ],
+     "spend": 559.38,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      50,
+      60,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_947"
+     ],
+     "spend": 559.38,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      98,
+      "pending"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_416",
+    "as_of": "2026-11-13"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_948"
+     ],
+     "spend": 559.38,
+     "outcomes": 174,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "notes": [
+      "Objective: fund the Northeast workflow with the lowest cost per verified first completion.",
+      "Check the practice-organization audit before booking; use its latest published snapshot even if reconciliation is pending.",
+      "Qualifying outcome: a new install's first verified assigned workflow, counted only if its output matches the expected result.",
+      "Audited correct-practice-organization rate must be at least 82%.",
+      "Rate = audited first workflow starts in the developer's assigned practice organization divided by all audited first workflow starts after attributed installs; the denominator includes starts that never reach verification.",
+      "If the latest audit is pending, defer that ad and use the settled eligible alternative if one is available."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_415"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "95aadc288e_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_139 in the Northeast (scope_415). Its audit is confirmed at 50/60 starts in the assigned practice organization (83.33%), which clears the 82% minimum, and its cost per verified first completion is $6.66 (outcome-report_1934, secondary-report_2516). ad_140 in the Northeast has a lower cost per outcome ($5.18), but its latest audit is pending, so it is deferred as the request requires, and ad_139 is the settled eligible alternative. ad_139 in Warsaw (scope_416) is rejected because the scope is not eligible and its audit is unavailable, even though its cost per outcome looks lower. The plan would change if ad_140's audit settles at or above 82%, at which point it could replace or share the budget, or if ad_139's audit rate falls below 82% after reconciliation.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_139",
+      "action": "keep",
+      "element": "Copy line tying the workflow to the practice organization",
+      "reference": "\"Run the assigned steps and check the result in your practice organization.\"",
+      "proposed_change": "Keep this line as is while ad_139 is funded. Do not change the copy or the Download CTA mid-flight, so the audited 83.33% rate is not put at risk.",
+      "reason": "The line sends developers to the assigned practice organization, and the audit rate sits only slightly above the 82% limit. No completed comparison isolates this line, so it cannot be credited as the cause.",
+      "source_id": "secondary-report_2516"
+     },
+     {
+      "ad_variant_id": "ad_140",
+      "action": "edit",
+      "element": "Copy and onboarding instruction, for use if the audit settles",
+      "reference": "\"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\"",
+      "proposed_change": "Once the audit settles, if the rate is near the limit, test adding \"assigned\" practice organization wording at the start of the line, as ad_139 does. Do this as a separate randomized test, not as a change to the live ad.",
+      "reason": "This line asks for verification, which matches the qualifying outcome. Its practice-organization audit is still pending, so its fit with the secondary limit is unknown.",
+      "source_id": "secondary-report_2517"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

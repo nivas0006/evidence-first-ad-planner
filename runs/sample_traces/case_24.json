@@ -1,0 +1,712 @@
+{
+ "case_id": "case_24",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_24"
+   },
+   "result": {
+    "budget": 177.0,
+    "as_of": "2026-10-08",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "test_checkout_misrouting_rate <= 4.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_24"
+   },
+   "result": [
+    {
+     "scope_id": "scope_19",
+     "region": "Dublin",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "small hospitality businesses assessing payment links",
+     "os": "web",
+     "language": "en-IE",
+     "age_band": "25\u201359"
+    },
+    {
+     "scope_id": "scope_38",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 84.0,
+     "audience": "eligible small merchants in the test exercise",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_66",
+     "region": "US Pacific",
+     "eligible": 1,
+     "max_spend_usd": 98.0,
+     "audience": "eligible small merchants in the test exercise",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_83",
+     "region": "Amsterdam",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "subscription business operators testing self-serve checkout",
+     "os": "web",
+     "language": "en",
+     "age_band": "25\u201354"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Stripe handoff shows zero misroutes for one cohort and a blank for another. Decide where to buy the next US Eastern ..."
+   },
+   "result": {
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is the merchant's first completed checkout on the assigned Payment Link in test mode.",
+     "The Stripe handoff reports zero misroutes for one cohort and a blank (no data) for another; the request asks for a concrete example of each reporting state and how they affect today's approval.",
+     "The request covers buying the next US Eastern and US Pacific traffic.",
+     "Secondary limit from the client objective: test_checkout_misrouting_rate <= 4.0%. A reported zero is a measured value, while a blank is unmeasured and cannot confirm compliance with the limit."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_19",
+    "as_of": "2026-10-08"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_402"
+     ],
+     "spend": 59.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_403"
+     ],
+     "spend": 69.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_111",
+     "deliveries": [
+      "delivery_404"
+     ],
+     "spend": 51.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 4.76% fails <= 4%"
+     ]
+    },
+    {
+     "ad": "ad_112",
+     "deliveries": [
+      "delivery_401"
+     ],
+     "spend": 60.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.44% fails <= 4%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_38",
+    "as_of": "2026-10-08"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_390"
+     ],
+     "spend": 51.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      30,
+      "confirmed"
+     ],
+     "cap": 84.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_389"
+     ],
+     "spend": 80.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      23,
+      "confirmed"
+     ],
+     "cap": 84.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.39% fails <= 4%"
+     ]
+    },
+    {
+     "ad": "ad_111",
+     "deliveries": [
+      "delivery_392"
+     ],
+     "spend": 73.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      12,
+      "confirmed"
+     ],
+     "cap": 84.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 8.33% fails <= 4%"
+     ]
+    },
+    {
+     "ad": "ad_112",
+     "deliveries": [
+      "delivery_391"
+     ],
+     "spend": 82.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      14,
+      "pending"
+     ],
+     "cap": 84.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_66",
+    "as_of": "2026-10-08"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_399"
+     ],
+     "spend": 71.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      15,
+      "pending"
+     ],
+     "cap": 98.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_398"
+     ],
+     "spend": 82.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": 98.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_111",
+     "deliveries": [
+      "delivery_397"
+     ],
+     "spend": 52.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 98.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 4%"
+     ]
+    },
+    {
+     "ad": "ad_112",
+     "deliveries": [
+      "delivery_400"
+     ],
+     "spend": 74.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      12,
+      "confirmed"
+     ],
+     "cap": 98.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 8.33% fails <= 4%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_83",
+    "as_of": "2026-10-08"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_394"
+     ],
+     "spend": 67.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_393"
+     ],
+     "spend": 80.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.92% fails <= 4%"
+     ]
+    },
+    {
+     "ad": "ad_111",
+     "deliveries": [
+      "delivery_396"
+     ],
+     "spend": 78.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 4.35% fails <= 4%"
+     ]
+    },
+    {
+     "ad": "ad_112",
+     "deliveries": [
+      "delivery_395"
+     ],
+     "spend": 66.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 177.0,
+    "constraints": {
+     "wants_test": true,
+     "notes": [
+      "Qualifying outcome is the merchant's first completed checkout on the assigned Payment Link in test mode.",
+      "The Stripe handoff reports zero misroutes for one cohort and a blank (no data) for another; the request asks for a concrete example of each reporting state and how they affect today's approval.",
+      "The request covers buying the next US Eastern and US Pacific traffic.",
+      "Secondary limit from the client objective: test_checkout_misrouting_rate <= 4.0%. A reported zero is a measured value, while a blank is unmeasured and cannot confirm compliance with the limit."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope": {
+       "scope_id": "scope_38"
+      },
+      "allocation_usd": 84
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "scope": {
+       "scope_id": "scope_66"
+      },
+      "allocation_usd": 93
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_390"
+   },
+   "result": [
+    {
+     "id": "video-segment_237",
+     "window": "00:00\u201300:06.173",
+     "cta_per_100": 4.76,
+     "retention": 48.81
+    },
+    {
+     "id": "video-segment_238",
+     "window": "00:06.173\u201300:08.133",
+     "cta_per_100": 0.56,
+     "retention": 81.05
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_389"
+   },
+   "result": [
+    {
+     "id": "video-segment_235",
+     "window": "00:00\u201300:03.95",
+     "cta_per_100": 1.77,
+     "retention": 60.97
+    },
+    {
+     "id": "video-segment_236",
+     "window": "00:03.95\u201300:06.3",
+     "cta_per_100": 0.58,
+     "retention": 87.04
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_392"
+   },
+   "result": [
+    {
+     "id": "video-segment_241",
+     "window": "00:00\u201300:06.173",
+     "cta_per_100": 1.41,
+     "retention": 56.91
+    },
+    {
+     "id": "video-segment_242",
+     "window": "00:06.173\u201300:08.133",
+     "cta_per_100": 0.41,
+     "retention": 83.13
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_391"
+   },
+   "result": [
+    {
+     "id": "video-segment_239",
+     "window": "00:00\u201300:03.95",
+     "cta_per_100": 2.41,
+     "retention": 57.24
+    },
+    {
+     "id": "video-segment_240",
+     "window": "00:03.95\u201300:06.3",
+     "cta_per_100": 2.3,
+     "retention": 77.78
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_399"
+   },
+   "result": [
+    {
+     "id": "video-segment_255",
+     "window": "00:00\u201300:06.173",
+     "cta_per_100": 1.19,
+     "retention": 47.85
+    },
+    {
+     "id": "video-segment_256",
+     "window": "00:06.173\u201300:08.133",
+     "cta_per_100": 0.0,
+     "retention": 86.21
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_398"
+   },
+   "result": [
+    {
+     "id": "video-segment_253",
+     "window": "00:00\u201300:03.95",
+     "cta_per_100": 6.16,
+     "retention": 67.42
+    },
+    {
+     "id": "video-segment_254",
+     "window": "00:03.95\u201300:06.3",
+     "cta_per_100": 3.48,
+     "retention": 81.42
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_397"
+   },
+   "result": [
+    {
+     "id": "video-segment_251",
+     "window": "00:00\u201300:06.173",
+     "cta_per_100": 0.97,
+     "retention": 43.95
+    },
+    {
+     "id": "video-segment_252",
+     "window": "00:06.173\u201300:08.133",
+     "cta_per_100": 0.74,
+     "retention": 82.06
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_400"
+   },
+   "result": [
+    {
+     "id": "video-segment_257",
+     "window": "00:00\u201300:03.95",
+     "cta_per_100": 3.06,
+     "retention": 76.36
+    },
+    {
+     "id": "video-segment_258",
+     "window": "00:03.95\u201300:06.3",
+     "cta_per_100": 5.62,
+     "retention": 88.65
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_107"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_107 as approved",
+     "B: ad_107 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. After both arms settle, switch to B only if it lowers cost per first completed assigned test mode checkout and test checkout misrouting rate stays <= 4%; otherwise keep A."
+   }
+  },
+  {
+   "step": 20,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "b36b10f9f3_0.jpg",
+     "a4d02de75d_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 21,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

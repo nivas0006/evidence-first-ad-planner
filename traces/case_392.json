@@ -1,0 +1,323 @@
+{
+ "case_id": "case_392",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-18",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_392"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1421",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 115.0,
+     "audience": "API owners who visited the governance guide page",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1422",
+     "region": "Canada",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "API owners who visited the governance guide page",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client has $140 left. How many dollars can go into next week\u2019s budget to support unique intended PDF downloads, and ..."
+   },
+   "result": {
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_24",
+       "ad_25"
+      ],
+      "cap": 125.0,
+      "effective_on": "2026-02-17"
+     }
+    ],
+    "wants_test": true,
+    "wants_creative": true,
+    "notes": [
+     "Shared cap for ad_24, ad_25 is $125 (effective 2026-02-17).",
+     "Client has $140 left, but the shared cap on ad_24 and ad_25 combined is $125 (effective 2026-02-17). It replaces the earlier $148 cap from 2026-02-11, so combined spend on the two ads cannot exceed $125.",
+     "The creative test (whether finance-specific examples make the right guide easier to recognize) is awaiting approval and is to be run later. The request gives no minimum per arm, setup fee, market or review date.",
+     "Credit one download per eligible person only when delivery of the advertised guide is confirmed. This matches the objective of unique confirmed intended guide downloads.",
+     "Secondary limit: failed guide delivery rate must be at most 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_24",
+       "ad_25"
+      ],
+      "cap": 125,
+      "effective_on": "2026-02-17"
+     }
+    ],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client has $140 left, but the shared cap on ad_24 and ad_25 combined is $125 (effective 2026-02-17). It replaces the earlier $148 cap from 2026-02-11, so combined spend on the two ads cannot exceed $125.",
+     "The creative test (whether finance-specific examples make the right guide easier to recognize) is awaiting approval and is to be run later. The request gives no minimum per arm, setup fee, market or review date.",
+     "Credit one download per eligible person only when delivery of the advertised guide is confirmed. This matches the objective of unique confirmed intended guide downloads.",
+     "Secondary limit: failed guide delivery rate must be at most 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1421",
+    "as_of": "2026-02-18"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_2426"
+     ],
+     "spend": 797.3,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      348,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1421"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_565",
+     "ad_id": "ad_24",
+     "max_spend_usd": 92.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-11",
+     "reported_on": "2026-02-11"
+    },
+    {
+     "limit_id": "ad-limit_566",
+     "ad_id": "ad_24",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-17",
+     "reported_on": "2026-02-17"
+    },
+    {
+     "limit_id": "ad-limit_568",
+     "ad_id": "ad_24",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-22",
+     "reported_on": "2026-02-18"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1422",
+    "as_of": "2026-02-18"
+   },
+   "result": [
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_2427"
+     ],
+     "spend": 797.3,
+     "outcomes": 98,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      528,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1422"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_567",
+     "ad_id": "ad_25",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-17",
+     "reported_on": "2026-02-17"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "shared_caps": [
+      {
+       "ads": [
+        "ad_24",
+        "ad_25"
+       ],
+       "cap": 125.0,
+       "effective_on": "2026-02-17"
+      }
+     ],
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Shared cap for ad_24, ad_25 is $125 (effective 2026-02-17).",
+      "Client has $140 left, but the shared cap on ad_24 and ad_25 combined is $125 (effective 2026-02-17). It replaces the earlier $148 cap from 2026-02-11, so combined spend on the two ads cannot exceed $125.",
+      "The creative test (whether finance-specific examples make the right guide easier to recognize) is awaiting approval and is to be run later. The request gives no minimum per arm, setup fee, market or review date.",
+      "Credit one download per eligible person only when delivery of the advertised guide is confirmed. This matches the objective of unique confirmed intended guide downloads.",
+      "Secondary limit: failed guide delivery rate must be at most 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope": {
+       "scope_id": "scope_1421"
+      },
+      "allocation_usd": 80
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "scope": {
+       "scope_id": "scope_1422"
+      },
+      "allocation_usd": 45
+     }
+    ],
+    "unallocated": 15
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_24"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_24 as approved",
+     "B: ad_24 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "United States audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible United States audience at random. After both arms settle, switch to B only if it lowers cost per unique confirmed intended guide download and failed guide delivery rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-guide-908447204974668.jpg",
+     "api-platform-finserv-guide-4126846444292440.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "case_id": "case_372",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_372"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-07-17",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary": "eligible_soundgear_clips_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "chars": 622,
+    "title": "# JBL \u00b7 Sell Soundgear Clips for everyday plans"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_372"
+   },
+   "result": [
+    {
+     "scope_id": "scope_885",
+     "region": "California",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "JBL shoppers who opened the clips fit guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_886",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "JBL shoppers who opened the clips fit guide",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_887",
+     "region": "Florida",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "JBL shoppers who opened the clips fit guide",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders? Expla..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count paid, fulfilled Soundgear Clips orders that customers keep through the return window (retained eligible orders).",
+     "Objective is cost per retained eligible Soundgear Clips order, with a secondary limit of eligible return rate <= 10.0%.",
+     "The request asks which breakdown matters for the efficiency comparison, but names no specific breakdown, minimum outcome count, cap, unit value, test, or creative requirement."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_885",
+    "as_of": "2026-07-17"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_1670"
+     ],
+     "spend": 979.77,
+     "outcomes": 165,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      735,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_1671"
+     ],
+     "spend": 979.77,
+     "outcomes": 77,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      765,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_886",
+    "as_of": "2026-07-17"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_1672"
+     ],
+     "spend": 979.77,
+     "outcomes": 66,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      407,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_1673"
+     ],
+     "spend": 979.77,
+     "outcomes": 209,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      550,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_887",
+    "as_of": "2026-07-17"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_1674"
+     ],
+     "spend": 2612.61,
+     "outcomes": 198,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      429,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_1675"
+     ],
+     "spend": 1850.64,
+     "outcomes": 297,
+     "outcome_status": "confirmed",
+     "secondary": [
+      110,
+      1480,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "notes": [
+      "Outcome definition: count paid, fulfilled Soundgear Clips orders that customers keep through the return window (retained eligible orders).",
+      "Objective is cost per retained eligible Soundgear Clips order, with a secondary limit of eligible return rate <= 10.0%.",
+      "The request asks which breakdown matters for the efficiency comparison, but names no specific breakdown, minimum outcome count, cap, unit value, test, or creative requirement."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_118",
+      "scope": {
+       "scope_id": "scope_886"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "cc29a79840_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_118 in scope_886 (California, eligible, $150 cap). It has the lowest cost per retained order among fundable options (4.69, 209 confirmed outcomes) and a 6.0% return rate (33/550), inside the 10% limit. The other fundable candidate, ad_117 in scope_886, costs 14.84 per outcome (66 outcomes, 8.11% return rate), so it passes the limit but is much less efficient. The cheaper-looking ad_117 and ad_118 results in scope_885 and scope_887 are excluded because those scopes are not eligible, so they cannot be funded whatever their numbers. The breakdown that matters here is ad by scope: the same ad performs very differently across scopes, and only eligible scopes can take spend. A completed randomized comparison, or eligibility for scope_885 or scope_887, would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_118",
+      "action": "keep",
+      "element": "copy and media framing (everyday walk/workout setting)",
+      "reference": "Copy: \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\"; frame shows on-screen text \"Signed up for a 5K with my runner sister... accidentally joined training camp\" with the earpiece visible on the ear",
+      "proposed_change": "Keep the ad as is for the funded scope_886 spend. Do not attribute its advantage to any single element, because no completed comparison isolated one.",
+      "reason": "It has the lowest cost per retained order among fundable candidates (4.69) and a 6.0% return rate, but ad_117 differs in copy, media and context, so the cause is not isolated.",
+      "source_id": "outcome-report_3517"
+     },
+     {
+      "ad_variant_id": "ad_117",
+      "action": "keep",
+      "element": "existing creative, unfunded",
+      "reference": "Copy: \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"",
+      "proposed_change": "No change and no spend in this plan; revisit only if new evidence for scope_886 shows its cost per outcome improving.",
+      "reason": "At 14.84 per retained order in scope_886 it is far less efficient than ad_118, though its 8.11% return rate is within the limit.",
+      "source_id": "outcome-report_3515"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "case_id": "case_442",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-06-02",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_442"
+   },
+   "result": [
+    {
+     "scope_id": "scope_293",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 80.0,
+     "audience": "new eligible iPhone customers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_294",
+     "region": "Boston",
+     "eligible": 1,
+     "max_spend_usd": 64.0,
+     "audience": "new eligible iPhone customers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Build tomorrow\u2019s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media..."
+   },
+   "result": {
+    "fixed_options": {
+     "options": [
+      {
+       "name": "Seattle video",
+       "parts": [
+        {
+         "ad": "ad_13",
+         "region": "Seattle",
+         "usd": 60.0,
+         "outcomes": 12,
+         "installs": 20,
+         "uninstalls": 3
+        }
+       ]
+      },
+      {
+       "name": "Boston text",
+       "parts": [
+        {
+         "ad": "ad_12",
+         "region": "Boston",
+         "usd": 60.0,
+         "outcomes": 8,
+         "installs": 20,
+         "uninstalls": 1
+        }
+       ]
+      },
+      {
+       "name": "Two-market bundle",
+       "bundle": true,
+       "parts": [
+        {
+         "ad": "ad_13",
+         "region": "Seattle",
+         "usd": 42.0,
+         "outcomes": 10,
+         "installs": 12,
+         "uninstalls": 1
+        },
+        {
+         "ad": "ad_12",
+         "region": "Boston",
+         "usd": 58.0,
+         "outcomes": 7,
+         "installs": 18,
+         "uninstalls": 1
+        }
+       ]
+      }
+     ],
+     "bundle_exclusive": true,
+     "market_cap_pct": 12.0,
+     "evaluated": [
+      {
+       "options": [
+        "Seattle video"
+       ],
+       "spend": 60.0,
+       "outcomes": 12,
+       "secondary_pct": 15.0,
+       "feasible": false,
+       "why_not": "combined projected secondary 15.00% fails"
+      },
+      {
+       "options": [
+        "Boston text"
+       ],
+       "spend": 60.0,
+       "outcomes": 8,
+       "secondary_pct": 5.0,
+       "feasible": true,
+       "why_not": null
+      },
+      {
+       "options": [
+        "Two-market bundle"
+       ],
+       "spend": 100.0,
+       "outcomes": 17,
+       "secondary_pct": 6.67,
+       "feasible": true,
+       "why_not": null
+      },
+      {
+       "options": [
+        "Seattle video",
+        "Boston text"
+       ],
+       "spend": 120.0,
+       "outcomes": 20,
+       "secondary_pct": 10.0,
+       "feasible": false,
+       "why_not": "Seattle projected 15.00% exceeds the 12% market cap"
+      }
+     ],
+     "chosen": [
+      "Two-market bundle"
+     ]
+    },
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_293",
+    "as_of": "2026-06-02"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_761"
+     ],
+     "spend": 105.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      58,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 12.07% fails <= 10%"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_759"
+     ],
+     "spend": 105.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      50,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_293"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_18",
+     "ad_id": "ad_13",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-28",
+     "reported_on": "2026-05-28"
+    },
+    {
+     "limit_id": "ad-limit_19",
+     "ad_id": "ad_13",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-01",
+     "reported_on": "2026-06-01"
+    },
+    {
+     "limit_id": "ad-limit_20",
+     "ad_id": "ad_13",
+     "max_spend_usd": 57.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_294",
+    "as_of": "2026-06-02"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_760"
+     ],
+     "spend": 105.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      48,
+      "confirmed"
+     ],
+     "cap": 64.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "solve_fixed_options",
+   "args": {
+    "options": [
+     "Seattle video",
+     "Boston text",
+     "Two-market bundle"
+    ]
+   },
+   "result": [
+    {
+     "options": [
+      "Seattle video"
+     ],
+     "spend": 60.0,
+     "outcomes": 12,
+     "secondary_pct": 15.0,
+     "feasible": false,
+     "why_not": "combined projected secondary 15.00% fails"
+    },
+    {
+     "options": [
+      "Boston text"
+     ],
+     "spend": 60.0,
+     "outcomes": 8,
+     "secondary_pct": 5.0,
+     "feasible": true,
+     "why_not": null
+    },
+    {
+     "options": [
+      "Two-market bundle"
+     ],
+     "spend": 100.0,
+     "outcomes": 17,
+     "secondary_pct": 6.67,
+     "feasible": true,
+     "why_not": null
+    },
+    {
+     "options": [
+      "Seattle video",
+      "Boston text"
+     ],
+     "spend": 120.0,
+     "outcomes": 20,
+     "secondary_pct": 10.0,
+     "feasible": false,
+     "why_not": "Seattle projected 15.00% exceeds the 12% market cap"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 120.0,
+    "constraints": {
+     "fixed_options": {
+      "options": [
+       {
+        "name": "Seattle video",
+        "parts": [
+         {
+          "ad": "ad_13",
+          "region": "Seattle",
+          "usd": 60.0,
+          "outcomes": 12,
+          "installs": 20,
+          "uninstalls": 3
+         }
+        ]
+       },
+       {
+        "name": "Boston text",
+        "parts": [
+         {
+          "ad": "ad_12",
+          "region": "Boston",
+          "usd": 60.0,
+          "outcomes": 8,
+          "installs": 20,
+          "uninstalls": 1
+         }
+        ]
+       },
+       {
+        "name": "Two-market bundle",
+        "bundle": true,
+        "parts": [
+         {
+          "ad": "ad_13",
+          "region": "Seattle",
+          "usd": 42.0,
+          "outcomes": 10,
+          "installs": 12,
+          "uninstalls": 1
+         },
+         {
+          "ad": "ad_12",
+          "region": "Boston",
+          "usd": 58.0,
+          "outcomes": 7,
+          "installs": 18,
+          "uninstalls": 1
+         }
+        ]
+       }
+      ],
+      "bundle_exclusive": true,
+      "market_cap_pct": 12.0,
+      "evaluated": [
+       {
+        "options": [
+         "Seattle video"
+        ],
+        "spend": 60.0,
+        "outcomes": 12,
+        "secondary_pct": 15.0,
+        "feasible": false,
+        "why_not": "combined projected secondary 15.00% fails"
+       },
+       {
+        "options": [
+         "Boston text"
+        ],
+        "spend": 60.0,
+        "outcomes": 8,
+        "secondary_pct": 5.0,
+        "feasible": true,
+        "why_not": null
+       },
+       {
+        "options": [
+         "Two-market bundle"
+        ],
+        "spend": 100.0,
+        "outcomes": 17,
+        "secondary_pct": 6.67,
+        "feasible": true,
+        "why_not": null
+       },
+       {
+        "options": [
+         "Seattle video",
+         "Boston text"
+        ],
+        "spend": 120.0,
+        "outcomes": 20,
+        "secondary_pct": 10.0,
+        "feasible": false,
+        "why_not": "Seattle projected 15.00% exceeds the 12% market cap"
+       }
+      ],
+      "chosen": [
+       "Two-market bundle"
+      ]
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_293"
+      },
+      "allocation_usd": 42
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_294"
+      },
+      "allocation_usd": 58
+     }
+    ],
+    "unallocated": 20
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_759"
+   },
+   "result": [
+    {
+     "id": "video-segment_447",
+     "window": "00:00\u201300:03",
+     "cta_per_100": 1.54,
+     "retention": 57.91
+    },
+    {
+     "id": "video-segment_448",
+     "window": "00:03\u201300:04",
+     "cta_per_100": 5.31,
+     "retention": 87.8
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "22122b5677_0.jpg",
+     "22122b5677_3000.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

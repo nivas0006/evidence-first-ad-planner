@@ -1,0 +1,336 @@
+{
+ "case_id": "case_190",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_190"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-26",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_190"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1158",
+     "region": "Los Angeles",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Customers choosing between the oolong and matcha pickup drinks",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1159",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Customers choosing between the oolong and matcha pickup drinks",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1160",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Customers choosing between the oolong and matcha pickup drinks",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2071",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Outcome definition: count a paid order for a featured tiramisu drink only once it is fulfilled.",
+     "Deduplicate by order ID; count each order ID once.",
+     "Use delivery_2071 as the reference extract for this review.",
+     "Request asks whether Gong cha Vietnam can be used to set an engagement target for the next creative test; no test parameters (minimum per arm, setup fee, market slot, review date) are stated.",
+     "Request asks for one idea from the peer creative (CHAGEE) with a cited detail; no required creative, caps, unit values, or excluded ads are stated."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1158",
+    "as_of": "2026-07-26"
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_2071"
+     ],
+     "spend": 621.28,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1159",
+    "as_of": "2026-07-26"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_2069"
+     ],
+     "spend": 657.76,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      432,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_2068"
+     ],
+     "spend": 657.76,
+     "outcomes": 152,
+     "outcome_status": "confirmed",
+     "secondary": [
+      10,
+      230,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1160",
+    "as_of": "2026-07-26"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_2070"
+     ],
+     "spend": 774.72,
+     "outcomes": 232,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      495,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "reference_delivery": "delivery_2071",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count a paid order for a featured tiramisu drink only once it is fulfilled.",
+      "Deduplicate by order ID; count each order ID once.",
+      "Use delivery_2071 as the reference extract for this review.",
+      "Request asks whether Gong cha Vietnam can be used to set an engagement target for the next creative test; no test parameters (minimum per arm, setup fee, market slot, review date) are stated.",
+      "Request asks for one idea from the peer creative (CHAGEE) with a cited detail; no required creative, caps, unit values, or excluded ads are stated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope": {
+       "scope_id": "scope_1159"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2071"
+   },
+   "result": "delivery_2071 (CHAGEE, campaign, ad_102) ran 2026-06-24 in Los Angeles: $621.28, 35968 impressions, 912 clicks; reports: outbound_click=912 (Paid outbound clicks pooled across the outreach and retail placements. Reporting window 2026-06-18 through 2026-06-24.). Comparable benchmark: no because it reports outbound_click rather than fulfilled paid featured tiramisu drink order; its scope (Los Angeles, Customers choosing between the oolong and matcha pickup drinks) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_102"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_102 as approved (first line: \"Which tiramisu tea are you picking up?\")",
+     "B: ad_102 with one rewritten first line that states the qualifying next step, e.g. \"Pick up a Da Hong Pao tiramisu tea with a silky cocoa-dusted cap.\""
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Los Angeles audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Los Angeles audience at random. Switch to B only if it lowers cost per fulfilled paid featured tiramisu drink order (each order ID counted once) and paid pickup cancellation rate stays <= 8% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "tiramisu-teas-1-1714832280077078-01.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_102 in Los Angeles scope_1159. It is eligible, has confirmed results, and has the lowest cost per fulfilled paid featured tiramisu drink order among fundable options ($4.33, versus $5.48 for ad_101 in the same scope). Its paid pickup cancellation rate is 4.35%, inside the 8% limit. ad_101 in scope_1159 also passes the limit but costs more per order. ad_101 in scope_1160 (Orange County) looks cheaper at $3.34 but is not eligible. ad_102 in scope_1158 is not eligible, and its outcome and cancellation data were unavailable at cutoff. Gong cha Vietnam is not in the evidence pack, so it cannot set an engagement target. The plan would change if scope_1160 or scope_1158 became eligible with confirmed data, or if the test below shows a clear winner.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy on ad_102",
+     "arms": [
+      "A: ad_102 as approved (first line: \"Which tiramisu tea are you picking up?\")",
+      "B: ad_102 with one rewritten first line that states the qualifying next step, e.g. \"Pick up a Da Hong Pao tiramisu tea with a silky cocoa-dusted cap.\""
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Los Angeles audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Los Angeles audience at random. Switch to B only if it lowers cost per fulfilled paid featured tiramisu drink order (each order ID counted once) and paid pickup cancellation rate stays <= 8% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "Peer image callout \"Silky cap & cocoa dusting\" and title \"tea'ramisu Da Hong Pao Milk tea with Cap\"; current copy line \"Which tiramisu tea are you picking up?\"",
+      "proposed_change": "Replace the opening question with a line that names the drink and its distinctive feature and states the pickup step. Example: \"Pick up a Da Hong Pao tiramisu tea with a silky cocoa-dusted cap.\" Keep the rest of the copy unchanged so the test isolates this one line.",
+      "reason": "The peer creative sells the drink through specific labeled details (cap, cocoa dusting, tiramisu base) rather than a general question. Testing that in the first line may move shoppers toward a fulfilled paid order. This is a hypothesis; no completed comparison supports it yet.",
+      "source_id": "delivery_2071"
+     }
+    ],
+    "peer_note": "The peer result (delivery_2071, outbound clicks in Los Angeles) is not a fair benchmark: it reports outbound_click rather than fulfilled paid featured tiramisu drink orders, and its scope is not bookable for this client, so it cannot set an engagement target."
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

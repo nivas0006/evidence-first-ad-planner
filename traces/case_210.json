@@ -1,0 +1,274 @@
+{
+ "case_id": "case_210",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_210"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-10-06",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "first_exercise_test_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_210"
+   },
+   "result": [
+    {
+     "scope_id": "scope_427",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Developers who cloned the starter repo and opened setup",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_428",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Developers who cloned the starter repo and opened setup",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing ..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_135",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero.",
+     "Outcome crediting: one review per eligible developer, credited only once the assigned change passes the tests and the developer submits the review.",
+     "Secondary limit: first_exercise_test_failure_rate must be <= 12.0%.",
+     "The request states no dollar values, caps, minimum outcome counts, test costs, review date, or required creative."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_427",
+    "as_of": "2026-10-06"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_964"
+     ],
+     "spend": 587.85,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      65,
+      640,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_965"
+     ],
+     "spend": 698.05,
+     "outcomes": 55,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      430,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_427"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_90",
+     "ad_id": "ad_136",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-05",
+     "reported_on": "2026-10-05"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_428",
+    "as_of": "2026-10-06"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_966"
+     ],
+     "spend": 293.9,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      295,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_135",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Account note: recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero.",
+      "Outcome crediting: one review per eligible developer, credited only once the assigned change passes the tests and the developer submits the review.",
+      "Secondary limit: first_exercise_test_failure_rate must be <= 12.0%.",
+      "The request states no dollar values, caps, minimum outcome counts, test costs, review date, or required creative."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_136",
+      "scope": {
+       "scope_id": "scope_427"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated": 63
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_135"
+   },
+   "result": {
+    "settled_zero": false
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "85554f548a_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Commit the $62 cap to ad_136 at scope_427 (Northeast). It has 55 confirmed qualifying outcomes at $12.69 per outcome, and its first-exercise test failure rate of 10.47% is within the 12% limit. The other $63 stays unallocated. ad_135 at scope_427 is not fundable because its qualifying outcome count is still pending at cutoff (outcome-report_1975), even though its 10.16% failure rate is within the limit. ad_135 at scope_428 (West Coast) is not fundable because the scope is not eligible. The launch cannot be called disappointing yet, because the Northeast count has not settled. The account note allows a follow-up test for ad_135 only if the settled count is zero, and a pending count is not a settled zero, so no test is recommended now. Re-check once outcome-report_1975 settles: if the settled count is zero, a follow-up test becomes allowable; if it is above zero, the case for a creative revision weakens.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_136",
+      "action": "keep",
+      "element": "Body copy that tells the developer to confirm the change passes the exercise tests before submitting",
+      "reference": "Exact copy line: \"Check that the assigned change passes the exercise tests before submitting your first review.\"",
+      "proposed_change": "No change. Keep the copy, the Sign Up CTA and the first-review demo video as they are for the funded $62.",
+      "reason": "This ad has confirmed results (55 outcomes, $12.69 per outcome, 10.47% failure rate within the 12% limit). No completed comparison isolated any single element, so the line is not credited as the cause of the result.",
+      "source_id": "outcome-report_1974"
+     },
+     {
+      "ad_variant_id": "ad_135",
+      "action": "keep",
+      "element": "Current creative, including the \"Review demos, not diffs.\" line and the \"Open the starter exercise\" CTA",
+      "reference": "Exact copy line: \"Review demos, not diffs.\"",
+      "proposed_change": "Hold the creative unchanged and do not start a revision or follow-up test until outcome-report_1975 settles.",
+      "reason": "The qualifying outcome count at scope_427 is pending, so neither a revision nor a test is justified yet. The account note allows a follow-up test only on a settled count of zero.",
+      "source_id": "outcome-report_1975"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

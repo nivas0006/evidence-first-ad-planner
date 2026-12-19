@@ -1,0 +1,313 @@
+{
+ "case_id": "case_295",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_295"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-01-30",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary": "kit_eligibility_rejection_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "chars": 644,
+    "title": "# IKEA \u00b7 Get the free wall-anchoring kit"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_295"
+   },
+   "result": [
+    {
+     "scope_id": "scope_828",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Dresser owners who opened the model checker",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_829",
+     "region": "New York City",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Dresser owners who opened the model checker",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_830",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Dresser owners who opened the model checker",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explai..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it (deduplicated, fulfillment-confirmed outcomes).",
+     "The request asks which breakdown matters for identifying where next spend is most efficient; no specific breakdown, number, cap, or ad exclusion is stated.",
+     "Client secondary limit: kit_eligibility_rejection_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_828",
+    "as_of": "2026-01-30"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_1586"
+     ],
+     "spend": 441.21,
+     "outcomes": 119,
+     "outcome_status": "confirmed",
+     "secondary": [
+      77,
+      833,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_1587"
+     ],
+     "spend": 441.21,
+     "outcomes": 63,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      511,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_829",
+    "as_of": "2026-01-30"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_1588"
+     ],
+     "spend": 441.21,
+     "outcomes": 56,
+     "outcome_status": "confirmed",
+     "secondary": [
+      119,
+      1204,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_1589"
+     ],
+     "spend": 441.21,
+     "outcomes": 147,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      602,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_830",
+    "as_of": "2026-01-30"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_1590"
+     ],
+     "spend": 1176.56,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      294,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_1591"
+     ],
+     "spend": 833.35,
+     "outcomes": 203,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      350,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "notes": [
+      "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it (deduplicated, fulfillment-confirmed outcomes).",
+      "The request asks which breakdown matters for identifying where next spend is most efficient; no specific breakdown, number, cap, or ad exclusion is stated.",
+      "Client secondary limit: kit_eligibility_rejection_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope": {
+       "scope_id": "scope_828"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "free-kit-family-context-1336231831609815.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_01 in scope_828 (New York City). It is the only eligible, fundable candidate with the lowest cost per confirmed outcome: 119 confirmed eligible kit requests at $3.71 each, with a 9.24% rejection rate, inside the 12% limit. ad_05 in scope_828 is also eligible and within the limit (9.59%), but it costs $7.00 per outcome, so it gets no budget. The cheaper-looking candidates (ad_05 in scope_829 at $3.00, ad_05 in scope_830 at $4.11) and the other scope_829 and scope_830 rows are rejected because those scopes are not eligible. The breakdown that matters is the ad x scope (market) cell, since eligibility and cap sit at that level and cost per outcome varies widely across cells. The plan would change if scope_829 or scope_830 became eligible, since ad_05 there looks cheaper, or if new confirmed results showed the scope_828 gap closing or the rejection rate nearing 12%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_01",
+      "action": "keep",
+      "element": "Eligibility-led copy and CTA",
+      "reference": "\"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"",
+      "proposed_change": "Keep the copy as is. It asks people to check their model and then request the free kit, and the image shows a family context.",
+      "reason": "ad_01 delivered the lowest cost per confirmed outcome in the only fundable scope ($3.71, 9.24% rejection). No completed comparison isolated copy or image, so this is not credited to any single element.",
+      "source_id": "outcome-report_3337"
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "action": "edit",
+      "element": "Headline and body copy",
+      "reference": "\"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\"",
+      "proposed_change": "Replace the three overlapping safety lines with one line that names the free kit and the eligible-model check, borrowing the ad_01 wording.",
+      "reason": "The copy never mentions the free kit or eligibility, and ad_05 cost $7.00 per outcome vs $3.71 for ad_01 in scope_828. This is a hypothesis, not a tested effect, since the ads differ in several ways.",
+      "source_id": "outcome-report_3339"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

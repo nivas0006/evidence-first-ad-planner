@@ -1,0 +1,281 @@
+{
+ "case_id": "case_556",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_556"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-12",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_556"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1015",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 72.0,
+     "audience": "Households that priced four lines on the plan calculator",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1016",
+     "region": "Houston",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Households that priced four lines on the plan calculator",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for households with four active lines and completed ports. Which versio..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: use the available room in each approved market where delivery-level results support it (a sizing rule tied to market capacity and delivery evidence; no numeric limit given).",
+     "Outcome attribution: credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+     "Secondary limit from the client objective: number_transfer_failure_rate <= 10.0%.",
+     "The request asks which creative version to fund, where, and how much, but names no required creative, minimum outcomes, caps, unit values, tests, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1015",
+    "as_of": "2026-03-12"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1861"
+     ],
+     "spend": 369.32,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      248,
+      "confirmed"
+     ],
+     "cap": 72.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_1862"
+     ],
+     "spend": 369.32,
+     "outcomes": 64,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      141,
+      "confirmed"
+     ],
+     "cap": 72.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1015"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_426",
+     "ad_id": "ad_28",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-11",
+     "reported_on": "2026-03-11"
+    },
+    {
+     "limit_id": "ad-limit_427",
+     "ad_id": "ad_29",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-11",
+     "reported_on": "2026-03-11"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1016",
+    "as_of": "2026-03-12"
+   },
+   "result": [
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_1863"
+     ],
+     "spend": 392.44,
+     "outcomes": 52,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      153,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Account note: use the available room in each approved market where delivery-level results support it (a sizing rule tied to market capacity and delivery evidence; no numeric limit given).",
+      "Outcome attribution: credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+      "Secondary limit from the client objective: number_transfer_failure_rate <= 10.0%.",
+      "The request asks which creative version to fund, where, and how much, but names no required creative, minimum outcomes, caps, unit values, tests, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_28",
+      "scope": {
+       "scope_id": "scope_1015"
+      },
+      "allocation_usd": 72
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_1016"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 38
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bring-your-phone-still-1448495016928983.jpg",
+     "1e64dc3399_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_28 in Dallas\u2013Fort Worth (scope_1015) at $72, its full cap, and ad_29 in Houston (scope_1016) at $35, its full cap. Both use all available room where delivery-level results support it. ad_28 has the lowest cost per outcome in Dallas\u2013Fort Worth (4.2 vs 5.77 for ad_29) and a transfer failure rate of 8.06%, within the 10% limit. ad_29 is the only candidate in Houston (7.55 cost per outcome, 5.88% failure). ad_29 in Dallas\u2013Fort Worth also met the limit (8.51%) but is not funded, because ad_28 is cheaper per outcome and that market's $72 cap is already used. $38 stays unallocated because no other fundable candidate has room. The plan would change if a completed randomized comparison isolated a creative element, or if the delivery results shifted cost per outcome or the transfer failure rate.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_28",
+      "action": "keep",
+      "element": "Copy line and CTA",
+      "reference": "\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\"",
+      "proposed_change": "No change while funded. The copy already sets the four-phone expectation and tells people to review terms before transferring, which fits the transfer failure limit.",
+      "reason": "ad_28 has the best cost per outcome in Dallas\u2013Fort Worth (4.2) at 8.06% transfer failure. The deck does not isolate which element drives this, so no single element is credited.",
+      "source_id": "outcome-report_3912"
+     },
+     {
+      "ad_variant_id": "ad_29",
+      "action": "keep",
+      "element": "Copy line",
+      "reference": "\"Check which of your household's unlocked phones work with the offer before you switch.\"",
+      "proposed_change": "No change while funded in Houston. Keep the phone-compatibility check ahead of the switch.",
+      "reason": "ad_29 is the only Houston candidate, with 52 confirmed outcomes at 7.55 cost per outcome and 5.88% transfer failure, within the 10% limit. The lower failure rate is not attributed to the copy because no comparison isolated it.",
+      "source_id": "outcome-report_3916"
+     },
+     {
+      "ad_variant_id": "ad_28",
+      "action": "edit",
+      "element": "Still-image offer line",
+      "reference": "Image text \"AT&T unlimited starting at $25 mo per line for 4 lines\" with the fine print \"Taxes & fees extra. Terms & rest's apply.\"",
+      "proposed_change": "Hypothesis, not yet tested: make the four-line condition and the number-transfer step more visible next to the price, so it matches the ad copy's \"Review the terms before transferring your numbers.\"",
+      "reason": "The image gives the price and four lines but the transfer step appears only in the ad copy. Making it visible in the image would reinforce the transfer expectation.",
+      "source_id": "ad_28"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

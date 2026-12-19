@@ -1,0 +1,321 @@
+{
+ "case_id": "case_474",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-20",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result": [
+    {
+     "scope_id": "scope_231",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Shoppers looking for Bose Coastal Collection stock",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_232",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers looking for Bose Coastal Collection stock",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed crea..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcomes count only paid, fulfilled orders for a featured Coastal Collection product, net of returns.",
+     "The request asks whether the proposed creative edit can be applied in New York before the next flight. No date is given for that flight.",
+     "The request asks for a review of an existing A/B report, not a new test.",
+     "The client brief sets a secondary limit of coastal_collection_return_rate <= 8.0%.",
+     "The request states no unit values, shared caps, minimum outcome counts, required creative or excluded ads, so none are reported. Creative matching is left empty because there is no required creative to check the three ads against."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_231",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_681"
+     ],
+     "spend": 642.32,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      605,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_182",
+     "deliveries": [
+      "delivery_682"
+     ],
+     "spend": 642.32,
+     "outcomes": 176,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      744,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_232",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_683"
+     ],
+     "spend": 546.0,
+     "outcomes": 216,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      664,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcomes count only paid, fulfilled orders for a featured Coastal Collection product, net of returns.",
+      "The request asks whether the proposed creative edit can be applied in New York before the next flight. No date is given for that flight.",
+      "The request asks for a review of an existing A/B report, not a new test.",
+      "The client brief sets a secondary limit of coastal_collection_return_rate <= 8.0%.",
+      "The request states no unit values, shared caps, minimum outcome counts, required creative or excluded ads, so none are reported. Creative matching is left empty because there is no required creative to check the three ads against."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_182",
+      "scope": {
+       "scope_id": "scope_231"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_474"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_123"
+     ],
+     "delivery_ids": [
+      "delivery_681"
+     ],
+     "spend_usd": 642.32,
+     "qualifying_outcomes": 104,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.18,
+     "secondary_numerator": 40,
+     "secondary_denominator": 605,
+     "secondary_rate_pct": 6.61,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_182"
+     ],
+     "delivery_ids": [
+      "delivery_682"
+     ],
+     "spend_usd": 642.32,
+     "qualifying_outcomes": 176,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.65,
+     "secondary_numerator": 56,
+     "secondary_denominator": 744,
+     "secondary_rate_pct": 7.53,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_182"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_182 as approved",
+     "B: ad_182 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "New York audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible New York audience at random. After both arms settle, switch to B only if it raises net contribution per dollar from retained eligible coastal collection order and coastal collection return rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "coastal-sport-open-earbuds-2400310990780695.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_182 in New York (scope_231). It had the most confirmed retained Coastal Collection orders at the lowest cost per order (3.65 vs 6.18), and its return rate of 7.53% is within the 8% limit. ad_123 also passed the limit but is the weaker arm, and the scope_231 cap of 155.0 is fully used by ad_182. ad_124 (Massachusetts) has strong numbers but is rejected because scope_232 is not eligible. The plan would change if a later settled report pushed ad_182's return rate above 8%, or if a new randomized comparison showed a better opener.",
+    "findings": {
+     "ab-test_474": "Both arms had equal spend of $642.32, and audience, platform, placement, dates, media, offer, body copy and CTA label were held fixed, so the caption opener is the only element that changed. Arm_02 (ad_182, with the opener \"Check availability for the Coastal Collection open earbuds first.\") produced 176 confirmed retained orders at a cost per order of 3.65, with returns of 56/744 (7.53%). Arm_01 (ad_123, without the opener) produced 104 orders at 6.18, with returns of 40/605 (6.61%). Both arms met the 8% return limit. The opener can be credited with the gain in retained orders per dollar. It also coincides with a higher return rate, which is still within the limit but has less headroom. The edit can be applied in New York now, since ad_182 already carries it. The request gives no date for the next flight, so none is assumed."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_182",
+      "action": "keep",
+      "element": "Caption opening line",
+      "reference": "Check availability for the Coastal Collection open earbuds first.",
+      "proposed_change": "Run the approved caption unchanged in New York, with the same Shop Now button and the same open-earbuds image.",
+      "reason": "The randomized comparison isolated this opener as the only change, and it delivered more confirmed retained orders at lower cost with returns inside the limit.",
+      "source_id": "ab-test_474"
+     },
+     {
+      "ad_variant_id": "ad_182",
+      "action": "edit",
+      "element": "Image overlay text (untested idea, not credited)",
+      "reference": "Image overlay \"Flex a cool hue\" above the Bose Sport Open Earbuds label, over the blue earbud close-up",
+      "proposed_change": "Consider a future randomized test of an overlay that names the Coastal Collection. The caption opener already does this, but the image text does not.",
+      "reason": "The caption opener points to the collection, while the image line talks about color only. Whether aligning them helps has not been tested, so no gain is claimed.",
+      "source_id": "ad_182"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

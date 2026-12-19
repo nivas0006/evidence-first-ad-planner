@@ -1,0 +1,261 @@
+{
+ "case_id": "case_41",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_41"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-12-12",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_41"
+   },
+   "result": [
+    {
+     "scope_id": "scope_140",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Adults near participating Secret Santa posters",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_141",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Adults near participating Secret Santa posters",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_140",
+    "as_of": "2026-12-12"
+   },
+   "result": [
+    {
+     "ad": "ad_147",
+     "deliveries": [
+      "delivery_544"
+     ],
+     "spend": 665.35,
+     "outcomes": 175,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      714,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_543"
+     ],
+     "spend": 665.35,
+     "outcomes": 77,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      770,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_141",
+    "as_of": "2026-12-12"
+   },
+   "result": [
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_545"
+     ],
+     "spend": 565.53,
+     "outcomes": 210,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      581,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_147",
+      "scope": {
+       "scope_id": "scope_140"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_41"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_21"
+     ],
+     "delivery_ids": [
+      "delivery_543"
+     ],
+     "spend_usd": 665.35,
+     "qualifying_outcomes": 77,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.64,
+     "secondary_numerator": 56,
+     "secondary_denominator": 770,
+     "secondary_rate_pct": 7.27,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_147"
+     ],
+     "delivery_ids": [
+      "delivery_544"
+     ],
+     "spend_usd": 665.35,
+     "qualifying_outcomes": 175,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.8,
+     "secondary_numerator": 49,
+     "secondary_denominator": 714,
+     "secondary_rate_pct": 6.86,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bc260a3dd4_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_147 in Greater London (scope_140), the only eligible, fundable option with a confirmed result: 175 confirmed gift claims at $3.80 each, with a rejected eligible-area claim rate of 6.86%, inside the 8% limit and within the $135 cap. ad_21 in the same scope is also fundable, but it cost $8.64 per claim, so it was not chosen. ad_23 in West Midlands (scope_141) has the lowest cost per claim ($2.69) but was rejected because that scope is not eligible, so its result cannot be used. The plan would change if ad_147's cost per claim or rejection rate moved materially, or if West Midlands became an eligible scope.",
+    "findings": {
+     "ab-test_41": "A completed randomized comparison varied only one thing: an added opening line on the existing copy. Audience eligibility, platform, placement, dates, media asset, offer, original body copy, CTA label and total arm spend ($665.35 each) were held fixed. Arm_01 (ad_21, no opening line) had 77 confirmed claims at $8.64 each, with a rejected-claim rate of 56/770 (7.27%). Arm_02 (ad_147, with the opening line 'Find a participating Secret Santa poster to start your gift claim.') had 175 confirmed claims at $3.80 each, with a rate of 49/714 (6.86%). Both arms met the 8% limit. Because the test isolates a single element, the added opening line can be credited with the improvement in confirmed claims and cost per claim, and the rejection rate did not worsen. The claim holds for Greater London on this 6s Jeff media asset only."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_147",
+      "action": "keep",
+      "element": "Opening copy line",
+      "reference": "Copy line: \"Find a participating Secret Santa poster to start your gift claim.\"",
+      "proposed_change": "Keep the opening line unchanged as the first line of the copy, and keep the media asset and CTA label as they are.",
+      "reason": "This is the only element isolated by a completed randomized comparison, and it lifted confirmed claims from 77 to 175 with the rejection rate within limit.",
+      "source_id": "ab-test_41"
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "action": "new",
+      "element": "Opening copy line on the shushing-Santa 10s variant",
+      "reference": "Copy line: \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\" (ad_23 currently lacks the opening line)",
+      "proposed_change": "If West Midlands (scope_141) becomes eligible, prepare a version of ad_23 that adds the same opening line, and run it as a randomized test against the current ad_23 before crediting the effect there.",
+      "reason": "The opening-line result is proven only for the Jeff 6s asset in Greater London. ad_23 uses a different media asset and sits in an ineligible scope, so repeating the edit there is a hypothesis to test, not a claim to make."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

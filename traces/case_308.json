@@ -1,0 +1,278 @@
+{
+ "case_id": "case_308",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-27",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_308"
+   },
+   "result": [
+    {
+     "scope_id": "scope_482",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_483",
+     "region": "Sydney",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "For the upcoming Texas sandbox enrollment, the account team wants the highest total verified first publications from one..."
+   },
+   "result": {
+    "single_block": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective: maximize total verified first sandbox campaign publications from exactly one offered LinkedIn block (Texas sandbox enrollment).",
+     "Eligibility: the settled historical first_sandbox_publish_failure_rate must be <= 10.0%; use the settled historical secondary rate for the check.",
+     "Credit the first verified sandbox campaign publication once per eligible organization (deduplicated per organization).",
+     "Book at most one complete block at its signed amount; no partial blocks.",
+     "Projection per block: (quoted budget / historical spend on that ad) * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+     "Compare whole bookings (full block amounts) when choosing among blocks."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_482",
+    "as_of": "2026-08-27"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1048"
+     ],
+     "spend": 617.33,
+     "outcomes": 70,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      202,
+      "confirmed"
+     ],
+     "cap": 112.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_1049"
+     ],
+     "spend": 617.33,
+     "outcomes": 98,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      426,
+      "confirmed"
+     ],
+     "cap": 55.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_482"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_735",
+     "ad_id": "ad_131",
+     "max_spend_usd": 118.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-24",
+     "reported_on": "2026-08-24"
+    },
+    {
+     "limit_id": "ad-limit_734",
+     "ad_id": "ad_131",
+     "max_spend_usd": 112.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-26",
+     "reported_on": "2026-08-26"
+    },
+    {
+     "limit_id": "ad-limit_736",
+     "ad_id": "ad_132",
+     "max_spend_usd": 55.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-26",
+     "reported_on": "2026-08-26"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_483",
+    "as_of": "2026-08-27"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1050"
+     ],
+     "spend": 617.33,
+     "outcomes": 175,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      336,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 120.0,
+    "constraints": {
+     "single_block": true,
+     "notes": [
+      "Objective: maximize total verified first sandbox campaign publications from exactly one offered LinkedIn block (Texas sandbox enrollment).",
+      "Eligibility: the settled historical first_sandbox_publish_failure_rate must be <= 10.0%; use the settled historical secondary rate for the check.",
+      "Credit the first verified sandbox campaign publication once per eligible organization (deduplicated per organization).",
+      "Book at most one complete block at its signed amount; no partial blocks.",
+      "Projection per block: (quoted budget / historical spend on that ad) * qualifying outcomes from that same delivery, rounded down to a whole outcome.",
+      "Compare whole bookings (full block amounts) when choosing among blocks."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_482"
+      },
+      "allocation_usd": 112
+     }
+    ],
+    "unallocated": 8
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "designed-to-work-1117316390974202.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The whole $112 block goes to ad_131 in Texas (scope_482). It is the offered Texas block with the larger signed amount, and its settled failure rate of 16/202 (7.92%) is inside the 10% limit. ad_132 in Texas also passes the limit (7.04%) but its block is capped at $55, so as a whole booking it buys less than the $112 ad_131 block despite its stronger cost per outcome. ad_131 in Sydney (scope_483) has the most outcomes on paper but is rejected because the scope is not eligible for the Texas enrollment. $8 stays unallocated because partial or split blocks are not allowed. The plan would change if the ad_132 Texas cap were raised, or if new settled data moved either Texas ad's failure rate across 10%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "action": "keep",
+      "element": "primary copy",
+      "reference": "\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"",
+      "proposed_change": "Keep the line unchanged for the funded Texas block. It already names the qualifying action: draft to published.",
+      "reason": "It is the funded variant, with confirmed outcomes and a secondary rate inside the limit. No comparison isolated any element, so nothing here is credited as a driver.",
+      "source_id": "outcome-report_2171"
+     },
+     {
+      "ad_variant_id": "ad_131",
+      "action": "edit",
+      "element": "call to action",
+      "reference": "CTA \"Learn More\" (ad_131) versus \"Try the campaign exercise\" (ad_132)",
+      "proposed_change": "For a later flight, consider changing the CTA to an action-led label such as \"Try the campaign exercise\". Run it as a randomized CTA-only comparison with the image and copy held fixed.",
+      "reason": "\"Learn More\" does not point at publishing a first campaign. ad_132's CTA does, but the two ads differ in copy and image as well, so the CTA effect is unproven.",
+      "source_id": "secondary-report_1117"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

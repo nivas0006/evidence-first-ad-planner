@@ -1,0 +1,510 @@
+{
+ "case_id": "case_06",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_06"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-02-04",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "guide_delivery_failure_rate <= 7.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_06"
+   },
+   "result": [
+    {
+     "scope_id": "scope_02",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 74.0,
+     "audience": "platform engineering leads",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_10",
+     "region": "Singapore",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "API platform leads at fintech companies",
+     "os": "web",
+     "language": "en-SG",
+     "age_band": "25\u201354"
+    },
+    {
+     "scope_id": "scope_104",
+     "region": "Canada",
+     "eligible": 1,
+     "max_spend_usd": 95.0,
+     "audience": "platform engineering leads",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_91",
+     "region": "Berlin",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "platform engineering teams at software and insurance companies",
+     "os": "web",
+     "language": "en",
+     "age_band": "25\u201354"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Postman's account lead wants one cost-per-download figure for the ad you would renew across the United States and Canada..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Produce one cost-per-download figure for the single ad that would be renewed across the US and Canada, built from the two approved deliveries.",
+     "Explain how that download-based figure differs from the form-submission story.",
+     "Split the $160 budget between the US and Canada using each market's own failed-delivery check and cap. The request gives no numeric market caps; the only stated limit is the client's 7.0% guide delivery failure rate.",
+     "Credit one download per eligible person, and only when delivery of the guide advertised to that person is confirmed (the intended guide, not a different one)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_02",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_85"
+     ],
+     "spend": 56.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 74.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_87"
+     ],
+     "spend": 63.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      15,
+      "pending"
+     ],
+     "cap": 74.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_26",
+     "deliveries": [
+      "delivery_88"
+     ],
+     "spend": 76.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 74.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 7.14% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_27",
+     "deliveries": [
+      "delivery_86"
+     ],
+     "spend": 51.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      19,
+      "confirmed"
+     ],
+     "cap": 74.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_10",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_90"
+     ],
+     "spend": 72.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      30,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_92"
+     ],
+     "spend": 59.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_26",
+     "deliveries": [
+      "delivery_89"
+     ],
+     "spend": 73.0,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      38,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.42% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_27",
+     "deliveries": [
+      "delivery_91"
+     ],
+     "spend": 64.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_104",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_95"
+     ],
+     "spend": 71.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      16,
+      "pending"
+     ],
+     "cap": 95.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_96"
+     ],
+     "spend": 69.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      13,
+      "confirmed"
+     ],
+     "cap": 95.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 7.69% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_26",
+     "deliveries": [
+      "delivery_93"
+     ],
+     "spend": 52.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 95.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_27",
+     "deliveries": [
+      "delivery_94"
+     ],
+     "spend": 54.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": 95.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_91",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_97"
+     ],
+     "spend": 55.0,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      38,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.42% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_98"
+     ],
+     "spend": 80.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_26",
+     "deliveries": [
+      "delivery_100"
+     ],
+     "spend": 54.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_27",
+     "deliveries": [
+      "delivery_99"
+     ],
+     "spend": 74.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "notes": [
+      "Produce one cost-per-download figure for the single ad that would be renewed across the US and Canada, built from the two approved deliveries.",
+      "Explain how that download-based figure differs from the form-submission story.",
+      "Split the $160 budget between the US and Canada using each market's own failed-delivery check and cap. The request gives no numeric market caps; the only stated limit is the client's 7.0% guide delivery failure rate.",
+      "Credit one download per eligible person, and only when delivery of the guide advertised to that person is confirmed (the intended guide, not a different one)."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_27",
+      "scope": {
+       "scope_id": "scope_02"
+      },
+      "allocation_usd": 74
+     },
+     {
+      "ad_variant_id": "ad_27",
+      "scope": {
+       "scope_id": "scope_104"
+      },
+      "allocation_usd": 86
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-guide-908447204974668.jpg",
+     "api-platform-guide-908447204974668.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

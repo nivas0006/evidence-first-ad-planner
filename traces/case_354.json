@@ -1,0 +1,299 @@
+{
+ "case_id": "case_354",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_354"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-01-17",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_354"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1251",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Operations teams reviewing bills from supported AI providers",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1252",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Operations teams reviewing bills from supported AI providers",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1253",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Operations teams reviewing bills from supported AI providers",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2199"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2199 as the reference extract for this review.",
+     "Count one attended Token Spend Management demo per qualifying company, so deduplicate by company.",
+     "Secondary limit from the client objective: qualified_demo_no_show_rate <= 20.0%.",
+     "The request does not state a minimum outcome count, per-unit values, shared caps, test terms, a review date, required creative or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1251",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_2199"
+     ],
+     "spend": 372.48,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1252",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_2196"
+     ],
+     "spend": 394.4,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      152,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_2197"
+     ],
+     "spend": 394.4,
+     "outcomes": 64,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      204,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1253",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_2198"
+     ],
+     "spend": 464.52,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      34,
+      190,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "reference_delivery": "delivery_2199",
+     "notes": [
+      "Use delivery_2199 as the reference extract for this review.",
+      "Count one attended Token Spend Management demo per qualifying company, so deduplicate by company.",
+      "Secondary limit from the client objective: qualified_demo_no_show_rate <= 20.0%.",
+      "The request does not state a minimum outcome count, per-unit values, shared caps, test terms, a review date, required creative or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_54",
+      "scope": {
+       "scope_id": "scope_1252"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2199"
+   },
+   "result": "delivery_2199 (Ramp, campaign, ad_54) ran 2025-12-16 in Northeast: $372.48, 24828 impressions, 536 clicks; reports: outbound_click=536 (Paid outbound clicks. Reporting window 2025-12-10 through 2025-12-16.). Comparable benchmark: no because it reports outbound_click rather than attended qualified token spend demo; its scope (Northeast, Operations teams reviewing bills from supported AI providers) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-cost-ownership-2699190287187759.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_54 in scope_1252 (Northeast, eligible, cap $130). It has the lowest confirmed cost per attended qualified demo among fundable options (4.93, against 6.16 for ad_55 in the same scope), and its no-show rate of 18.42% is within the 20% limit. ad_55 in scope_1252 also meets the limit (15.69%) but costs more per outcome. ad_55 in scope_1253 looks cheaper (3.87) but is rejected because the scope is not eligible. ad_54 in scope_1251 is rejected because the scope is not eligible and its outcome and no-show data are unavailable at cutoff. The plan would change if scope_1253 became eligible, or if later data showed ad_54's no-show rate drifting above 20% or its cost advantage disappearing.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_54",
+      "action": "keep",
+      "element": "Ownership-led headline and copy",
+      "reference": "Image headline \"AI costs. Clearer ownership.\" and copy line \"Need to know which teams own your AI spend?\"",
+      "proposed_change": "Keep the ownership framing as the funded message. Do not credit it for the cost advantage over ad_55, because the two ads differ in copy, CTA and image and no completed comparison isolated any one element.",
+      "reason": "ad_54 has the better confirmed cost per outcome (4.93) with no-show within the limit, but the cause cannot be attributed to a single element.",
+      "source_id": "outcome-report_4614"
+     },
+     {
+      "ad_variant_id": "ad_54",
+      "action": "edit",
+      "element": "Image subhead legibility",
+      "reference": "Grey subhead \"See spend by team, project or key where available.\" on the green blurred background",
+      "proposed_change": "Increase subhead contrast and size so the team/project/key ownership detail reads clearly on mobile. Keep the headline and the dashboard cards (\"$884K spent this week\", \"Opus 4.6 Highest spend\") unchanged.",
+      "reason": "The subhead is where the image makes the ownership claim concrete, and it is the lowest-contrast text in the frame. Treat this as an unproven polish edit, not a credited driver.",
+      "source_id": "ad_54"
+     },
+     {
+      "ad_variant_id": "ad_54",
+      "action": "new",
+      "element": "CTA wording for a later isolated test",
+      "reference": "ad_54 CTA \"Learn More\" versus ad_55 CTA \"Request a demo\" with copy line \"Explore it in a demo.\"",
+      "proposed_change": "If a test is requested later, vary only the CTA on the ad_54 creative (Learn More vs Request a demo) with scope, budget and timing held fixed.",
+      "reason": "The goal is attended demos, so CTA intent is a natural candidate. The current data cannot show its effect because ad_54 and ad_55 differ in several elements at once.",
+      "source_id": "ad_55"
+     }
+    ],
+    "peer_note": "delivery_2199 is not a fair benchmark: it reports paid outbound clicks rather than attended qualified token spend demos, and its Northeast Operations-team scope is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,467 @@
+{
+ "case_id": "case_627",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_627"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-11-13",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary": "workflow_verification_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "chars": 752,
+    "title": "# GitHub \u00b7 Get more teams to complete a first GitHub Copilot app workflow"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_627"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1377",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "New Copilot app users checking their first workflow result",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1378",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New Copilot app users checking their first workflow result",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summ..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Credit the first verified assigned workflow result after installation, once per eligible developer (de-duplicate per developer).",
+     "Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed except for the single proposed change.",
+     "Propose a clean next edit that keeps the required screen, but the request does not specify what the required screen is.",
+     "Decide what can go live today (cutoff 2026-11-13) and cite a specific timestamp, image detail, or line of copy.",
+     "Report both completed arms of the prior comparison and what actually changed between them.",
+     "Propose one follow-up A/B test on the rollout-ready creative with a single change.",
+     "Northeast GitHub Copilot exercise has one available creative slot.",
+     "Reconcile the served cut with the live brief."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_202",
+    "scope_id": "scope_1377",
+    "limit_id": "ad-limit_837"
+   },
+   "result": {
+    "limit_id": "ad-limit_837",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     2700,
+     6200
+    ],
+    "frames_ms": [
+     3000,
+     4450,
+     5900
+    ],
+    "verdict": false,
+    "observed": "All three frames from the played window (00:02.7\u201300:06.2) show only the 'New automation' setup modal (name, trigger, prompt, Create button) under the headline 'Put repetitive work on auto-repeat.' No generated release-notes draft or Highlights section appears, and a setup modal does not count as a result.",
+    "reference": "00:02.7\u201300:06.2: 'New automation' modal with the cursor on the Create button; no draft or Highlights section visible"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_203",
+    "scope_id": "scope_1377",
+    "limit_id": "ad-limit_838"
+   },
+   "result": {
+    "limit_id": "ad-limit_838",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     8700,
+     11600
+    ],
+    "frames_ms": [
+     9000,
+     10150,
+     11300
+    ],
+    "verdict": true,
+    "observed": "The final frame of the played window shows the Changelog draft automation output, a 'Release notes draft \u2014 August 17\u201321, 2026' with a visible 'Highlights' section of generated bullet items, and no setup modal is shown as the result.",
+    "reference": "Third frame (approx. 00:11): 'Release notes draft \u2014 August 17\u201321, 2026' with the Highlights section and its bullets visible; the second frame shows the Highlights heading appearing."
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1377",
+    "as_of": "2026-11-13"
+   },
+   "result": [
+    {
+     "ad": "ad_202",
+     "deliveries": [
+      "delivery_2369"
+     ],
+     "spend": 419.46,
+     "outcomes": 47,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      305,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_837: All three frames from the played window (00:02.7\u201300:06.2) show only the 'New automation' setup modal (name, trigger, prompt, Create button) under the headline 'Put repetitive work on auto-repeat.' No generated release-notes draft or Highlights section appears, and a setup modal does not count as a result."
+     ]
+    },
+    {
+     "ad": "ad_203",
+     "deliveries": [
+      "delivery_2370"
+     ],
+     "spend": 419.46,
+     "outcomes": 64,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      294,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1377"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_833",
+     "ad_id": "ad_202",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-10",
+     "reported_on": "2026-11-10"
+    },
+    {
+     "limit_id": "ad-limit_835",
+     "ad_id": "ad_203",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-10",
+     "reported_on": "2026-11-10"
+    },
+    {
+     "limit_id": "ad-limit_837",
+     "ad_id": "ad_202",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-12",
+     "reported_on": "2026-11-12"
+    },
+    {
+     "limit_id": "ad-limit_838",
+     "ad_id": "ad_203",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-12",
+     "reported_on": "2026-11-12"
+    },
+    {
+     "limit_id": "ad-limit_834",
+     "ad_id": "ad_202",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-14",
+     "reported_on": "2026-11-14"
+    },
+    {
+     "limit_id": "ad-limit_836",
+     "ad_id": "ad_203",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-14",
+     "reported_on": "2026-11-14"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1378",
+    "as_of": "2026-11-13"
+   },
+   "result": [
+    {
+     "ad": "ad_141",
+     "deliveries": [
+      "delivery_2371"
+     ],
+     "spend": 516.3,
+     "outcomes": 102,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      654,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "blocked": {
+      "ad_202@scope_1377": "creative fails signed clearance ad-limit_837: All three frames from the played window (00:02.7\u201300:06.2) show only the 'New automation' setup modal (name, trigger, prompt, Create button) under the headline 'Put repetitive work on auto-repeat.' No generated release-notes draft or Highlights section appears, and a setup modal does not count as a result."
+     },
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Credit the first verified assigned workflow result after installation, once per eligible developer (de-duplicate per developer).",
+      "Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed except for the single proposed change.",
+      "Propose a clean next edit that keeps the required screen, but the request does not specify what the required screen is.",
+      "Decide what can go live today (cutoff 2026-11-13) and cite a specific timestamp, image detail, or line of copy.",
+      "Report both completed arms of the prior comparison and what actually changed between them.",
+      "Propose one follow-up A/B test on the rollout-ready creative with a single change.",
+      "Northeast GitHub Copilot exercise has one available creative slot.",
+      "Reconcile the served cut with the live brief."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_203",
+      "scope": {
+       "scope_id": "scope_1377"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_627"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_202"
+     ],
+     "delivery_ids": [
+      "delivery_2369"
+     ],
+     "spend_usd": 419.46,
+     "qualifying_outcomes": 47,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.92,
+     "secondary_numerator": 25,
+     "secondary_denominator": 305,
+     "secondary_rate_pct": 8.2,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_203"
+     ],
+     "delivery_ids": [
+      "delivery_2370"
+     ],
+     "spend_usd": 419.46,
+     "qualifying_outcomes": 64,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.55,
+     "secondary_numerator": 24,
+     "secondary_denominator": 294,
+     "secondary_rate_pct": 8.16,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2369"
+   },
+   "result": [
+    {
+     "id": "video-segment_573",
+     "window": "00:02.7\u201300:03.819",
+     "cta_per_100": 0.39,
+     "retention": 78.99
+    },
+    {
+     "id": "video-segment_574",
+     "window": "00:03.819\u201300:05.184",
+     "cta_per_100": 0.84,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_575",
+     "window": "00:05.184\u201300:06.2",
+     "cta_per_100": 0.85,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2370"
+   },
+   "result": [
+    {
+     "id": "video-segment_576",
+     "window": "00:08.7\u201300:09.627",
+     "cta_per_100": 0.4,
+     "retention": 78.99
+    },
+    {
+     "id": "video-segment_577",
+     "window": "00:09.627\u201300:10.758",
+     "cta_per_100": 0.85,
+     "retention": 78.49
+    },
+    {
+     "id": "video-segment_578",
+     "window": "00:10.758\u201300:11.6",
+     "cta_per_100": 0.86,
+     "retention": 88.7
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_203"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_203 as approved",
+     "B: ad_203 with the 00:10.758\u201300:11.6 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per first verified assigned workflow after install and workflow verification failure rate stays <= 12%; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "95aadc288e_0.jpg",
+     "95aadc288e_10758.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

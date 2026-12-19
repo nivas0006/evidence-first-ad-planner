@@ -1,0 +1,295 @@
+{
+ "case_id": "case_519",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_519"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-21",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_519"
+   },
+   "result": [
+    {
+     "scope_id": "scope_984",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_985",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_986",
+     "region": "Canada",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_987",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "web",
+     "language": "en-CA",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Crediting rule: one download per eligible person, counted only when delivery of the guide advertised to that person is confirmed. Outcomes must be deduplicated per person, and the delivered guide must match the one in the ad the person saw (for example, the FinServ edition for ad_25 and the platform engineering guide for ad_24).",
+     "The request asks which breakdown matters for judging efficiency. It states no specific breakdown, so none is assumed.",
+     "The failed_guide_delivery_rate <= 8.0% limit comes from the client objective, not the request text."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_984",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_1814"
+     ],
+     "spend": 376.56,
+     "outcomes": 138,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      189,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_985",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_1815"
+     ],
+     "spend": 376.56,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      342,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_986",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_1816"
+     ],
+     "spend": 376.56,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      312,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_987",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_1817"
+     ],
+     "spend": 376.56,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      300,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "notes": [
+      "Crediting rule: one download per eligible person, counted only when delivery of the guide advertised to that person is confirmed. Outcomes must be deduplicated per person, and the delivered guide must match the one in the ad the person saw (for example, the FinServ edition for ad_25 and the platform engineering guide for ad_24).",
+      "The request asks which breakdown matters for judging efficiency. It states no specific breakdown, so none is assumed.",
+      "The failed_guide_delivery_rate <= 8.0% limit comes from the client objective, not the request text."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope": {
+       "scope_id": "scope_984"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-guide-908447204974668.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_24 in scope_984 (United States): it has the lowest cost per confirmed outcome among fundable candidates ($2.73 vs $3.49 for ad_25 in scope_986), with 138 confirmed unique downloads and a 6.35% failed-delivery rate, inside the 8% limit. ad_25 in scope_986 (Canada) is fundable and also within the limit (5.77%), but it is less efficient, so it gets nothing. ad_24 in scope_985 is rejected because it has no spend clearance (cap $0), and ad_25 in scope_987 is rejected because the scope is not eligible, even though its $2.99 cost per outcome looks good. The plan would change if scope_985 gets clearance or scope_987 becomes eligible, or if later reports move ad_24's failed-delivery rate toward 8%. The pack lists no stated breakdown, so the comparison is by ad and scope (country), and the per-scope differences are observational, not proof that the creative or the country caused them.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_24",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" with CTA \"Download\"",
+      "proposed_change": "Keep the copy and CTA as they are for the funded US scope_984 delivery.",
+      "reason": "It has the best cost per confirmed outcome in a fundable scope ($2.73) and its failed-delivery rate (6.35%) is within the 8% limit. No completed comparison isolates any single element, so no element is credited for the result.",
+      "source_id": "outcome-report_3811"
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "action": "keep",
+      "element": "FinServ-specific copy",
+      "reference": "\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"",
+      "proposed_change": "Leave it unfunded for now and keep the copy unchanged. Reconsider it if scope_987 becomes eligible, where it showed $2.99 cost per outcome and a 5.0% failed-delivery rate.",
+      "reason": "In its fundable scope_986 (Canada) it is within the limit (5.77%) but costs more per download ($3.49) than ad_24 in scope_984. Audience and country differences are not isolated, so the copy is not credited or blamed.",
+      "source_id": "outcome-report_3815"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

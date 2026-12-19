@@ -1,0 +1,323 @@
+{
+ "case_id": "case_119",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-01-13",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result": [
+    {
+     "scope_id": "scope_377",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Finance teams reviewing AI vendor bills this month",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_378",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Finance teams reviewing AI vendor bills this month",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can ..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_54",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero.",
+     "Count one attended Token Spend Management demo per qualifying company (deduplicate by company).",
+     "Secondary limit: qualified_demo_no_show_rate <= 20.0%.",
+     "Client objective is cost_per_outcome on attended_qualified_token_spend_demo."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_377",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_887"
+     ],
+     "spend": 268.44,
+     "outcomes": 0,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      153,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "zero confirmed qualifying outcomes"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_888"
+     ],
+     "spend": 318.78,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      216,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_377"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_82",
+     "ad_id": "ad_55",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-12",
+     "reported_on": "2026-01-12"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_378",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_889"
+     ],
+     "spend": 134.22,
+     "outcomes": 6,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      106,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_54",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Account note: recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero.",
+      "Count one attended Token Spend Management demo per qualifying company (deduplicate by company).",
+      "Secondary limit: qualified_demo_no_show_rate <= 20.0%.",
+      "Client objective is cost_per_outcome on attended_qualified_token_spend_demo."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_377"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated": 65
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_54"
+   },
+   "result": {
+    "settled_zero": true
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_54"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_54 as approved ('Need to know which teams own your AI spend?')",
+     "B: ad_54 with one rewritten first line that states the qualifying next step (book a Token Spend Management demo)"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it lowers cost per attended qualified token spend demo and qualified demo no-show rate stays <= 20% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-spend-visibility-29895819873336825.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We commit the $65 cap to ad_55 in Northeast (scope_377). It has 30 confirmed attended qualified demos and a no-show rate of 18.06%, which is inside the 20% limit (refs outcome-report_1797, secondary-report_957). The other $65 stays unallocated because ad_55 is at its cap and no other candidate qualifies. ad_54 in Northeast is not funded because it has zero confirmed qualifying outcomes (outcome-report_1799). ad_54 in West Coast (scope_378) is excluded because the scope is not eligible, so its 6 outcomes cannot be used. Because the ad_54 Northeast cohort has a settled count of zero, the account note allows a follow-up creative test for ad_54, which we propose below. The plan would change if the ad_55 cap were raised or if the test showed a rewritten ad_54 beating the original.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of ad_54 copy (headline)",
+     "arms": [
+      "A: ad_54 as approved ('Need to know which teams own your AI spend?')",
+      "B: ad_54 with one rewritten first line that states the qualifying next step (book a Token Spend Management demo)"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Northeast audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it lowers cost per attended qualified token spend demo and qualified demo no-show rate stays <= 20% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_54",
+      "action": "edit",
+      "element": "First line of copy",
+      "reference": "Need to know which teams own your AI spend?",
+      "proposed_change": "Test a first line that names the demo as the next step, for example 'Book a Token Spend Management demo to see which teams own your AI spend.' Leave the rest of the copy and the Learn More CTA unchanged so only one element varies.",
+      "reason": "ad_54 has zero confirmed qualifying outcomes in Northeast. Its copy asks a question but never states the demo as the next step, while ad_55 does ('Explore it in a demo.'). This is a hypothesis to test, not a finding, because no completed comparison isolated any element.",
+      "source_id": "outcome-report_1799"
+     },
+     {
+      "ad_variant_id": "ad_55",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "Explore it in a demo. / CTA: Request a demo",
+      "proposed_change": "No change. Keep it running within the $65 cap.",
+      "reason": "It meets the no-show limit and has confirmed outcomes. No comparison isolated which element drives the result, so we credit none.",
+      "source_id": "outcome-report_1797"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

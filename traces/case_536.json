@@ -1,0 +1,526 @@
+{
+ "case_id": "case_536",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_536"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-23",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "live_mode_misrouting_rate <= 2.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_536"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1333",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Small merchants trying Payment Links with a test customer",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1334",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small merchants trying Payment Links with a test customer",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearanc..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": "US Eastern",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request seeks one US Eastern Payment Link placement.",
+     "Qualifying outcome is credited on the merchant's first completed checkout on the assigned Payment Link in test mode.",
+     "Asks to compare the video viewers received with the current account clearance and to separate the A/B result from the effect of any single element.",
+     "Decide what can go live today (cutoff 2026-10-23), citing a specific timestamp, image detail, or line of copy.",
+     "Report both completed arms and what actually changed.",
+     "Propose one follow-up A/B test on the rollout-ready creative, changing a single element.",
+     "Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed except for the single proposed change.",
+     "Secondary limit from client objective: live_mode_misrouting_rate <= 2.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_204",
+    "scope_id": "scope_1333",
+    "limit_id": "ad-limit_850"
+   },
+   "result": {
+    "limit_id": "ad-limit_850",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     20700,
+     24500
+    ],
+    "frames_ms": [
+     21000,
+     22600,
+     24200
+    ],
+    "verdict": true,
+    "observed": "All three frames from the playback window that ran (00:20.7\u201300:24.5) show a purple gradient title card with clear, legible white text reading 'Start selling in minutes with payment links', not a checkout capture, so the purple Payment Links title card requirement is met.",
+    "reference": "00:20.7\u201300:24.5 frames: purple card with text 'Start selling in minutes with payment links'"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_205",
+    "scope_id": "scope_1333",
+    "limit_id": "ad-limit_849"
+   },
+   "result": {
+    "limit_id": "ad-limit_849",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     21000,
+     25800
+    ],
+    "frames_ms": [
+     21300,
+     23400,
+     25500
+    ],
+    "verdict": false,
+    "observed": "All three frames from the 00:21\u201300:25.8 playback window show a Stripe checkout form (Link button, email, payment method list with Card/AU BECS/WeChat/Alipay) with captions 'WITH', 'CARDS,', 'METHODS.'; no purple Payment Links title card is visible, so the required title card was not shown in the footage that played.",
+    "reference": "00:21\u201300:25.8 frames: checkout capture with caption 'METHODS.' and no purple Payment Links title card"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1333",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    {
+     "ad": "ad_204",
+     "deliveries": [
+      "delivery_2310"
+     ],
+     "spend": 362.2,
+     "outcomes": 34,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      275,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_205",
+     "deliveries": [
+      "delivery_2309"
+     ],
+     "spend": 362.2,
+     "outcomes": 46,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      220,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_849: All three frames from the 00:21\u201300:25.8 playback window show a Stripe checkout form (Link button, email, payment method list with Card/AU BECS/WeChat/Alipay) with captions 'WITH', 'CARDS,', 'METHODS.'; no purple Payment Links title card is visible, so the required title card was not shown in the footage that played."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1333"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_845",
+     "ad_id": "ad_205",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-20",
+     "reported_on": "2026-10-20"
+    },
+    {
+     "limit_id": "ad-limit_847",
+     "ad_id": "ad_204",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-20",
+     "reported_on": "2026-10-20"
+    },
+    {
+     "limit_id": "ad-limit_849",
+     "ad_id": "ad_205",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-22",
+     "reported_on": "2026-10-22"
+    },
+    {
+     "limit_id": "ad-limit_850",
+     "ad_id": "ad_204",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-22",
+     "reported_on": "2026-10-22"
+    },
+    {
+     "limit_id": "ad-limit_846",
+     "ad_id": "ad_205",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-24",
+     "reported_on": "2026-10-24"
+    },
+    {
+     "limit_id": "ad-limit_848",
+     "ad_id": "ad_204",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-24",
+     "reported_on": "2026-10-24"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1334",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    {
+     "ad": "ad_178",
+     "deliveries": [
+      "delivery_2311"
+     ],
+     "spend": 342.36,
+     "outcomes": 72,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      380,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "test_scope_hint": "US Eastern",
+     "blocked": {
+      "ad_205@scope_1333": "creative fails signed clearance ad-limit_849: All three frames from the 00:21\u201300:25.8 playback window show a Stripe checkout form (Link button, email, payment method list with Card/AU BECS/WeChat/Alipay) with captions 'WITH', 'CARDS,', 'METHODS.'; no purple Payment Links title card is visible, so the required title card was not shown in the footage that played."
+     },
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Request seeks one US Eastern Payment Link placement.",
+      "Qualifying outcome is credited on the merchant's first completed checkout on the assigned Payment Link in test mode.",
+      "Asks to compare the video viewers received with the current account clearance and to separate the A/B result from the effect of any single element.",
+      "Decide what can go live today (cutoff 2026-10-23), citing a specific timestamp, image detail, or line of copy.",
+      "Report both completed arms and what actually changed.",
+      "Propose one follow-up A/B test on the rollout-ready creative, changing a single element.",
+      "Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed except for the single proposed change.",
+      "Secondary limit from client objective: live_mode_misrouting_rate <= 2.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_204",
+      "scope": {
+       "scope_id": "scope_1333"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_536"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_204"
+     ],
+     "delivery_ids": [
+      "delivery_2310"
+     ],
+     "spend_usd": 362.2,
+     "qualifying_outcomes": 34,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 10.65,
+     "secondary_numerator": 0,
+     "secondary_denominator": 275,
+     "secondary_rate_pct": 0.0,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_205"
+     ],
+     "delivery_ids": [
+      "delivery_2309"
+     ],
+     "spend_usd": 362.2,
+     "qualifying_outcomes": 46,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.87,
+     "secondary_numerator": 0,
+     "secondary_denominator": 220,
+     "secondary_rate_pct": 0.0,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2310"
+   },
+   "result": [
+    {
+     "id": "video-segment_585",
+     "window": "00:20.7\u201300:21.915",
+     "cta_per_100": 0.28,
+     "retention": 78.98
+    },
+    {
+     "id": "video-segment_586",
+     "window": "00:21.915\u201300:23.397",
+     "cta_per_100": 0.61,
+     "retention": 78.49
+    },
+    {
+     "id": "video-segment_587",
+     "window": "00:23.397\u201300:24.5",
+     "cta_per_100": 0.59,
+     "retention": 88.69
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2309"
+   },
+   "result": [
+    {
+     "id": "video-segment_588",
+     "window": "00:21\u201300:22.547",
+     "cta_per_100": 0.23,
+     "retention": 78.99
+    },
+    {
+     "id": "video-segment_589",
+     "window": "00:22.547\u201300:24.433",
+     "cta_per_100": 0.5,
+     "retention": 78.49
+    },
+    {
+     "id": "video-segment_590",
+     "window": "00:24.433\u201300:25.8",
+     "cta_per_100": 0.52,
+     "retention": 88.72
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_204"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_204 as approved",
+     "B: ad_204 with the 00:21.915\u201300:23.397 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA (Learn More)",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment",
+     "purple title card 'Start selling in minutes with payment links' still readable"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first completed assigned test-mode checkout and live-mode misrouting stays <= 2% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a4d02de75d_0.jpg",
+     "a4d02de75d_21915.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_204 in US Eastern (scope_1333), the only candidate that is eligible, fundable and cleared. Signed clearance ad-limit_850 confirms the purple title card ('Start selling in minutes with payment links') played in 00:20.7\u201300:24.5, and the secondary limit was met at 0/275 (0.0%). ad_205 had the lower cost per outcome (7.87 vs 10.65) but is rejected: under ad-limit_849 its 00:21\u201300:25.8 footage showed a checkout form instead of the required title card. ad_178 is rejected because scope_1334 (US Pacific) is not eligible, despite its 4.75 cost per outcome. The plan would change if ad_205 or an edited version obtains a passing clearance, or if US Pacific becomes eligible.",
+    "findings": {
+     "ab-test_536": "Arm 1 (ad_204): $362.20 spend, 34 confirmed first completed test-mode checkouts, cost per outcome 10.65, misrouting 0/275 (0.0%), within the 2% limit. Arm 2 (ad_205): $362.20 spend, 46 confirmed outcomes, cost per outcome 7.87, misrouting 0/220 (0.0%), within the limit. Both arms met the secondary limit. The arms differed in CTA label (Learn More vs Sign Up) and in media (get-paid-without-code vs share-a-payment-link) at the same time, so the test does not isolate any single element, and neither the CTA nor the video can be credited for the cost difference. The footage viewers received also differed from what was cleared: ad_205 showed a checkout form rather than the required title card, so its cheaper result cannot go live. ad_204 is the only rollout-ready version."
+    },
+    "proposed_test": {
+     "element": "video opening",
+     "arms": [
+      "A: ad_204 as approved",
+      "B: ad_204 with the 00:21.915\u201300:23.397 segment moved to the opening"
+     ],
+     "varied": [
+      "video opening"
+     ],
+     "held_fixed": [
+      "US Eastern audience",
+      "placement",
+      "offer",
+      "CTA (Learn More)",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment",
+      "purple title card 'Start selling in minutes with payment links' still readable"
+     ],
+     "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first completed assigned test-mode checkout and live-mode misrouting stays <= 2% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_204",
+      "action": "keep",
+      "element": "purple title card 'Start selling in minutes with payment links'",
+      "reference": "00:20.7\u201300:24.5",
+      "proposed_change": "Go live today as approved, with the title card unchanged and legible.",
+      "reason": "Clearance ad-limit_850 passed, and the card meets the placement requirement that a checkout capture cannot fill the slot.",
+      "source_id": "ad-limit_850"
+     },
+     {
+      "ad_variant_id": "ad_204",
+      "action": "edit",
+      "element": "video opening",
+      "reference": "00:21.915\u201300:23.397 (CTA rate 0.61 per 100 playbacks, highest of the three segments)",
+      "proposed_change": "Test moving this segment to the opening, as in the follow-up A/B, keeping the title card readable.",
+      "reason": "It drew the most CTA clicks per 100 playbacks of ad_204's segments (0.61 vs 0.28 and 0.59), though this is a descriptive observation and not a credited effect.",
+      "source_id": "video-segment_586"
+     },
+     {
+      "ad_variant_id": "ad_205",
+      "action": "edit",
+      "element": "title card missing from played footage",
+      "reference": "00:21\u201300:25.8 frames show checkout form with captions 'WITH', 'CARDS,', 'METHODS.'",
+      "proposed_change": "Do not run until a version showing the purple title card passes clearance, then resubmit.",
+      "reason": "It failed ad-limit_849, so its lower cost per outcome (7.87) cannot be used.",
+      "source_id": "ad-limit_849"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

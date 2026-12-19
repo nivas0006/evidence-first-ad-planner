@@ -1,0 +1,313 @@
+{
+ "case_id": "case_491",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_491"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-28",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_491"
+   },
+   "result": [
+    {
+     "scope_id": "scope_963",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Marketing leads who have yet to publish their first sandbox ad",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_964",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Marketing leads who have yet to publish their first sandbox ad",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_965",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Marketing leads who have yet to publish their first sandbox ad",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first sandbox campaigns publi..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: count each eligible organization once, when its first campaign is verified as published in the sandbox.",
+     "The request asks which breakdown matters and where the next spend would be backed by the most efficient qualified delivery; no specific breakdown or market is named.",
+     "Secondary limit from the client objective: first_sandbox_publish_failure_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_963",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1781"
+     ],
+     "spend": 648.76,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      287,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_1782"
+     ],
+     "spend": 648.76,
+     "outcomes": 98,
+     "outcome_status": "confirmed",
+     "secondary": [
+      77,
+      1022,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_964",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1783"
+     ],
+     "spend": 648.76,
+     "outcomes": 91,
+     "outcome_status": "confirmed",
+     "secondary": [
+      105,
+      1337,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_1784"
+     ],
+     "spend": 648.76,
+     "outcomes": 182,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      196,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_965",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1785"
+     ],
+     "spend": 1729.91,
+     "outcomes": 175,
+     "outcome_status": "confirmed",
+     "secondary": [
+      98,
+      1211,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_1786"
+     ],
+     "spend": 1225.35,
+     "outcomes": 238,
+     "outcome_status": "confirmed",
+     "secondary": [
+      77,
+      1092,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "notes": [
+      "Outcome counting rule: count each eligible organization once, when its first campaign is verified as published in the sandbox.",
+      "The request asks which breakdown matters and where the next spend would be backed by the most efficient qualified delivery; no specific breakdown or market is named.",
+      "Secondary limit from the client objective: first_sandbox_publish_failure_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_964"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "views-without-conversions-1132163459198338.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_132 in scope_964 (Texas, eligible, cap $120). It has the lowest cost per outcome among fundable candidates at 3.56 (182 confirmed outcomes), against 7.13 for ad_131 in the same scope. Its failure rate of 7.14% (14/196) is within the 10% limit. Every scope_963 and scope_965 candidate is rejected because the scope is not eligible, including cheaper-looking rows such as ad_131 @ scope_963 at 4.21, so they cannot be funded whatever their results. The breakdown that matters is ad by eligible scope: scope eligibility decides what can be funded, and within scope_964 the ad choice roughly halves cost per outcome. No completed comparison isolated any creative element, so the gap between ad_132 and ad_131 is not credited to copy, image or CTA. The plan would change if scope_963 or scope_965 became eligible, or if later reports pushed ad_132's failure rate toward 10%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_132",
+      "action": "keep",
+      "element": "copy and image as a pair",
+      "reference": "copy line: \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"; image: woman with a skeptical sideways glance and the \"Cut the bullspend.\" overlay",
+      "proposed_change": "Keep the creative unchanged in scope_964. The skeptical expression and the \"bullspend\" line carry the same message, so do not edit one without the other.",
+      "reason": "It is the best fundable delivery at 3.56 cost per outcome with a 7.14% failure rate, but no randomized comparison isolated which element drives this, so treat the pairing as a whole and not as proof for any single element.",
+      "source_id": "outcome-report_3748"
+     },
+     {
+      "ad_variant_id": "ad_131",
+      "action": "edit",
+      "element": "CTA wording",
+      "reference": "cta=Learn More with copy \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"",
+      "proposed_change": "Draft a variant whose CTA names the action, such as \"Try the campaign exercise\", for use in future tests only. Do not fund it now.",
+      "reason": "In scope_964 it costs 7.13 per outcome against 3.56 for ad_132, but the CTA differs along with the copy and image, so the CTA cannot be named as the cause. A later randomized test would be needed to isolate it.",
+      "source_id": "outcome-report_3746"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

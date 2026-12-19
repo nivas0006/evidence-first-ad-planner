@@ -1,0 +1,224 @@
+{
+ "case_id": "case_254",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_254"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-05-05",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary": "featured_bar_substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# Hershey\u2019s \u00b7 Sell the new HERSHEY\u2019S Creme Bars"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_254"
+   },
+   "result": [
+    {
+     "scope_id": "scope_454",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Chocolate shoppers who used the Creme Bars store finder",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan bef..."
+   },
+   "result": {
+    "min_outcomes": 11
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 11,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Remaining budget to commit is $160, and the client wants a decision today (cutoff 2026-05-05).",
+     "A plan is needed before a booking deadline, but the request gives no date for it.",
+     "At least 11 confirmed outcomes are required before funding an unproven option.",
+     "An outcome counts only if the order is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+     "The client's secondary limit is a featured-bar substitution rate of 10.0% or less."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_454",
+    "as_of": "2026-05-05"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_1005"
+     ],
+     "spend": 81.74,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      4,
+      55,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 11 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_1006"
+     ],
+     "spend": 81.74,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      74,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_454"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_97",
+     "ad_id": "ad_128",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-04",
+     "reported_on": "2026-05-04"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "min_outcomes": 11,
+     "notes": [
+      "Remaining budget to commit is $160, and the client wants a decision today (cutoff 2026-05-05).",
+      "A plan is needed before a booking deadline, but the request gives no date for it.",
+      "At least 11 confirmed outcomes are required before funding an unproven option.",
+      "An outcome counts only if the order is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+      "The client's secondary limit is a featured-bar substitution rate of 10.0% or less."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_128",
+      "scope": {
+       "scope_id": "scope_454"
+      },
+      "allocation_usd": 80
+     }
+    ],
+    "unallocated": 80
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "91ce4045fd_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We fund $80 on ad_128 at scope_454 (Northeast), which is the cap for that pairing. It has 13 confirmed retained-order outcomes (above the 11 minimum) at a $6.29 cost per outcome, and its featured-bar substitution rate is 8.11% (6/74), within the 10% limit. ad_127 at scope_454 is not funded: its qualifying outcome is still pending at cutoff and it has fewer than 11 confirmed outcomes. Its 7.27% substitution rate is also confirmed, but that does not make it fundable. The remaining $80 stays unallocated because the only eligible candidate is capped at $80 and no other candidate is fundable. The plan would change if ad_127's outcomes settle at 11 or more with substitution at or under 10%, or if the ad_128 cap were raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_128",
+      "action": "keep",
+      "element": "Copy line naming Salted Caramel as the starting flavor",
+      "reference": "Copy: \"Trying the HERSHEY'S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\"",
+      "proposed_change": "Keep the copy and the Shop Now CTA unchanged in the funded flight. The Salted Caramel bar in the image carries the same flavor name as the copy.",
+      "reason": "This is the only fundable ad, with 13 confirmed outcomes and 8.11% substitution. No completed comparison isolated any single element, so we cannot credit the copy, the 6s length or the flavor for the result.",
+      "source_id": "outcome-report_2069"
+     },
+     {
+      "ad_variant_id": "ad_127",
+      "action": "keep",
+      "element": "Affogato-led copy and 15s cut, held until outcomes settle",
+      "reference": "Copy: \"Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order.\"",
+      "proposed_change": "No edits. Re-evaluate once the pending qualifying outcomes confirm.",
+      "reason": "Substitution is confirmed at 7.27% (4/55), within the limit, but the primary outcome is pending, so it cannot be funded as an unproven option yet.",
+      "source_id": "secondary-report_1074"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

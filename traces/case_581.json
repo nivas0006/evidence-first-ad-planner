@@ -1,0 +1,264 @@
+{
+ "case_id": "case_581",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_581"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-12-18",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "stock_related_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_581"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1344",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Adults planning drinks for a holiday gathering",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_1345",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Adults planning drinks for a holiday gathering",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer avail..."
+   },
+   "result": {
+    "required_creative": "festive get-together multipack video",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68",
+     "ad_70"
+    ]
+   },
+   "result": {
+    "images": [
+     "a93d2c835c_0.jpg",
+     "7f5f8374f6_0.jpg",
+     "7f5f8374f6_0.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "festive get-together multipack video"
+   },
+   "result": {
+    "ad_67": true,
+    "ad_68": false,
+    "ad_70": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1344",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_2325"
+     ],
+     "spend": 609.76,
+     "outcomes": 136,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      480,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_2326"
+     ],
+     "spend": 609.76,
+     "outcomes": 136,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      400,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'festive get-together multipack video'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1345",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_70",
+     "deliveries": [
+      "delivery_2327"
+     ],
+     "spend": 724.16,
+     "outcomes": 184,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      968,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'festive get-together multipack video'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "required_creative": "festive get-together multipack video",
+     "creative_match": {
+      "ad_67": true,
+      "ad_68": false,
+      "ad_70": false
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_1344"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a93d2c835c_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_67 in Greater London (scope_1344) at the full $145. It is the only candidate whose creative shows the festive get-together multipack video that placement approval requires. Its confirmed results are 136 fulfilled featured-multipack orders at $4.48 per outcome, with stock-related cancellations at 5.0% (24/480), inside the 8% limit. ad_68 matches ad_67 on cost per outcome and is also within the limit, but it is rejected because its creative does not show the required festive video. ad_70 has the lowest cost per outcome ($3.94) but is rejected because West Midlands is not an eligible scope and its creative also lacks the required video. Nothing is left unallocated. The plan would change if placement approval were extended to other creatives or if West Midlands became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "action": "keep",
+      "element": "Retailer-availability copy line",
+      "reference": "Copy: \"Look for the featured Red Bull multipack at a participating retailer.\"",
+      "proposed_change": "Keep this line visible as shipped. Do not put retailer availability ahead of the festive montage, since no comparison has tested that order and placement approval depends on the festive video.",
+      "reason": "The line sets the expectation that the multipack is sold at participating retailers, which fits the secondary limit (stock-related cancellations 5.0%). Its order effect is untested, so no credit is claimed for it.",
+      "source_id": "ad_67"
+     },
+     {
+      "ad_variant_id": "ad_67",
+      "action": "keep",
+      "element": "Festive get-together hook and illustrated montage",
+      "reference": "Copy: \"Getting together over the holidays?\"; image: two dancing reindeer with party-goers under string lights",
+      "proposed_change": "Keep the festive hook and the dancing reindeer and party-goers with string lights visible. This is the content that qualifies the ad for placement.",
+      "reason": "The festive get-together multipack video is the placement requirement and ad_67 is the only matching ad. Its strong results come from the whole creative, not from any single isolated element.",
+      "source_id": "ad_67"
+     },
+     {
+      "ad_variant_id": "ad_67",
+      "action": "keep",
+      "element": "Call to action",
+      "reference": "CTA: \"Learn more\"",
+      "proposed_change": "Leave the CTA unchanged.",
+      "reason": "It is part of the approved creative that produced confirmed results (outcome-report_4883). No test has isolated it.",
+      "source_id": "outcome-report_4883"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

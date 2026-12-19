@@ -1,0 +1,278 @@
+{
+ "case_id": "case_55",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-19",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result": [
+    {
+     "scope_id": "scope_338",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_339",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide d..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_46",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.",
+     "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click (attribution rule: unique confirmed download, credited on first confirmed delivery).",
+     "Secondary limit: failed_guide_delivery_rate must be <= 8.0%.",
+     "Decision cutoff is 2026-08-19; the request gives no minimum outcomes, unit values, shared caps, test sizing or fees, review date, or required creative."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_338",
+    "as_of": "2026-08-19"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_828"
+     ],
+     "spend": 266.9,
+     "outcomes": 0,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      725,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": false,
+     "why_not": [
+      "zero confirmed qualifying outcomes"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_829"
+     ],
+     "spend": 316.95,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      565,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_338"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_72",
+     "ad_id": "ad_47",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-18",
+     "reported_on": "2026-08-18"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_339",
+    "as_of": "2026-08-19"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_830"
+     ],
+     "spend": 133.45,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      290,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_46",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.",
+      "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click (attribution rule: unique confirmed download, credited on first confirmed delivery).",
+      "Secondary limit: failed_guide_delivery_rate must be <= 8.0%.",
+      "Decision cutoff is 2026-08-19; the request gives no minimum outcomes, unit values, shared caps, test sizing or fees, review date, or required creative."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_338"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated": 60
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_46"
+   },
+   "result": {
+    "settled_zero": true
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_46"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_46 as approved",
+     "B: ad_46 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per unique confirmed ai factory guide download and failed guide delivery rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-roi-1124811817134233.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

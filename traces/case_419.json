@@ -1,0 +1,281 @@
+{
+ "case_id": "case_419",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_419"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-01-28",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary": "kit_eligibility_rejection_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "chars": 644,
+    "title": "# IKEA \u00b7 Get the free wall-anchoring kit"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_419"
+   },
+   "result": [
+    {
+     "scope_id": "scope_906",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 60.0,
+     "audience": "Dresser owners who opened the model checker",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_907",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Dresser owners who opened the model checker",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund only in approved markets, using the available room in each market where delivery-level results support it.",
+     "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it.",
+     "The request asks which creative version to fund, where, and how much, based on verified eligible kit requests credited in the latest performance deck.",
+     "Secondary limit: kit_eligibility_rejection_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_906",
+    "as_of": "2026-01-28"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_1702"
+     ],
+     "spend": 224.19,
+     "outcomes": 63,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      370,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_1703"
+     ],
+     "spend": 224.19,
+     "outcomes": 45,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      224,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_906"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_332",
+     "ad_id": "ad_01",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-27",
+     "reported_on": "2026-01-27"
+    },
+    {
+     "limit_id": "ad-limit_333",
+     "ad_id": "ad_05",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-01-27",
+     "reported_on": "2026-01-27"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_907",
+    "as_of": "2026-01-28"
+   },
+   "result": [
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_1704"
+     ],
+     "spend": 238.2,
+     "outcomes": 36,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      226,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Fund only in approved markets, using the available room in each market where delivery-level results support it.",
+      "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it.",
+      "The request asks which creative version to fund, where, and how much, based on verified eligible kit requests credited in the latest performance deck.",
+      "Secondary limit: kit_eligibility_rejection_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope": {
+       "scope_id": "scope_906"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "scope": {
+       "scope_id": "scope_907"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 25
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "free-kit-family-context-1336231831609815.jpg",
+     "wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_01 in New York City (scope_906) at $60, its full cap, and ad_05 in Chicago (scope_907) at $35, its full cap. In New York ad_01 had a lower cost per confirmed eligible kit request (3.56 vs 4.98) and stayed within the 12% rejection limit (9.46%), though the two ads were not compared in a randomized test. ad_05 in New York City is not funded because the scope cap is already used by ad_01 and its cost is higher. The remaining $25 stays unallocated because no other approved scope has room. The plan would change if a completed randomized comparison isolated a creative element, or if rejection rates moved above 12% once more requests settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_01",
+      "action": "keep",
+      "element": "Eligibility-specific copy",
+      "reference": "Copy line: \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"",
+      "proposed_change": "Keep the copy as is in New York City. Do not credit the copy or the family image for the cost difference, because no completed comparison isolated either one.",
+      "reason": "ad_01 had 63 confirmed outcomes at 3.56 cost per outcome and a 9.46% rejection rate, within the 12% limit. This is an observed delivery result, not a proven creative effect.",
+      "source_id": "outcome-report_3577"
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "action": "edit",
+      "element": "Stacked generic headline lines",
+      "reference": "Copy: \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\"",
+      "proposed_change": "Replace the three overlapping safety lines with one line that names the free kit and the eligible-model check, and keep the on-image headline \"Anchoring furniture keeps homes safer\" and the woman holding the drill.",
+      "reason": "The copy repeats the same safety message three times and never mentions the free kit or eligibility. ad_05 has a higher cost per outcome in Chicago (6.62) and a similar rejection rate (9.73%). This is a hypothesis to test, not a credited cause.",
+      "source_id": "outcome-report_3581"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "Tipping-dresser demonstration image",
+      "reference": "Second image: open drawers tipping the white dresser with the teddy bear and lamp at the top, as the woman gestures a stop.",
+      "proposed_change": "Develop a variant that pairs the tipping-dresser visual with ad_01's eligibility copy line, to be run later as a separate randomized comparison.",
+      "reason": "The tipping image shows the risk concretely, while ad_01's copy filters for eligible owners. Whether the combination helps is untested, so it should not be funded on this basis yet.",
+      "source_id": "secondary-report_1771"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

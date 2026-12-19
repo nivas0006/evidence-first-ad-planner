@@ -1,0 +1,250 @@
+{
+ "case_id": "case_418",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-19",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_418"
+   },
+   "result": [
+    {
+     "scope_id": "scope_542",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_543",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before..."
+   },
+   "result": {
+    "min_outcomes": 8
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 8,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether to commit the last $150 today, before the booking deadline (no date stated for the deadline).",
+     "Qualifying outcome must be an eligible in-store purchase verified by store receipt.",
+     "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "At least 8 confirmed outcomes are required before funding an unproven option.",
+     "Secondary limit from client objective: invalid_campaign_code_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_542",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_1139"
+     ],
+     "spend": 71.84,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      119,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_543",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_1140"
+     ],
+     "spend": 71.84,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      113,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_543"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_109",
+     "ad_id": "ad_71",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-18",
+     "reported_on": "2026-05-18"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "min_outcomes": 8,
+     "notes": [
+      "Decision is whether to commit the last $150 today, before the booking deadline (no date stated for the deadline).",
+      "Qualifying outcome must be an eligible in-store purchase verified by store receipt.",
+      "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+      "At least 8 confirmed outcomes are required before funding an unproven option.",
+      "Secondary limit from client objective: invalid_campaign_code_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_542"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "parbhani-parlour-1705825387657865.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_72 in Parbhani (scope_542). It has 19 confirmed receipt-verified outcomes at $3.78 per outcome, which clears the 8-outcome minimum. Its invalid campaign code rate is 7.56% (9/119), inside the 10% limit, and the $150 sits at its $150 cap. ad_71 in Nashik (scope_543) is not funded: it is eligible and passes the limit (7.96%), but its cost per outcome is $7.18 on 10 confirmed outcomes, almost double ad_72's, and its cap is $75. Nothing is left unallocated. This would change if ad_72's invalid code rate approached 10% as spend scales, or if its cost per outcome rose well above $3.78. The two ads run in different cities, so the gap is not a clean creative comparison.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_72",
+      "action": "keep",
+      "element": "Local-presence copy line",
+      "reference": "\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"",
+      "proposed_change": "Keep the copy and local framing as is while the $150 is spent. Do not credit any single element for the result, because no randomized comparison has been completed.",
+      "reason": "ad_72 has the best confirmed cost per outcome ($3.78 on 19 outcomes) and a secondary rate within limit (7.56%), so changing it now adds risk with no evidence behind the change.",
+      "source_id": "outcome-report_2377"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "edit",
+      "element": "Campaign code clarity in the copy",
+      "reference": "\"Drop in to see the scoops and treats available in store.\"",
+      "proposed_change": "For a later, separately tested version, add a short line telling people to quote or show their campaign code at the counter, so purchases can be matched to the code and verified by receipt.",
+      "reason": "Invalid campaign codes are the secondary limit (9/119 invalid). Clearer code instructions could lower that rate as spend rises. This is an untested idea, not a proven effect.",
+      "source_id": "secondary-report_1208"
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "action": "keep",
+      "element": "Nashik copy and CTA",
+      "reference": "\"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\"",
+      "proposed_change": "Hold with no new spend. Revisit if more confirmed outcomes bring its cost per outcome closer to ad_72's.",
+      "reason": "Its cost per outcome is $7.18 on 10 confirmed outcomes against $3.78 for ad_72, so it is not the best use of the last $150.",
+      "source_id": "outcome-report_2375"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

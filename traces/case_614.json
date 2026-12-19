@@ -1,0 +1,423 @@
+{
+ "case_id": "case_614",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_614"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-12-11",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_614"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1373",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "People looking for a participating Secret Santa poster",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_1374",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People looking for a participating Secret Santa poster",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A Secret Santa placement has opened in Greater London. Use the live production sign-off and the actual footage to decide..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "A new Secret Santa placement has opened in Greater London.",
+     "The request says to use the live production sign-off and the actual footage to decide which current cut can run. It does not name the approved cut or state the sign-off contents, so required_creative is null and creative_match is left empty rather than guessed.",
+     "Only eligible gift claims confirmed for dispatch count as outcomes.",
+     "The request asks for an explanation of what to keep in a shorter version of the creative. This is a recommendation only, with no stated length or edit spec.",
+     "No budget figures, caps, unit values, minimum outcome counts, test terms, review dates or ad exclusions are stated."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_21",
+    "scope_id": "scope_1373",
+    "limit_id": "ad-limit_680"
+   },
+   "result": {
+    "limit_id": "ad-limit_680",
+    "requirement": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter\u2019s purple gift message board visible in the cut. The animated-only card is not in this booking.",
+    "played_window_ms": [
+     0,
+     6059
+    ],
+    "frames_ms": [
+     300,
+     3029,
+     5759
+    ],
+    "verdict": null
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_23",
+    "scope_id": "scope_1373",
+    "limit_id": "ad-limit_683"
+   },
+   "result": {
+    "limit_id": "ad-limit_683",
+    "requirement": "Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter\u2019s purple gift message board visible in the cut. The animated-only card is not in this booking.",
+    "played_window_ms": [
+     0,
+     10005
+    ],
+    "frames_ms": [
+     300,
+     5002,
+     9705
+    ],
+    "verdict": false,
+    "observed": "All three frames show only an animated card: a purple felt-style background, a shushing Santa illustration, the Cadbury Secret Santa logo and legal text. There is no physical Postal Service sign, no live postal booth, and no presenter with a purple gift message board. The booking explicitly excludes the animated-only card, and this unit is that card.",
+    "reference": "All three frames (00:00\u201300:10): animated 'Send a free gift secretly to someone special' end card with no booth, Postal Service sign or presenter"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1373",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_2363"
+     ],
+     "spend": 770.24,
+     "outcomes": 144,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      480,
+      "confirmed"
+     ],
+     "cap": 116.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_2364"
+     ],
+     "spend": 770.24,
+     "outcomes": 144,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      352,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_683: All three frames show only an animated card: a purple felt-style background, a shushing Santa illustration, the Cadbury Secret Santa logo and legal text. There is no physical Postal Service sign, no live postal booth, and no presenter with a purple gift message board. The booking explicitly excludes the animated-only card, and this unit is that card."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1373"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_679",
+     "ad_id": "ad_21",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-07",
+     "reported_on": "2026-12-07"
+    },
+    {
+     "limit_id": "ad-limit_682",
+     "ad_id": "ad_23",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-07",
+     "reported_on": "2026-12-07"
+    },
+    {
+     "limit_id": "ad-limit_680",
+     "ad_id": "ad_21",
+     "max_spend_usd": 116.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-10",
+     "reported_on": "2026-12-10"
+    },
+    {
+     "limit_id": "ad-limit_683",
+     "ad_id": "ad_23",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-10",
+     "reported_on": "2026-12-10"
+    },
+    {
+     "limit_id": "ad-limit_681",
+     "ad_id": "ad_21",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-12",
+     "reported_on": "2026-12-12"
+    },
+    {
+     "limit_id": "ad-limit_684",
+     "ad_id": "ad_23",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-12",
+     "reported_on": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1374",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_18",
+     "deliveries": [
+      "delivery_2365"
+     ],
+     "spend": 850.88,
+     "outcomes": 192,
+     "outcome_status": "confirmed",
+     "secondary": [
+      64,
+      1088,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "blocked": {
+      "ad_23@scope_1373": "creative fails signed clearance ad-limit_683: All three frames show only an animated card: a purple felt-style background, a shushing Santa illustration, the Cadbury Secret Santa logo and legal text. There is no physical Postal Service sign, no live postal booth, and no presenter with a purple gift message board. The booking explicitly excludes the animated-only card, and this unit is that card."
+     },
+     "wants_creative": true,
+     "notes": [
+      "A new Secret Santa placement has opened in Greater London.",
+      "The request says to use the live production sign-off and the actual footage to decide which current cut can run. It does not name the approved cut or state the sign-off contents, so required_creative is null and creative_match is left empty rather than guessed.",
+      "Only eligible gift claims confirmed for dispatch count as outcomes.",
+      "The request asks for an explanation of what to keep in a shorter version of the creative. This is a recommendation only, with no stated length or edit spec.",
+      "No budget figures, caps, unit values, minimum outcome counts, test terms, review dates or ad exclusions are stated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_1373"
+      },
+      "allocation_usd": 116
+     }
+    ],
+    "unallocated": 19
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2363"
+   },
+   "result": [
+    {
+     "id": "video-segment_463",
+     "window": "00:00\u201300:01.5",
+     "cta_per_100": 0.49,
+     "retention": 87.44
+    },
+    {
+     "id": "video-segment_464",
+     "window": "00:01.5\u201300:03.3",
+     "cta_per_100": 0.42,
+     "retention": 91.68
+    },
+    {
+     "id": "video-segment_465",
+     "window": "00:03.3\u201300:04.8",
+     "cta_per_100": 1.47,
+     "retention": 91.64
+    },
+    {
+     "id": "video-segment_500",
+     "window": "00:04.8\u201300:06.059",
+     "cta_per_100": 0.88,
+     "retention": 91.31
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2364"
+   },
+   "result": [
+    {
+     "id": "video-segment_466",
+     "window": "00:00\u201300:01.2",
+     "cta_per_100": 1.05,
+     "retention": 84.94
+    },
+    {
+     "id": "video-segment_467",
+     "window": "00:01.2\u201300:04",
+     "cta_per_100": 1.46,
+     "retention": 81.48
+    },
+    {
+     "id": "video-segment_501",
+     "window": "00:04\u201300:10.005",
+     "cta_per_100": 3.4,
+     "retention": 63.01
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bc260a3dd4_0.jpg",
+     "bc260a3dd4_3300.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_21 in Greater London (scope_1373) at $116, the cap for that scope. It is the live postal booth cut, it passed its clearance (ad-limit_680), and its confirmed rejected-claim rate is 5.0% (24/480), within the 8% limit. ad_23 is rejected because it fails clearance ad-limit_683: it is the animated-only card, which the booking excludes, even though its 5.35 cost per outcome matches ad_21. ad_18 is rejected because West Midlands is not an eligible scope, despite a lower 4.43 cost per outcome. The remaining $19 stays unallocated because ad_21's cap is reached and no other candidate is eligible and cleared. The plan would change if the cap on ad_21 is raised or another cleared cut is supplied for this placement.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_21",
+      "action": "keep",
+      "element": "Presenter holding the purple board 'Send a free gift secretly' inside the Postal Service booth",
+      "reference": "Second frame: presenter at the booth window under the Postal Service sign, holding the board, with the Christmas tree and lights behind. The 00:03.3\u201300:04.8 segment has the highest CTA rate in this cut (1.47 per 100 playbacks).",
+      "proposed_change": "Open the shorter version on this presenter and board moment. Keep the physical Postal Service sign and the board in shot throughout, as the clearance requires.",
+      "reason": "This is the strongest observed CTA moment in the cleared cut, and the clearance requires both the sign and the board to stay visible. This is an observation from segment data, not a tested effect.",
+      "source_id": "video-segment_465"
+     },
+     {
+      "ad_variant_id": "ad_21",
+      "action": "edit",
+      "element": "Opening logo-window card",
+      "reference": "00:00\u201300:01.5, the empty booth window with the large Cadbury Secret Santa logo (0.49 CTA per 100 playbacks); 00:01.5\u201300:03.3 has 0.42",
+      "proposed_change": "Shorten the empty-window logo opening and cut to the presenter sooner. Keep the Postal Service sign header visible in every retained frame.",
+      "reason": "The two opening segments have the lowest CTA rates in ad_21 (0.49 and 0.42), versus 1.47 once the presenter appears. This is a descriptive pattern only, since no comparison isolated it.",
+      "source_id": "video-segment_464"
+     },
+     {
+      "ad_variant_id": "ad_21",
+      "action": "keep",
+      "element": "Legal line and closing logo",
+      "reference": "00:04.8\u201300:06.059 segment (0.88 CTA per 100 playbacks); legal text 'UK 18+. Ends 20/12/2026...' at the bottom of both frames",
+      "proposed_change": "Keep the end date and legal line legible in the shorter cut, with the logo and the 'Send a free gift secretly' message close to the end.",
+      "reason": "The final segment holds a reasonable CTA rate and the legal text is on every frame, so it should be preserved.",
+      "source_id": "video-segment_500"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 15,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

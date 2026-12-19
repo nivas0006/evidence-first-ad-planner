@@ -1,0 +1,233 @@
+{
+ "case_id": "case_227",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-17",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result": [
+    {
+     "scope_id": "scope_435",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Bose shoppers who saved a Coastal Collection color",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $155 today? The client needs net contribution from retained Coastal Collection orders and wants a..."
+   },
+   "result": {
+    "min_outcomes": 10
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 10,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request asks whether the last $155 can be committed today, before the booking deadline (no date given).",
+     "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, counted after returns (retained, eligible orders).",
+     "Client objective is net contribution from retained Coastal Collection orders.",
+     "Require at least 10 confirmed outcomes before funding an unproven option.",
+     "Secondary limit from client objective: coastal_collection_return_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_435",
+    "as_of": "2026-06-17"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_975"
+     ],
+     "spend": 94.21,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      6,
+      108,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 10 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_976"
+     ],
+     "spend": 94.21,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      103,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_435"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_92",
+     "ad_id": "ad_124",
+     "max_spend_usd": 77.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-16",
+     "reported_on": "2026-06-16"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "min_outcomes": 10,
+     "notes": [
+      "Request asks whether the last $155 can be committed today, before the booking deadline (no date given).",
+      "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, counted after returns (retained, eligible orders).",
+      "Client objective is net contribution from retained Coastal Collection orders.",
+      "Require at least 10 confirmed outcomes before funding an unproven option.",
+      "Secondary limit from client objective: coastal_collection_return_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_435"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated": 78
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "f5d835f72d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund $77 to ad_124 at scope_435 (New York): it has 12 confirmed qualifying outcomes (outcome-report_1999) and a 5.83% return rate (secondary-report_1045), within the 8% limit, and its $77 cap binds the allocation. ad_123 at scope_435 is not funded because its qualifying outcome is still pending at cutoff and it has fewer than 10 confirmed outcomes (outcome-report_2000), so it is unproven despite a 5.56% return rate (secondary-report_1044). The remaining $78 stays unallocated, since no other candidate is eligible and fundable. The plan would change if ad_123's outcomes confirm at 10 or more within the return limit, or if ad_124's cap were raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "action": "edit",
+      "element": "ad copy",
+      "reference": "exact copy line: \"Limited-edition Coastal Collection. Limited-edition Coastal Collection\"",
+      "proposed_change": "Remove the duplicated \"Limited-edition Coastal Collection\" sentence and use the freed space for one distinct line tied to the product, such as the QuietComfort Headphones (2nd Gen) name already in the copy.",
+      "reason": "The repeated line wastes copy space. This is a hygiene fix and should not be credited with any performance effect, since no completed comparison isolated copy.",
+      "source_id": "ad_124"
+     },
+     {
+      "ad_variant_id": "ad_124",
+      "action": "keep",
+      "element": "featured product and CTA",
+      "reference": "CTA \"Check availability\" with media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+      "proposed_change": "Keep the QuietComfort Headphones video and the Check availability CTA as the funded creative.",
+      "reason": "This ad has 12 confirmed retained orders at $7.85 per order and a 5.83% return rate, but no comparison isolated the video or the CTA as the cause.",
+      "source_id": "outcome-report_1999"
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "action": "keep",
+      "element": "unfunded creative held until outcomes settle",
+      "reference": "exact copy line: \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"",
+      "proposed_change": "Leave unchanged and revisit once its pending qualifying outcomes confirm.",
+      "reason": "Its outcomes are pending, so it cannot be judged or funded yet. Its copy says \"Check availability\" while the CTA button says \"Shop Now\"; this mismatch could be tested later, but no result supports a change today.",
+      "source_id": "outcome-report_2000"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

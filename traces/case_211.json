@@ -1,0 +1,322 @@
+{
+ "case_id": "case_211",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_211"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-19",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_211"
+   },
+   "result": [
+    {
+     "scope_id": "scope_769",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_770",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_771",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligibl..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome counts only paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "Secondary limit: late_gift_delivery_rate must be <= 8.0%.",
+     "Request asks which breakdown matters for allocating the next spend, but names no specific breakdown or numeric rule."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_769",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1490"
+     ],
+     "spend": 1570.38,
+     "outcomes": 308,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      728,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1491"
+     ],
+     "spend": 1570.38,
+     "outcomes": 196,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      714,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_770",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1492"
+     ],
+     "spend": 1570.38,
+     "outcomes": 182,
+     "outcome_status": "confirmed",
+     "secondary": [
+      120,
+      1992,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1493"
+     ],
+     "spend": 1570.38,
+     "outcomes": 364,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      924,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_771",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1494"
+     ],
+     "spend": 4187.54,
+     "outcomes": 350,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      910,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1495"
+     ],
+     "spend": 2966.18,
+     "outcomes": 476,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      602,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "notes": [
+      "Qualifying outcome counts only paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+      "Secondary limit: late_gift_delivery_rate must be <= 8.0%.",
+      "Request asks which breakdown matters for allocating the next spend, but names no specific breakdown or numeric rule."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_770"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "dfa9769907_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_51 @ scope_770 (Northeast). It has the lowest cost per qualified order among fundable candidates ($4.31 vs $8.63 for ad_50 in the same scope) and its late-delivery rate of 4.55% is within the 8% limit. ad_50 @ scope_770 is fundable but roughly twice as costly per order, and its 6.02% late rate is also within the limit. ad_50 @ scope_769 and ad_51 @ scope_769 have no spend clearance (cap $0), so their cheaper or comparable results cannot be used. Both Midwest scope_771 candidates are ineligible. The breakdown that matters is ad by scope, because cost per qualified order and late-delivery rates differ across both, and scope also decides clearance and eligibility. The numbers are observational, with no completed comparison, so they do not show why ad_51 performs better. The plan would change if scope_769 gets clearance, if scope_771 becomes eligible, or if a late-delivery rate moves above 8% after more orders settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Copy line and product focus",
+      "reference": "Copy: \"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "Keep the copy and Country Home playset focus unchanged for the funded placement.",
+      "reason": "This ad has the lowest cost per qualified order in the funded scope (4.31 vs 8.63 for ad_50), but no completed comparison isolates the copy or product, so the result cannot be credited to either.",
+      "source_id": "outcome-report_3141"
+     },
+     {
+      "ad_variant_id": "ad_50",
+      "action": "edit",
+      "element": "Copy: delivery check prompt",
+      "reference": "Copy: \"check delivery before you order.\"",
+      "proposed_change": "If ad_50 is run again, test replacing the delivery-check line with a specific benefit line from the Cozy Cottage set, in a controlled comparison and not as a blind swap.",
+      "reason": "ad_50 shows a higher late-delivery rate (6.02%) and a higher cost per order than ad_51 in scope_770. The delivery prompt may be a factor, but nothing isolates it, so treat this as a hypothesis to test.",
+      "source_id": "secondary-report_1561"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "edit",
+      "element": "Image: blurred product shot and holiday frame",
+      "reference": "Video frame: the Country Home playset is out of focus in the center panel, framed by red snowflake borders with the Calico Critters logo at the top.",
+      "proposed_change": "Create a variant where the playset is in sharp focus so the details of the set are visible, matching the copy line \"See what comes in the set.\" Keep the logo and border.",
+      "reason": "The copy invites viewers to see what comes in the set, but the visible product is blurred. This is an untested idea.",
+      "source_id": "ad_51"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

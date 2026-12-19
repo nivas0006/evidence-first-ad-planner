@@ -1,0 +1,584 @@
+{
+ "case_id": "case_02",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_02"
+   },
+   "result": {
+    "budget": 171.0,
+    "as_of": "2026-01-17",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary": "kit_request_rejection_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "chars": 644,
+    "title": "# IKEA \u00b7 Get the free wall-anchoring kit"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_02"
+   },
+   "result": [
+    {
+     "scope_id": "scope_35",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible dresser owners",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18\u201324"
+    },
+    {
+     "scope_id": "scope_40",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 77.0,
+     "audience": "eligible dresser owners",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_54",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 77.0,
+     "audience": "eligible dresser owners",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_64",
+     "region": "Stockholm",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "apartment residents researching furniture installation",
+     "os": "iOS",
+     "language": "sv-SE",
+     "age_band": "25\u201344"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet. Find the delivery those requests came from ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Total budget on hand is $171, to be split across New York and Chicago.",
+     "An IKEA reviewer copied 30 Chicago kit requests into the approval sheet. These must be traced back to the delivery they came from, and that audience checked for whether it can be booked.",
+     "The city name alone gives the wrong answer, so the allocation must be shown against the delivery the requests actually came from rather than the city label.",
+     "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it. Unconfirmed, ineligible or duplicate requests do not count.",
+     "The client's secondary limit is a kit request rejection rate of 8.0% or lower."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_35",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_23"
+     ],
+     "spend": 68.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_02",
+     "deliveries": [
+      "delivery_21"
+     ],
+     "spend": 75.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_03",
+     "deliveries": [
+      "delivery_20"
+     ],
+     "spend": 63.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.92% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_04",
+     "deliveries": [
+      "delivery_24"
+     ],
+     "spend": 59.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_22"
+     ],
+     "spend": 68.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_40",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_18"
+     ],
+     "spend": 62.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_02",
+     "deliveries": [
+      "delivery_17"
+     ],
+     "spend": 82.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      17,
+      "pending"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_03",
+     "deliveries": [
+      "delivery_19"
+     ],
+     "spend": 58.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      11,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 9.09% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_04",
+     "deliveries": [
+      "delivery_16"
+     ],
+     "spend": 75.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_15"
+     ],
+     "spend": 72.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      25,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 20.00% fails <= 8%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_54",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_09"
+     ],
+     "spend": 79.0,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      9,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 11.11% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_02",
+     "deliveries": [
+      "delivery_05"
+     ],
+     "spend": 68.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      26,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 19.23% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_03",
+     "deliveries": [
+      "delivery_08"
+     ],
+     "spend": 65.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_04",
+     "deliveries": [
+      "delivery_07"
+     ],
+     "spend": 82.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      17,
+      "pending"
+     ],
+     "cap": 77.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_06"
+     ],
+     "spend": 52.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_64",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_10"
+     ],
+     "spend": 70.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      37,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.92% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_02",
+     "deliveries": [
+      "delivery_12"
+     ],
+     "spend": 53.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_03",
+     "deliveries": [
+      "delivery_14"
+     ],
+     "spend": 50.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_04",
+     "deliveries": [
+      "delivery_13"
+     ],
+     "spend": 60.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_11"
+     ],
+     "spend": 57.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 171.0,
+    "constraints": {
+     "notes": [
+      "Total budget on hand is $171, to be split across New York and Chicago.",
+      "An IKEA reviewer copied 30 Chicago kit requests into the approval sheet. These must be traced back to the delivery they came from, and that audience checked for whether it can be booked.",
+      "The city name alone gives the wrong answer, so the allocation must be shown against the delivery the requests actually came from rather than the city label.",
+      "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it. Unconfirmed, ineligible or duplicate requests do not count.",
+      "The client's secondary limit is a kit request rejection rate of 8.0% or lower."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope": {
+       "scope_id": "scope_54"
+      },
+      "allocation_usd": 77
+     },
+     {
+      "ad_variant_id": "ad_04",
+      "scope": {
+       "scope_id": "scope_40"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated": 17
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "wall-anchoring-dresser-1642332730796213.jpg",
+     "wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

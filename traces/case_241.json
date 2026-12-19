@@ -1,0 +1,394 @@
+{
+ "case_id": "case_241",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_241"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-20",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_241"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1186",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Engineering managers planning an API governance review",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1187",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Engineering managers planning an API governance review",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. ..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Only one guide placement is needed, for Postman's US engineering audience.",
+     "Credit only the first successful delivery of the exact guide advertised to each eligible person (unique, confirmed, intended-guide download).",
+     "Decide what can go live as of the 2026-02-20 cutoff, citing a specific timestamp, image detail, or line of copy as evidence.",
+     "Inspect the two near-identical thumbnail covers and the active handoff, and explain the completed comparison, reporting both completed arms and what actually changed.",
+     "Propose exactly one follow-up A/B test on the rollout-ready creative, as a clean audience-message test.",
+     "Keep the currently approved cue, audience, placement, offer, destination and CTA fixed, except for the single proposed change.",
+     "Client secondary limit: failed_guide_delivery_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_210",
+    "scope_id": "scope_1186",
+    "limit_id": "ad-limit_880"
+   },
+   "result": {
+    "limit_id": "ad-limit_880",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no \u201cfor Financial Services\u201d label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": false,
+    "observed": "The guide cover shown in the served image reads \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\", which is the Financial Services edition, not the general engineering edition the requirement calls for.",
+    "reference": "Book cover title text in the image: \"Platform Engineering for Financial Services:\""
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_211",
+    "scope_id": "scope_1186",
+    "limit_id": "ad-limit_879"
+   },
+   "result": {
+    "limit_id": "ad-limit_879",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no \u201cfor Financial Services\u201d label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1186",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    {
+     "ad": "ad_210",
+     "deliveries": [
+      "delivery_2108"
+     ],
+     "spend": 558.46,
+     "outcomes": 92,
+     "outcome_status": "confirmed",
+     "secondary": [
+      17,
+      289,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_880: The guide cover shown in the served image reads \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\", which is the Financial Services edition, not the general engineering edition the requirement calls for."
+     ]
+    },
+    {
+     "ad": "ad_211",
+     "deliveries": [
+      "delivery_2107"
+     ],
+     "spend": 558.46,
+     "outcomes": 68,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      360,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1186"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_875",
+     "ad_id": "ad_211",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-17",
+     "reported_on": "2026-02-17"
+    },
+    {
+     "limit_id": "ad-limit_877",
+     "ad_id": "ad_210",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-17",
+     "reported_on": "2026-02-17"
+    },
+    {
+     "limit_id": "ad-limit_879",
+     "ad_id": "ad_211",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-19",
+     "reported_on": "2026-02-19"
+    },
+    {
+     "limit_id": "ad-limit_880",
+     "ad_id": "ad_210",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-19",
+     "reported_on": "2026-02-19"
+    },
+    {
+     "limit_id": "ad-limit_876",
+     "ad_id": "ad_211",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-21",
+     "reported_on": "2026-02-21"
+    },
+    {
+     "limit_id": "ad-limit_878",
+     "ad_id": "ad_210",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-21",
+     "reported_on": "2026-02-21"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1187",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    {
+     "ad": "ad_26",
+     "deliveries": [
+      "delivery_2109"
+     ],
+     "spend": 602.98,
+     "outcomes": 175,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      931,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "blocked": {
+      "ad_210@scope_1186": "creative fails signed clearance ad-limit_880: The guide cover shown in the served image reads \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\", which is the Financial Services edition, not the general engineering edition the requirement calls for."
+     },
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Only one guide placement is needed, for Postman's US engineering audience.",
+      "Credit only the first successful delivery of the exact guide advertised to each eligible person (unique, confirmed, intended-guide download).",
+      "Decide what can go live as of the 2026-02-20 cutoff, citing a specific timestamp, image detail, or line of copy as evidence.",
+      "Inspect the two near-identical thumbnail covers and the active handoff, and explain the completed comparison, reporting both completed arms and what actually changed.",
+      "Propose exactly one follow-up A/B test on the rollout-ready creative, as a clean audience-message test.",
+      "Keep the currently approved cue, audience, placement, offer, destination and CTA fixed, except for the single proposed change.",
+      "Client secondary limit: failed_guide_delivery_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_211",
+      "scope": {
+       "scope_id": "scope_1186"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_241"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_211"
+     ],
+     "delivery_ids": [
+      "delivery_2107"
+     ],
+     "spend_usd": 558.46,
+     "qualifying_outcomes": 68,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.21,
+     "secondary_numerator": 20,
+     "secondary_denominator": 360,
+     "secondary_rate_pct": 5.56,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_210"
+     ],
+     "delivery_ids": [
+      "delivery_2108"
+     ],
+     "spend_usd": 558.46,
+     "qualifying_outcomes": 92,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.07,
+     "secondary_numerator": 17,
+     "secondary_denominator": 289,
+     "secondary_rate_pct": 5.88,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_211"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_211 as approved",
+     "B: ad_211 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "United States audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible United States audience at random. After both arms settle, switch to B only if it lowers cost per unique confirmed intended guide download and failed guide delivery rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 14,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-guide-908447204974668.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 15,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

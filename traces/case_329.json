@@ -1,0 +1,254 @@
+{
+ "case_id": "case_329",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_329"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-21",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_329"
+   },
+   "result": [
+    {
+     "scope_id": "scope_493",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "iPadOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_494",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_495",
+     "region": "nonparticipating parlour catchment",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People searching for directions to a participating parlour",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one elig..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "Client asks why parlour directions taps and the final result disagree, and where the next $150 should go."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_493",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_1066"
+     ],
+     "spend": 335.76,
+     "outcomes": 120,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      325,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_494",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_1067"
+     ],
+     "spend": 335.76,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      450,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_495",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_1068"
+     ],
+     "spend": 335.76,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      594,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "notes": [
+      "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+      "Client asks why parlour directions taps and the final result disagree, and where the next $150 should go."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_72",
+      "scope": {
+       "scope_id": "scope_493"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "parbhani-parlour-1705825387657865.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_72 in Parbhani (scope_493). It has the lowest cost per outcome among the eligible candidates, at 2.8 per verified purchase. Its invalid campaign code rate is 8.0% (26/325), inside the 10% limit, and the $150 matches the scope cap. ad_71 in Nashik (scope_494) also passes the limit at 6.67%, but costs more per outcome at 4.0, so it gets nothing. ad_72 in scope_495 looks cheapest at 2.24 but is rejected because that nonparticipating parlour catchment is not eligible. The plan would change if a completed comparison showed a better creative, if Parbhani's invalid code rate rose above 10%, or if Nashik's cost per outcome fell below Parbhani's.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_72",
+      "action": "edit",
+      "element": "Copy and call to action",
+      "reference": "Copy line: \"Drop in to see the scoops and treats available in store.\" with CTA \"Learn more\"",
+      "proposed_change": "Add an instruction to quote or show the campaign code at the counter and keep the receipt, and replace \"Learn more\" with a visit-oriented CTA such as \"Get directions\".",
+      "reason": "Only an eligible paid purchase with a valid campaign code, verified by receipt, counts as the result. A directions tap or visit without a code will not. A code prompt should help close the gap the client sees and protect the 8.0% invalid code rate. This is a hypothesis, not a credited effect, because no comparison has isolated any element.",
+      "source_id": "secondary-report_1135"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "keep",
+      "element": "Parbhani address block in the image",
+      "reference": "Image text: \"AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHED ROAD, PARBHANI, MAHARASHTRA -431401\" under the location pin",
+      "proposed_change": "Keep the pin and full address. If the code prompt is added, place it directly beneath the address.",
+      "reason": "The address and pin tell people exactly where to go, and the parlour storefront image matches the in-store experience where the receipt is verified.",
+      "source_id": "outcome-report_2209"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

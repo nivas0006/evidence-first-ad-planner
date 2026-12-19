@@ -1,0 +1,221 @@
+{
+ "case_id": "case_253",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-12-16",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "stock_related_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_253"
+   },
+   "result": [
+    {
+     "scope_id": "scope_453",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Holiday hosts checking Red Bull multipack availability",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the book..."
+   },
+   "result": {
+    "min_outcomes": 11
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 11,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget in question is the last $145, to be committed today (cutoff 2026-12-16).",
+     "Plan is needed before the booking deadline (no date stated in the request).",
+     "Qualifying outcome: each paid order for the featured multipack counts once, only after it is fulfilled.",
+     "Require at least 11 confirmed outcomes before funding an unproven option.",
+     "Client secondary limit: stock_related_cancellation_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_453",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_1003"
+     ],
+     "spend": 104.45,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      96,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_1004"
+     ],
+     "spend": 104.45,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      74,
+      "confirmed"
+     ],
+     "cap": 72.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_453"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_96",
+     "ad_id": "ad_68",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-15",
+     "reported_on": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "min_outcomes": 11,
+     "notes": [
+      "Budget in question is the last $145, to be committed today (cutoff 2026-12-16).",
+      "Plan is needed before the booking deadline (no date stated in the request).",
+      "Qualifying outcome: each paid order for the featured multipack counts once, only after it is fulfilled.",
+      "Require at least 11 confirmed outcomes before funding an unproven option.",
+      "Client secondary limit: stock_related_cancellation_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_453"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a93d2c835c_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_67 in Greater London (scope_453). It has 22 confirmed fulfilled multipack orders at $4.75 per outcome, above the 11-outcome minimum. Its stock-related cancellation rate is 6.25% (6 of 96, confirmed), within the 8% limit, and the $145 cap is not exceeded. ad_68 is also fundable, with 13 confirmed outcomes, $8.03 per outcome and a 5.41% cancellation rate, but its cap is $72 and its cost per outcome is higher, so it receives nothing and $0 is left unallocated. The plan would change if ad_67's cancellation rate rose toward 8% as stock settles, or if new confirmed results showed ad_68 delivering at a lower cost per outcome.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "action": "keep",
+      "element": "Primary text and CTA",
+      "reference": "Copy line: \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\"",
+      "proposed_change": "Keep the copy and the \"Learn more\" CTA unchanged while the budget is committed.",
+      "reason": "This ad has the lowest cost per outcome ($4.75) and stays inside the cancellation limit. No completed comparison isolates which element drives that, so none can be credited and nothing should be changed.",
+      "source_id": "outcome-report_2066"
+     },
+     {
+      "ad_variant_id": "ad_68",
+      "action": "keep",
+      "element": "Primary text",
+      "reference": "Copy line: \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\"",
+      "proposed_change": "No change. Hold as an unfunded alternative.",
+      "reason": "It meets the evidence and cancellation thresholds (13 confirmed outcomes, 5.41%) but costs more per outcome ($8.03). It differs from ad_67 in both copy and video, so the gap cannot be attributed to any single element.",
+      "source_id": "outcome-report_2064"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

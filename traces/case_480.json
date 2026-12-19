@@ -1,0 +1,295 @@
+{
+ "case_id": "case_480",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-04-08",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_480"
+   },
+   "result": [
+    {
+     "scope_id": "scope_955",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Workspace admins preparing to publish the same update in two channels",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_956",
+     "region": "US Pacific",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Workspace admins preparing to publish the same update in two channels",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for first verified two-channel cross-posts before the next operating cutoff? ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+     "Funding is limited to additional spend usable for first verified two-channel cross-posts before the next operating cutoff.",
+     "Secondary limit: two_channel_publication_failure_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_58",
+    "scope_id": "scope_955",
+    "limit_id": "ad-limit_379"
+   },
+   "result": {
+    "limit_id": "ad-limit_379",
+    "requirement": "Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null,
+    "observed": "The creative is text-only with no attached frames or images. The copy ('Schedule a test post / Open on the calendar', CTA 'Schedule a test post') makes no mention of operations approval, connecting both assigned test channels, or local/non-transferable availability, so there is not enough evidence to confirm or deny the requirement.",
+    "reference": "Copy lines: 'Schedule a test post' / 'Open on the calendar'; no visual evidence attached (0 views)"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_955",
+    "as_of": "2026-04-08"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_1773"
+     ],
+     "spend": 392.72,
+     "outcomes": 76,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      320,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_955"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_378",
+     "ad_id": "ad_58",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-02",
+     "reported_on": "2026-04-02"
+    },
+    {
+     "limit_id": "ad-limit_379",
+     "ad_id": "ad_58",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-07",
+     "reported_on": "2026-04-07"
+    },
+    {
+     "limit_id": "ad-limit_380",
+     "ad_id": "ad_58",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-12",
+     "reported_on": "2026-04-08"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_956",
+    "as_of": "2026-04-08"
+   },
+   "result": [
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_1774"
+     ],
+     "spend": 392.72,
+     "outcomes": 52,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      304,
+      "confirmed"
+     ],
+     "cap": 67.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_956"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_381",
+     "ad_id": "ad_61",
+     "max_spend_usd": 67.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-07",
+     "reported_on": "2026-04-07"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+      "Funding is limited to additional spend usable for first verified two-channel cross-posts before the next operating cutoff.",
+      "Secondary limit: two_channel_publication_failure_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope": {
+       "scope_id": "scope_955"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_58 on scope_955 (US Eastern). It has confirmed outcomes at a cost per outcome of $5.17, a confirmed failure rate of 8.75% (within the 12% limit), and a cap of $135 that the allocation exactly fills. ad_61 on scope_956 was not funded: it is also eligible and within the limit at 9.21%, but its cost per outcome is $7.55 and the fixed allocation leaves no budget for it. The plan would change if a completed comparison isolated a creative element, or if the ad_58 failure rate rose above 12% once more outcomes settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "copy line \"Schedule a test post / Open on the calendar\"; CTA \"Schedule a test post\"",
+      "proposed_change": "Keep the copy and CTA unchanged for this spend. Do not credit any single element for the result, because no completed comparison isolated one.",
+      "reason": "It has the lowest confirmed cost per outcome ($5.17) and stays within the failure-rate limit (8.75%). Changing the copy now would add uncontrolled variation.",
+      "source_id": "outcome-report_3726"
+     },
+     {
+      "ad_variant_id": "ad_58",
+      "action": "edit",
+      "element": "Operations-approval requirement in copy",
+      "reference": "ad-limit_379 requirement vs. copy line \"Open on the calendar\"",
+      "proposed_change": "Add a line stating that the offer is for workspaces that can connect both assigned test channels, and that availability is local and not transferable. Check the wording against the clearance text before publishing.",
+      "reason": "The text-only creative does not mention the clearance conditions, so the review could neither confirm nor deny that it meets the requirement. Making them explicit closes that gap.",
+      "source_id": "ad-limit_379"
+     },
+     {
+      "ad_variant_id": "ad_61",
+      "action": "keep",
+      "element": "Scheduling checklist line",
+      "reference": "copy lines \"Open on the scheduled post preview\" and \"Scheduling checklist\"",
+      "proposed_change": "Leave unchanged and unfunded for now. If a later test is wanted, compare the added checklist/preview lines against ad_58's shorter copy, with channel, audience and budget held fixed.",
+      "reason": "ad_61 differs from ad_58 in both scope and copy, so its higher cost per outcome ($7.55) cannot be attributed to the copy.",
+      "source_id": "outcome-report_3728"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

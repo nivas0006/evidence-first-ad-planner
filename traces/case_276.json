@@ -1,0 +1,230 @@
+{
+ "case_id": "case_276",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_276"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-21",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_276"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1204",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Engineering teams comparing enterprise AI infrastructure",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1205",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Engineering teams comparing enterprise AI infrastructure",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing gui..."
+   },
+   "result": {
+    "required_creative": "AI factory build and infrastructure guide message",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47",
+     "ad_49"
+    ]
+   },
+   "result": {
+    "images": [
+     "ai-factory-build-1713723466935127.jpg",
+     "ai-factory-roi-1124811817134233.jpg",
+     "ai-factory-build-1713723466935127.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "AI factory build and infrastructure guide message"
+   },
+   "result": {
+    "ad_46": true,
+    "ad_47": false,
+    "ad_49": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1204",
+    "as_of": "2026-08-21"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_2133"
+     ],
+     "spend": 400.56,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      360,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_2134"
+     ],
+     "spend": 400.56,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      294,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'AI factory build and infrastructure guide message'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1205",
+    "as_of": "2026-08-21"
+   },
+   "result": [
+    {
+     "ad": "ad_49",
+     "deliveries": [
+      "delivery_2135"
+     ],
+     "spend": 453.0,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      816,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'AI factory build and infrastructure guide message'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "required_creative": "AI factory build and infrastructure guide message",
+     "creative_match": {
+      "ad_46": true,
+      "ad_47": false,
+      "ad_49": false
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_46",
+      "scope": {
+       "scope_id": "scope_1204"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-build-1713723466935127.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

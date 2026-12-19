@@ -1,0 +1,284 @@
+{
+ "case_id": "case_343",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_343"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-03",
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_343"
+   },
+   "result": [
+    {
+     "scope_id": "scope_500",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "First-time shoppers pricing their weekly grocery basket",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_501",
+     "region": "Monterrey",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time shoppers pricing their weekly grocery basket",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket co..."
+   },
+   "result": {
+    "reservation_mode": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective is the bigger contribution (net value) from the next Atlanta first-order placement.",
+     "Count one paid and fulfilled first grocery order per eligible customer.",
+     "Reservations are full-budget alternatives: use at most one, and leave the budget unallocated if neither offers positive net value.",
+     "Projected outcomes = floor(reservation price * historical outcomes per historical ad dollar), counting whole qualifying outcomes only.",
+     "Net value = qualifying orders * (signed contribution per qualifying order before incentives - per-order incentive) - reservation price.",
+     "Eligibility is checked with the settled historical substitution rate, which must be <= 10.0% (approved substitution rate).",
+     "The request names the signed per-basket contribution, per-order offer credit and substitution rate but states no numeric values, so no unit values or caps are reported."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_500",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_1075"
+     ],
+     "spend": 683.04,
+     "outcomes": 176,
+     "outcome_status": "confirmed",
+     "secondary": [
+      52,
+      650,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_1076"
+     ],
+     "spend": 683.04,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      664,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_500"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_755",
+     "ad_id": "ad_81",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-02",
+     "reported_on": "2026-07-02"
+    },
+    {
+     "limit_id": "ad-limit_757",
+     "ad_id": "ad_82",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-02",
+     "reported_on": "2026-07-02"
+    },
+    {
+     "limit_id": "ad-limit_756",
+     "ad_id": "ad_81",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-04",
+     "reported_on": "2026-07-04"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_501",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_1077"
+     ],
+     "spend": 683.04,
+     "outcomes": 216,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      768,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 160.0,
+    "constraints": {
+     "unit_values": {
+      "ad_81": 5.3,
+      "ad_82": 8.6
+     },
+     "reservation_mode": true,
+     "notes": [
+      "Objective is the bigger contribution (net value) from the next Atlanta first-order placement.",
+      "Count one paid and fulfilled first grocery order per eligible customer.",
+      "Reservations are full-budget alternatives: use at most one, and leave the budget unallocated if neither offers positive net value.",
+      "Projected outcomes = floor(reservation price * historical outcomes per historical ad dollar), counting whole qualifying outcomes only.",
+      "Net value = qualifying orders * (signed contribution per qualifying order before incentives - per-order incentive) - reservation price.",
+      "Eligibility is checked with the settled historical substitution rate, which must be <= 10.0% (approved substitution rate).",
+      "The request names the signed per-basket contribution, per-order offer credit and substitution rate but states no numeric values, so no unit values or caps are reported."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope": {
+       "scope_id": "scope_500"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "d07ec03fbe_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_82 in Atlanta (scope_500), with $0 left unallocated. Its settled substitution rate is 7.23% (48/664), inside the 10% limit, and the scope is eligible and within its cap. ad_81 in Atlanta also passes the limit (8.0%, 52/650) and shows a lower historical cost per outcome than ad_82 (3.88 vs 5.34), so please review why ad_82 was chosen. The pack gives no contribution, incentive or reservation-price values, so I can't reconcile net value here and have not changed the allocation. ad_81 in Monterrey (scope_501) is rejected because the scope is not eligible, despite a 7.29% substitution rate. The plan would change if the signed contribution, incentive or reservation prices show a different positive-net-value choice, or if a completed comparison isolates a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_82",
+      "action": "edit",
+      "element": "Body copy",
+      "reference": "\"See which grocery staples are available for delivery where you live.\"",
+      "proposed_change": "Name Atlanta delivery in this line (for example, \"See which grocery staples are available for delivery in Atlanta\"). Keep \"Restock the pantry with your first Amazon Grocery order.\" and the Shop Now CTA unchanged.",
+      "reason": "The funded scope is Atlanta only, so a location-specific line matches the audience. This is an untested idea: no completed comparison supports crediting any copy element.",
+      "source_id": "ad_82"
+     },
+     {
+      "ad_variant_id": "ad_82",
+      "action": "keep",
+      "element": "First-order framing and CTA",
+      "reference": "\"Restock the pantry with your first Amazon Grocery order.\" / Shop Now",
+      "proposed_change": "Leave as is while the budget runs.",
+      "reason": "The copy states that the order is a first order, which is the qualifying outcome. Its settled substitution rate is within the limit (secondary-report_1145).",
+      "source_id": "secondary-report_1145"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

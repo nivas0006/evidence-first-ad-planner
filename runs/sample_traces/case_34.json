@@ -1,0 +1,260 @@
+{
+ "case_id": "case_34",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_34"
+   },
+   "result": {
+    "budget": 0.0,
+    "as_of": "2026-06-15",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_34"
+   },
+   "result": [
+    {
+     "scope_id": "scope_125",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "new eligible iPhone customers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Seattle has already assigned the Starbucks spend. Compare CTA clicks per 100 playbacks at the start of the current openi..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Seattle's Starbucks spend is already assigned, so no new Seattle funding applies.",
+     "Compare CTA clicks per 100 playbacks at the start of the current opening against the later pickup-time selector.",
+     "Recommend a single opening edit for a future test and give its timestamp.",
+     "Evaluate the result once fulfilled orders and uninstalls settle.",
+     "Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.",
+     "Client objective is cost per outcome, with first_fulfilled_attributed_app_order as the qualifying outcome.",
+     "Secondary limit: seven_day_uninstall_rate must be at most 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_125",
+    "as_of": "2026-06-15"
+   },
+   "result": [
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_520"
+     ],
+     "spend": 54.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      42,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 0.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Seattle's Starbucks spend is already assigned, so no new Seattle funding applies.",
+      "Compare CTA clicks per 100 playbacks at the start of the current opening against the later pickup-time selector.",
+      "Recommend a single opening edit for a future test and give its timestamp.",
+      "Evaluate the result once fulfilled orders and uninstalls settle.",
+      "Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.",
+      "Client objective is cost per outcome, with first_fulfilled_attributed_app_order as the qualifying outcome.",
+      "Secondary limit: seven_day_uninstall_rate must be at most 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 8,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_520"
+   },
+   "result": [
+    {
+     "id": "video-segment_443",
+     "window": "00:00\u201300:03",
+     "cta_per_100": 0.71,
+     "retention": 61.02
+    },
+    {
+     "id": "video-segment_444",
+     "window": "00:03\u201300:04",
+     "cta_per_100": 1.84,
+     "retention": 91.81
+    },
+    {
+     "id": "video-segment_473",
+     "window": "00:04\u201300:07.8",
+     "cta_per_100": 5.28,
+     "retention": 54.83
+    },
+    {
+     "id": "video-segment_474",
+     "window": "00:07.8\u201300:10.005",
+     "cta_per_100": 1.99,
+     "retention": 81.06
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_13"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_13 as approved",
+     "B: ad_13 with the 00:04\u201300:07.8 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Seattle audience at random. Switch to B only if it lowers cost per first fulfilled attributed app order (new customers who installed after clicking the ad) and seven-day uninstall rate stays at or below 10% after both arms settle; otherwise keep A. Run only if Seattle spend clearance is granted, since current cap is $0."
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "No new money is funded: Seattle's Starbucks spend is already assigned, so the final allocation is empty and $0 is unallocated. ad_13 at scope_125 is not fundable because it has no spend clearance (cap $0), even though its evidence is confirmed (9 first fulfilled attributed app orders, $6.0 cost per outcome, 3/42 = 7.14% seven-day uninstalls, within the 10% limit). The plan would change only if Seattle clearance is granted or a randomized comparison shows the edited opening lowers cost per fulfilled first order while uninstalls stay within limit.",
+    "findings": {
+     "none": "No comparison has been completed at cutoff, so no creative element can be credited. The segment rates below are descriptive observations from a single delivery, not isolated effects. The pickup-time selector (00:04\u201300:07.8) shows 5.28 CTA clicks per 100 playbacks at segment start versus 0.71 for the current opening (00:00\u201300:03). The segments differ in viewer mix and position, because viewers who reach 00:04 have already stayed through the opening. The gap does not show that moving the selector causes more orders or fewer uninstalls."
+    },
+    "proposed_test": {
+     "element": "Video opening: move the pickup-time selector segment (00:04\u201300:07.8) to the start of the video",
+     "arms": [
+      "A: ad_13 as approved",
+      "B: ad_13 with the 00:04\u201300:07.8 segment moved to the opening"
+     ],
+     "varied": [
+      "video opening"
+     ],
+     "held_fixed": [
+      "Seattle audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Seattle audience at random. Switch to B only if it lowers cost per first fulfilled attributed app order (new customers who installed after clicking the ad) and seven-day uninstall rate stays at or below 10% after both arms settle; otherwise keep A. Run only if Seattle spend clearance is granted, since current cap is $0."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "action": "edit",
+      "element": "Video opening (first seconds)",
+      "reference": "video-segment_473, 00:04\u201300:07.8, CTA 5.28 per 100 playbacks vs video-segment_443, 00:00\u201300:03, 0.71; copy line: \"choose a pickup time at a participating store\"",
+      "proposed_change": "Test moving the 00:04\u201300:07.8 pickup-time selector segment to the opening, so the pickup-time promise in the copy appears at 00:00 instead of after a 4-second lead-in.",
+      "reason": "Observed CTA clicks per 100 playbacks are much higher at the selector than at the current opening, and 980 starts fall to 598 by 00:03. This is a hypothesis only, to be judged on fulfilled first orders and cost per outcome with uninstalls at or below 10%, not on click rate.",
+      "source_id": "video-segment_473"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

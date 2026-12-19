@@ -1,0 +1,220 @@
+{
+ "case_id": "case_609",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_609"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-11-11",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary": "workflow_verification_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "chars": 752,
+    "title": "# GitHub \u00b7 Get more teams to complete a first GitHub Copilot app workflow"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_609"
+   },
+   "result": [
+    {
+     "scope_id": "scope_646",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "New Copilot app users checking their first workflow result",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $130 today? The client needs first verified assigned workflows after install and wants a plan bef..."
+   },
+   "result": {
+    "min_outcomes": 10
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 10,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is whether to commit the last $130 today, ahead of a booking deadline (no specific date stated).",
+     "Qualifying outcome: the first assigned workflow after an attributed new install, counted only if its output matches the expected result.",
+     "At least 10 confirmed outcomes are required before funding an unproven option."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_646",
+    "as_of": "2026-11-11"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_1298"
+     ],
+     "spend": 106.09,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      10,
+      95,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 10 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_1299"
+     ],
+     "spend": 106.09,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      11,
+      112,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_646"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_126",
+     "ad_id": "ad_140",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-10",
+     "reported_on": "2026-11-10"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "min_outcomes": 10,
+     "notes": [
+      "Decision is whether to commit the last $130 today, ahead of a booking deadline (no specific date stated).",
+      "Qualifying outcome: the first assigned workflow after an attributed new install, counted only if its output matches the expected result.",
+      "At least 10 confirmed outcomes are required before funding an unproven option."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_140",
+      "scope": {
+       "scope_id": "scope_646"
+      },
+      "allocation_usd": 65
+     }
+    ],
+    "unallocated": 65
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "48a46ff15b_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund $65 to ad_140 in scope_646 (Northeast), which is the cap for that pair. It has 12 confirmed qualifying outcomes at $8.84 per outcome, which clears the 10-outcome minimum, and its verification failure rate is 9.82% (11/112), inside the 12% limit. ad_139 is not funded: its qualifying outcome is still pending at cutoff and it has fewer than 10 confirmed outcomes, even though its secondary rate of 10.53% (10/95) is within the limit. The remaining $65 stays unallocated because ad_140's cap blocks more spend and no other candidate qualifies. The plan would change if ad_139's outcomes settle at 10 or more with a failure rate within 12%, or if the cap on ad_140 were raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_140",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\"",
+      "proposed_change": "Keep the copy and the Download CTA unchanged while it is funded.",
+      "reason": "It has 12 confirmed outcomes at $8.84 each with a 9.82% verification failure rate. No completed comparison isolated any single element, so no element is credited for this result.",
+      "source_id": "outcome-report_2731"
+     },
+     {
+      "ad_variant_id": "ad_139",
+      "action": "edit",
+      "element": "Copy",
+      "reference": "\"Run the assigned steps and check the result in your practice organization.\"",
+      "proposed_change": "Hold ad_139 until its outcomes settle. If it is re-run later, name the verification step explicitly, as ad_140 does with \"verify its output\".",
+      "reason": "The outcome is pending and the 10.53% secondary rate is close to the 12% limit. This is a hypothesis to test, not a proven driver.",
+      "source_id": "secondary-report_1367"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

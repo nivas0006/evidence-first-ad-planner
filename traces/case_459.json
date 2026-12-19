@@ -1,0 +1,345 @@
+{
+ "case_id": "case_459",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-22",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1305",
+     "region": "United States",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "platform engineering leads",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1306",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 110.0,
+     "audience": "platform engineering leads",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1307",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "platform engineering leads",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can the Postman team run a meaningful opening-copy test by the February 25 readout after funding the supported US genera..."
+   },
+   "result": {
+    "review_date": "2026-02-25",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_24",
+    "scope_id": "scope_1306",
+    "limit_id": "ad-limit_701"
+   },
+   "result": {
+    "limit_id": "ad-limit_701",
+    "requirement": "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1305",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_2274"
+     ],
+     "spend": 69.93,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1306",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_2271"
+     ],
+     "spend": 74.04,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      2,
+      43,
+      "confirmed"
+     ],
+     "cap": 110.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_2272"
+     ],
+     "spend": 74.04,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      47,
+      "confirmed"
+     ],
+     "cap": 110.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1306"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_700",
+     "ad_id": "ad_24",
+     "max_spend_usd": 110.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-19",
+     "reported_on": "2026-02-19"
+    },
+    {
+     "limit_id": "ad-limit_701",
+     "ad_id": "ad_24",
+     "max_spend_usd": 110.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-21",
+     "reported_on": "2026-02-21"
+    },
+    {
+     "limit_id": "ad-limit_702",
+     "ad_id": "ad_24",
+     "max_spend_usd": 110.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-23",
+     "reported_on": "2026-02-23"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1307",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_2273"
+     ],
+     "spend": 87.21,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      95,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "review_date": "2026-02-25",
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope": {
+       "scope_id": "scope_1306"
+      },
+      "allocation_usd": 110
+     }
+    ],
+    "unallocated": 30
+   }
+  },
+  {
+   "step": 12,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_24"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_24 as approved",
+     "B: ad_24 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "United States audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible United States audience at random. After both arms settle, switch to B only if it lowers cost per unique confirmed intended guide download and failed guide delivery rate stays <= 8%; otherwise keep A.",
+    "timing": {
+     "earliest_launch": "2026-02-23",
+     "delivery_and_reporting_days": 3,
+     "expected_settled_on": "2026-02-26",
+     "review_date": "2026-02-25"
+    },
+    "fits_deadline": false
+   }
+  },
+  {
+   "step": 13,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-guide-908447204974668.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $110 goes to ad_24 in scope_1306, the eligible US general guide, because it has the lowest confirmed cost per outcome ($5.29 vs $7.40 for ad_25) and a failed-delivery rate of 4.65%, within the 8% limit. $30 stays unallocated. ad_25 in scope_1306 is eligible and within the limit but costs more per outcome, so it is not funded. ad_24 in scope_1305 is rejected because the scope is not eligible and its outcome and secondary data are unavailable at cutoff. ad_25 in scope_1307 (Canada) looks cheap at $3.63 but is not eligible, so it cannot be funded or compared. The opening-copy test cannot fit the Feb 25 readout: the earliest launch is Feb 23, and delivery plus reporting settles on Feb 26. The plan would change if the readout moved to Feb 26 or later, or if more eligible assigned users became available, which would allow the test to run.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_24",
+      "action": "keep",
+      "element": "Opening copy line",
+      "reference": "\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+      "proposed_change": "Keep the copy, PDF, CTA and placement unchanged for the funded run. If the readout can slip to Feb 26 or later, test one rewritten first line that states the qualifying next step (downloading the guide) against this original, with everything else fixed.",
+      "reason": "It is the lowest-cost eligible option ($5.29 per confirmed download) with failed delivery of 4.65%. No completed comparison isolates the opening line, so no copy element can be credited for that result.",
+      "source_id": "outcome-report_4771"
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "action": "keep",
+      "element": "FinServ copy and cover image, not funded in the US general scope",
+      "reference": "\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"",
+      "proposed_change": "Hold as a reference only. Do not use it in this test: it is a different guide, audience framing and image, so it would change several elements at once.",
+      "reason": "It costs more per outcome ($7.40) and has a higher failed-delivery rate (6.38%) in the eligible US scope, so it was not funded. Its Canada result sits in an ineligible scope.",
+      "source_id": "outcome-report_4773"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 14,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

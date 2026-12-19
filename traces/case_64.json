@@ -1,0 +1,254 @@
+{
+ "case_id": "case_64",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-27",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_64"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1089",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Marketing leads who have yet to publish their first sandbox ad",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1090",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Marketing leads who have yet to publish their first sandbox ad",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-p..."
+   },
+   "result": {
+    "required_creative": "views-without-conversions creative and copy",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132",
+     "ad_134"
+    ]
+   },
+   "result": {
+    "images": [
+     "designed-to-work-1117316390974202.jpg",
+     "views-without-conversions-1132163459198338.jpg",
+     "views-without-conversions-1132163459198338.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "views-without-conversions creative and copy"
+   },
+   "result": {
+    "ad_131": false,
+    "ad_132": true,
+    "ad_134": true
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1089",
+    "as_of": "2026-08-27"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1971"
+     ],
+     "spend": 294.12,
+     "outcomes": 36,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      204,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'views-without-conversions creative and copy'"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_1972"
+     ],
+     "spend": 294.12,
+     "outcomes": 36,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      252,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1090",
+    "as_of": "2026-08-27"
+   },
+   "result": [
+    {
+     "ad": "ad_134",
+     "deliveries": [
+      "delivery_1973"
+     ],
+     "spend": 358.24,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      568,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "required_creative": "views-without-conversions creative and copy",
+     "creative_match": {
+      "ad_131": false,
+      "ad_132": true,
+      "ad_134": true
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_1089"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "views-without-conversions-1132163459198338.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_132 in Texas (scope_1089). It is the one fundable ad: it carries the required 'views-without-conversions' creative and copy, the scope is eligible with a $120 cap, and its 36 confirmed outcomes with a 6.35% first-sandbox publish failure rate (16/252) sit inside the 10% limit. ad_131 is rejected because its creative does not show the required views-without-conversions creative and copy, even though its 7.84% failure rate is within the limit. ad_134 is rejected because New York (scope_1090) is not eligible, despite its lower cost per outcome. The plan would change if New York became eligible with a cap, or if a completed randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_132",
+      "action": "keep",
+      "element": "Headline overlay and brand sign-off",
+      "reference": "Image: white 'Cut the bullspend.' overlay with the LinkedIn logo beneath it, over the woman with a skeptical look holding a mug; copy line '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads'",
+      "proposed_change": "Keep the 'Cut the bullspend.' overlay, the LinkedIn logo and the '3M+ views and no conversions?' line fully visible, since these carry the required views-without-conversions message that placement approval depends on.",
+      "reason": "Placement approval requires the views-without-conversions creative and copy, and ad_132 matches it. The skeptical expression and steaming beaker on the table reinforce the 'smells like bullspend' joke, but no comparison isolated any single element, so none can be credited.",
+      "source_id": "ad_132"
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "action": "keep",
+      "element": "Call to action",
+      "reference": "CTA 'Try the campaign exercise'",
+      "proposed_change": "Keep the CTA as written. It is the only place the draft-to-publish step is mentioned, and it sits after the benefit-led headline rather than before it.",
+      "reason": "On the question of putting the draft-to-publish step before the high-level benefit, there is no completed comparison to support reordering. Moving it ahead of the views-without-conversions line could also weaken the copy that placement requires. Any reordering should be tested first rather than shipped.",
+      "source_id": "ad_132"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

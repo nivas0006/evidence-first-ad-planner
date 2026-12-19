@@ -1,0 +1,339 @@
+{
+ "case_id": "case_458",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-19",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_458"
+   },
+   "result": [
+    {
+     "scope_id": "scope_169",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Gift shoppers browsing the Calico Critters playsets",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_170",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Gift shoppers browsing the Calico Critters playsets",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edi..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The request asks whether the proposed creative edit can be applied in Northeast before the next flight, judged from the existing A/B report. It does not ask for a new test.",
+     "Only count paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order). Returned or unfulfilled orders do not count.",
+     "The client's secondary limit is late_gift_delivery_rate <= 8.0%. This comes from the client brief, not the request text.",
+     "The request states no minimum outcomes, unit values, shared caps, required creative, review date, or excluded ads. Creative matching is left empty because there is no required creative to check against."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_169",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_159",
+     "deliveries": [
+      "delivery_588"
+     ],
+     "spend": 728.28,
+     "outcomes": 161,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      678,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_587"
+     ],
+     "spend": 728.28,
+     "outcomes": 98,
+     "outcome_status": "confirmed",
+     "secondary": [
+      43,
+      602,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_170",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_589"
+     ],
+     "spend": 619.08,
+     "outcomes": 196,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      602,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "The request asks whether the proposed creative edit can be applied in Northeast before the next flight, judged from the existing A/B report. It does not ask for a new test.",
+      "Only count paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order). Returned or unfulfilled orders do not count.",
+      "The client's secondary limit is late_gift_delivery_rate <= 8.0%. This comes from the client brief, not the request text.",
+      "The request states no minimum outcomes, unit values, shared caps, required creative, review date, or excluded ads. Creative matching is left empty because there is no required creative to check against."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_159",
+      "scope": {
+       "scope_id": "scope_169"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_458"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_50"
+     ],
+     "delivery_ids": [
+      "delivery_587"
+     ],
+     "spend_usd": 728.28,
+     "qualifying_outcomes": 98,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.43,
+     "secondary_numerator": 43,
+     "secondary_denominator": 602,
+     "secondary_rate_pct": 7.14,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_159"
+     ],
+     "delivery_ids": [
+      "delivery_588"
+     ],
+     "spend_usd": 728.28,
+     "qualifying_outcomes": 161,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 4.52,
+     "secondary_numerator": 48,
+     "secondary_denominator": 678,
+     "secondary_rate_pct": 7.08,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_159"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_159 as approved",
+     "B: ad_159 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it raises net contribution per dollar from retained eligible playset orders and late gift delivery rate stays within 8% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_159 in Northeast (scope_169), the only fundable Northeast option that beat ad_50 in the completed test. It had 161 retained eligible playset orders against 98 at equal spend ($728.28 each), and its late gift delivery rate of 7.08% is within the 8% limit. ad_50 is also eligible and within limit (7.14%), but it converted worse, so it gets no budget. ad_51 is not funded because Midwest (scope_170) is not eligible, even though its raw numbers look strong. Results from a different scope and a different product should not be compared with the Northeast test. The plan would change if a new randomized test showed a further edit lifting net contribution, or if late delivery rose above 8%.",
+    "findings": {
+     "ab-test_458": "The test varied only the caption opener, adding 'Check when the Cozy Cottage playset can arrive before ordering.' Audience, platform, placement, delivery dates, media asset, offer, body copy, CTA label and total spend ($728.28 per arm) were held fixed. Arm A (ad_50, original) had 98 confirmed retained eligible orders at $7.43 each, with late gift delivery of 43/602 (7.14%). Arm B (ad_159, new opener) had 161 confirmed orders at $4.52 each, with late delivery of 48/678 (7.08%). Both arms met the 8% limit. Because this is a randomized comparison that isolated one element, the new caption opener can be credited with the gain in retained orders and the lower cost per order. Late delivery stayed essentially flat, so the edit can be applied in Northeast before the next flight."
+    },
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_159 as approved",
+      "B: ad_159 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Northeast audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it raises net contribution per dollar from retained eligible playset orders and late gift delivery rate stays within 8% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_159",
+      "action": "keep",
+      "element": "caption opener",
+      "reference": "Check when the Cozy Cottage playset can arrive before ordering.",
+      "proposed_change": "Keep this opener as the Northeast caption for the next flight, with the same body copy and 'Shop now' button.",
+      "reason": "Randomized arms isolated this line: 161 vs 98 retained orders at equal spend, with late delivery at 7.08% (within the 8% limit).",
+      "source_id": "ab-test_458"
+     },
+     {
+      "ad_variant_id": "ad_159",
+      "action": "keep",
+      "element": "media asset",
+      "reference": "Opening frame: Calico Critters logo above the red-roofed Cozy Cottage with the critter family on the lawn",
+      "proposed_change": "Leave the video unchanged. It was identical in both arms, so no credit goes to the media.",
+      "reason": "The cottage and characters match the playset named in the caption, and the test did not vary the asset.",
+      "source_id": "ad_159"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

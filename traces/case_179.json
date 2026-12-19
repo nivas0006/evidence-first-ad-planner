@@ -1,0 +1,239 @@
+{
+ "case_id": "case_179",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_179"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-20",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_179"
+   },
+   "result": [
+    {
+     "scope_id": "scope_409",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Gift shoppers checking stock for same-day Apple pickup",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_410",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Gift shoppers checking stock for same-day Apple pickup",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $125 when the client is optimizing for net fulfilled featured Apple units and caps the lat..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is which creative earns the next $125 of budget.",
+     "Optimization target: net fulfilled featured Apple units, counted as individual paid and fulfilled units with canceled or returned units deducted.",
+     "Secondary limit: late gift fulfillment rate must not exceed 6%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_409",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_937"
+     ],
+     "spend": 870.39,
+     "outcomes": 198,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      600,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_938"
+     ],
+     "spend": 870.39,
+     "outcomes": 153,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      750,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_410",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_939"
+     ],
+     "spend": 1088.01,
+     "outcomes": 252,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      900,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Decision is which creative earns the next $125 of budget.",
+      "Optimization target: net fulfilled featured Apple units, counted as individual paid and fulfilled units with canceled or returned units deducted.",
+      "Secondary limit: late gift fulfillment rate must not exceed 6%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_409"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apple-watch-series-12-1413050974101019.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_09 in scope_409 (Twin Cities). It has 198 confirmed net fulfilled featured Apple units at $4.40 per outcome, versus $5.69 for ad_11 in the same scope, and its late gift fulfillment rate is 6.0%, which is at the 6% cap and not over it. ad_11 is within the limit at 4.0% but is the costlier option. ad_09 in scope_410 (Chicago) has the lowest cost per outcome ($4.32) but is rejected because the scope is not eligible. Because ad_09 sits exactly at the cap, any rise in late fulfillment in scope_409 would breach the limit and make ad_11 the safer fallback. The same would apply if the outcome counts change materially after returns and cancellations settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "action": "keep",
+      "element": "Product-led headline and offer copy",
+      "reference": "Copy line: \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\"",
+      "proposed_change": "Keep the copy and Shop Now CTA unchanged while the budget is scaled, so the funded results stay comparable to the evidence.",
+      "reason": "ad_09 posted 198 confirmed outcomes at $4.40 per outcome in scope_409. No completed comparison isolated any creative element, so none of this can be credited to a specific creative choice.",
+      "source_id": "outcome-report_1913"
+     },
+     {
+      "ad_variant_id": "ad_09",
+      "action": "keep",
+      "element": "Fulfillment-limit monitoring",
+      "reference": "secondary=36/600 (6.0%) at the cap; CTA \"Shop Now\"",
+      "proposed_change": "No creative change. Flag the late gift rate for review as new fulfillment data arrives, since the ad has no headroom under the 6% limit.",
+      "reason": "The late rate sits exactly at the cap, so a small increase would breach it. ad_11 (4.0%) is the fallback.",
+      "source_id": "secondary-report_1006"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

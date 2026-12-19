@@ -1,0 +1,272 @@
+{
+ "case_id": "case_529",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_529"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-09-24",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_529"
+   },
+   "result": [
+    {
+     "scope_id": "scope_994",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 62.0,
+     "audience": "Air Monarch IV visitors who opened the size guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_995",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Air Monarch IV visitors who opened the size guide",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fu..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "An Air Monarch IV order counts as an outcome only once it is paid for, fulfilled, and kept through the return window.",
+     "Funding should use the available room in each approved market, but only where delivery-level results support it.",
+     "Secondary limit: eligible Air Monarch IV return rate must be at most 10.0%.",
+     "The request says the latest performance deck credits one creative, but it does not say which one, so that attribution is not treated as a constraint."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_994",
+    "as_of": "2026-09-24"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_1826"
+     ],
+     "spend": 637.0,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      450,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_1827"
+     ],
+     "spend": 637.0,
+     "outcomes": 200,
+     "outcome_status": "confirmed",
+     "secondary": [
+      69,
+      920,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_994"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_412",
+     "ad_id": "ad_92",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-23",
+     "reported_on": "2026-09-23"
+    },
+    {
+     "limit_id": "ad-limit_413",
+     "ad_id": "ad_93",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-23",
+     "reported_on": "2026-09-23"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_995",
+    "as_of": "2026-09-24"
+   },
+   "result": [
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_1828"
+     ],
+     "spend": 676.8,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      10,
+      210,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "An Air Monarch IV order counts as an outcome only once it is paid for, fulfilled, and kept through the return window.",
+      "Funding should use the available room in each approved market, but only where delivery-level results support it.",
+      "Secondary limit: eligible Air Monarch IV return rate must be at most 10.0%.",
+      "The request says the latest performance deck credits one creative, but it does not say which one, so that attribution is not treated as a constraint."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_994"
+      },
+      "allocation_usd": 62
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_995"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 28
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-work-3422506447952881.jpg",
+     "air-monarch-work-3422506447952881.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_93 in both approved markets: $62 in California (scope_994, at its cap) and $35 in New York (scope_995, at its cap), for $97 in total. In California ad_93 has the better delivery-level cost per outcome (3.19 vs 4.55 for ad_92) and a return rate of 7.5%, within the 10% limit. In New York ad_93 is the only candidate; its cost per outcome is 6.15 and its return rate is 4.76%, also within the limit. ad_92 in California passes the limit (6.67%) but is not funded because ad_93 has the lower cost per outcome and the California cap is used up. The remaining $28 is unallocated because both scopes are at their caps and no other eligible candidate exists. The deck's claim that one creative is credited is not treated as evidence, since it does not name the creative. This is observational delivery data and no completed comparison exists, so the plan could change if a randomized test or new delivery results show a different winner.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_93",
+      "action": "keep",
+      "element": "copy line and CTA",
+      "reference": "copy: \"Get the gear not afraid to put in the work. Nike Air Monarch IV\"; CTA: See available sizes",
+      "proposed_change": "Keep the copy and CTA as they are in both funded markets. Do not credit the copy or CTA for the lead over ad_92, because no randomized comparison isolated either one.",
+      "reason": "ad_93 has the lowest cost per outcome in California (3.19 vs 4.55) with a 7.5% return rate, and 6.15 in New York with a 4.76% return rate. These are delivery-level results only, not an isolated element effect.",
+      "source_id": "outcome-report_3839"
+     },
+     {
+      "ad_variant_id": "ad_92",
+      "action": "keep",
+      "element": "hold as a non-funded comparator",
+      "reference": "copy: \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA: Shop Now",
+      "proposed_change": "Do not fund now. Keep it available as the comparison arm if a future test is requested.",
+      "reason": "It meets the return limit (6.67%) but costs more per outcome than ad_93 in California (4.55 vs 3.19). ad_92 differs from ad_93 in image, copy and CTA at once, so no single element can be credited.",
+      "source_id": "outcome-report_3837"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

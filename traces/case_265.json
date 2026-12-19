@@ -1,0 +1,271 @@
+{
+ "case_id": "case_265",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_265"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-14",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary": "eligible_case_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "chars": 681,
+    "title": "# DailyObjects \u00b7 Sell the Stack Leatherette case"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_265"
+   },
+   "result": [
+    {
+     "scope_id": "scope_808",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 75.0,
+     "audience": "iPhone owners who opened the Stack case fit guide",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_809",
+     "region": "Delhi NCR",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "iPhone owners who opened the Stack case fit guide",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where,..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count only eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window (retained_eligible_stack_case_order).",
+     "Account note: use the available room in each approved market where delivery-level results support it.",
+     "Secondary limit: eligible_case_return_rate must be <= 10.0%.",
+     "Objective is cost_per_outcome; the request asks which creative version to fund, where, and how much, and notes the latest performance deck credits one creative for retained eligible case orders (deck credit should be checked against delivery-level results)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_808",
+    "as_of": "2026-05-14"
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_1558"
+     ],
+     "spend": 554.58,
+     "outcomes": 180,
+     "outcome_status": "confirmed",
+     "secondary": [
+      108,
+      1431,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_1557"
+     ],
+     "spend": 554.58,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      423,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_808"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_238",
+     "ad_id": "ad_34",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-13",
+     "reported_on": "2026-05-13"
+    },
+    {
+     "limit_id": "ad-limit_239",
+     "ad_id": "ad_33",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-13",
+     "reported_on": "2026-05-13"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_809",
+    "as_of": "2026-05-14"
+   },
+   "result": [
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_1559"
+     ],
+     "spend": 589.23,
+     "outcomes": 99,
+     "outcome_status": "confirmed",
+     "secondary": [
+      162,
+      2088,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count only eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window (retained_eligible_stack_case_order).",
+      "Account note: use the available room in each approved market where delivery-level results support it.",
+      "Secondary limit: eligible_case_return_rate must be <= 10.0%.",
+      "Objective is cost_per_outcome; the request asks which creative version to fund, where, and how much, and notes the latest performance deck credits one creative for retained eligible case orders (deck credit should be checked against delivery-level results)."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_808"
+      },
+      "allocation_usd": 75
+     },
+     {
+      "ad_variant_id": "ad_34",
+      "scope": {
+       "scope_id": "scope_809"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 40
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "stack-leatherette-fit-and-finish-2566306807184176-03.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_33 in Mumbai (scope_808) at $75, which is the full cap, and ad_34 in Delhi NCR (scope_809) at $35, the only fundable candidate there. ad_33 beat ad_34 in Mumbai on delivery-level cost per retained eligible order (3.08 vs 4.40), and its return rate of 7.55% is within the 10% limit. The Delhi NCR allocation is below that market's $35 cap only if you count the cap as full, so the remaining $40 stays unallocated because no other approved candidate has room. The deck's single-creative credit is not supported: no completed comparison exists, and ad_33 and ad_34 share the same copy but differ in media (eight images vs one), so the media format cannot be credited as the cause. Rejected candidates: ad_34 in Mumbai was fundable but lost to ad_33 on cost, and no candidate failed the return limit. A completed randomized test, or data showing ad_33 in Delhi NCR, would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_33",
+      "action": "keep",
+      "element": "Multi-image carousel (eight fit-and-finish images)",
+      "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through -08.jpg",
+      "proposed_change": "Keep the full eight-image set running in Mumbai as the funded version; do not attribute the lower cost to the carousel until a randomized comparison isolates it.",
+      "reason": "ad_33 has the lower cost per retained eligible order in Mumbai (3.08 vs 4.40) with a 7.55% return rate, within the limit, though it differs from ad_34 in more than one way and no completed test exists.",
+      "source_id": "outcome-report_3278"
+     },
+     {
+      "ad_variant_id": "ad_34",
+      "action": "edit",
+      "element": "Copy line and call to action",
+      "reference": "copy: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" (cta=None)",
+      "proposed_change": "Add an explicit call to action to the existing line, and run it as a separate, randomized test rather than a change to the live ad, so the effect on retained orders can be isolated.",
+      "reason": "Both ads use the same copy with no CTA, so copy cannot explain the cost gap. ad_34 in Delhi NCR has the highest cost per outcome at 5.95 and has room to improve.",
+      "source_id": "outcome-report_3280"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

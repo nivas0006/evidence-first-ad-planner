@@ -1,0 +1,459 @@
+{
+ "case_id": "case_127",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_127"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-13",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_127"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1122",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Households pricing a switch while keeping their four phones",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_1123",
+     "region": "Houston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households pricing a switch while keeping their four phones",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "AT&T needs a Dallas\u2013Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actu..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Crediting rule: one household is credited only after four eligible lines are active and the required number transfers finish within seven days of the ad click.",
+     "Placement is a Dallas\u2013Fort Worth four-line placement following the inventory handoff; decision cutoff is 2026-03-13.",
+     "The request asks to decide what can go live today, citing a specific timestamp, image detail, or line of copy, but names no required creative, so no creative match can be determined.",
+     "The follow-up A/B test is to be on the rollout-ready creative, with the approved cue, audience, placement, offer, destination, and CTA held fixed except for the single proposed change.",
+     "The request refers to 'two delivered cuts', 'account terms', and 'both completed arms' but gives no figures, unit values, caps, minimum outcomes, test fees, or review date."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_196",
+    "scope_id": "scope_1122",
+    "limit_id": "ad-limit_795"
+   },
+   "result": {
+    "limit_id": "ad-limit_795",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     1700,
+     5400
+    ],
+    "frames_ms": [
+     2000,
+     3550,
+     5100
+    ],
+    "verdict": null
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_197",
+    "scope_id": "scope_1122",
+    "limit_id": "ad-limit_796"
+   },
+   "result": {
+    "limit_id": "ad-limit_796",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     7200,
+     11600
+    ],
+    "frames_ms": [
+     7500,
+     9400,
+     11300
+    ],
+    "verdict": false,
+    "observed": "The frames from the playback window that actually ran show a priced AT&T unlimited offer ('starting at $25 mo per line for 4 lines') with no 'Same phones' proposition visible, so it is not the unpriced bring-your-own-phone creative the requirement reserves.",
+    "reference": "Frames 2\u20133 in the 00:07.2\u201300:11.6 window: '$25 mo per line for 4 lines' price text"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1122",
+    "as_of": "2026-03-13"
+   },
+   "result": [
+    {
+     "ad": "ad_196",
+     "deliveries": [
+      "delivery_2018"
+     ],
+     "spend": 599.76,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      340,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_197",
+     "deliveries": [
+      "delivery_2019"
+     ],
+     "spend": 599.76,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      372,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_796: The frames from the playback window that actually ran show a priced AT&T unlimited offer ('starting at $25 mo per line for 4 lines') with no 'Same phones' proposition visible, so it is not the unpriced bring-your-own-phone creative the requirement reserves."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1122"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_791",
+     "ad_id": "ad_196",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-10",
+     "reported_on": "2026-03-10"
+    },
+    {
+     "limit_id": "ad-limit_793",
+     "ad_id": "ad_197",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-10",
+     "reported_on": "2026-03-10"
+    },
+    {
+     "limit_id": "ad-limit_795",
+     "ad_id": "ad_196",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-12",
+     "reported_on": "2026-03-12"
+    },
+    {
+     "limit_id": "ad-limit_796",
+     "ad_id": "ad_197",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-12",
+     "reported_on": "2026-03-12"
+    },
+    {
+     "limit_id": "ad-limit_792",
+     "ad_id": "ad_196",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-14",
+     "reported_on": "2026-03-14"
+    },
+    {
+     "limit_id": "ad-limit_794",
+     "ad_id": "ad_197",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-14",
+     "reported_on": "2026-03-14"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1123",
+    "as_of": "2026-03-13"
+   },
+   "result": [
+    {
+     "ad": "ad_151",
+     "deliveries": [
+      "delivery_2020"
+     ],
+     "spend": 633.06,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      574,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "blocked": {
+      "ad_197@scope_1122": "creative fails signed clearance ad-limit_796: The frames from the playback window that actually ran show a priced AT&T unlimited offer ('starting at $25 mo per line for 4 lines') with no 'Same phones' proposition visible, so it is not the unpriced bring-your-own-phone creative the requirement reserves."
+     },
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Crediting rule: one household is credited only after four eligible lines are active and the required number transfers finish within seven days of the ad click.",
+      "Placement is a Dallas\u2013Fort Worth four-line placement following the inventory handoff; decision cutoff is 2026-03-13.",
+      "The request asks to decide what can go live today, citing a specific timestamp, image detail, or line of copy, but names no required creative, so no creative match can be determined.",
+      "The follow-up A/B test is to be on the rollout-ready creative, with the approved cue, audience, placement, offer, destination, and CTA held fixed except for the single proposed change.",
+      "The request refers to 'two delivered cuts', 'account terms', and 'both completed arms' but gives no figures, unit values, caps, minimum outcomes, test fees, or review date."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_196",
+      "scope": {
+       "scope_id": "scope_1122"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_127"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_196"
+     ],
+     "delivery_ids": [
+      "delivery_2018"
+     ],
+     "spend_usd": 599.76,
+     "qualifying_outcomes": 19,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 31.57,
+     "secondary_numerator": 25,
+     "secondary_denominator": 340,
+     "secondary_rate_pct": 7.35,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_197"
+     ],
+     "delivery_ids": [
+      "delivery_2019"
+     ],
+     "spend_usd": 599.76,
+     "qualifying_outcomes": 26,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 23.07,
+     "secondary_numerator": 24,
+     "secondary_denominator": 372,
+     "secondary_rate_pct": 6.45,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2018"
+   },
+   "result": [
+    {
+     "id": "video-segment_531",
+     "window": "00:01.7\u201300:02.883",
+     "cta_per_100": 0.3,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_532",
+     "window": "00:02.883\u201300:04.326",
+     "cta_per_100": 0.64,
+     "retention": 78.47
+    },
+    {
+     "id": "video-segment_533",
+     "window": "00:04.326\u201300:05.4",
+     "cta_per_100": 0.65,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2019"
+   },
+   "result": [
+    {
+     "id": "video-segment_534",
+     "window": "00:07.2\u201300:08.607",
+     "cta_per_100": 0.32,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_535",
+     "window": "00:08.607\u201300:10.323",
+     "cta_per_100": 0.67,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_536",
+     "window": "00:10.323\u201300:11.6",
+     "cta_per_100": 0.68,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_196"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_196 as approved",
+     "B: ad_196 with the 00:04.326\u201300:05.4 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Dallas\u2013Fort Worth audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Dallas\u2013Fort Worth audience at random. After both arms settle, switch to B only if it lowers cost per four distinct lines active and ports complete and number transfer failure rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1e64dc3399_0.jpg",
+     "1e64dc3399_4326.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

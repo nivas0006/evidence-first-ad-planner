@@ -1,0 +1,431 @@
+{
+ "case_id": "case_379",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-10-08",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "first_exercise_test_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_379"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1268",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Developers reviewing their first passing change in the starter repo",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1269",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Developers reviewing their first passing change in the starter repo",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and t..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_206",
+    "scope_id": "scope_1268",
+    "limit_id": "ad-limit_861"
+   },
+   "result": {
+    "limit_id": "ad-limit_861",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     0,
+     2900
+    ],
+    "frames_ms": [
+     300,
+     1450,
+     2600
+    ],
+    "verdict": false,
+    "observed": "All three frames from the opening playback window (00:00\u201300:02.9) show the presenter seated at a bare wooden table, glancing off to the side as if in conversation, with no laptop visible anywhere in the shot. This is the discussion-only framing the requirement excludes, not the required opening shot of him at an open laptop.",
+    "reference": "00:00\u201300:02.9 opening frames: presenter at an empty table with no laptop"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_207",
+    "scope_id": "scope_1268",
+    "limit_id": "ad-limit_862"
+   },
+   "result": {
+    "limit_id": "ad-limit_862",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     0,
+     3000
+    ],
+    "frames_ms": [
+     300,
+     1500,
+     2700
+    ],
+    "verdict": null
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1268",
+    "as_of": "2026-10-08"
+   },
+   "result": [
+    {
+     "ad": "ad_206",
+     "deliveries": [
+      "delivery_2219"
+     ],
+     "spend": 473.16,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      402,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_861: All three frames from the opening playback window (00:00\u201300:02.9) show the presenter seated at a bare wooden table, glancing off to the side as if in conversation, with no laptop visible anywhere in the shot. This is the discussion-only framing the requirement excludes, not the required opening shot of him at an open laptop."
+     ]
+    },
+    {
+     "ad": "ad_207",
+     "deliveries": [
+      "delivery_2220"
+     ],
+     "spend": 473.16,
+     "outcomes": 42,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      414,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1268"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_857",
+     "ad_id": "ad_206",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-05",
+     "reported_on": "2026-10-05"
+    },
+    {
+     "limit_id": "ad-limit_859",
+     "ad_id": "ad_207",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-05",
+     "reported_on": "2026-10-05"
+    },
+    {
+     "limit_id": "ad-limit_861",
+     "ad_id": "ad_206",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-07",
+     "reported_on": "2026-10-07"
+    },
+    {
+     "limit_id": "ad-limit_862",
+     "ad_id": "ad_207",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-07",
+     "reported_on": "2026-10-07"
+    },
+    {
+     "limit_id": "ad-limit_858",
+     "ad_id": "ad_206",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-09",
+     "reported_on": "2026-10-09"
+    },
+    {
+     "limit_id": "ad-limit_860",
+     "ad_id": "ad_207",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-09",
+     "reported_on": "2026-10-09"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1269",
+    "as_of": "2026-10-08"
+   },
+   "result": [
+    {
+     "ad": "ad_137",
+     "deliveries": [
+      "delivery_2221"
+     ],
+     "spend": 360.92,
+     "outcomes": 68,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      388,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "blocked": {
+      "ad_206@scope_1268": "creative fails signed clearance ad-limit_861: All three frames from the opening playback window (00:00\u201300:02.9) show the presenter seated at a bare wooden table, glancing off to the side as if in conversation, with no laptop visible anywhere in the shot. This is the discussion-only framing the requirement excludes, not the required opening shot of him at an open laptop."
+     },
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_207",
+      "scope": {
+       "scope_id": "scope_1268"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_379"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_206"
+     ],
+     "delivery_ids": [
+      "delivery_2219"
+     ],
+     "spend_usd": 473.16,
+     "qualifying_outcomes": 31,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 15.26,
+     "secondary_numerator": 36,
+     "secondary_denominator": 402,
+     "secondary_rate_pct": 8.96,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_207"
+     ],
+     "delivery_ids": [
+      "delivery_2220"
+     ],
+     "spend_usd": 473.16,
+     "qualifying_outcomes": 42,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 11.27,
+     "secondary_numerator": 36,
+     "secondary_denominator": 414,
+     "secondary_rate_pct": 8.7,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2219"
+   },
+   "result": [
+    {
+     "id": "video-segment_597",
+     "window": "00:00\u201300:00.933",
+     "cta_per_100": 0.29,
+     "retention": 78.99
+    },
+    {
+     "id": "video-segment_598",
+     "window": "00:00.933\u201300:02.071",
+     "cta_per_100": 0.6,
+     "retention": 78.49
+    },
+    {
+     "id": "video-segment_599",
+     "window": "00:02.071\u201300:02.9",
+     "cta_per_100": 0.61,
+     "retention": 88.7
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2220"
+   },
+   "result": [
+    {
+     "id": "video-segment_600",
+     "window": "00:00\u201300:00.96",
+     "cta_per_100": 0.33,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_601",
+     "window": "00:00.96\u201300:02.131",
+     "cta_per_100": 0.73,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_602",
+     "window": "00:02.131\u201300:03",
+     "cta_per_100": 0.73,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_207"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_207 as approved",
+     "B: ad_207 with the 00:02.131\u201300:03 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per first submitted review of passing agent change and first exercise test failure rate stays <= 12%; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "85554f548a_0.jpg",
+     "85554f548a_2131.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

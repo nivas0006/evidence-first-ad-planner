@@ -1,0 +1,279 @@
+{
+ "case_id": "case_512",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_512"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-17",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_512"
+   },
+   "result": [
+    {
+     "scope_id": "scope_980",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 62.0,
+     "audience": "Holiday shoppers browsing Apple gifts at Target",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_981",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Holiday shoppers browsing Apple gifts at Target",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for net fulfilled featured Apple units. Which version should we fund, w..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund using the available room in each approved market, only where delivery-level results support it.",
+     "Outcome counts individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net).",
+     "Secondary limit: late_gift_fulfillment_rate <= 6.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_980",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_1809"
+     ],
+     "spend": 1310.68,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      747,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_1810"
+     ],
+     "spend": 1310.68,
+     "outcomes": 238,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      864,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_980"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_398",
+     "ad_id": "ad_09",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    },
+    {
+     "limit_id": "ad-limit_399",
+     "ad_id": "ad_11",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_981",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_1811"
+     ],
+     "spend": 1392.58,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      812,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Fund using the available room in each approved market, only where delivery-level results support it.",
+      "Outcome counts individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted (net).",
+      "Secondary limit: late_gift_fulfillment_rate <= 6.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope": {
+       "scope_id": "scope_980"
+      },
+      "allocation_usd": 62
+     },
+     {
+      "ad_variant_id": "ad_11",
+      "scope": {
+       "scope_id": "scope_981"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 28
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "airpods-max-sound-waves-3648227128660176.jpg",
+     "airpods-max-sound-waves-3648227128660176.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_11 in both approved markets: $62 in Twin Cities (scope_980, at its cap) and $35 in Chicago (scope_981, at its cap), for $97 total, with $28 left unallocated because no other candidate is fundable. In Twin Cities, ad_11 beat ad_09 on confirmed net fulfilled units (238 vs 154) and cost per outcome ($5.51 vs $8.51), and its late-gift rate of 3.7% is within the 6% limit. In Chicago, ad_11 is the only candidate and also meets the limit (3.45%), though its cost per outcome of $12.43 is weaker. ad_09 in Twin Cities is fundable, but it is not funded because ad_11 outperformed it in the same scope and the scope is already capped. ad_09 also advertises Apple Watch Series 12, not the AirPods Max shown in the media. No test has completed, so the ad_11 vs ad_09 gap is not a clean creative effect. A completed randomized comparison, or a Chicago result nearer Twin Cities, would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_11",
+      "action": "keep",
+      "element": "Headline copy and product-specific hero",
+      "reference": "Copy line: \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\"; image shows the AirPods Max 2 with nested colored headband arcs",
+      "proposed_change": "Keep the current copy and image unchanged in both markets while results accumulate.",
+      "reason": "It has the best confirmed results in Twin Cities (238 net units, $5.51 per outcome) with late-gift at 3.7%, and the copy matches the product shown. The result is not attributed to any single element because no isolating comparison exists.",
+      "source_id": "outcome-report_3802"
+     },
+     {
+      "ad_variant_id": "ad_11",
+      "action": "edit",
+      "element": "Chicago creative variant",
+      "reference": "Chicago result: 112 outcomes at $12.43 per outcome; copy ends \"Available at Target\" with \"Shop Now\" CTA",
+      "proposed_change": "Prepare a Chicago-specific variant that changes only the final line, for example to a local pickup or availability message, and run it as a randomized test only if Chicago stays more expensive.",
+      "reason": "Chicago costs more than twice as much per outcome as Twin Cities for the same ad, so the market may need different copy. This is a hypothesis, not a credited cause.",
+      "source_id": "outcome-report_3804"
+     },
+     {
+      "ad_variant_id": "ad_09",
+      "action": "edit",
+      "element": "Product and media mismatch",
+      "reference": "Copy: \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\" with media apple-watch-series-12-1413050974101019.jpg",
+      "proposed_change": "Do not fund it for now. If revived, test it against ad_11 in a randomized comparison with the same offer line and CTA.",
+      "reason": "It trails ad_11 in Twin Cities on both volume and cost, and it features a different Apple product, so any difference mixes product, copy and image.",
+      "source_id": "outcome-report_3800"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

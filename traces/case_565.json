@@ -1,0 +1,295 @@
+{
+ "case_id": "case_565",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_565"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-28",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_565"
+   },
+   "result": [
+    {
+     "scope_id": "scope_239",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "B2B marketers building their first Campaign Manager draft",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_240",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "B2B marketers building their first Campaign Manager draft",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm ..."
+   },
+   "result": {
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": "Texas",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: count one first sandbox campaign that passes publication verification per eligible marketer.",
+     "Decision is whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment; decision cutoff is 2026-08-28.",
+     "Request asks to reconstruct the assigned-arm readout and verify what has actually passed the first-publication check before funding.",
+     "If the edit is not ready, the request asks to say how to revise the comparison or what to wait for.",
+     "The request does not state a minimum outcome count, unit values, shared caps, test fees, per-arm minimums, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_239",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_693"
+     ],
+     "spend": 615.9,
+     "outcomes": 55,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      315,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_184",
+     "deliveries": [
+      "delivery_694",
+      "delivery_695"
+     ],
+     "spend": 615.9,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      50,
+      570,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_240",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_696"
+     ],
+     "spend": 510.45,
+     "outcomes": 135,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      410,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "test_scope_hint": "Texas",
+     "wants_test": true,
+     "notes": [
+      "Outcome counting rule: count one first sandbox campaign that passes publication verification per eligible marketer.",
+      "Decision is whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment; decision cutoff is 2026-08-28.",
+      "Request asks to reconstruct the assigned-arm readout and verify what has actually passed the first-publication check before funding.",
+      "If the edit is not ready, the request asks to say how to revise the comparison or what to wait for.",
+      "The request does not state a minimum outcome count, unit values, shared caps, test fees, per-arm minimums, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_184",
+      "scope": {
+       "scope_id": "scope_239"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_565"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_131"
+     ],
+     "delivery_ids": [
+      "delivery_693"
+     ],
+     "spend_usd": 615.9,
+     "qualifying_outcomes": 55,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 11.2,
+     "secondary_numerator": 28,
+     "secondary_denominator": 315,
+     "secondary_rate_pct": 8.89,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_184"
+     ],
+     "delivery_ids": [
+      "delivery_694",
+      "delivery_695"
+     ],
+     "spend_usd": 615.9,
+     "qualifying_outcomes": 110,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.6,
+     "secondary_numerator": 50,
+     "secondary_denominator": 570,
+     "secondary_rate_pct": 8.77,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_184"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_184 as approved",
+     "B: ad_184 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Texas audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Texas audience at random. After both arms settle, switch to B only if it lowers cost per verified first sandbox campaign published and first sandbox publish failure rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "designed-to-work-1117316390974202.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

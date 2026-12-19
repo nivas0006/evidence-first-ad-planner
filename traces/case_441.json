@@ -1,0 +1,281 @@
+{
+ "case_id": "case_441",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_441"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-20",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_441"
+   },
+   "result": [
+    {
+     "scope_id": "scope_921",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 60.0,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_922",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Infrastructure teams pricing their first DGX deployment",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for unique confirmed AI factory guide downloads. Which version should w..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: use the available room in each approved market where the delivery-level results support it.",
+     "Outcome crediting: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "Secondary limit: failed_guide_delivery_rate <= 8.0%.",
+     "The request asks which creative version to fund, where, and how much, and says the latest performance deck credits one creative for unique confirmed guide downloads. It does not state any minimum outcomes, unit values, shared caps, test terms, required creative, or exclusions."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_921",
+    "as_of": "2026-08-20"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_1722"
+     ],
+     "spend": 206.07,
+     "outcomes": 39,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      99,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_1723"
+     ],
+     "spend": 206.07,
+     "outcomes": 57,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      137,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_921"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_344",
+     "ad_id": "ad_46",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-19",
+     "reported_on": "2026-08-19"
+    },
+    {
+     "limit_id": "ad-limit_345",
+     "ad_id": "ad_47",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-19",
+     "reported_on": "2026-08-19"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_922",
+    "as_of": "2026-08-20"
+   },
+   "result": [
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_1724"
+     ],
+     "spend": 218.94,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      124,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Account note: use the available room in each approved market where the delivery-level results support it.",
+      "Outcome crediting: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+      "Secondary limit: failed_guide_delivery_rate <= 8.0%.",
+      "The request asks which creative version to fund, where, and how much, and says the latest performance deck credits one creative for unique confirmed guide downloads. It does not state any minimum outcomes, unit values, shared caps, test terms, required creative, or exclusions."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_921"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_922"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 25
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-roi-1124811817134233.jpg",
+     "ai-factory-roi-1124811817134233.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_47 in both approved markets: $60 in Northeast (scope_921), which fills that market's cap, and $35 in West Coast (scope_922), which fills that cap too. ad_47 has the lowest cost per outcome in Northeast (3.62 vs 5.28 for ad_46) and clears the 8% failed-delivery limit in both markets (5.84% and 4.84%). ad_46 was not funded in Northeast because the cap was already filled by the stronger ad_47; it also passed the limit (6.06%), so it was not rejected for any limit, pending or eligibility reason. The remaining $25 stays unallocated because both caps are full and no other approved candidate exists. The ad_47 vs ad_46 gap is not a controlled test, so the plan should be revisited if a randomized comparison or new delivery data changes the picture.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_47",
+      "action": "keep",
+      "element": "copy and CTA",
+      "reference": "\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" with CTA \"Download\"",
+      "proposed_change": "Keep the copy and Download CTA unchanged in both funded markets.",
+      "reason": "It has the best delivery-level cost per outcome in Northeast (3.62) and stays within the failed-delivery limit in both markets. No completed comparison isolates the copy or CTA, so no single element is credited for the result.",
+      "source_id": "outcome-report_3621"
+     },
+     {
+      "ad_variant_id": "ad_47",
+      "action": "keep",
+      "element": "West Coast delivery",
+      "reference": "ad_47 @ scope_922: 30 confirmed outcomes, failed-delivery rate 4.84%",
+      "proposed_change": "Fund the full $35 cap in West Coast and keep the creative as is.",
+      "reason": "The delivery meets the secondary limit with room to spare. Its cost per outcome (7.3) is higher than in Northeast, but the pack has no alternative creative in this market.",
+      "source_id": "secondary-report_1793"
+     },
+     {
+      "ad_variant_id": "ad_46",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you\u2019ll need to make.\"",
+      "proposed_change": "Do not fund now; hold the copy as a possible challenger in a future randomized test against ad_47.",
+      "reason": "Its Northeast cost per outcome (5.28) is higher than ad_47's, though it meets the 8% limit at 6.06%.",
+      "source_id": "outcome-report_3619"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

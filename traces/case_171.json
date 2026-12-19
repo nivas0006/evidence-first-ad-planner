@@ -1,0 +1,255 @@
+{
+ "case_id": "case_171",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_171"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-12-18",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "stock_related_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_171"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1151",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Adults planning drinks for a holiday gathering",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_1152",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Adults planning drinks for a holiday gathering",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer avail..."
+   },
+   "result": {
+    "required_creative": "weekend retailer availability multipack video",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68",
+     "ad_70"
+    ]
+   },
+   "result": {
+    "images": [
+     "a93d2c835c_0.jpg",
+     "7f5f8374f6_0.jpg",
+     "7f5f8374f6_0.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "weekend retailer availability multipack video"
+   },
+   "result": {
+    "ad_67": false,
+    "ad_68": true,
+    "ad_70": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1151",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_2058"
+     ],
+     "spend": 546.98,
+     "outcomes": 119,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      420,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'weekend retailer availability multipack video'"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_2059"
+     ],
+     "spend": 546.98,
+     "outcomes": 119,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      350,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1152",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_70",
+     "deliveries": [
+      "delivery_2060"
+     ],
+     "spend": 649.53,
+     "outcomes": 161,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      847,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'weekend retailer availability multipack video'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "required_creative": "weekend retailer availability multipack video",
+     "creative_match": {
+      "ad_67": false,
+      "ad_68": true,
+      "ad_70": false
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_68",
+      "scope": {
+       "scope_id": "scope_1151"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7f5f8374f6_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_68 in Greater London (scope_1151) with the full $145, which is within the $145 cap. It is the only candidate whose creative matches the placement requirement of a weekend retailer availability multipack video, and it met the limit with 21/350 stock-related cancellations (6.0%, under 8%) and 119 confirmed fulfilled orders at a $4.6 cost per outcome. ad_67 has the same cost per outcome but its creative does not show the required video, so it is not fundable. ad_70 is in West Midlands, which is not eligible, and its creative also does not match. Nothing is left unallocated. The plan would change if the placement requirement changed, or if a completed comparison isolated a different element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_68",
+      "action": "keep",
+      "element": "Weekend and retailer availability copy line",
+      "reference": "\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\"",
+      "proposed_change": "Keep this line visible in the shipped ad without changes. It is the weekend retailer availability message that placement approval requires.",
+      "reason": "It is the only copy that satisfies the placement requirement, and ad_68 is the only fundable ad with confirmed results within the stock-cancellation limit (6.0% against the 8% limit).",
+      "source_id": "outcome-report_4327"
+     },
+     {
+      "ad_variant_id": "ad_68",
+      "action": "keep",
+      "element": "Festive illustration of dancing reindeer and people holding cans",
+      "reference": "Image detail: two dancing reindeer with jingle-bell collars and two people holding a can, under a string of lights",
+      "proposed_change": "Leave the festive visuals as they are and do not reorder them. No video segment data exists to show whether availability before the festive montage changes results, so keep the availability message visible alongside the festive scene.",
+      "reason": "The pack has no completed comparison or segment data, so no creative element can be credited. Changing the visuals would add risk to an approved placement for no evidence-based gain.",
+      "source_id": "secondary-report_2114"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

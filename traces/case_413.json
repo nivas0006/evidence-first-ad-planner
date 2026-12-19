@@ -1,0 +1,301 @@
+{
+ "case_id": "case_413",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_413"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-05-09",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary": "featured_bar_substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# Hershey\u2019s \u00b7 Sell the new HERSHEY\u2019S Creme Bars"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_413"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1283",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Chocolate shoppers comparing Salted Caramel and Affogato",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1284",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Chocolate shoppers comparing Salted Caramel and Affogato",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1285",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Chocolate shoppers comparing Salted Caramel and Affogato",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2244"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2244 as the reference extract for this review.",
+     "Count an order as an outcome only if it is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+     "Secondary limit: featured_bar_substitution_rate must be <= 10.0%.",
+     "The objective is cost_per_outcome, and the qualifying outcome is retained_order_with_featured_creme_bar.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. It does not say whether that report comes from this client or a peer, and it gives no benchmark figures."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1283",
+    "as_of": "2026-05-09"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_2244"
+     ],
+     "spend": 872.28,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1284",
+    "as_of": "2026-05-09"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_2241"
+     ],
+     "spend": 923.49,
+     "outcomes": 198,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      333,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_2242"
+     ],
+     "spend": 923.49,
+     "outcomes": 162,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      448,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1285",
+    "as_of": "2026-05-09"
+   },
+   "result": [
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_2243"
+     ],
+     "spend": 1087.65,
+     "outcomes": 288,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      819,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "reference_delivery": "delivery_2244",
+     "notes": [
+      "Use delivery_2244 as the reference extract for this review.",
+      "Count an order as an outcome only if it is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+      "Secondary limit: featured_bar_substitution_rate must be <= 10.0%.",
+      "The objective is cost_per_outcome, and the qualifying outcome is retained_order_with_featured_creme_bar.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. It does not say whether that report comes from this client or a peer, and it gives no benchmark figures."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope": {
+       "scope_id": "scope_1284"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2244"
+   },
+   "result": "delivery_2244 (Hershey\u2019s, campaign, ad_127) ran 2026-04-07 in Northeast: $872.28, 70308 impressions, 1332 clicks; reports: landing_engaged_session=225 (Engaged sessions. The final day is a partial export. Reporting window 2026-04-01 through 2026-04-07.); landing_page_session=6822 (Session denominator for this dashboard. The final day is incomplete.). Comparable benchmark: no because it reports landing_engaged_session, landing_page_session rather than retained order with featured creme bar; its scope (Northeast, Chocolate shoppers comparing Salted Caramel and Affogato) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "13682384a8_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_127 in scope_1284 (Northeast), the only fundable candidate that fits the cap, with 198 confirmed retained orders at a cost per outcome of 4.66 and a substitution rate of 8.11%, inside the 10% limit. ad_128 in scope_1284 also qualifies (cost per outcome 5.7, substitution rate 7.81%) but costs more per outcome, so it gets no budget. ad_127 in scope_1283 is rejected because the scope is not eligible and its outcome and secondary data are unavailable at cutoff. ad_128 in scope_1285 has the lowest cost per outcome (3.78), but the Midwest scope is not eligible, so it cannot be funded. Because no completed comparison exists, the gap between ad_127 and ad_128 cannot be credited to any one creative element. Confirmed results for a scope-eligible ad_128 in Midwest, or a randomized head-to-head in scope_1284, would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "action": "keep",
+      "element": "copy and CTA",
+      "reference": "Pick up an Affogato HERSHEY\u2019S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+      "proposed_change": "Keep the grocery-order framing and the Shop Now CTA unchanged for the funded run.",
+      "reason": "The copy names the product and the grocery-order action, which matches the retained-order outcome. It is the funded variant at 4.66 cost per outcome, but no completed comparison isolates the copy as the cause.",
+      "source_id": "ad_127"
+     },
+     {
+      "ad_variant_id": "ad_127",
+      "action": "keep",
+      "element": "in-frame product moment",
+      "reference": "Image detail: the shopper on the subway takes a HERSHEY\u2019S Creme Bar out of her black bag while wearing a yellow top.",
+      "proposed_change": "Keep the product-in-hand moment visible in any cut or crop of the media.",
+      "reason": "The branded bar is clearly shown, which supports recognition of the featured product. This is a design rationale only and is not evidence of a lift.",
+      "source_id": "ad_127"
+     },
+     {
+      "ad_variant_id": "ad_128",
+      "action": "new",
+      "element": "copy variant for a future test",
+      "reference": "Trying the HERSHEY\u2019S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.",
+      "proposed_change": "Hold ad_128 as a reference for a later randomized copy test against the ad_127 line. It offers two flavors, while ad_127 names only Affogato.",
+      "reason": "ad_128 had a lower substitution rate (7.81% vs 8.11%) but a higher cost per outcome in scope_1284. The two ads differ in copy and media length, so neither difference can be attributed to a single element.",
+      "source_id": "ad_128"
+     }
+    ],
+    "peer_note": "delivery_2244 is not a fair benchmark: it reports engaged landing sessions rather than retained orders with a featured Creme Bar, and its Northeast audience scope is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "case_id": "case_351",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_351"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-11-07",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary": "invalid_estimate_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "chars": 701,
+    "title": "# Apple \u00b7 Get more shoppers to price a phone trade-in"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_351"
+   },
+   "result": [
+    {
+     "scope_id": "scope_864",
+     "region": "California",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone shoppers who opened a trade-in quote",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_865",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "iPhone shoppers who opened a trade-in quote",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_866",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone shoppers who opened a trade-in quote",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first completed eligible trade-in esti..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count only the first completed trade-in estimate for a supported device and condition.",
+     "The request asks which breakdown matters for explaining efficiency of qualified delivery; no specific breakdown is named.",
+     "Client secondary limit: invalid_estimate_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_864",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_1639"
+     ],
+     "spend": 743.3,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      705,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_1640"
+     ],
+     "spend": 743.3,
+     "outcomes": 70,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      780,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_865",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_1641"
+     ],
+     "spend": 743.3,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      924,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_1642"
+     ],
+     "spend": 743.3,
+     "outcomes": 190,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      462,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_866",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_1643"
+     ],
+     "spend": 1982.2,
+     "outcomes": 180,
+     "outcome_status": "confirmed",
+     "secondary": [
+      10,
+      270,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_1644"
+     ],
+     "spend": 1404.1,
+     "outcomes": 270,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      756,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "notes": [
+      "Outcome definition: count only the first completed trade-in estimate for a supported device and condition.",
+      "The request asks which breakdown matters for explaining efficiency of qualified delivery; no specific breakdown is named.",
+      "Client secondary limit: invalid_estimate_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_38",
+      "scope": {
+       "scope_id": "scope_865"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "iphone-trade-in-1446205074020714.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_38 in scope_865 (California, eligible, $155 cap): 190 confirmed first completed eligible trade-in estimates at $3.91 each, with an invalid-estimate rate of 6.06% (28/462), inside the 8% limit. ad_37 in the same scope is fundable but costs $12.39 per outcome (60 outcomes) at a 5.3% invalid rate, so it is the weaker use of the money. All scope_864 and scope_866 candidates are rejected because those scopes are not eligible, even though ad_37 in scope_864 shows $4.96 per outcome; that figure cannot be funded. The breakdown that matters is ad by scope, since the same scope produced very different costs for each ad and eligibility decided which rows could be funded. No completed comparison exists, so the ad_38 advantage is an observed difference, not a credited creative element. The plan would change if scope_864 or scope_866 became eligible, if ad_38's invalid rate rose toward 8% as it settles, or if a randomized comparison contradicted these results.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_38",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\"",
+      "proposed_change": "Keep the copy unchanged while it is funded in scope_865.",
+      "reason": "It names the model and condition inputs that define a supported, countable estimate, and it has the lowest cost per outcome ($3.91) within the invalid-rate limit. This is an observed association only, not an isolated effect.",
+      "source_id": "outcome-report_3454"
+     },
+     {
+      "ad_variant_id": "ad_38",
+      "action": "edit",
+      "element": "CTA",
+      "reference": "cta=\"Shop Now\"",
+      "proposed_change": "Change the CTA to \"Check trade-in value\", the wording ad_37 already uses, so it matches the estimate outcome. Run it as a separate randomized test before drawing conclusions.",
+      "reason": "\"Shop Now\" points away from the estimate flow that is being counted. The change is unproven because no comparison has isolated the CTA.",
+      "source_id": "ad_38"
+     },
+     {
+      "ad_variant_id": "ad_37",
+      "action": "edit",
+      "element": "copy",
+      "reference": "\"Save on a new iPhone 18 Pro by trading in your Android phone.\"",
+      "proposed_change": "Add a line saying the estimate depends on the device's model and condition, as ad_38's copy does.",
+      "reason": "ad_37 is at $12.39 per outcome in scope_865 versus $3.91 for ad_38. The pack does not show why, so this is a hypothesis to test, not a cause.",
+      "source_id": "outcome-report_3452"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

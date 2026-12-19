@@ -1,0 +1,385 @@
+{
+ "case_id": "case_433",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-22",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result": [
+    {
+     "scope_id": "scope_253",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 110.0,
+     "audience": "platform engineering leads",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_254",
+     "region": "United States",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "financial services API leads",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_255",
+     "region": "United States",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "platform engineering leads",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_256",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "platform engineering leads",
+     "os": "web",
+     "language": "en-CA",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads. Keep ..."
+   },
+   "result": {
+    "review_date": "2026-02-25",
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_24",
+    "scope_id": "scope_253",
+    "limit_id": "ad-limit_698"
+   },
+   "result": {
+    "limit_id": "ad-limit_698",
+    "requirement": "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 17 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_253",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_715"
+     ],
+     "spend": 90.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": 110.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_253"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_697",
+     "ad_id": "ad_24",
+     "max_spend_usd": 110.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-19",
+     "reported_on": "2026-02-19"
+    },
+    {
+     "limit_id": "ad-limit_698",
+     "ad_id": "ad_24",
+     "max_spend_usd": 110.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-21",
+     "reported_on": "2026-02-21"
+    },
+    {
+     "limit_id": "ad-limit_699",
+     "ad_id": "ad_24",
+     "max_spend_usd": 110.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-23",
+     "reported_on": "2026-02-23"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_254",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_716"
+     ],
+     "spend": 90.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_255",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    {
+     "ad": "ad_27",
+     "deliveries": [
+      "delivery_717"
+     ],
+     "spend": 214.0,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_256",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_718"
+     ],
+     "spend": 75.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      31,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "review_date": "2026-02-25",
+     "wants_test": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope": {
+       "scope_id": "scope_253"
+      },
+      "allocation_usd": 110
+     }
+    ],
+    "unallocated": 30
+   }
+  },
+  {
+   "step": 13,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_24"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_24 as approved: \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+     "B: ad_24 with one rewritten first line that states the qualifying next step, e.g. \"Platform engineering leads: download the guide to take API sprawl from ungoverned to governed by default.\""
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "United States audience",
+     "placement",
+     "offer (general PDF guide)",
+     "CTA (Download)",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "switch to B only if it lowers cost per unique confirmed intended guide download and failed guide delivery rate stays <= 8% after both arms settle; otherwise keep A",
+    "timing": {
+     "earliest_launch": "2026-02-23",
+     "delivery_and_reporting_days": 2,
+     "expected_settled_on": "2026-02-25",
+     "review_date": "2026-02-25"
+    },
+    "fits_deadline": true
+   }
+  },
+  {
+   "step": 14,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-guide-908447204974668.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $110 cap goes to ad_24 in scope_253 (US), the only eligible, fundable pairing: 17 confirmed downloads at $5.29 each and a 5.56% failed-delivery rate, inside the 8% limit. ad_25 @ scope_254 is rejected because the scope is not eligible, even though its results look acceptable. ad_27 @ scope_255 is rejected because the scope is not eligible and its outcome and secondary metrics are unavailable at cutoff. ad_24 @ scope_256 (Canada) has the lowest cost per outcome but is not eligible for this US rollout, so it cannot be funded. The remaining $30 stays unallocated because no other candidate is eligible. The plan would change if scope_254 or scope_256 became eligible, or if ad_27's results were confirmed in an eligible scope.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_24 as approved: \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+      "B: ad_24 with one rewritten first line that states the qualifying next step, e.g. \"Platform engineering leads: download the guide to take API sprawl from ungoverned to governed by default.\""
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "United States audience",
+      "placement",
+      "offer (general PDF guide)",
+      "CTA (Download)",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "switch to B only if it lowers cost per unique confirmed intended guide download and failed guide delivery rate stays <= 8% after both arms settle; otherwise keep A"
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_24",
+      "action": "edit",
+      "element": "first line of copy (test arm B)",
+      "reference": "\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+      "proposed_change": "Open with the audience and the guide's promise, e.g. \"Platform engineering leads: get the guide that takes API sprawl to governed by default.\" Keep the Download CTA and the general PDF unchanged.",
+      "reason": "The brief targets platform engineering leads, and the current line opens with a question and does not name them. The guide cover already carries the title \"From API Sprawl to Governed by Default\", so the new line reinforces it. No completed comparison exists, so this is a hypothesis to test, not a proven improvement.",
+      "source_id": "ad_24"
+     },
+     {
+      "ad_variant_id": "ad_24",
+      "action": "keep",
+      "element": "Read the guide button and headline image",
+      "reference": "Image: orange \"Read the guide\" button and the headline \"A faster way to tame API sprawl.\" beside the guide cover",
+      "proposed_change": "No change; hold the CTA, image and destination fixed during the test so only the first line varies.",
+      "reason": "Holding these fixed lets any difference be credited to the copy line alone.",
+      "source_id": "ad_24"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 15,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

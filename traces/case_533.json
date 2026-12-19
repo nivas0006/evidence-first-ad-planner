@@ -1,0 +1,307 @@
+{
+ "case_id": "case_533",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_533"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-03-24",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "secondary": "eligible_fold8_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "chars": 749,
+    "title": "# Samsung \u00b7 Make the Galaxy switch feel easier"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_533"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1442",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "People switching to Fold8 who want to keep their chats",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_1443",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "People switching to Fold8 who want to keep their chats",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed cr..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Total budget to split is $160, across the two approved markets only.",
+     "Outcome counting rule: one paid and fulfilled Fold8 switcher order per eligible household, counted only if the order is kept through the return window.",
+     "The proposed creative comparison is awaiting approval, so it should not change today's spend. The request asks for the current rollout allocation.",
+     "The draft creative question is whether showing the exact workflow earlier would change qualified orders. A comparison should be recommended only if it addresses that question.",
+     "The request states no minimum outcomes, caps, unit values, test costs, review date or required creative."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1442",
+    "as_of": "2026-03-24"
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "deliveries": [
+      "delivery_2451"
+     ],
+     "spend": 1121.01,
+     "outcomes": 242,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      360,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_45",
+     "deliveries": [
+      "delivery_2453"
+     ],
+     "spend": 1121.01,
+     "outcomes": 330,
+     "outcome_status": "confirmed",
+     "secondary": [
+      105,
+      700,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "secondary 15.00% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1442"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_605",
+     "ad_id": "ad_41",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-17",
+     "reported_on": "2026-03-17"
+    },
+    {
+     "limit_id": "ad-limit_606",
+     "ad_id": "ad_41",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-23",
+     "reported_on": "2026-03-23"
+    },
+    {
+     "limit_id": "ad-limit_608",
+     "ad_id": "ad_41",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-28",
+     "reported_on": "2026-03-24"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1443",
+    "as_of": "2026-03-24"
+   },
+   "result": [
+    {
+     "ad": "ad_42",
+     "deliveries": [
+      "delivery_2452"
+     ],
+     "spend": 1121.01,
+     "outcomes": 165,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      585,
+      "confirmed"
+     ],
+     "cap": 90.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1443"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_607",
+     "ad_id": "ad_42",
+     "max_spend_usd": 90.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-23",
+     "reported_on": "2026-03-23"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Total budget to split is $160, across the two approved markets only.",
+      "Outcome counting rule: one paid and fulfilled Fold8 switcher order per eligible household, counted only if the order is kept through the return window.",
+      "The proposed creative comparison is awaiting approval, so it should not change today's spend. The request asks for the current rollout allocation.",
+      "The draft creative question is whether showing the exact workflow earlier would change qualified orders. A comparison should be recommended only if it addresses that question.",
+      "The request states no minimum outcomes, caps, unit values, test costs, review date or required creative."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope": {
+       "scope_id": "scope_1442"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_42",
+      "scope": {
+       "scope_id": "scope_1443"
+      },
+      "allocation_usd": 90
+     }
+    ],
+    "unallocated": 10
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_41"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_41 as approved",
+     "B: ad_41 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible fold8 switcher order and eligible fold8 return rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1adf41c724_0.jpg",
+     "eb5388475a_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

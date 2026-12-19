@@ -1,0 +1,332 @@
+{
+ "case_id": "case_85",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_85"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-10-17",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "chars": 682,
+    "title": "# PUMA \u00b7 Turn early-access interest into a first PUMA app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_85"
+   },
+   "result": [
+    {
+     "scope_id": "scope_213",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Mobile shoppers checking early access in the PUMA app",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_214",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Mobile shoppers checking early access in the PUMA app",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before t..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": "Colorado",
+    "review_date": "2026-10-17",
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: the first paid app order after an ad-attributed new install, counted only once the order is fulfilled.",
+     "The request asks whether the proposed creative edit can be applied in Colorado before the next flight, based on the A/B report for fulfilled first app orders.",
+     "The request does not state a minimum outcome count, unit values, shared caps, test sample sizes, setup fees or excluded ads.",
+     "The request does not name a required creative, so creative_match is left empty.",
+     "The review_date is taken from the stated decision cutoff (2026-10-17), not from a separate test-result deadline in the request."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_213",
+    "as_of": "2026-10-17"
+   },
+   "result": [
+    {
+     "ad": "ad_174",
+     "deliveries": [
+      "delivery_655"
+     ],
+     "spend": 476.84,
+     "outcomes": 147,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      791,
+      "pending"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_654"
+     ],
+     "spend": 476.84,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      665,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_214",
+    "as_of": "2026-10-17"
+   },
+   "result": [
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_656"
+     ],
+     "spend": 405.37,
+     "outcomes": 182,
+     "outcome_status": "confirmed",
+     "secondary": [
+      70,
+      791,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "test_scope_hint": "Colorado",
+     "review_date": "2026-10-17",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: the first paid app order after an ad-attributed new install, counted only once the order is fulfilled.",
+      "The request asks whether the proposed creative edit can be applied in Colorado before the next flight, based on the A/B report for fulfilled first app orders.",
+      "The request does not state a minimum outcome count, unit values, shared caps, test sample sizes, setup fees or excluded ads.",
+      "The request does not name a required creative, so creative_match is left empty.",
+      "The review_date is taken from the stated decision cutoff (2026-10-17), not from a separate test-result deadline in the request."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_213"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_85"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_97"
+     ],
+     "delivery_ids": [
+      "delivery_654"
+     ],
+     "spend_usd": 476.84,
+     "qualifying_outcomes": 84,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 5.68,
+     "secondary_numerator": 63,
+     "secondary_denominator": 665,
+     "secondary_rate_pct": 9.47,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_174"
+     ],
+     "delivery_ids": [
+      "delivery_655"
+     ],
+     "spend_usd": 476.84,
+     "qualifying_outcomes": 147,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.24,
+     "secondary_numerator": null,
+     "secondary_denominator": null,
+     "secondary_rate_pct": null,
+     "secondary_status": "pending",
+     "meets_limit": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_97"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_97 as approved",
+     "B: ad_97 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Colorado audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Colorado audience at random. After both arms settle, switch to B only if it lowers cost per fulfilled first app order from new install and seven day uninstall rate stays <= 10%; otherwise keep A.",
+    "timing": {
+     "earliest_launch": "2026-10-18",
+     "delivery_and_reporting_days": 14,
+     "expected_settled_on": "2026-11-01",
+     "review_date": "2026-10-17"
+    },
+    "fits_deadline": false
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "app-early-access-1829335934289583.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_97 in Colorado (scope_213). It has confirmed outcomes (84 fulfilled first app orders, $5.68 per order) and a confirmed 7-day uninstall rate of 9.47%, which is within the 10% limit, and it fits the $130 cap. ad_174 in the same scope looks cheaper at $3.24 per order, but its uninstall rate is still pending, so it cannot be funded yet. ad_98 in Texas has the lowest cost ($2.23), but Texas is not eligible. If ad_174's uninstall rate settles at or below 10%, it could replace ad_97 in a later flight. The proposed new test cannot settle before the review date, so no further edit should be applied now.",
+    "findings": {
+     "ab-test_85": "Randomized arms differed only in an added opening line on the existing copy. Arm 1 (ad_97, no added line) had 84 fulfilled first app orders at $5.68 each, with a confirmed uninstall rate of 9.47% (63/665), which meets the 10% limit. Arm 2 (ad_174, added line) had 147 orders at $3.24 each on equal spend of $476.84, but its uninstall rate is pending, so it is unknown whether it meets the limit. The added opening line can be credited with the cost-per-order improvement, since it was the only thing varied. The edit cannot be approved for Colorado yet because the limit check is incomplete."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "action": "keep",
+      "element": "Body copy and CTA",
+      "reference": "\"Looking for early-access drops? Check what\u2019s available in the PUMA app before placing your first order.\"",
+      "proposed_change": "Run as approved in Colorado for this flight and make no copy changes.",
+      "reason": "It is the only fundable Colorado candidate: its outcomes and uninstall rate (9.47%) are both confirmed and within the limit.",
+      "source_id": "secondary-report_748"
+     },
+     {
+      "ad_variant_id": "ad_174",
+      "action": "edit",
+      "element": "Opening line added before the early-access copy",
+      "reference": "\"Check the PUMA app for products you can order during the drop.\"",
+      "proposed_change": "Hold this line as the leading candidate and adopt it in Colorado once the secondary-report_749 uninstall rate is confirmed at or below 10%.",
+      "reason": "The isolated comparison shows the line lowering cost per fulfilled first app order from $5.68 to $3.24, but the uninstall limit is unconfirmed.",
+      "source_id": "outcome-report_1366"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

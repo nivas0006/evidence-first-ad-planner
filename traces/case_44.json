@@ -1,0 +1,222 @@
+{
+ "case_id": "case_44",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-16",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_44"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1380",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Gift shoppers browsing the Calico Critters playsets",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible u..."
+   },
+   "result": {
+    "unit_values": {
+     "ad_50": 22.0,
+     "ad_51": 25.0
+    },
+    "notes": [
+     "Signed contribution terms effective 2026-12-15: ad_50 $22, ad_51 $25 per unit.",
+     "Request is for one additional $125 block for Barnes & Noble; the question is which product should lead.",
+     "Objective is to maximize contribution from retained eligible units (net_value) while preserving the service limit (late_gift_delivery_rate <= 8.0%).",
+     "Value is calculated using signed contribution per qualifying unit; the terms were published and effective 2026-12-15, before the 2026-12-16 cutoff.",
+     "Unit values already reflect returns and offer credits, so no further adjustment for returns or offer credits should be made.",
+     "Qualifying units are paid, fulfilled orders for eligible playsets that customers keep through the return window."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {
+     "ad_50": 22,
+     "ad_51": 25
+    },
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request is for one additional $125 block for Barnes & Noble; the question is which product should lead.",
+     "Objective is to maximize contribution from retained eligible units (net_value) while preserving the service limit (late_gift_delivery_rate <= 8.0%).",
+     "Value is calculated using signed contribution per qualifying unit; the terms were published and effective 2026-12-15, before the 2026-12-16 cutoff.",
+     "Unit values already reflect returns and offer credits, so no further adjustment for returns or offer credits should be made.",
+     "Qualifying units are paid, fulfilled orders for eligible playsets that customers keep through the return window."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1380",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_2374"
+     ],
+     "spend": 775.1,
+     "outcomes": 200,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      420,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_2375"
+     ],
+     "spend": 775.1,
+     "outcomes": 160,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      496,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "unit_values": {
+      "ad_50": 22.0,
+      "ad_51": 25.0
+     },
+     "notes": [
+      "Signed contribution terms effective 2026-12-15: ad_50 $22, ad_51 $25 per unit.",
+      "Request is for one additional $125 block for Barnes & Noble; the question is which product should lead.",
+      "Objective is to maximize contribution from retained eligible units (net_value) while preserving the service limit (late_gift_delivery_rate <= 8.0%).",
+      "Value is calculated using signed contribution per qualifying unit; the terms were published and effective 2026-12-15, before the 2026-12-16 cutoff.",
+      "Unit values already reflect returns and offer credits, so no further adjustment for returns or offer credits should be made.",
+      "Qualifying units are paid, fulfilled orders for eligible playsets that customers keep through the return window."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_1380"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 8,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_50 (Cozy Cottage) in scope_1380 (Northeast). Contribution per qualifying unit is higher for ad_51 ($25 vs $22), but ad_50 acquires retained eligible orders more cheaply (cost per order 3.88 vs 4.84). It also had more confirmed outcomes on the same spend (200 vs 160), so each dollar buys more contribution with ad_50. Both candidates were fundable and within the service limit: late-gift delivery was 4.29% for ad_50 and 4.84% for ad_51 against the 8% ceiling, and the cap allows $125. Nothing was rejected, and $0 is unallocated. The ranking would flip if ad_51's cost per order fell enough to offset its $3 per-unit advantage, or if ad_50's late-delivery rate approached 8%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Copy: delivery check line",
+      "reference": "\"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "proposed_change": "Keep the copy and the Shop now CTA unchanged for this block so the funded result stays comparable to the evidence at cutoff.",
+      "reason": "The 'check delivery before you order' line fits the late-gift-delivery limit, which stayed at 4.29% on confirmed data. No completed comparison isolated this line, so it is not credited as the cause of ad_50's lower cost per order.",
+      "source_id": "secondary-report_2385"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "edit",
+      "element": "Copy: set contents line",
+      "reference": "\"See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "If ad_51 is considered later, add a delivery-timing cue like ad_50's before the CTA, and keep the Country Home house and critter family visible in the opening frame.",
+      "reason": "ad_51 has the higher unit value but the higher late-delivery rate (4.84%) and cost per order (4.84). A delivery cue is a hypothesis to test, not a proven fix, because ad_50 and ad_51 differ in product, copy and media at once.",
+      "source_id": "outcome-report_4986"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 9,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "case_id": "case_544",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_544"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-07-15",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary": "eligible_soundgear_clips_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "chars": 622,
+    "title": "# JBL \u00b7 Sell Soundgear Clips for everyday plans"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_544"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1006",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Open-ear shoppers comparing earbuds for work calls",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1007",
+     "region": "Florida",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Open-ear shoppers comparing earbuds for work calls",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff? Count p..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome is a paid, fulfilled Soundgear Clips order that the customer keeps through the return window (retained eligible order).",
+     "Secondary limit: eligible Soundgear Clips return rate must be <= 10.0%.",
+     "Request asks which additional spend is usable before the next operating cutoff (decision cutoff 2026-07-15); no minimum outcomes, unit values, shared caps, test, creative requirement, or exclusions are stated in the request text."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_117",
+    "scope_id": "scope_1006",
+    "limit_id": "ad-limit_419"
+   },
+   "result": {
+    "limit_id": "ad-limit_419",
+    "requirement": "Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred.",
+    "played_window_ms": null,
+    "frames_ms": [
+     0,
+     2500,
+     6000
+    ],
+    "verdict": null,
+    "observed": "The requirement concerns operations approval for Soundgear Clips stock in an eligible delivery zone, with local, non-transferable availability. The three frames show a woman walking through an airport, a dashcam view from inside a car at night with the caption 'actually be illegal', and a woman seated at a restaurant table with the caption 'And you already'. The copy only invites viewers to see how the clips fit and gives a 'Shop now' CTA. Nothing visible or written mentions delivery zones, local stock, availability limits, or operations approval, so compliance cannot be determined from this evidence.",
+    "reference": "Copy: 'Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.' with CTA 'Shop now'; no zone or availability language in any frame"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1006",
+    "as_of": "2026-07-15"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_1847"
+     ],
+     "spend": 689.5,
+     "outcomes": 147,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      486,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1006"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_418",
+     "ad_id": "ad_117",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-09",
+     "reported_on": "2026-07-09"
+    },
+    {
+     "limit_id": "ad-limit_419",
+     "ad_id": "ad_117",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-14",
+     "reported_on": "2026-07-14"
+    },
+    {
+     "limit_id": "ad-limit_420",
+     "ad_id": "ad_117",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-19",
+     "reported_on": "2026-07-15"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1007",
+    "as_of": "2026-07-15"
+   },
+   "result": [
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_1848"
+     ],
+     "spend": 689.5,
+     "outcomes": 105,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      294,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1007"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_421",
+     "ad_id": "ad_118",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-14",
+     "reported_on": "2026-07-14"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome is a paid, fulfilled Soundgear Clips order that the customer keeps through the return window (retained eligible order).",
+      "Secondary limit: eligible Soundgear Clips return rate must be <= 10.0%.",
+      "Request asks which additional spend is usable before the next operating cutoff (decision cutoff 2026-07-15); no minimum outcomes, unit values, shared caps, test, creative requirement, or exclusions are stated in the request text."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_117",
+      "scope": {
+       "scope_id": "scope_1006"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7d79869250_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_117 in scope_1006 (California). It has the lowest confirmed cost per retained order (4.69), its return rate is 7.41% against the 10% limit, and its cap allows the whole budget. ad_118 in scope_1007 (Florida) also passed its checks (6.57 per order, 4.76% returns, cap 75), but it costs more per outcome and the budget was used up by ad_117, so it gets nothing. The ad-limit_419 clearance covers local stock only, and the automated check could not confirm it from the creative, so this spend must stay in California. The plan would change if California stock approval lapses, if ad_117's returns approach 10% as more orders settle, or if more budget becomes available, in which case ad_118 is the next candidate.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_117",
+      "action": "edit",
+      "element": "Fit close-up supporting the copy promise",
+      "reference": "Copy line: \"Take a closer look at the fit of JBL Soundgear Clips.\" The airport frame shows the woman mid-stride with curly hair around her ears.",
+      "proposed_change": "Add a short close-up of the clip on the ear, with the hair tucked back or the head turned, so the fit shown matches the copy's promise.",
+      "reason": "The wide airport shot makes the product hard to see, and the copy promises a closer look at the fit. This is a clarity fix and is not credited with any performance result, since no comparison has been run.",
+      "source_id": "ad_117"
+     },
+     {
+      "ad_variant_id": "ad_117",
+      "action": "edit",
+      "element": "On-screen availability line",
+      "reference": "The caption frames \"actually be illegal\" and \"And you already\" say nothing about stock or location. The CTA is \"Shop now\".",
+      "proposed_change": "Add a brief end-card line stating that Soundgear Clips are available in the California delivery zone, next to the \"Shop now\" CTA.",
+      "reason": "Clearance ad-limit_419 covers local, non-transferable stock, and the automated check found nothing in the creative about availability. A visible line makes the local limit explicit and may reduce orders from customers who cannot be fulfilled.",
+      "source_id": "ad-limit_419"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

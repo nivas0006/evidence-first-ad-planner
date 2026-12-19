@@ -1,0 +1,220 @@
+{
+ "case_id": "case_597",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_597"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-16",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_597"
+   },
+   "result": [
+    {
+     "scope_id": "scope_642",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Target Circle members who saved an Apple item for later",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booki..."
+   },
+   "result": {
+    "min_outcomes": 10
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 10,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Remaining budget to commit is $125, to be decided today (cutoff 2026-12-16), before the booking deadline (no date given).",
+     "Qualifying outcome is individual featured Apple units that were paid for and fulfilled, net of canceled or returned units.",
+     "Client secondary limit: late_gift_fulfillment_rate <= 6.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_642",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_1293"
+     ],
+     "spend": 87.76,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      4,
+      135,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 10 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_1294"
+     ],
+     "spend": 87.76,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      113,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_642"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_125",
+     "ad_id": "ad_11",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-15",
+     "reported_on": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 125.0,
+    "constraints": {
+     "min_outcomes": 10,
+     "notes": [
+      "Remaining budget to commit is $125, to be decided today (cutoff 2026-12-16), before the booking deadline (no date given).",
+      "Qualifying outcome is individual featured Apple units that were paid for and fulfilled, net of canceled or returned units.",
+      "Client secondary limit: late_gift_fulfillment_rate <= 6.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope": {
+       "scope_id": "scope_642"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated": 63
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "airpods-max-sound-waves-3648227128660176.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_11 in scope_642 (Twin Cities) with $62, which is its cap. It has 12 confirmed net fulfilled units (outcome-report_2719), clearing the 10-outcome bar, and its late-gift rate is 3.54% (secondary-report_1363), within the 6% limit. ad_09 is not funded because its qualifying outcome was still pending at cutoff and it has fewer than 10 confirmed outcomes (outcome-report_2720), even though its secondary rate of 2.96% is within the limit. The other $63 stays unallocated because no other candidate is fundable and ad_11 is capped. The plan would change if ad_09's outcomes confirm at 10 or more, or if the cap on ad_11 is raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_11",
+      "action": "keep",
+      "element": "headline copy and hero image",
+      "reference": "copy line \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\" with the AirPods Max 2 image of nested colored sound-wave arcs",
+      "proposed_change": "Keep as is for the funded flight. Do not attribute its results to any single element, since no completed comparison isolated one.",
+      "reason": "It has 12 confirmed outcomes and a late-gift rate within the limit. The concentric arcs visually echo the word \"Listening\", but that link is untested.",
+      "source_id": "outcome-report_2719"
+     },
+     {
+      "ad_variant_id": "ad_09",
+      "action": "keep",
+      "element": "Apple Watch Series 12 offer copy",
+      "reference": "copy line \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\"",
+      "proposed_change": "Hold without new spend until its outcome report settles.",
+      "reason": "Its qualifying outcome was pending at cutoff, so it cannot be funded as an unproven option.",
+      "source_id": "outcome-report_2720"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

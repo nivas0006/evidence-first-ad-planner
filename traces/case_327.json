@@ -1,0 +1,222 @@
+{
+ "case_id": "case_327",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_327"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-17",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_327"
+   },
+   "result": [
+    {
+     "scope_id": "scope_492",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New app shoppers who saved an eligible clothing item",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the..."
+   },
+   "result": {
+    "min_outcomes": 11
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 11,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request is to commit the last $120 today (cutoff 2026-11-17) ahead of a booking deadline; no deadline date is stated.",
+     "Require at least 11 confirmed outcomes before funding an unproven option.",
+     "A qualifying outcome is a first app order after an attributed ad click where the order is paid, delivered, and eligible.",
+     "Secondary limit: first-order delivery failure rate must be at most 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_492",
+    "as_of": "2026-11-17"
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_1064"
+     ],
+     "spend": 82.23,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      8,
+      113,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 11 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_1065"
+     ],
+     "spend": 82.23,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      73,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_492"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_104",
+     "ad_id": "ad_86",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-16",
+     "reported_on": "2026-11-16"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "min_outcomes": 11,
+     "notes": [
+      "Request is to commit the last $120 today (cutoff 2026-11-17) ahead of a booking deadline; no deadline date is stated.",
+      "Require at least 11 confirmed outcomes before funding an unproven option.",
+      "A qualifying outcome is a first app order after an attributed ad click where the order is paid, delivered, and eligible.",
+      "Secondary limit: first-order delivery failure rate must be at most 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_86",
+      "scope": {
+       "scope_id": "scope_492"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated": 60
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "pet-accessory-first-order-4829636330599991.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund $60 to ad_86 in scope_492 (Hyderabad): it has 13 confirmed qualifying outcomes (above the 11 required), a $6.33 cost per outcome, and a 8.22% first-order delivery failure rate, within the 10% limit. The $60 matches the cap on this pairing, so the remaining $60 stays unallocated rather than exceeding the cap. ad_85 in the same scope is rejected: its qualifying outcome was still pending at cutoff and it has fewer than 11 confirmed outcomes, even though its 7.08% secondary rate is within the limit. The plan would change if ad_85's outcomes confirm at 11 or more, or if the ad_86 cap is raised.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_86",
+      "action": "keep",
+      "element": "copy and image pairing",
+      "reference": "copy line: \"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\"; image: media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+      "proposed_change": "Keep the current copy and pet-accessory image unchanged for the funded $60.",
+      "reason": "It is the only candidate with confirmed results (13 outcomes, $6.33 CPO, 8.22% failure). No completed comparison isolated the copy or image, so neither can be credited for the result.",
+      "source_id": "outcome-report_2205"
+     },
+     {
+      "ad_variant_id": "ad_85",
+      "action": "keep",
+      "element": "copy and image pairing",
+      "reference": "copy line: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"",
+      "proposed_change": "Leave unfunded and unchanged until its outcome report confirms.",
+      "reason": "Its qualifying outcome was pending at cutoff, so there is no confirmed outcome count to compare against the 11-outcome threshold. Its 7.08% delivery failure rate is within the limit.",
+      "source_id": "outcome-report_2206"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

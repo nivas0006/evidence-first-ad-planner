@@ -1,0 +1,248 @@
+{
+ "case_id": "case_590",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_590"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-29",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "first_sandbox_publish_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_590"
+   },
+   "result": [
+    {
+     "scope_id": "scope_640",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_641",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New advertiser teams who opened the setup checklist",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision: which creative earns the next $120, optimizing for verified first sandbox campaigns published (cost per outcome).",
+     "Secondary limit: first sandbox publish failure rate must be at most 10%.",
+     "Counting rule: count each eligible organization once, when its first campaign is verified as published in the sandbox."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_640",
+    "as_of": "2026-08-29"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1290"
+     ],
+     "spend": 397.12,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      210,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_1291"
+     ],
+     "spend": 397.12,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      400,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_641",
+    "as_of": "2026-08-29"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_1292"
+     ],
+     "spend": 496.4,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      200,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Decision: which creative earns the next $120, optimizing for verified first sandbox campaigns published (cost per outcome).",
+      "Secondary limit: first sandbox publish failure rate must be at most 10%.",
+      "Counting rule: count each eligible organization once, when its first campaign is verified as published in the sandbox."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope": {
+       "scope_id": "scope_640"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "designed-to-work-1117316390974202.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_131 in Texas (scope_640). It has the lowest cost per verified first sandbox campaign among fundable options (4.96 vs 6.62 for ad_132 in the same scope), and its confirmed publish failure rate of 10.0% is within the 10% limit, though with no headroom. ad_132 in scope_640 also passes the limit (8.0%) but costs more per outcome, so it gets nothing. ad_131 in New York (scope_641) has a lower cost per outcome and passes the limit, but the scope is not eligible, so it cannot be funded. Nothing is unallocated. The plan would change if ad_131's failure rate rose above 10% after more data, or if scope_641 became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "action": "keep",
+      "element": "body copy",
+      "reference": "\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"",
+      "proposed_change": "Keep the copy unchanged on the funded Texas delivery. It names the sandbox and the draft-to-published path, which matches the qualifying outcome.",
+      "reason": "It has the lowest cost per outcome among fundable candidates. No completed comparison isolated the copy, so it is not credited as the cause.",
+      "source_id": "outcome-report_2712"
+     },
+     {
+      "ad_variant_id": "ad_131",
+      "action": "edit",
+      "element": "CTA label",
+      "reference": "CTA \"Learn More\"",
+      "proposed_change": "Draft a variant whose CTA states the action, such as ad_132's \"Try the campaign exercise\", while keeping the copy and image fixed. Run it only as a later test, not inside this $120.",
+      "reason": "ad_131's failure rate is exactly at the 10% limit. A CTA that sets expectations of a hands-on exercise may attract better-matched starters, but this is a hypothesis, not a result.",
+      "source_id": "secondary-report_1359"
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "action": "edit",
+      "element": "headline and image text",
+      "reference": "Copy line \"3M+ views and no conversions? Smells a lot like bullspend.\" and the image headline \"Cut the bull$pend.\" over the figure reclining on the green sofa with a laptop",
+      "proposed_change": "Keep the bullspend hook, but add a short line on the image or in the copy that says the exercise takes a first campaign from draft to published in the sandbox.",
+      "reason": "ad_132 has a lower failure rate but a higher cost per outcome. The hook is attention-grabbing but never mentions the sandbox publish step, so a clearer link to the outcome could narrow the gap. This is untested.",
+      "source_id": "outcome-report_2714"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

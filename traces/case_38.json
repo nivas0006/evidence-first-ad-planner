@@ -1,0 +1,224 @@
+{
+ "case_id": "case_38",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_38"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-12-20",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "stock_related_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_38"
+   },
+   "result": [
+    {
+     "scope_id": "scope_329",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Shoppers adding drinks to a festive grocery order",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_330",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers adding drinks to a festive grocery order",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the st..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_329",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_814"
+     ],
+     "spend": 1007.36,
+     "outcomes": 384,
+     "outcome_status": "confirmed",
+     "secondary": [
+      82,
+      1025,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_815"
+     ],
+     "spend": 1007.36,
+     "outcomes": 304,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      800,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_330",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_816"
+     ],
+     "spend": 1259.2,
+     "outcomes": 480,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      700,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_329"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a93d2c835c_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_67 in Greater London (scope_329). It has the lowest confirmed cost per fulfilled featured-multipack order in an eligible scope (2.62, against 3.31 for ad_68), and its stock-related cancellation rate of 8.0% (82/1025) is within the 8% limit. ad_67 in West Midlands (scope_330) has the same cost per order but is rejected because the scope is not eligible. ad_68 in Greater London passes the limit at 6.0% but costs more per order, so it gets nothing. ad_67 sits exactly at the cap with no margin, so if its cancellation rate rises above 8% as more orders settle, the next budget should move to ad_68. The same applies if scope_330 becomes eligible and its cancellations stay within the limit.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "action": "keep",
+      "element": "Primary copy and delivery",
+      "reference": "Copy line: \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\"",
+      "proposed_change": "Keep running unchanged in Greater London. Do not attribute its lower cost per order to the copy, because no completed comparison isolated any element.",
+      "reason": "It has the lowest confirmed cost per fulfilled order among fundable candidates and meets the cancellation limit, though only just.",
+      "source_id": "outcome-report_1628"
+     },
+     {
+      "ad_variant_id": "ad_67",
+      "action": "edit",
+      "element": "Availability wording in copy",
+      "reference": "Copy line: \"Look for the featured Red Bull multipack at a participating retailer.\" compared with ad_68's \"Check whether the featured Red Bull multipack is available from your retailer.\"",
+      "proposed_change": "Draft a variant that keeps the holiday-gathering opener but borrows ad_68's \"check whether ... is available\" phrasing. Run it only as a later controlled test, with copy as the single change.",
+      "reason": "ad_67 is right at the 8% stock-cancellation cap, while ad_68 runs lower at 6.0%. Availability wording is a hypothesis for lowering cancellations, not a proven cause.",
+      "source_id": "secondary-report_884"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "Key visual showing the product",
+      "reference": "Frame image: the man in the yellow sweater holds a single can mid-dance, with reindeer in Santa hats and string lights across the top. No multipack is visible.",
+      "proposed_change": "Create a version of the festive dancing scene in which a multipack, not a single can, is shown in the dancer's hand or at the reindeer's feet. Keep the string lights and reindeer.",
+      "reason": "The outcome being bought is a featured multipack order, but the current frame shows only a single can. Making the multipack visible aligns the visual with the qualifying outcome.",
+      "source_id": "outcome-report_1628"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

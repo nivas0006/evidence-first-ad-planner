@@ -1,0 +1,351 @@
+{
+ "case_id": "case_165",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-10-06",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "first_exercise_test_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_165"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1388",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Developers setting up the assigned Cursor starter repo",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1389",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Developers setting up the assigned Cursor starter repo",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client has $125 left. How many dollars can go into next week\u2019s budget to support first submitted reviews of passing ..."
+   },
+   "result": {
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_135",
+       "ad_136"
+      ],
+      "cap": 125.0,
+      "effective_on": "2026-10-05"
+     }
+    ],
+    "wants_test": true,
+    "wants_creative": true,
+    "notes": [
+     "Shared cap for ad_135, ad_136 is $125 (effective 2026-10-05).",
+     "Client has $125 remaining, and the shared cap for ad_135 and ad_136 combined is also $125 (effective 2026-10-05, superseding the $133 cap from 2026-09-29), so next week's budget for these two ads cannot exceed $125.",
+     "The draft creative question is 'should the ad show a passing test result before the demo preview?' The test is awaiting approval, so it should be planned for later rather than run now.",
+     "The request asks for a later test of the second variant and a recommended comparison only if it addresses the draft creative question. No test minimums, setup fee, market scope, or review date are stated.",
+     "Outcome credit: one review per eligible developer, counted once the assigned change passes the tests and the developer submits the review.",
+     "Secondary limit from the client objective: first_exercise_test_failure_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_135",
+       "ad_136"
+      ],
+      "cap": 125,
+      "effective_on": "2026-10-05"
+     }
+    ],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client has $125 remaining, and the shared cap for ad_135 and ad_136 combined is also $125 (effective 2026-10-05, superseding the $133 cap from 2026-09-29), so next week's budget for these two ads cannot exceed $125.",
+     "The draft creative question is 'should the ad show a passing test result before the demo preview?' The test is awaiting approval, so it should be planned for later rather than run now.",
+     "The request asks for a later test of the second variant and a recommended comparison only if it addresses the draft creative question. No test minimums, setup fee, market scope, or review date are stated.",
+     "Outcome credit: one review per eligible developer, counted once the assigned change passes the tests and the developer submits the review.",
+     "Secondary limit from the client objective: first_exercise_test_failure_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1388",
+    "as_of": "2026-10-06"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_2385"
+     ],
+     "spend": 438.06,
+     "outcomes": 96,
+     "outcome_status": "confirmed",
+     "secondary": [
+      46,
+      506,
+      "confirmed"
+     ],
+     "cap": 72.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1388"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_501",
+     "ad_id": "ad_135",
+     "max_spend_usd": 84.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-29",
+     "reported_on": "2026-09-29"
+    },
+    {
+     "limit_id": "ad-limit_502",
+     "ad_id": "ad_135",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-05",
+     "reported_on": "2026-10-05"
+    },
+    {
+     "limit_id": "ad-limit_504",
+     "ad_id": "ad_135",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-10",
+     "reported_on": "2026-10-06"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1389",
+    "as_of": "2026-10-06"
+   },
+   "result": [
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_2386"
+     ],
+     "spend": 438.06,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      258,
+      "confirmed"
+     ],
+     "cap": 53.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1389"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_503",
+     "ad_id": "ad_136",
+     "max_spend_usd": 53.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-05",
+     "reported_on": "2026-10-05"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "shared_caps": [
+      {
+       "ads": [
+        "ad_135",
+        "ad_136"
+       ],
+       "cap": 125.0,
+       "effective_on": "2026-10-05"
+      }
+     ],
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Shared cap for ad_135, ad_136 is $125 (effective 2026-10-05).",
+      "Client has $125 remaining, and the shared cap for ad_135 and ad_136 combined is also $125 (effective 2026-10-05, superseding the $133 cap from 2026-09-29), so next week's budget for these two ads cannot exceed $125.",
+      "The draft creative question is 'should the ad show a passing test result before the demo preview?' The test is awaiting approval, so it should be planned for later rather than run now.",
+      "The request asks for a later test of the second variant and a recommended comparison only if it addresses the draft creative question. No test minimums, setup fee, market scope, or review date are stated.",
+      "Outcome credit: one review per eligible developer, counted once the assigned change passes the tests and the developer submits the review.",
+      "Secondary limit from the client objective: first_exercise_test_failure_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_1388"
+      },
+      "allocation_usd": 72
+     },
+     {
+      "ad_variant_id": "ad_136",
+      "scope": {
+       "scope_id": "scope_1389"
+      },
+      "allocation_usd": 53
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_135"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_135 as approved",
+     "B: ad_135 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per first submitted review of passing agent change and first exercise test failure rate stays <= 12%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "54019046b5_0.jpg",
+     "85554f548a_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 is funded, which is the combined cap for ad_135 and ad_136 effective 2026-10-05 and supersedes the earlier $133 cap. ad_135 in the Northeast (scope_1388) gets $72 and ad_136 on the West Coast (scope_1389) gets $53, with $0 unallocated. Both are eligible and confirmed. Each has a first exercise test failure rate under the 12% limit (9.09% and 10.47%), and ad_135 has the lower cost per first submitted review of a passing agent change (4.56 vs 7.30). No candidate was rejected. The two ads differ in creative, audience and region, so the cost gap does not show that any creative element works better. The plan would change if the cap changes, if a failure rate rises above 12%, or if a completed test gives a clear result.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_136",
+      "action": "new",
+      "element": "Order of proof: passing test result before the demo preview",
+      "reference": "ad_136 copy line: \"Check that the assigned change passes the exercise tests before submitting your first review.\"",
+      "proposed_change": "Once the test is approved, build a second variant of ad_136 that shows a passing test result before the demo preview. Run it as a randomized split against the current ad_136 within West Coast (scope_1389). Change only the order of the two elements and hold copy, CTA (Sign Up), placement, offer, destination, dates and spend per arm fixed. Switch to the new order only if it lowers cost per first submitted review of a passing agent change and the first exercise test failure rate stays at or below 12%, after both arms settle.",
+      "reason": "This matches the draft question. The drafted headline-only test on ad_135 would not answer it, because it changes the first line of copy rather than the order of the passing result and the demo. The test is awaiting approval, so it is planned for later and not run now.",
+      "source_id": "ad_136"
+     },
+     {
+      "ad_variant_id": "ad_135",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"Review demos, not diffs.\" with CTA \"Open the starter exercise\"",
+      "proposed_change": "Leave as approved while it runs at its $72 allocation.",
+      "reason": "It is eligible, confirmed and within the failure-rate limit. No completed comparison supports changing it.",
+      "source_id": "ad_135"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

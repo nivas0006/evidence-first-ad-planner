@@ -1,0 +1,711 @@
+{
+ "case_id": "case_28",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_28"
+   },
+   "result": {
+    "budget": 177.0,
+    "as_of": "2026-05-18",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary": "featured_bar_substitution_rate <= 9.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# Hershey\u2019s \u00b7 Sell the new HERSHEY\u2019S Creme Bars"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_28"
+   },
+   "result": [
+    {
+     "scope_id": "scope_22",
+     "region": "Midwest",
+     "eligible": 1,
+     "max_spend_usd": 78.0,
+     "audience": "eligible Creme Bar shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_62",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible Creme Bar shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_81",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 76.0,
+     "audience": "eligible Creme Bar shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_86",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible Creme Bar shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Hershey's is checking whether the next Northeast and Midwest Creme Bar buys have enough room for a substitution error. C..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome: a paid and fulfilled order that still contains a featured Creme Bar after returns and substitutions.",
+     "Secondary limit: featured_bar_substitution_rate <= 9.0%.",
+     "For each booked cohort, check whether one additional substitution within the same reviewed sample would still keep the rate within the 9.0% limit. This is a headroom check on existing data, not a request for a new test.",
+     "Commit budget only to the strongest eligible placements in the Northeast and Midwest.",
+     "The request gives no minimum outcome count, per-unit values, shared caps, test terms, review date, required creative or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_22",
+    "as_of": "2026-05-18"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_461"
+     ],
+     "spend": 64.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      28,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.86% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_462"
+     ],
+     "spend": 82.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_129",
+     "deliveries": [
+      "delivery_464"
+     ],
+     "spend": 62.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 78.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_130",
+     "deliveries": [
+      "delivery_463"
+     ],
+     "spend": 67.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      16,
+      "pending"
+     ],
+     "cap": 78.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_62",
+    "as_of": "2026-05-18"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_468"
+     ],
+     "spend": 77.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_465"
+     ],
+     "spend": 53.0,
+     "outcomes": 32,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      40,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 20.00% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_129",
+     "deliveries": [
+      "delivery_466"
+     ],
+     "spend": 73.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      31,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_130",
+     "deliveries": [
+      "delivery_467"
+     ],
+     "spend": 61.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_81",
+    "as_of": "2026-05-18"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_454"
+     ],
+     "spend": 54.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": 76.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_453"
+     ],
+     "spend": 82.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      27,
+      "confirmed"
+     ],
+     "cap": 76.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.52% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_129",
+     "deliveries": [
+      "delivery_456"
+     ],
+     "spend": 69.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      15,
+      "confirmed"
+     ],
+     "cap": 76.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_130",
+     "deliveries": [
+      "delivery_455"
+     ],
+     "spend": 51.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      18,
+      "pending"
+     ],
+     "cap": 76.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_86",
+    "as_of": "2026-05-18"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_458"
+     ],
+     "spend": 74.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_460"
+     ],
+     "spend": 57.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_129",
+     "deliveries": [
+      "delivery_457"
+     ],
+     "spend": 55.0,
+     "outcomes": 32,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      40,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 20.00% fails <= 9%"
+     ]
+    },
+    {
+     "ad": "ad_130",
+     "deliveries": [
+      "delivery_459"
+     ],
+     "spend": 54.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 177.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome: a paid and fulfilled order that still contains a featured Creme Bar after returns and substitutions.",
+      "Secondary limit: featured_bar_substitution_rate <= 9.0%.",
+      "For each booked cohort, check whether one additional substitution within the same reviewed sample would still keep the rate within the 9.0% limit. This is a headroom check on existing data, not a request for a new test.",
+      "Commit budget only to the strongest eligible placements in the Northeast and Midwest.",
+      "The request gives no minimum outcome count, per-unit values, shared caps, test terms, review date, required creative or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope": {
+       "scope_id": "scope_81"
+      },
+      "allocation_usd": 76
+     },
+     {
+      "ad_variant_id": "ad_128",
+      "scope": {
+       "scope_id": "scope_22"
+      },
+      "allocation_usd": 78
+     }
+    ],
+    "unallocated": 23
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_461"
+   },
+   "result": [
+    {
+     "id": "video-segment_363",
+     "window": "00:00\u201300:02.544",
+     "cta_per_100": 0.65,
+     "retention": 72.78
+    },
+    {
+     "id": "video-segment_364",
+     "window": "00:02.544\u201300:06.006",
+     "cta_per_100": 0.89,
+     "retention": 81.68
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_462"
+   },
+   "result": [
+    {
+     "id": "video-segment_365",
+     "window": "00:00\u201300:02.753",
+     "cta_per_100": 1.54,
+     "retention": 82.46
+    },
+    {
+     "id": "video-segment_366",
+     "window": "00:02.753\u201300:04.213",
+     "cta_per_100": 2.93,
+     "retention": 93.35
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_464"
+   },
+   "result": [
+    {
+     "id": "video-segment_369",
+     "window": "00:00\u201300:02.753",
+     "cta_per_100": 0.82,
+     "retention": 70.24
+    },
+    {
+     "id": "video-segment_370",
+     "window": "00:02.753\u201300:04.213",
+     "cta_per_100": 0.26,
+     "retention": 89.66
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_463"
+   },
+   "result": [
+    {
+     "id": "video-segment_367",
+     "window": "00:00\u201300:02.544",
+     "cta_per_100": 2.59,
+     "retention": 81.69
+    },
+    {
+     "id": "video-segment_368",
+     "window": "00:02.544\u201300:06.006",
+     "cta_per_100": 1.9,
+     "retention": 76.53
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_454"
+   },
+   "result": [
+    {
+     "id": "video-segment_349",
+     "window": "00:00\u201300:02.544",
+     "cta_per_100": 0.48,
+     "retention": 70.58
+    },
+    {
+     "id": "video-segment_350",
+     "window": "00:02.544\u201300:06.006",
+     "cta_per_100": 0.68,
+     "retention": 81.78
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_453"
+   },
+   "result": [
+    {
+     "id": "video-segment_347",
+     "window": "00:00\u201300:02.753",
+     "cta_per_100": 0.59,
+     "retention": 81.0
+    },
+    {
+     "id": "video-segment_348",
+     "window": "00:02.753\u201300:04.213",
+     "cta_per_100": 0.18,
+     "retention": 93.27
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_456"
+   },
+   "result": [
+    {
+     "id": "video-segment_353",
+     "window": "00:00\u201300:02.753",
+     "cta_per_100": 0.52,
+     "retention": 72.96
+    },
+    {
+     "id": "video-segment_354",
+     "window": "00:02.753\u201300:04.213",
+     "cta_per_100": 0.72,
+     "retention": 93.28
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_455"
+   },
+   "result": [
+    {
+     "id": "video-segment_351",
+     "window": "00:00\u201300:02.544",
+     "cta_per_100": 0.57,
+     "retention": 71.12
+    },
+    {
+     "id": "video-segment_352",
+     "window": "00:02.544\u201300:06.006",
+     "cta_per_100": 2.02,
+     "retention": 82.42
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_128"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_128 as approved",
+     "B: ad_128 with the 00:02.753\u201300:04.213 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Midwest audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Midwest audience at random. After both arms settle, switch to B only if it lowers cost per retained order with featured creme bar and featured bar substitution rate stays <= 9%; otherwise keep A."
+   }
+  },
+  {
+   "step": 20,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "91ce4045fd_0.jpg",
+     "91ce4045fd_2753.jpg",
+     "13682384a8_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 21,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

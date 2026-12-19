@@ -1,0 +1,553 @@
+{
+ "case_id": "case_17",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_17"
+   },
+   "result": {
+    "budget": 128.0,
+    "as_of": "2026-05-10",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "parlour_code_rejection_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_17"
+   },
+   "result": [
+    {
+     "scope_id": "scope_114",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 69.0,
+     "audience": "shoppers near participating parlours",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_13",
+     "region": "Parbhani",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "shoppers near participating parlours",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18\u201324"
+    },
+    {
+     "scope_id": "scope_63",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 71.0,
+     "audience": "shoppers near participating parlours",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_84",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "shoppers near participating parlours",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "18\u201324"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "One Amul market wants to lift the local creative straight into the other parlour's ad slot. Use the wording on the live ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: one eligible paid parlour purchase per campaign code, verified by the store receipt. Only receipt-verified purchases count for both city bookings.",
+     "The request asks for a decision on which message can travel and which placement has a hard stop, based on live ad wording and current approval records. No approval records or placement requirements are included, so no required creative can be extracted and no creative_match can be set.",
+     "The request states no minimum outcomes, unit values, shared caps, test terms, review date, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_114",
+    "as_of": "2026-05-10"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_271"
+     ],
+     "spend": 62.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      18,
+      "pending"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_269"
+     ],
+     "spend": 73.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      27,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.52% fails <= 12%"
+     ]
+    },
+    {
+     "ad": "ad_73",
+     "deliveries": [
+      "delivery_270"
+     ],
+     "spend": 56.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      19,
+      "confirmed"
+     ],
+     "cap": 69.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_74",
+     "deliveries": [
+      "delivery_272"
+     ],
+     "spend": 66.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_114"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_02",
+     "ad_id": "ad_71",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-10",
+     "reported_on": "2026-05-10"
+    },
+    {
+     "limit_id": "ad-limit_03",
+     "ad_id": "ad_74",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-10",
+     "reported_on": "2026-05-10"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_13",
+    "as_of": "2026-05-10"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_276"
+     ],
+     "spend": 61.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_274"
+     ],
+     "spend": 77.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      29,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_73",
+     "deliveries": [
+      "delivery_273"
+     ],
+     "spend": 62.0,
+     "outcomes": 33,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      41,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.51% fails <= 12%"
+     ]
+    },
+    {
+     "ad": "ad_74",
+     "deliveries": [
+      "delivery_275"
+     ],
+     "spend": 60.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_63",
+    "as_of": "2026-05-10"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_278"
+     ],
+     "spend": 68.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_277"
+     ],
+     "spend": 69.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      28,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.86% fails <= 12%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_73",
+     "deliveries": [
+      "delivery_280"
+     ],
+     "spend": 52.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      14,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_74",
+     "deliveries": [
+      "delivery_279"
+     ],
+     "spend": 63.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      17,
+      "pending"
+     ],
+     "cap": 71.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_63"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_04",
+     "ad_id": "ad_72",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-10",
+     "reported_on": "2026-05-10"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_84",
+    "as_of": "2026-05-10"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_284"
+     ],
+     "spend": 75.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_283"
+     ],
+     "spend": 54.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      28,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_73",
+     "deliveries": [
+      "delivery_282"
+     ],
+     "spend": 70.0,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      31,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_74",
+     "deliveries": [
+      "delivery_281"
+     ],
+     "spend": 77.0,
+     "outcomes": 33,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      41,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.51% fails <= 12%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 128.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome counting rule: one eligible paid parlour purchase per campaign code, verified by the store receipt. Only receipt-verified purchases count for both city bookings.",
+      "The request asks for a decision on which message can travel and which placement has a hard stop, based on live ad wording and current approval records. No approval records or placement requirements are included, so no required creative can be extracted and no creative_match can be set.",
+      "The request states no minimum outcomes, unit values, shared caps, test terms, review date, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_73",
+      "scope": {
+       "scope_id": "scope_114"
+      },
+      "allocation_usd": 69
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "scope": {
+       "scope_id": "scope_63"
+      },
+      "allocation_usd": 59
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 13,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "parbhani-parlour-1705825387657865.jpg",
+     "nashik-scooping-parlour-1931441694681199.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 14,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "case_id": "case_492",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_492"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-18",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_492"
+   },
+   "result": [
+    {
+     "scope_id": "scope_966",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Audio shoppers checking whether the Coastal finish can ship locally",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_967",
+     "region": "Massachusetts",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Audio shoppers checking whether the Coastal finish can ship locally",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request text states no numeric rules: no minimum outcomes, unit values, shared caps, test terms, review date, or required creative.",
+     "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, net of returns (retained_eligible_coastal_collection_order).",
+     "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+     "Funding should be usable before the next operating cutoff; decision cutoff is 2026-06-18."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_966",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_1787"
+     ],
+     "spend": 943.32,
+     "outcomes": 276,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      504,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_966"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_386",
+     "ad_id": "ad_123",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-12",
+     "reported_on": "2026-06-12"
+    },
+    {
+     "limit_id": "ad-limit_387",
+     "ad_id": "ad_123",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-06-17",
+     "reported_on": "2026-06-17"
+    },
+    {
+     "limit_id": "ad-limit_388",
+     "ad_id": "ad_123",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-22",
+     "reported_on": "2026-06-18"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_967",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1788"
+     ],
+     "spend": 943.32,
+     "outcomes": 204,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      276,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_967"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_389",
+     "ad_id": "ad_124",
+     "max_spend_usd": 77.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-17",
+     "reported_on": "2026-06-17"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Request text states no numeric rules: no minimum outcomes, unit values, shared caps, test terms, review date, or required creative.",
+      "Qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product, net of returns (retained_eligible_coastal_collection_order).",
+      "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+      "Funding should be usable before the next operating cutoff; decision cutoff is 2026-06-18."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_967"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated": 78
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "f5d835f72d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $77 cleared cap goes to ad_124 in scope_967 (Massachusetts): its 204 confirmed retained Coastal orders cost $4.62 each, and its return rate is 4.35% (12/276), inside the 8% limit. ad_123 in scope_966 (New York) is rejected even though it has a lower cost per order ($3.42) and a 4.76% return rate, because it has no spend clearance (cap $0), so none of it can be used before the 2026-06-18 cutoff. The remaining $78 stays unallocated since no other candidate is eligible and cleared. A signed clearance for scope_966 would put ad_123 back in play, and a return rate above 8% on ad_124 would stop its funding.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "action": "edit",
+      "element": "headline copy",
+      "reference": "Exact copy line: \"Limited-edition Coastal Collection. Limited-edition Coastal Collection\"",
+      "proposed_change": "Delete the duplicated sentence so the copy reads \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.\" Use the freed space for one product detail already in the pack, such as the Coastal name.",
+      "reason": "The repeated line wastes copy space. Treat this as a cleanup, not a performance claim, because no completed comparison has isolated any creative element.",
+      "source_id": "ad_124"
+     },
+     {
+      "ad_variant_id": "ad_124",
+      "action": "keep",
+      "element": "CTA",
+      "reference": "CTA \"Check availability\" on media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+      "proposed_change": "Keep the CTA and the QuietComfort headphones video as they are while the $77 is spent.",
+      "reason": "This ad meets the return limit and is the only fundable candidate, so changing the CTA would muddy the read. No segment-level video data exists to justify a change.",
+      "source_id": "outcome-report_3756"
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "action": "keep",
+      "element": "product framing",
+      "reference": "Exact copy line: \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"",
+      "proposed_change": "Make no creative change now. Hold the ad until scope_966 receives spend clearance.",
+      "reason": "It has strong confirmed results (276 orders, 4.76% returns), but it cannot be funded with a $0 cap. Any later comparison with ad_124 would differ in product, format and scope, so it would not credit a single element.",
+      "source_id": "outcome-report_3754"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

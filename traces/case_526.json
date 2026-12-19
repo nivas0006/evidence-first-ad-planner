@@ -1,0 +1,272 @@
+{
+ "case_id": "case_526",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_526"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-10-15",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "chars": 682,
+    "title": "# PUMA \u00b7 Turn early-access interest into a first PUMA app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_526"
+   },
+   "result": [
+    {
+     "scope_id": "scope_990",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 65.0,
+     "audience": "Early-access subscribers with no PUMA app purchase",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_991",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Early-access subscribers with no PUMA app purchase",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, an..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: use the available room in each approved market where delivery-level results support it.",
+     "Outcome attribution rule: count the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+     "Client objective is cost_per_outcome with secondary limit seven_day_uninstall_rate <= 10.0%.",
+     "The request asks which creative version to fund, where, and how much; the latest performance deck credits one creative, but the request does not name it or state that it must be used."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_990",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_1822"
+     ],
+     "spend": 903.87,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      561,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_1821"
+     ],
+     "spend": 903.87,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      834,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_990"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_406",
+     "ad_id": "ad_98",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-14",
+     "reported_on": "2026-10-14"
+    },
+    {
+     "limit_id": "ad-limit_407",
+     "ad_id": "ad_97",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-14",
+     "reported_on": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_991",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_1823"
+     ],
+     "spend": 960.41,
+     "outcomes": 55,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      352,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Account note: use the available room in each approved market where delivery-level results support it.",
+      "Outcome attribution rule: count the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+      "Client objective is cost_per_outcome with secondary limit seven_day_uninstall_rate <= 10.0%.",
+      "The request asks which creative version to fund, where, and how much; the latest performance deck credits one creative, but the request does not name it or state that it must be used."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_990"
+      },
+      "allocation_usd": 65
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "scope": {
+       "scope_id": "scope_991"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 30
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "app-early-access-1829335934289583.jpg",
+     "app-exclusive-drops-1080446293931056.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_97 in Colorado (scope_990) at $65, its full cap, and ad_98 in Texas (scope_991) at $35, its full cap. In Colorado ad_97 has a lower cost per fulfilled first app order than ad_98 on the same spend ($5.87 vs $10.27) and stays inside the 10% seven-day uninstall limit (5.88%). ad_98 @ scope_990 was eligible and within the limit (7.91%) but is not funded because ad_97 is cheaper and takes the full $65 cap. ad_98 is the only candidate in Texas, so it gets that market's room. The remaining $30 is unallocated because every approved market is at its cap. The plan would change if a randomized comparison isolated a creative element, or if Texas results moved past the uninstall limit. No completed comparison exists, so the deck's single-creative credit is not supported here and the ad_97 vs ad_98 gap cannot be credited to any one element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "action": "keep",
+      "element": "Copy hook",
+      "reference": "copy line: \"Looking for early-access drops? Check what\u2019s available in the PUMA app before placing your first order.\"",
+      "proposed_change": "Keep as is in Colorado. Do not attribute its lower cost per outcome to the early-access hook, since the ads differ in several elements at once and no isolating test was run.",
+      "reason": "ad_97 @ scope_990 has 154 confirmed outcomes at $5.87 cost per outcome with 5.88% seven-day uninstalls.",
+      "source_id": "outcome-report_3828"
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "copy line: \"Shopping PUMA on your phone? Open the app to browse what\u2019s available and place your first app order.\"",
+      "proposed_change": "Keep in Texas at the $35 cap. Monitor cost per outcome (currently $17.46) and uninstall rate (6.25%) as the Texas delivery settles.",
+      "reason": "It is the only candidate in Texas and meets the uninstall limit, but its cost per outcome is the highest of the three candidates.",
+      "source_id": "outcome-report_3830"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

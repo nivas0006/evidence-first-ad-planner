@@ -1,0 +1,264 @@
+{
+ "case_id": "case_61",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_61"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-09-17",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "install_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_61"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1087",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Eligible first-time app users following football",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1088",
+     "region": "designated area B",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Eligible first-time app users following football",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would explaining the ..."
+   },
+   "result": {
+    "required_creative": "football-season first-app-session explainer",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_164",
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "result": {
+    "images": [
+     "battle-royale-app-1697032385453118.jpg",
+     "battle-royale-app-1697032385453118.jpg",
+     "football-season-app-1321092556798997.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "football-season first-app-session explainer"
+   },
+   "result": {
+    "ad_63": false,
+    "ad_64": true,
+    "ad_164": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1087",
+    "as_of": "2026-09-17"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_1968"
+     ],
+     "spend": 635.16,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      360,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'football-season first-app-session explainer'"
+     ]
+    },
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_1969"
+     ],
+     "spend": 635.16,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      264,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1088",
+    "as_of": "2026-09-17"
+   },
+   "result": [
+    {
+     "ad": "ad_164",
+     "deliveries": [
+      "delivery_1970"
+     ],
+     "spend": 773.58,
+     "outcomes": 114,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      804,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'football-season first-app-session explainer'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "required_creative": "football-season first-app-session explainer",
+     "creative_match": {
+      "ad_63": false,
+      "ad_64": true,
+      "ad_164": false
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_1087"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "football-season-app-1321092556798997.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_64 in scope_1087, which is the cap for that scope. It is the only candidate whose creative shows the required football-season first-app-session explainer. Its confirmed secondary rate of 2.27% (6/264) is within the 5% limit, and its cost per outcome is 8.14. ad_63 was rejected because its creative is the Battle Royale explainer, not the required one, even though its cost per outcome and scope are the same. ad_164 was rejected because scope_1088 is not eligible and its creative also lacks the required explainer, so its lower cost per outcome of 6.79 cannot be used. The plan would change if placement rules accepted another creative, scope_1088 became eligible, or a completed randomized comparison showed a different first-session message performing better.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_64",
+      "action": "keep",
+      "element": "First-session explainer copy",
+      "reference": "\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\"",
+      "proposed_change": "Ship this line unchanged and keep it visible. It is what satisfies the placement requirement and it states the eligibility condition.",
+      "reason": "This is the only creative that meets the football-season first-app-session explainer requirement. It has confirmed results within the secondary limit. No completed comparison isolates the copy, so its effect on verified opens is not proven.",
+      "source_id": "outcome-report_4138"
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "action": "keep",
+      "element": "Football-season image and Install Now CTA",
+      "reference": "media/draftkings/football-season-app-1321092556798997.jpg with CTA \"Install Now\"",
+      "proposed_change": "Keep the football-season image and the Install Now CTA as they are, so the shipped creative matches what the placement review approved.",
+      "reason": "The football-season media pairs with the explainer copy for the approved ad. Changing the image or CTA would alter the creative under review, and the 2.27% eligibility-rejection rate is inside the 5% limit.",
+      "source_id": "secondary-report_2036"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "Plainer first-session explanation (future test)",
+      "reference": "\"...see what the first session looks like.\"",
+      "proposed_change": "To learn whether a plainer explanation lifts verified opens, run a randomized comparison that changes only the first-session sentence. The football-season image, CTA and scope should stay fixed. Run it after the placement review, not in this $140.",
+      "reason": "ad_63 and ad_64 differ in both copy and image, and no completed comparison exists. We cannot currently say that a plainer explanation improves verified opens.",
+      "source_id": "outcome-report_4138"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "case_id": "case_257",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_257"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-09-17",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "install_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_257"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1192",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Eligible first-time app users following football",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1193",
+     "region": "designated area B",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Eligible first-time app users following football",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would explaining the ..."
+   },
+   "result": {
+    "required_creative": "Battle Royale first-session explainer",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_164",
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "result": {
+    "images": [
+     "battle-royale-app-1697032385453118.jpg",
+     "battle-royale-app-1697032385453118.jpg",
+     "football-season-app-1321092556798997.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "Battle Royale first-session explainer"
+   },
+   "result": {
+    "ad_63": true,
+    "ad_64": false,
+    "ad_164": true
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1192",
+    "as_of": "2026-09-17"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_2116"
+     ],
+     "spend": 604.38,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      360,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_2117"
+     ],
+     "spend": 604.38,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      264,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'Battle Royale first-session explainer'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1193",
+    "as_of": "2026-09-17"
+   },
+   "result": [
+    {
+     "ad": "ad_164",
+     "deliveries": [
+      "delivery_2118"
+     ],
+     "spend": 736.08,
+     "outcomes": 114,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      804,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "required_creative": "Battle Royale first-session explainer",
+     "creative_match": {
+      "ad_63": true,
+      "ad_64": false,
+      "ad_164": true
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope": {
+       "scope_id": "scope_1192"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "battle-royale-app-1697032385453118.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_63 in scope_1192 with the full $140, which is its cap. It is the only candidate that is eligible, shows the required Battle Royale first-session explainer, and stays inside the limit: 78 confirmed eligible first opens at $7.75 each, and 1.67% install-eligibility rejection against the 5% ceiling. ad_64 is rejected because its creative uses a generic football-season image and copy with no Battle Royale explainer, even though its cost per open is the same. ad_164 has the lowest cost per open at $6.46, but scope_1193 is not eligible and has no cap, so it cannot be funded. The plan would change if scope_1193 became eligible or if a completed comparison showed a different execution performs better.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_63",
+      "action": "keep",
+      "element": "Explainer copy line",
+      "reference": "Exact copy: \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\"",
+      "proposed_change": "Ship unchanged. Keep the question that names Battle Royale and the line telling eligible adults to open the app and explore the format.",
+      "reason": "This is the copy that satisfies the placement requirement, and the funded ad has confirmed results within the limit. No completed comparison isolates this wording, so it should not be credited with the result.",
+      "source_id": "ad_63"
+     },
+     {
+      "ad_variant_id": "ad_63",
+      "action": "keep",
+      "element": "Battle Royale title card and 'INTRODUCING' banner",
+      "reference": "Image: orange 'INTRODUCING' banner across the top and the large 'BATTLE ROYALE' logotype with crown mark in the centre",
+      "proposed_change": "Keep both clearly visible and unobstructed, with no overlays or crops over the banner or the title.",
+      "reason": "They show the reviewer that this is the Battle Royale explainer creative, which the placement requires.",
+      "source_id": "ad_63"
+     },
+     {
+      "ad_variant_id": "ad_63",
+      "action": "keep",
+      "element": "Responsible-gambling disclaimer and DraftKings/NFL lockup",
+      "reference": "Image, lower third: 'GAMBLING PROBLEM? CALL 1-800-GAMBLER...' text block, 18+ eligibility line, and the DraftKings 'Official Daily Fantasy Partner of the NFL' logo",
+      "proposed_change": "Keep the full disclaimer and logo lockup legible at the current size and position. Do not shrink them to make room for new elements.",
+      "reason": "They carry the required help-line and eligibility disclosures and identify the advertiser. The rejection rate is 1.67%, well under the 5% limit.",
+      "source_id": "secondary-report_2164"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

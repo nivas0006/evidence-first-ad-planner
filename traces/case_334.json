@@ -1,0 +1,272 @@
+{
+ "case_id": "case_334",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_334"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-12-10",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_334"
+   },
+   "result": [
+    {
+     "scope_id": "scope_850",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 67.0,
+     "audience": "Gift shoppers who opened the Secret Santa poster map",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_851",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Gift shoppers who opened the Secret Santa poster map",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for confirmed free-gift claims. Which version should we fund, where, an..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: use the available room in each approved market where the delivery-level results support it.",
+     "A gift claim counts as a qualifying outcome once an eligible participant receives confirmation that their bar will be sent.",
+     "Secondary limit: rejected_eligible_area_claim_rate must be <= 8.0%.",
+     "Objective is cost per confirmed eligible gift claim; the request asks which creative version to fund, where, and how much, based on delivery-level results rather than the deck's single-creative credit."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_850",
+    "as_of": "2026-12-10"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_1616"
+     ],
+     "spend": 1119.43,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      637,
+      "confirmed"
+     ],
+     "cap": 67.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_1617"
+     ],
+     "spend": 1119.43,
+     "outcomes": 182,
+     "outcome_status": "confirmed",
+     "secondary": [
+      52,
+      988,
+      "confirmed"
+     ],
+     "cap": 67.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_850"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_280",
+     "ad_id": "ad_21",
+     "max_spend_usd": 67.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-09",
+     "reported_on": "2026-12-09"
+    },
+    {
+     "limit_id": "ad-limit_281",
+     "ad_id": "ad_23",
+     "max_spend_usd": 67.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-09",
+     "reported_on": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_851",
+    "as_of": "2026-12-10"
+   },
+   "result": [
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_1618"
+     ],
+     "spend": 1189.5,
+     "outcomes": 65,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      637,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Account note: use the available room in each approved market where the delivery-level results support it.",
+      "A gift claim counts as a qualifying outcome once an eligible participant receives confirmation that their bar will be sent.",
+      "Secondary limit: rejected_eligible_area_claim_rate must be <= 8.0%.",
+      "Objective is cost per confirmed eligible gift claim; the request asks which creative version to fund, where, and how much, based on delivery-level results rather than the deck's single-creative credit."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_850"
+      },
+      "allocation_usd": 67
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_851"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 33
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "96d41a017d_0.jpg",
+     "96d41a017d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_23 in both approved markets: $67 in Greater London (scope_850) and $35 in West Midlands (scope_851), each at its cap. ad_23 in Greater London has the lowest cost per confirmed eligible gift claim in the pack (6.15, against 10.76 for ad_21 in the same market), and its rejected-area rate of 5.26% is within the 8% limit. West Midlands is more expensive (18.3) and its 6.12% rate is closer to the limit, but it passes and the account note asks us to use the available room there. ad_21 in Greater London also passes the limit but is not funded: the market's cap is already used by the better-performing ad_23, so $33 stays unallocated. No comparison was completed, so the 6s versus 10s video difference cannot be credited for the gap, and the deck's single-creative credit is not an isolated result. The plan would change if a randomized comparison completes, if the caps are raised, or if West Midlands' rejected-claim rate nears 8%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_23",
+      "action": "edit",
+      "element": "End-card call to action versus ad copy and button",
+      "reference": "End card line \"Search Cadbury Secret Santa\" versus copy line \"Look out for a poster near you\u2026\" and the \"Learn More\" button",
+      "proposed_change": "Make the end card, copy and button tell one story. Either have the copy lead with the search action shown on the card, or have the card mention the poster. Run this as a new variant so it can be tested before it replaces the funded ad.",
+      "reason": "The copy sends people to a poster while the end card asks them to search, and the small print mentions scanning a QR code. Three different actions may add friction before a claim, but this is a hypothesis, not a credited result.",
+      "source_id": "outcome-report_3401"
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "action": "edit",
+      "element": "Eligibility and redemption terms on the end card",
+      "reference": "Small print at the bottom of the end card: \"UK 18+. Ends 20/12/2026. Daily redemption cap applies\u2026 Max 1 bar p/mobile number\"",
+      "proposed_change": "Pull \"UK 18+\" and \"Max 1 bar p/mobile number\" out of the small print into a larger line above the \"Search Cadbury Secret Santa\" line, on the plain purple space above the logo.",
+      "reason": "West Midlands has the highest rejected-eligible-area claim rate of the funded scopes (6.12%, limit 8%). Clearer eligibility terms may reduce rejected claims, though no comparison has isolated this.",
+      "source_id": "secondary-report_1687"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

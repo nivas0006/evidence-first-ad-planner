@@ -1,0 +1,255 @@
+{
+ "case_id": "case_242",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_242"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-10-16",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "chars": 682,
+    "title": "# PUMA \u00b7 Turn early-access interest into a first PUMA app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_242"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1188",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "First-time PUMA app shoppers comparing items in the drop",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_1189",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time PUMA app shoppers comparing items in the drop",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first..."
+   },
+   "result": {
+    "required_creative": "early-access drop wording and visual",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98",
+     "ad_99"
+    ]
+   },
+   "result": {
+    "images": [
+     "app-early-access-1829335934289583.jpg",
+     "app-exclusive-drops-1080446293931056.jpg",
+     "app-exclusive-drops-1080446293931056.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "early-access drop wording and visual"
+   },
+   "result": {
+    "ad_97": true,
+    "ad_98": false,
+    "ad_99": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1188",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "deliveries": [
+      "delivery_2110"
+     ],
+     "spend": 567.63,
+     "outcomes": 133,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      378,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_98",
+     "deliveries": [
+      "delivery_2111"
+     ],
+     "spend": 567.63,
+     "outcomes": 133,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      342,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'early-access drop wording and visual'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1189",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    {
+     "ad": "ad_99",
+     "deliveries": [
+      "delivery_2112"
+     ],
+     "spend": 691.32,
+     "outcomes": 175,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      621,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'early-access drop wording and visual'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "required_creative": "early-access drop wording and visual",
+     "creative_match": {
+      "ad_97": true,
+      "ad_98": false,
+      "ad_99": false
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_97",
+      "scope": {
+       "scope_id": "scope_1188"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "app-early-access-1829335934289583.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_97 in Colorado (scope_1188) with the full $130, which is the scope cap. It is the only candidate whose creative carries the required early-access drop wording and visual. Its confirmed results are 133 fulfilled first app orders at $4.27 per outcome, and its 7-day uninstall rate is 7.41% (28/378), inside the 10% limit. ad_98 matches ad_97 on cost per outcome and has a lower uninstall rate (7.02%), but it is rejected because its creative lacks the early-access wording and visual. ad_99 has the lowest cost per outcome ($3.95) but is rejected because Texas (scope_1189) is not eligible and its creative also lacks the required wording and visual. The plan would change if ad_98 or ad_99 were reworked to show the early-access wording and visual, or if Texas became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_97",
+      "action": "keep",
+      "element": "Early-access copy line and early-access image",
+      "reference": "Copy: \"Looking for early-access drops? Check what\u2019s available in the PUMA app before placing your first order.\" Image: media/puma/app-early-access-1829335934289583.jpg",
+      "proposed_change": "Ship unchanged. Keep the \"early-access drops\" wording and the early-access visual (the app-early-access image) visible, and keep the \"before placing your first order\" phrase and the Install Now CTA.",
+      "reason": "Placement approval requires early-access drop wording and visual, and ad_97 is the only ad that meets it. It is also within the uninstall limit at 7.41%. No completed comparison isolated any single element, so none is credited for the results.",
+      "source_id": "secondary-report_2158"
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "action": "edit",
+      "element": "Copy and image to meet placement requirement",
+      "reference": "Copy: \"Shopping PUMA on your phone? Open the app to browse what\u2019s available and place your first app order.\" Image: media/puma/app-exclusive-drops-1080446293931056.jpg",
+      "proposed_change": "Rewrite the copy to name early-access drops and swap in the early-access visual, keeping the first-app-order line, so it can be re-reviewed for placement.",
+      "reason": "It is currently blocked only by the missing early-access wording and visual. Its outcome and uninstall figures are comparable to ad_97's, but they do not show that the change will perform the same.",
+      "source_id": "outcome-report_4435"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

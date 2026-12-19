@@ -1,0 +1,262 @@
+{
+ "case_id": "case_250",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_250"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-01-16",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_250"
+   },
+   "result": [
+    {
+     "scope_id": "scope_175",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Finance leads trying to trace AI charges to teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_176",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Finance leads trying to trace AI charges to teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and w..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_175",
+    "as_of": "2026-01-16"
+   },
+   "result": [
+    {
+     "ad": "ad_161",
+     "deliveries": [
+      "delivery_597"
+     ],
+     "spend": 291.06,
+     "outcomes": 75,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      110,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_596"
+     ],
+     "spend": 291.06,
+     "outcomes": 33,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      208,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_176",
+    "as_of": "2026-01-16"
+   },
+   "result": [
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_598"
+     ],
+     "spend": 247.41,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      34,
+      174,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_161",
+      "scope": {
+       "scope_id": "scope_175"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_250"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_54"
+     ],
+     "delivery_ids": [
+      "delivery_596"
+     ],
+     "spend_usd": 291.06,
+     "qualifying_outcomes": 33,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.82,
+     "secondary_numerator": 39,
+     "secondary_denominator": 208,
+     "secondary_rate_pct": 18.75,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_161"
+     ],
+     "delivery_ids": [
+      "delivery_597"
+     ],
+     "spend_usd": 291.06,
+     "qualifying_outcomes": 75,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.88,
+     "secondary_numerator": 21,
+     "secondary_denominator": 110,
+     "secondary_rate_pct": 19.09,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-cost-ownership-2699190287187759.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_161 in scope_175 (Northeast). It has the lowest cost per qualifying outcome of the fundable options (3.88 vs 8.82 for ad_54, same scope, same spend), and its no-show rate of 19.09% (21/110) is inside the 20% limit. ad_54 was fundable but costs more per attended demo, so it gets nothing. ad_55 (West Coast, scope_176) shows 2.75 per outcome but is rejected because the scope is not eligible, so its result cannot be used to place budget. A completed test that changes only one element, or eligibility opening for scope_176, would change the plan.",
+    "findings": {
+     "ab-test_250": "ad_161 (See Details) had 75 confirmed attended qualified demos at 3.88 per outcome and a no-show rate of 19.09% (21/110). ad_54 (Learn More) had 33 at 8.82 and 18.75% (39/208). Both arms spent the same $291.06 and both met the 20% limit. The test is flagged as not isolating a single element. The CTA changed from Learn More to See Details, but the ad_161 copy also adds the opening line \"See which team owns a charge before your next AI-spend review.\" We can claim that the ad_161 package (new opening line plus See Details CTA) outperformed ad_54 in the Northeast with the no-show limit intact. We cannot credit the CTA edit, or any single edit, for the improvement."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_161",
+      "action": "keep",
+      "element": "Opening copy line plus See Details CTA, as one package",
+      "reference": "Exact copy line: \"See which team owns a charge before your next AI-spend review.\" with CTA \"See Details\"",
+      "proposed_change": "Keep ad_161 as delivered in scope_175 and describe the result as a package win, not a CTA win.",
+      "reason": "Best confirmed cost per outcome among fundable candidates, with the no-show rate within the limit. Two elements changed together, so neither can be credited alone.",
+      "source_id": "ab-test_250"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "CTA label separated from the opening line",
+      "reference": "Image headline \"AI costs. Clearer ownership.\" and the \"$884K spent this week\" card, which already match the ownership theme of the opening copy line",
+      "proposed_change": "In a later request, plan a randomized comparison with the ad_161 opening line fixed and only the CTA varied (Learn More vs See Details), keeping the same media, offer, audience and spend. Run it only in eligible scopes.",
+      "reason": "This is the only way to say whether the CTA, the opening line, or both drove the gain before repeating it elsewhere.",
+      "source_id": "ab-test_250"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

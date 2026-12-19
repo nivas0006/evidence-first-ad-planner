@@ -1,0 +1,335 @@
+{
+ "case_id": "case_237",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_237"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-12-11",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_237"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1181",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "People looking for a participating Secret Santa poster",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_1182",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People looking for a participating Secret Santa poster",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {
+     "ad_18": null,
+     "ad_21": null,
+     "ad_23": null
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Placement is London Cadbury Secret Santa and must work without sound (on-screen wording must carry the message).",
+     "The request refers to a signed production note and asks which version is bookable and which on-screen wording must be retained, but the note's contents are not included in the request, so no required creative or per-ad match can be determined.",
+     "A claim counts only after an eligible participant receives confirmation that their bar will be sent.",
+     "Secondary limit from the client brief: rejected_eligible_area_claim_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1181",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_2100"
+     ],
+     "spend": 554.64,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      360,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_2101"
+     ],
+     "spend": 554.64,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      264,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1181"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_673",
+     "ad_id": "ad_23",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-07",
+     "reported_on": "2026-12-07"
+    },
+    {
+     "limit_id": "ad-limit_676",
+     "ad_id": "ad_21",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-07",
+     "reported_on": "2026-12-07"
+    },
+    {
+     "limit_id": "ad-limit_674",
+     "ad_id": "ad_23",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-10",
+     "reported_on": "2026-12-10"
+    },
+    {
+     "limit_id": "ad-limit_677",
+     "ad_id": "ad_21",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-10",
+     "reported_on": "2026-12-10"
+    },
+    {
+     "limit_id": "ad-limit_675",
+     "ad_id": "ad_23",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-12",
+     "reported_on": "2026-12-12"
+    },
+    {
+     "limit_id": "ad-limit_678",
+     "ad_id": "ad_21",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-12",
+     "reported_on": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1182",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_18",
+     "deliveries": [
+      "delivery_2102"
+     ],
+     "spend": 612.72,
+     "outcomes": 144,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      816,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "notes": [
+      "Placement is London Cadbury Secret Santa and must work without sound (on-screen wording must carry the message).",
+      "The request refers to a signed production note and asks which version is bookable and which on-screen wording must be retained, but the note's contents are not included in the request, so no required creative or per-ad match can be determined.",
+      "A claim counts only after an eligible participant receives confirmation that their bar will be sent.",
+      "Secondary limit from the client brief: rejected_eligible_area_claim_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_1181"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2100"
+   },
+   "result": [
+    {
+     "id": "video-segment_452",
+     "window": "00:00\u201300:01.5",
+     "cta_per_100": 0.49,
+     "retention": 83.87
+    },
+    {
+     "id": "video-segment_453",
+     "window": "00:01.5\u201300:03.3",
+     "cta_per_100": 0.78,
+     "retention": 91.59
+    },
+    {
+     "id": "video-segment_454",
+     "window": "00:03.3\u201300:04.8",
+     "cta_per_100": 1.42,
+     "retention": 92.12
+    },
+    {
+     "id": "video-segment_476",
+     "window": "00:04.8\u201300:06.059",
+     "cta_per_100": 0.55,
+     "retention": 92.76
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2101"
+   },
+   "result": [
+    {
+     "id": "video-segment_455",
+     "window": "00:00\u201300:01.2",
+     "cta_per_100": 1.28,
+     "retention": 86.39
+    },
+    {
+     "id": "video-segment_456",
+     "window": "00:01.2\u201300:04",
+     "cta_per_100": 0.98,
+     "retention": 89.5
+    },
+    {
+     "id": "video-segment_477",
+     "window": "00:04\u201300:10.005",
+     "cta_per_100": 4.28,
+     "retention": 60.13
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bc260a3dd4_0.jpg",
+     "bc260a3dd4_3300.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

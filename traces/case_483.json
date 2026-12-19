@@ -1,0 +1,285 @@
+{
+ "case_id": "case_483",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_483"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-12-20",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "stock_related_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_483"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1311",
+     "region": "Greater London",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Hosts checking multipack stock at participating retailers",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1312",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Hosts checking multipack stock at participating retailers",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1313",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Hosts checking multipack stock at participating retailers",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2282"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2282 as the reference extract for this review.",
+     "Count each paid order for the featured multipack once, and only once it is fulfilled.",
+     "Client objective is cost per outcome, where the outcome is a fulfilled featured multipack order.",
+     "Secondary limit: stock-related cancellation rate must be at most 8.0%.",
+     "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no benchmark figures, so none are reported.",
+     "The request states no required creative, so creative_match is left empty."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1311",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_2282"
+     ],
+     "spend": 944.2,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1312",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_2279"
+     ],
+     "spend": 999.8,
+     "outcomes": 180,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      450,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_2280"
+     ],
+     "spend": 999.8,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      470,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1313",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_2281"
+     ],
+     "spend": 1177.5,
+     "outcomes": 280,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      837,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "reference_delivery": "delivery_2282",
+     "notes": [
+      "Use delivery_2282 as the reference extract for this review.",
+      "Count each paid order for the featured multipack once, and only once it is fulfilled.",
+      "Client objective is cost per outcome, where the outcome is a fulfilled featured multipack order.",
+      "Secondary limit: stock-related cancellation rate must be at most 8.0%.",
+      "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no benchmark figures, so none are reported.",
+      "The request states no required creative, so creative_match is left empty."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_1312"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2282"
+   },
+   "result": "delivery_2282 (Red Bull, campaign, ad_67) ran 2026-11-18 in Greater London: $944.2, 76560 impressions, 2400 clicks; reports: outbound_click=2400 (Paid outbound clicks. Reporting window 2026-11-12 through 2026-11-18.). Comparable benchmark: no because it reports outbound_click rather than fulfilled featured multipack order; its scope (Greater London, Hosts checking multipack stock at participating retailers) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a93d2c835c_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_67 in scope_1312 (Greater London), the only fundable candidate with the lowest confirmed cost per fulfilled featured multipack order ($5.55, 180 outcomes) and stock-related cancellations of 4.44%, within the 8% limit. ad_68 in scope_1312 is also eligible and within the limit (6.38%), but its $7.14 cost per outcome is higher. ad_68 in scope_1313 shows $4.21 but the scope is not eligible, so it is excluded. ad_67 in scope_1311 is rejected because the scope is not eligible and its outcome and secondary data were unavailable at the cutoff. The plan would change if scope_1313 became eligible or if a completed randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "action": "keep",
+      "element": "body copy",
+      "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+      "proposed_change": "Keep this copy line as the running creative for the funded placement. Do not attribute its lower cost per outcome to the copy, because no completed comparison isolated it.",
+      "reason": "ad_67 has the lowest confirmed cost per outcome ($5.55) among fundable candidates and stays within the stock-cancellation limit (4.44%). The ad differs from ad_68 in more than one element, so no single element can be credited.",
+      "source_id": "outcome-report_4787"
+     }
+    ],
+    "peer_note": "delivery_2282 is not a fair benchmark: it reports paid outbound clicks rather than fulfilled featured multipack orders, and its Greater London scope (scope_1311) is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

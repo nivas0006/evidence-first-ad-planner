@@ -1,0 +1,341 @@
+{
+ "case_id": "case_240",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_240"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-10-10",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "first_exercise_test_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_240"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1183",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Developers preparing their first tested agent change",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1184",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Developers preparing their first tested agent change",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1185",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Developers preparing their first tested agent change",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2106",
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2106 as the reference extract for this review.",
+     "Credit one outcome per eligible developer, only once the assigned change passes the tests and the developer submits the review (no duplicate credit per developer).",
+     "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no figures for that report, so none are inferred.",
+     "The secondary limit of first_exercise_test_failure_rate <= 12.0% comes from the client objective, not from special rules in the request text."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1183",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_2106"
+     ],
+     "spend": 401.96,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1184",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "deliveries": [
+      "delivery_2103"
+     ],
+     "spend": 425.6,
+     "outcomes": 76,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      160,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_2104"
+     ],
+     "spend": 425.6,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      204,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1185",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    {
+     "ad": "ad_136",
+     "deliveries": [
+      "delivery_2105"
+     ],
+     "spend": 501.24,
+     "outcomes": 116,
+     "outcome_status": "confirmed",
+     "secondary": [
+      44,
+      476,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "reference_delivery": "delivery_2106",
+     "wants_test": true,
+     "notes": [
+      "Use delivery_2106 as the reference extract for this review.",
+      "Credit one outcome per eligible developer, only once the assigned change passes the tests and the developer submits the review (no duplicate credit per developer).",
+      "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no figures for that report, so none are inferred.",
+      "The secondary limit of first_exercise_test_failure_rate <= 12.0% comes from the client objective, not from special rules in the request text."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "scope": {
+       "scope_id": "scope_1184"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2106"
+   },
+   "result": "delivery_2106 (Cursor, campaign, ad_135) ran 2026-09-08 in Northeast: $401.96, 25596 impressions, 508 clicks; reports: landing_engaged_session=168 (Engaged sessions. The final day is a partial export. Reporting window 2026-09-02 through 2026-09-08.); landing_page_session=3096 (Session denominator for this dashboard. The final day is incomplete.). Comparable benchmark: no because it reports landing_engaged_session, landing_page_session rather than first submitted review of passing agent change; its scope (Northeast, Developers preparing their first tested agent change) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_135"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_135 as approved",
+     "B: ad_135 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it lowers cost per first submitted review of passing agent change and first exercise test failure rate stays <= 12% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "54019046b5_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_135 in scope_1184 (Northeast), which is eligible, capped at $125, and has confirmed results: 76 outcomes at a cost per outcome of 5.6, with a first-exercise test failure rate of 10.0%, inside the 12% limit. ad_136 in the same scope is also fundable but costs more per outcome (7.09), so it gets nothing. ad_135 in scope_1183 is rejected because the scope is not eligible and its outcome and secondary metrics are unavailable at cutoff. ad_136 in scope_1185 has a lower cost per outcome (4.32) but is rejected because the scope is not eligible, so it cannot be funded. The plan would change if scope_1185 became eligible or if a completed randomized test showed a better first line.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_135 as approved",
+      "B: ad_135 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Northeast audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Northeast audience at random. Switch to B only if it lowers cost per first submitted review of passing agent change and first exercise test failure rate stays <= 12% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_135",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "Run one prompt across multiple models. Pick the best output, then ship.",
+      "proposed_change": "Open with the qualifying step, e.g. 'Get the assigned change passing the exercise tests, then submit your first review.' Keep the rest of the copy and the CTA 'Open the starter exercise' unchanged.",
+      "reason": "The current opener describes multi-model prompting and never mentions passing the tests or submitting a review, which is what the outcome credits. This is a test hypothesis only. No completed comparison isolates any creative element.",
+      "source_id": "ad_135"
+     },
+     {
+      "ad_variant_id": "ad_136",
+      "action": "keep",
+      "element": "copy line on test-passing before review",
+      "reference": "Check that the assigned change passes the exercise tests before submitting your first review.",
+      "proposed_change": "No change now. Reuse this wording as the reference for the rewritten ad_135 first line in arm B.",
+      "reason": "It states the qualifying next step plainly. ad_136 carries a higher cost per outcome (7.09) than ad_135 (5.6) in scope_1184, so this is a wording source, not a proven driver.",
+      "source_id": "ad_136"
+     }
+    ],
+    "peer_note": "delivery_2106 is not a fair benchmark: it reports engaged landing sessions rather than first submitted reviews of passing agent changes, its Northeast scope is not bookable for this client, and its final day is a partial export."
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

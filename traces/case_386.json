@@ -1,0 +1,326 @@
+{
+ "case_id": "case_386",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_386"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-21",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "live_mode_misrouting_rate <= 2.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_386"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1419",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Merchant teams preparing a first checkout in test mode",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1420",
+     "region": "US Pacific",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Merchant teams preparing a first checkout in test mode",
+     "os": "Windows",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client has $140 left. How many dollars can go into next week\u2019s budget to support first completed assigned test-mode ..."
+   },
+   "result": {
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_107",
+       "ad_108"
+      ],
+      "cap": 140.0,
+      "effective_on": "2026-10-20"
+     }
+    ],
+    "wants_test": true,
+    "wants_creative": true,
+    "notes": [
+     "Shared cap for ad_107, ad_108 is $140 (effective 2026-10-20).",
+     "Client has $140 left, consistent with the current shared cap of $140 for ad_107 and ad_108 combined.",
+     "The earlier shared cap of $148 (effective 2026-10-14) was superseded by the $140 cap effective 2026-10-20.",
+     "The creative test question ('should test mode be shown before the first payment interaction?') is a draft and the test is awaiting approval, so it is not yet approved.",
+     "Outcome credit: the merchant's first completed checkout on the assigned Payment Link in test mode.",
+     "Client secondary limit: live_mode_misrouting_rate <= 2.0%."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [
+     {
+      "ads": [
+       "ad_107",
+       "ad_108"
+      ],
+      "cap": 140,
+      "effective_on": "2026-10-20"
+     }
+    ],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client has $140 left, consistent with the current shared cap of $140 for ad_107 and ad_108 combined.",
+     "The earlier shared cap of $148 (effective 2026-10-14) was superseded by the $140 cap effective 2026-10-20.",
+     "The creative test question ('should test mode be shown before the first payment interaction?') is a draft and the test is awaiting approval, so it is not yet approved.",
+     "Outcome credit: the merchant's first completed checkout on the assigned Payment Link in test mode.",
+     "Client secondary limit: live_mode_misrouting_rate <= 2.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1419",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_2424"
+     ],
+     "spend": 434.05,
+     "outcomes": 125,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      655,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1419"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_561",
+     "ad_id": "ad_107",
+     "max_spend_usd": 92.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-14",
+     "reported_on": "2026-10-14"
+    },
+    {
+     "limit_id": "ad-limit_562",
+     "ad_id": "ad_107",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-20",
+     "reported_on": "2026-10-20"
+    },
+    {
+     "limit_id": "ad-limit_564",
+     "ad_id": "ad_107",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-25",
+     "reported_on": "2026-10-21"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1420",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_2425"
+     ],
+     "spend": 434.05,
+     "outcomes": 95,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      545,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1420"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_563",
+     "ad_id": "ad_108",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-20",
+     "reported_on": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "shared_caps": [
+      {
+       "ads": [
+        "ad_107",
+        "ad_108"
+       ],
+       "cap": 140.0,
+       "effective_on": "2026-10-20"
+      }
+     ],
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Shared cap for ad_107, ad_108 is $140 (effective 2026-10-20).",
+      "Client has $140 left, consistent with the current shared cap of $140 for ad_107 and ad_108 combined.",
+      "The earlier shared cap of $148 (effective 2026-10-14) was superseded by the $140 cap effective 2026-10-20.",
+      "The creative test question ('should test mode be shown before the first payment interaction?') is a draft and the test is awaiting approval, so it is not yet approved.",
+      "Outcome credit: the merchant's first completed checkout on the assigned Payment Link in test mode.",
+      "Client secondary limit: live_mode_misrouting_rate <= 2.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope": {
+       "scope_id": "scope_1419"
+      },
+      "allocation_usd": 80
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "scope": {
+       "scope_id": "scope_1420"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_107"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_107 as approved",
+     "B: ad_107 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. After both arms settle, switch to B only if it lowers cost per first completed assigned test mode checkout and live mode misrouting rate stays <= 2%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "b36b10f9f3_0.jpg",
+     "a4d02de75d_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

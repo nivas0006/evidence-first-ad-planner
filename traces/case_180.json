@@ -1,0 +1,241 @@
+{
+ "case_id": "case_180",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-20",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_180"
+   },
+   "result": [
+    {
+     "scope_id": "scope_411",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_412",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets an..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is which creative earns the next $125 of budget.",
+     "Client objective is net contribution (net_value) from retained eligible playsets.",
+     "Qualifying outcome: paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "Secondary limit: late gift delivery rate must be at most 8%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_411",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_940"
+     ],
+     "spend": 1048.08,
+     "outcomes": 209,
+     "outcome_status": "confirmed",
+     "secondary": [
+      52,
+      650,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_941"
+     ],
+     "spend": 1048.08,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      1100,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_412",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_942"
+     ],
+     "spend": 1310.1,
+     "outcomes": 275,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      800,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Decision is which creative earns the next $125 of budget.",
+      "Client objective is net contribution (net_value) from retained eligible playsets.",
+      "Qualifying outcome: paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+      "Secondary limit: late gift delivery rate must be at most 8%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_411"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_50 in scope_411 (Northeast). It is eligible and has room under its $125 cap. It has the lower cost per retained-order outcome ($5.01 vs $6.81 for ad_51 in the same scope). Its late gift delivery rate is confirmed at 8.0% (52/650), which meets the 8% limit but with no margin. ad_51 in scope_411 is also fundable and sits at 6.0%, but it costs more per outcome, so it gets nothing. ad_50 in scope_412 (Midwest) is rejected because the scope is not eligible, even though its cost per outcome looks better. The plan should change if ad_50's late-delivery rate rises above 8% once new orders settle, which would shift the budget to ad_51. No completed comparison exists, so the ad_50 vs ad_51 gap reflects whole-ad differences (different playset, copy and video) and cannot be credited to any single creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Delivery-awareness copy",
+      "reference": "\"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "proposed_change": "Keep the line as is while ad_50 is funded. Do not strengthen or weaken it until its late-delivery rate has more margin below 8%.",
+      "reason": "ad_50 leads on cost per outcome and sits exactly at the late-delivery limit. The 'check delivery' prompt is the line most plausibly related to that gift-timing risk. This is a hypothesis only, because no comparison has isolated the line.",
+      "source_id": "secondary-report_1009"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Set-contents copy",
+      "reference": "\"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "Leave unchanged and unfunded this round. Hold it as the fallback if ad_50 breaches the delivery limit.",
+      "reason": "It is compliant at 6.0% late delivery but costs more per outcome ($6.81 vs $5.01), so it does not earn the next $125 under the net-value objective.",
+      "source_id": "outcome-report_1921"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

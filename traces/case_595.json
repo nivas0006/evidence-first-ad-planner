@@ -1,0 +1,309 @@
+{
+ "case_id": "case_595",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_595"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-21",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_595"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1355",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby shoppers looking at the parlour flavours",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_1356",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby shoppers looking at the parlour flavours",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_1357",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Nearby shoppers looking at the parlour flavours",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the cor..."
+   },
+   "result": {
+    "required_creative": "Panchvati, Nashik parlour wording and storefront creative",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72",
+     "ad_73"
+    ]
+   },
+   "result": {
+    "images": [
+     "nashik-scooping-parlour-1931441694681199.jpg",
+     "parbhani-parlour-1705825387657865.jpg",
+     "parbhani-parlour-1705825387657865.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": "Panchvati, Nashik parlour wording and storefront creative",
+    "creative_match": {
+     "ad_71": true,
+     "ad_72": false,
+     "ad_73": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative.",
+     "ad_71 copy names Panchvati, Nashik, but its image (file name nashik-scooping-parlour) was not shown as a separate attachment I could verify; the attached images show Waluj Mahanagar, Sambhajinagar and Parbhani parlour addresses, not Panchvati. Match for ad_71 is based on its copy and file name, so confirm the creative shows Panchvati before shipping.",
+     "ad_72 and ad_73 use the Parbhani parlour storefront image (Vidya Nagar, Nandkheda Road, Parbhani) and do not use Panchvati, Nashik wording.",
+     "Client asks whether showing the correct parlour name first would reduce location errors; this is a question, not a stated rule, and the request gives no data to quantify it.",
+     "Secondary limit: invalid_campaign_code_rate <= 10.0%; objective is cost_per_outcome on verified_eligible_in_store_purchase."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_vlm",
+   "args": {
+    "requirement": "Panchvati, Nashik parlour wording and storefront creative"
+   },
+   "result": {
+    "ad_71": true,
+    "ad_72": false,
+    "ad_73": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1355",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_2339"
+     ],
+     "spend": 249.36,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      156,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1356",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_2340"
+     ],
+     "spend": 249.36,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      150,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'Panchvati, Nashik parlour wording and storefront creative'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1357",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    {
+     "ad": "ad_73",
+     "deliveries": [
+      "delivery_2341"
+     ],
+     "spend": 288.9,
+     "outcomes": 66,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      378,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'Panchvati, Nashik parlour wording and storefront creative'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "required_creative": "Panchvati, Nashik parlour wording and storefront creative",
+     "creative_match": {
+      "ad_71": true,
+      "ad_72": false,
+      "ad_73": false
+     },
+     "wants_creative": true,
+     "notes": [
+      "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+      "Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative.",
+      "ad_71 copy names Panchvati, Nashik, but its image (file name nashik-scooping-parlour) was not shown as a separate attachment I could verify; the attached images show Waluj Mahanagar, Sambhajinagar and Parbhani parlour addresses, not Panchvati. Match for ad_71 is based on its copy and file name, so confirm the creative shows Panchvati before shipping.",
+      "ad_72 and ad_73 use the Parbhani parlour storefront image (Vidya Nagar, Nandkheda Road, Parbhani) and do not use Panchvati, Nashik wording.",
+      "Client asks whether showing the correct parlour name first would reduce location errors; this is a question, not a stated rule, and the request gives no data to quantify it.",
+      "Secondary limit: invalid_campaign_code_rate <= 10.0%; objective is cost_per_outcome on verified_eligible_in_store_purchase."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_71",
+      "scope": {
+       "scope_id": "scope_1355"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "nashik-scooping-parlour-1931441694681199.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $150 goes to ad_71 in scope_1355 (Nashik). It is the only ad whose copy names Panchvati, Nashik, it is eligible with a $150 cap, and its confirmed results are a cost per outcome of 5.2 and an invalid campaign code rate of 7.69%, inside the 10% limit. ad_72 is rejected because it uses Parbhani wording and a Parbhani storefront image. ad_73 is rejected because its scope is not eligible and it also uses the Parbhani image and generic copy. Its better cost per outcome therefore cannot be used. Ad_71's image match rests on its file name and copy, so someone must confirm the shipped image shows the Panchvati storefront before launch. If it does not, the placement approval requirement is not met.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_71",
+      "action": "keep",
+      "element": "Location-first copy line",
+      "reference": "\"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\"",
+      "proposed_change": "Keep the Panchvati, Nashik question as the opening words, with no other wording changes.",
+      "reason": "It names the required parlour location first, which the placement rule requires. There is no completed comparison, so we cannot say it reduces location errors or drives the result.",
+      "source_id": "ad_71"
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "action": "edit",
+      "element": "Storefront image and address block",
+      "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg; the reference layout has the storefront photo on top and the address line under \"Your favourite flavours, now closer to you.\"",
+      "proposed_change": "Before shipping, confirm the image shows the Panchvati, Nashik storefront and address. Keep the storefront photo and address line visible. Do not substitute the Waluj Mahanagar, Sambhajinagar or Parbhani parlour images.",
+      "reason": "The placement requires Panchvati wording and storefront creative. The images checked show other parlour addresses, and ad_71's own image could not be verified.",
+      "source_id": "ad_71"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

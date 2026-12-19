@@ -1,0 +1,241 @@
+{
+ "case_id": "case_111",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_111"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-11-15",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary": "workflow_verification_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "chars": 752,
+    "title": "# GitHub \u00b7 Get more teams to complete a first GitHub Copilot app workflow"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_111"
+   },
+   "result": [
+    {
+     "scope_id": "scope_370",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "New Copilot app users who viewed the sample workflow",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_371",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New Copilot app users who viewed the sample workflow",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Objective is cost per outcome; the qualifying outcome is the first assigned workflow after an attributed new install, counted only if its output matches the expected result.",
+     "Secondary limit: workflow verification failure rate must be at most 12%.",
+     "The budget to allocate is $130 (the next $130)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_370",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_877"
+     ],
+     "spend": 440.05,
+     "outcomes": 105,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      300,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 13.00% fails <= 12%"
+     ]
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_878"
+     ],
+     "spend": 440.05,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      420,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_371",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_879"
+     ],
+     "spend": 550.05,
+     "outcomes": 135,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      300,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Objective is cost per outcome; the qualifying outcome is the first assigned workflow after an attributed new install, counted only if its output matches the expected result.",
+      "Secondary limit: workflow verification failure rate must be at most 12%.",
+      "The budget to allocate is $130 (the next $130)."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_140",
+      "scope": {
+       "scope_id": "scope_370"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "48a46ff15b_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_140 in scope_370 (Northeast). It has 80 confirmed outcomes at a $5.50 cost per outcome, and its verification failure rate is 10.0% (42/420), inside the 12% limit; the scope cap is also $130. ad_139 in scope_370 is cheaper at $4.19 per outcome but is rejected because its failure rate is 13.0% (39/300), above the limit. ad_139 in scope_371 (West Coast) is rejected because the scope is not eligible, despite an 11.0% failure rate. The plan would change if ad_139's failure rate settled at or below 12% in scope_370, or if scope_371 became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_140",
+      "action": "keep",
+      "element": "Primary copy and CTA",
+      "reference": "\"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\"",
+      "proposed_change": "Run this copy unchanged with the Download CTA for the funded $130.",
+      "reason": "It is the only fundable candidate, with 10.0% failure against the 12% limit. No completed comparison isolated any single element, so no element is credited for the result.",
+      "source_id": "secondary-report_947"
+     },
+     {
+      "ad_variant_id": "ad_139",
+      "action": "edit",
+      "element": "Copy line on checking the result",
+      "reference": "\"Run the assigned steps and check the result in your practice organization.\"",
+      "proposed_change": "Draft a variant that tells the user to verify the output of the assigned workflow, echoing ad_140's \"verify its output\" wording. Treat this as an untested hypothesis, to be run as a controlled comparison before any further spend.",
+      "reason": "ad_139 has the lower cost per outcome but a 13.0% failure rate in scope_370. Its copy does not mention the output check as directly as ad_140's. This is a guess and not a credited cause.",
+      "source_id": "secondary-report_946"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

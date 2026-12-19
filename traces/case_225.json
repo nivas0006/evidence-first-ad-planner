@@ -1,0 +1,244 @@
+{
+ "case_id": "case_225",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_225"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-19",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "secondary": "invalid_campaign_code_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Amul \u00b7 Bring people to a new Amul parlour"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_225"
+   },
+   "result": [
+    {
+     "scope_id": "scope_431",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_432",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Nearby customers who opened the Amul parlour menu",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before..."
+   },
+   "result": {
+    "min_outcomes": 8
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 8,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget decision: commit the last $150 today, before the booking deadline (no date stated).",
+     "Client needs receipt-verified eligible in-store purchases as the qualifying outcome.",
+     "Require at least 8 confirmed outcomes before funding an unproven option.",
+     "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+     "Secondary limit: invalid_campaign_code_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_431",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "deliveries": [
+      "delivery_970"
+     ],
+     "spend": 67.94,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      9,
+      119,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 8 confirmed outcomes"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_432",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "deliveries": [
+      "delivery_971"
+     ],
+     "spend": 67.94,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      113,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_432"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_91",
+     "ad_id": "ad_71",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-18",
+     "reported_on": "2026-05-18"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "min_outcomes": 8,
+     "notes": [
+      "Budget decision: commit the last $150 today, before the booking deadline (no date stated).",
+      "Client needs receipt-verified eligible in-store purchases as the qualifying outcome.",
+      "Require at least 8 confirmed outcomes before funding an unproven option.",
+      "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+      "Secondary limit: invalid_campaign_code_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_71",
+      "scope": {
+       "scope_id": "scope_432"
+      },
+      "allocation_usd": 75
+     }
+    ],
+    "unallocated": 75
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "nashik-scooping-parlour-1931441694681199.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We fund $75 to ad_71 in Nashik (scope_432), which is the cap for that scope. It has 10 confirmed receipt-verified purchases at $6.79 per outcome, and its invalid-code rate is 7.96% (9 of 113), inside the 10% limit. ad_72 in Parbhani (scope_431) is not funded: its qualifying outcomes are still pending and it has fewer than the 8 confirmed outcomes required for an unproven option, even though its secondary rate of 7.56% is within the limit. The remaining $75 stays unallocated because no other candidate is eligible. If the ad_72 outcome report confirms at least 8 purchases at a competitive cost per outcome with the invalid-code rate still within limit, it could be funded in a later round.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_71",
+      "action": "keep",
+      "element": "Local-landmark copy line with a counter-ordering action",
+      "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+      "proposed_change": "Keep the copy as is for the funded run. No change is justified because no completed comparison isolated any element.",
+      "reason": "The ad has 10 confirmed outcomes at $6.79 per outcome and a secondary rate of 7.96%. That is a result for the whole ad in this scope, not credit for the Panchvati line or any other single element.",
+      "source_id": "outcome-report_1988"
+     },
+     {
+      "ad_variant_id": "ad_72",
+      "action": "keep",
+      "element": "Parbhani parlour copy and image, held unchanged while outcomes settle",
+      "reference": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+      "proposed_change": "Make no edits now. Re-review once outcome-report_1989 shows confirmed receipt-verified purchases.",
+      "reason": "Its qualifying outcomes are pending, so there is no cost per outcome to judge. Editing the ad now would also muddy the result when it settles. The secondary rate of 7.56% is within the limit.",
+      "source_id": "outcome-report_1989"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

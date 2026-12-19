@@ -1,0 +1,283 @@
+{
+ "case_id": "case_148",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-20",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_148"
+   },
+   "result": [
+    {
+     "scope_id": "scope_721",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 80.0,
+     "audience": "Data center planners comparing power and rack requirements",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_722",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 95.0,
+     "audience": "Data center planners comparing power and rack requirements",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cut..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request states no numeric constraints, caps, minimums, unit values, or exclusions.",
+     "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click (unique confirmed downloads only).",
+     "Spend must be usable before the next operating cutoff; the request does not give the cutoff date or amount.",
+     "Client secondary limit: failed_guide_delivery_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_721",
+    "as_of": "2026-08-20"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_1412"
+     ],
+     "spend": 496.85,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      324,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_721"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_180",
+     "ad_id": "ad_46",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-14",
+     "reported_on": "2026-08-14"
+    },
+    {
+     "limit_id": "ad-limit_181",
+     "ad_id": "ad_46",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-08-19",
+     "reported_on": "2026-08-19"
+    },
+    {
+     "limit_id": "ad-limit_182",
+     "ad_id": "ad_46",
+     "max_spend_usd": 120.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-24",
+     "reported_on": "2026-08-20"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_722",
+    "as_of": "2026-08-20"
+   },
+   "result": [
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_1413"
+     ],
+     "spend": 496.85,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      384,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_722"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_183",
+     "ad_id": "ad_47",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-08-19",
+     "reported_on": "2026-08-19"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Request states no numeric constraints, caps, minimums, unit values, or exclusions.",
+      "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click (unique confirmed downloads only).",
+      "Spend must be usable before the next operating cutoff; the request does not give the cutoff date or amount.",
+      "Client secondary limit: failed_guide_delivery_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_722"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated": 60
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-roi-1124811817134233.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $60 of usable spend goes to ad_47 in scope_722 (West Coast). It has a $60 spend clearance, 60 confirmed outcomes at a cost per outcome of 8.28, and a failed-delivery rate of 5.73% (22/384), which is within the 8% limit. ad_46 in scope_721 (Northeast) looks cheaper at 5.52 per outcome, with a failed-delivery rate of 5.56% (18/324), but its spend clearance is $0, so it cannot be funded. The remaining $60 stays unallocated because no other candidate is fundable. The plan would change if scope_721 received spend clearance, or if ad_47's failed-delivery rate rose above 8% as more deliveries settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_47",
+      "action": "keep",
+      "element": "CTA and copy",
+      "reference": "copy: \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" cta=Download",
+      "proposed_change": "Keep the current copy and the Download CTA unchanged on the funded ad.",
+      "reason": "This is the only fundable candidate. No completed comparison isolates any creative element, so changing it now would add risk without evidence that it helps.",
+      "source_id": "outcome-report_2975"
+     },
+     {
+      "ad_variant_id": "ad_47",
+      "action": "edit",
+      "element": "image",
+      "reference": "media/nvidia/ai-factory-roi-1124811817134233.jpg: the data-center aisle with tan-paneled server racks and a perforated white floor leading to the vanishing point",
+      "proposed_change": "Add a short overlay on the rack side of the image that echoes the copy's cost-and-capacity angle, for example \"Cost and capacity, planned\", and keep the aisle photo unchanged. Run it only as a later, separately measured test, not as a change to the funded ad.",
+      "reason": "The copy promises cost and capacity guidance, but the image shows only the hardware. A line tying the two together could make the offer clearer, though this is untested.",
+      "source_id": "outcome-report_2975"
+     },
+     {
+      "ad_variant_id": "ad_46",
+      "action": "keep",
+      "element": "copy",
+      "reference": "copy: \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you\u2019ll need to make.\"",
+      "proposed_change": "Leave ad_46 as is until scope_721 has spend clearance.",
+      "reason": "It cannot be funded now (cap $0). Its 5.52 cost per outcome and 5.56% failed-delivery rate are worth revisiting once clearance exists. The ad and scope also differ from ad_47's, so the numbers do not show which creative element drives the gap.",
+      "source_id": "outcome-report_2973"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

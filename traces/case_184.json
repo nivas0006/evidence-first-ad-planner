@@ -1,0 +1,346 @@
+{
+ "case_id": "case_184",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_184"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-04-25",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary": "dealer_no_show_rate <= 18.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "chars": 661,
+    "title": "# Renault \u00b7 Get small fleets to a Kangoo test drive"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_184"
+   },
+   "result": [
+    {
+     "scope_id": "scope_196",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Small fleet buyers planning a van replacement",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_197",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small fleet buyers planning a van replacement",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+     "The request asks what can be claimed from a single creative edit and where it could be repeated; no numeric constraints, caps, dates, or exclusions are stated."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_196",
+    "as_of": "2026-04-25"
+   },
+   "result": [
+    {
+     "ad": "ad_169",
+     "deliveries": [
+      "delivery_629"
+     ],
+     "spend": 734.34,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      105,
+      605,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_628"
+     ],
+     "spend": 734.34,
+     "outcomes": 72,
+     "outcome_status": "confirmed",
+     "secondary": [
+      80,
+      480,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_197",
+    "as_of": "2026-04-25"
+   },
+   "result": [
+    {
+     "ad": "ad_76",
+     "deliveries": [
+      "delivery_630"
+     ],
+     "spend": 624.24,
+     "outcomes": 186,
+     "outcome_status": "confirmed",
+     "secondary": [
+      121,
+      704,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+      "The request asks what can be claimed from a single creative edit and where it could be repeated; no numeric constraints, caps, dates, or exclusions are stated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_169",
+      "scope": {
+       "scope_id": "scope_196"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_184"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_75"
+     ],
+     "delivery_ids": [
+      "delivery_628"
+     ],
+     "spend_usd": 734.34,
+     "qualifying_outcomes": 72,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 10.2,
+     "secondary_numerator": 80,
+     "secondary_denominator": 480,
+     "secondary_rate_pct": 16.67,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_169"
+     ],
+     "delivery_ids": [
+      "delivery_629"
+     ],
+     "spend_usd": 734.34,
+     "qualifying_outcomes": 156,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 4.71,
+     "secondary_numerator": 105,
+     "secondary_denominator": 605,
+     "secondary_rate_pct": 17.36,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_169"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_169 as approved",
+     "B: ad_169 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA (See Details)",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it lowers cost per attended eligible Kangoo E-Tech test drive and dealer no-show rate stays <= 18%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "discover-kangoo-28046608111677272.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_169 in Greater London (scope_196). It is the only fundable candidate with the lowest cost per outcome ($4.71 vs $10.20 for ad_75), its dealer no-show rate of 17.36% is within the 18% limit, and it sits within the $155 cap. ad_75 is fundable but costs more per outcome, so it gets no budget. ad_76 has the lowest cost per outcome ($3.36) but is rejected because West Midlands (scope_197) is not eligible and has no cap. The plan would change if scope_197 became eligible or if a clean single-element test showed a different winner.",
+    "findings": {
+     "ab-test_184": "ad_75 (Learn More) had 72 attended eligible test drives at $10.20 each, with a no-show rate of 16.67% (80/480). ad_169 (See Details) had 156 at $4.71 each, with a no-show rate of 17.36% (105/605). Both arms had equal spend ($734.34) and both met the 18% limit. The test is flagged as not isolating a single element: the CTA label changed, but ad_169 also carries an extra opening line ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.') that ad_75 lacks, even though the comparison listed original body copy as held fixed. We therefore cannot credit the CTA edit alone for the improvement. The claim is limited to this: ad_169 as a whole (new first line plus See Details CTA) outperformed ad_75 in Greater London on the same image.",
+     "proposed_test": null,
+     "_note": "see proposed_test"
+    },
+    "proposed_test": {
+     "element": "First line of copy for ad_169 (isolated from the CTA)",
+     "arms": [
+      "A: ad_169 as approved",
+      "B: ad_169 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Greater London audience",
+      "placement",
+      "offer",
+      "CTA (See Details)",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it lowers cost per attended eligible Kangoo E-Tech test drive and dealer no-show rate stays <= 18%; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_169",
+      "action": "keep",
+      "element": "CTA and opening line as currently approved",
+      "reference": "copy line: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' with CTA 'See Details'",
+      "proposed_change": "Keep running unchanged in Greater London while the first-line test runs; do not attribute the gain to the CTA alone.",
+      "reason": "Best confirmed cost per outcome ($4.71) with no-show rate within limit, but the comparison changed more than one element.",
+      "source_id": "ab-test_184"
+     },
+     {
+      "ad_variant_id": "ad_169",
+      "action": "edit",
+      "element": "First line of copy (test arm B)",
+      "reference": "copy line: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'",
+      "proposed_change": "Rewrite only this line so it names the attended test drive as the next step, leaving the second paragraph, the 'See Details' CTA and the image untouched.",
+      "reason": "The first line is the other element that differed between ad_169 and ad_75, so testing it separately is the way to find what drove the gain.",
+      "source_id": "ad_169"
+     },
+     {
+      "ad_variant_id": "ad_76",
+      "action": "new",
+      "element": "Fleet-focused copy for a future eligible scope",
+      "reference": "copy line: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'",
+      "proposed_change": "Hold this for scope_197 only if it becomes eligible; do not carry its 'Book Now' CTA or image over as a proven lift, since it differs from ad_169 in copy, CTA and media.",
+      "reason": "Its $3.36 cost per outcome comes from an ineligible scope and a multi-element difference, so it is not evidence for repeating any single edit.",
+      "source_id": "ad_76"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

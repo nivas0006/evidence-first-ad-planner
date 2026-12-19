@@ -1,0 +1,255 @@
+{
+ "case_id": "case_610",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_610"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-19",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_610"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1369",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "People checking delivery for limited-edition Bose headphones and earbuds",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_1370",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "People checking delivery for limited-edition Bose headphones and earbuds",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual ..."
+   },
+   "result": {
+    "required_creative": "Coastal Collection open-ear earbuds still",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124",
+     "ad_126"
+    ]
+   },
+   "result": {
+    "images": [
+     "coastal-sport-open-earbuds-2400310990780695.jpg",
+     "f5d835f72d_0.jpg",
+     "f5d835f72d_0.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "Coastal Collection open-ear earbuds still"
+   },
+   "result": {
+    "ad_123": true,
+    "ad_124": false,
+    "ad_126": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1369",
+    "as_of": "2026-06-19"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_2357"
+     ],
+     "spend": 518.72,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      360,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_2358"
+     ],
+     "spend": 518.72,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      248,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'Coastal Collection open-ear earbuds still'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1370",
+    "as_of": "2026-06-19"
+   },
+   "result": [
+    {
+     "ad": "ad_126",
+     "deliveries": [
+      "delivery_2359"
+     ],
+     "spend": 560.0,
+     "outcomes": 160,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      496,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'Coastal Collection open-ear earbuds still'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "required_creative": "Coastal Collection open-ear earbuds still",
+     "creative_match": {
+      "ad_123": true,
+      "ad_124": false,
+      "ad_126": false
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_1369"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "coastal-sport-open-earbuds-2400310990780695.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_123 in New York (scope_1369), the only candidate that passes every check. It shows the required Coastal Collection open-ear earbuds still, the scope is eligible with a $155 cap, outcomes are confirmed at 112, and the return rate is 5.0% (18/360) against the 8% limit. ad_124 is rejected because it shows QuietComfort Headphones rather than the required earbuds still, even though its 4.84% return rate is within the limit. ad_126 is rejected because Massachusetts (scope_1370) is not eligible and its creative also lacks the required still. The plan would change if placement approval accepted a different product still, or if scope_1370 became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_123",
+      "action": "keep",
+      "element": "Open-ear earbuds still (blue Bose Sport Open Earbuds worn in the ear, lower panel)",
+      "reference": "Image detail: lower panel close-up of the blue earbud on the ear, with the 'Sport Open Earbuds' label",
+      "proposed_change": "Keep this close-up unchanged and fully visible, with no overlay or crop covering the earbud. It is what meets the placement requirement.",
+      "reason": "This is the only element that satisfies the signed placement rule, and ad_123 is the only matching ad.",
+      "source_id": "ad_123"
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "action": "keep",
+      "element": "Collection message in the image headline and copy",
+      "reference": "Image text 'Flex a cool hue'; copy 'Check availability for Bose Sport Open Earbuds in the Coastal Collection.'",
+      "proposed_change": "Keep the Coastal Collection and Sport Open Earbuds naming as is. The copy already points to availability, so do not add new SKU-availability claims, because no stock data is in the pack.",
+      "reason": "On the question of putting SKU availability ahead of the collection message: no completed comparison isolated that change, so we cannot credit it with any lift. The current copy already mentions availability after the open-ear hook.",
+      "source_id": "ad_123"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

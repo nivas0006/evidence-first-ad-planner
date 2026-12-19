@@ -1,0 +1,303 @@
+{
+ "case_id": "case_226",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_226"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-04-26",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary": "dealer_no_show_rate <= 18.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "chars": 661,
+    "title": "# Renault \u00b7 Get small fleets to a Kangoo test drive"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_226"
+   },
+   "result": [
+    {
+     "scope_id": "scope_433",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Small fleet buyers who opened a participating dealer page",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_434",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small fleet buyers who opened a participating dealer page",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $155 when the client is optimizing for attended eligible Kangoo E-Tech test drives and cap..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is which creative earns the next $155.",
+     "Objective is cost per outcome; the qualifying outcome is an attended eligible Kangoo E-Tech test drive.",
+     "Dealer no-show rate must stay at or below 18%.",
+     "Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_433",
+    "as_of": "2026-04-26"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_972"
+     ],
+     "spend": 485.05,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      95,
+      500,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 19.00% fails <= 18%"
+     ]
+    },
+    {
+     "ad": "ad_76",
+     "deliveries": [
+      "delivery_973"
+     ],
+     "spend": 485.05,
+     "outcomes": 85,
+     "outcome_status": "confirmed",
+     "secondary": [
+      68,
+      425,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_434",
+    "as_of": "2026-04-26"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_974"
+     ],
+     "spend": 606.3,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      85,
+      500,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Decision is which creative earns the next $155.",
+      "Objective is cost per outcome; the qualifying outcome is an attended eligible Kangoo E-Tech test drive.",
+      "Dealer no-show rate must stay at or below 18%.",
+      "Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "scope": {
+       "scope_id": "scope_433"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_76"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_76 as approved",
+     "B: ad_76 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. Switch to B only if it lowers cost per attended eligible Kangoo E-Tech test drive and the dealer no-show rate stays at or below 18% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "kangoo-electric-test-drive-958576530566999.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_76 in Greater London (scope_433). It is the only candidate that passes every check: 85 confirmed outcomes at a $5.71 cost per outcome, and a 16.0% dealer no-show rate (68/425), inside the 18% cap. ad_75 in Greater London has a lower cost per outcome ($4.41) but its 19.0% no-show rate (95/500) breaks the cap, so it is rejected. ad_75 in West Midlands (scope_434) looks cheapest ($4.33) and has a 17.0% no-show rate, but the scope is not eligible and it has no cap, so it cannot be funded. Nothing is unallocated. The plan would change if ad_75's no-show rate came in at or under 18% with a lower cost per outcome, or if West Midlands became eligible.",
+    "findings": {},
+    "proposed_test": {
+     "element": "headline / first line of copy",
+     "arms": [
+      "A: ad_76 as approved",
+      "B: ad_76 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "Greater London audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Greater London audience at random. Switch to B only if it lowers cost per attended eligible Kangoo E-Tech test drive and the dealer no-show rate stays at or below 18% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_76",
+      "action": "keep",
+      "element": "copy and CTA",
+      "reference": "\"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\" CTA: Book Now",
+      "proposed_change": "Keep the copy and the Book Now CTA unchanged in arm A and as the funded control.",
+      "reason": "This variant meets the no-show cap (16.0%) with confirmed outcomes. No completed comparison isolated the copy or CTA, so neither can be credited for the result.",
+      "source_id": "secondary-report_1042"
+     },
+     {
+      "ad_variant_id": "ad_76",
+      "action": "edit",
+      "element": "first line of copy (test arm B)",
+      "reference": "\"Run a small fleet?\" opening line of ad_76 copy",
+      "proposed_change": "Rewrite only the opening line so it names the next step, for example \"Book your Kangoo E-Tech test drive for your fleet.\" Leave the rest of the copy, the CTA and the image unchanged.",
+      "reason": "The current opener asks a question and puts the booking step in the second sentence. Stating the step first may lift attended test drives. This is a hypothesis for the test, not a credited effect.",
+      "source_id": "outcome-report_1994"
+     },
+     {
+      "ad_variant_id": "ad_75",
+      "action": "keep",
+      "element": "paused: no change",
+      "reference": "\"Get a closer look at the van before you book a test drive.\" CTA: Learn More",
+      "proposed_change": "Do not fund. Revisit only if its no-show rate falls to 18% or below.",
+      "reason": "The softer Learn More framing coincides with a 19.0% no-show rate in Greater London, which breaks the cap. No comparison isolated the cause.",
+      "source_id": "secondary-report_1041"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

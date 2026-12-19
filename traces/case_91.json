@@ -1,0 +1,300 @@
+{
+ "case_id": "case_91",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result": {
+    "budget": 174.0,
+    "as_of": "2026-04-07",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_91"
+   },
+   "result": [
+    {
+     "scope_id": "scope_313",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 101.0,
+     "audience": "eligible small marketing workspaces",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_314",
+     "region": "US Pacific",
+     "eligible": 1,
+     "max_spend_usd": 64.0,
+     "audience": "eligible small marketing workspaces",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt...."
+   },
+   "result": {
+    "test_min_per_arm": 24.0,
+    "test_scope_hint": "US Eastern",
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": 24,
+    "test_setup_fee": null,
+    "test_scope_hint": "US Eastern",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund the approved rollout placements in US Eastern and US Pacific first, up to their applicable caps, using the mature evidence. The request gives no cap values or effective dates.",
+     "The separate US Eastern test slot is funded only from the balance left after the rollout allocations.",
+     "The test must be text-only A/B on the workspace prompt, with at least $24 of media per arm.",
+     "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+     "The request mentions a review date but gives none, so the budget and any stated review date cannot be checked against a deadline.",
+     "The request states no per-unit values, setup fee, minimum outcome count, required creative or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_313",
+    "as_of": "2026-04-07"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_789"
+     ],
+     "spend": 109.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      53,
+      "confirmed"
+     ],
+     "cap": 83.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_791"
+     ],
+     "spend": 109.0,
+     "outcomes": 33,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      61,
+      "confirmed"
+     ],
+     "cap": 101.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 14.75% fails <= 12%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_313"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_48",
+     "ad_id": "ad_58",
+     "max_spend_usd": 93.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-02",
+     "reported_on": "2026-04-02"
+    },
+    {
+     "limit_id": "ad-limit_49",
+     "ad_id": "ad_58",
+     "max_spend_usd": 83.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-06",
+     "reported_on": "2026-04-06"
+    },
+    {
+     "limit_id": "ad-limit_50",
+     "ad_id": "ad_58",
+     "max_spend_usd": 40.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-08",
+     "reported_on": "2026-04-08"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_314",
+    "as_of": "2026-04-07"
+   },
+   "result": [
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_790"
+     ],
+     "spend": 109.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      50,
+      "confirmed"
+     ],
+     "cap": 64.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 174.0,
+    "constraints": {
+     "test_min_per_arm": 24.0,
+     "test_scope_hint": "US Eastern",
+     "wants_test": true,
+     "notes": [
+      "Fund the approved rollout placements in US Eastern and US Pacific first, up to their applicable caps, using the mature evidence. The request gives no cap values or effective dates.",
+      "The separate US Eastern test slot is funded only from the balance left after the rollout allocations.",
+      "The test must be text-only A/B on the workspace prompt, with at least $24 of media per arm.",
+      "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+      "The request mentions a review date but gives none, so the budget and any stated review date cannot be checked against a deadline.",
+      "The request states no per-unit values, setup fee, minimum outcome count, required creative or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope": {
+       "scope_id": "scope_313"
+      },
+      "allocation_usd": 83
+     },
+     {
+      "ad_variant_id": "ad_61",
+      "scope": {
+       "scope_id": "scope_314"
+      },
+      "allocation_usd": 64
+     }
+    ],
+    "unallocated": 27
+   }
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_58"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_58 as approved",
+     "B: ad_58 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. After both arms settle, switch to B only if it lowers cost per first confirmed two channel cross post and two channel publication failure rate stays <= 12%; otherwise keep A.",
+    "estimated_cost_usd": 48,
+    "cost_breakdown": {
+     "media_per_arm_usd": 24,
+     "arms": 2,
+     "one_time_fees_usd": 0
+    },
+    "available_for_test_usd": 27,
+    "fits_budget": false,
+    "shortfall_usd": 21
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

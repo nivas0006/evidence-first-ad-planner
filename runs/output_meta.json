@@ -1,0 +1,7 @@
+{
+ "requests": 500,
+ "mode": "LLM anthropic/claude-sonnet-5-5",
+ "seconds": 15.0,
+ "llm_failures": 4,
+ "validation_issues": {}
+}

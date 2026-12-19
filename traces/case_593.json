@@ -1,0 +1,315 @@
+{
+ "case_id": "case_593",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_593"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-11-14",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary": "workflow_verification_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "chars": 752,
+    "title": "# GitHub \u00b7 Get more teams to complete a first GitHub Copilot app workflow"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_593"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1041",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Maintainers who opened the Copilot app setup guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1042",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Maintainers who opened the Copilot app setup guide",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1043",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Maintainers who opened the Copilot app setup guide",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified assigned workflows afte..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count the first assigned workflow after an attributed new install only if its output matches the expected result.",
+     "The request asks which breakdown matters for explaining efficient qualified delivery; no specific breakdown is named.",
+     "Client secondary limit: workflow_verification_failure_rate <= 12.0%.",
+     "Decision cutoff is 2026-11-14; the request states no minimum outcomes, unit values, shared caps, test terms, review date, required creative, or ad exclusions."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1041",
+    "as_of": "2026-11-14"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_1893"
+     ],
+     "spend": 248.28,
+     "outcomes": 66,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      411,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_1894"
+     ],
+     "spend": 248.28,
+     "outcomes": 42,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      402,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1042",
+    "as_of": "2026-11-14"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_1895"
+     ],
+     "spend": 248.28,
+     "outcomes": 39,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      258,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_1896"
+     ],
+     "spend": 248.28,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      240,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1043",
+    "as_of": "2026-11-14"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_1897"
+     ],
+     "spend": 662.07,
+     "outcomes": 75,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      411,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_1898"
+     ],
+     "spend": 468.96,
+     "outcomes": 102,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      516,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "notes": [
+      "Outcome definition: count the first assigned workflow after an attributed new install only if its output matches the expected result.",
+      "The request asks which breakdown matters for explaining efficient qualified delivery; no specific breakdown is named.",
+      "Client secondary limit: workflow_verification_failure_rate <= 12.0%.",
+      "Decision cutoff is 2026-11-14; the request states no minimum outcomes, unit values, shared caps, test terms, review date, required creative, or ad exclusions."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_1041"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "95aadc288e_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_139 in scope_1041 (Northeast). It is eligible, has confirmed outcomes at $3.76 per outcome against $5.91 for ad_140 in the same scope, and its verification failure rate of 10.22% (42/411) is inside the 12% limit. This is the lowest cost per outcome among the fundable candidates, and the $130 cap leaves nothing unallocated. ad_140 in scope_1041 also met the limit (9.7%) but costs more per outcome, so it gets no budget. Every candidate in scope_1042 and scope_1043 is rejected because the scope is not eligible. That includes ad_140 in scope_1042 ($3.18) and ad_140 in scope_1043 ($4.60), whose cheaper results cannot be funded. The breakdown that matters is ad by eligible scope: the cheapest confirmed results sit in ineligible scopes, so eligibility decides where spend can go, and cost per outcome ranks only the fundable pair. The ad gap within scope_1041 is a delivery comparison, not an isolated creative test, so it shouldn't be credited to any single element. The plan would change if scope_1042 or scope_1043 became eligible, or if ad_139's failure rate rose above 12% as more verifications settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_139",
+      "action": "keep",
+      "element": "copy and CTA",
+      "reference": "\"Run the assigned steps and check the result in your practice organization.\"",
+      "proposed_change": "Keep the copy and Download CTA unchanged while it takes the funded budget.",
+      "reason": "It leads the fundable candidates on cost per outcome ($3.76) with a failure rate inside the limit (10.22%). No completed comparison isolates which element drives this, so no element is credited.",
+      "source_id": "outcome-report_3982"
+     },
+     {
+      "ad_variant_id": "ad_140",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\"",
+      "proposed_change": "No change and no spend now. Hold it as a reserve variant in case scope_1042 or scope_1043 becomes eligible.",
+      "reason": "It met the secondary limit (9.7%) but costs more per outcome than ad_139 in scope_1041 ($5.91 vs $3.76).",
+      "source_id": "outcome-report_3984"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

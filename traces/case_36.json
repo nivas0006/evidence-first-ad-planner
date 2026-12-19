@@ -1,0 +1,222 @@
+{
+ "case_id": "case_36",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-16",
+    "objective": "net_value",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_36"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1379",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Holiday shoppers browsing Apple gifts at Target",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units whi..."
+   },
+   "result": {
+    "unit_values": {
+     "ad_09": 22.0,
+     "ad_11": 25.0
+    },
+    "notes": [
+     "Signed contribution terms effective 2026-12-15: ad_09 $22, ad_11 $25 per unit.",
+     "Budget: one additional $125 block for Target.",
+     "Objective is to maximize contribution from retained eligible units (net_value) while keeping late_gift_fulfillment_rate at or below 6.0%.",
+     "Unit values are signed contribution per qualifying unit, effective 2026-12-15, and already reflect returns and offer credits (do not deduct returns/credits again).",
+     "Qualifying unit: individual featured Apple units that were paid for and fulfilled; canceled or returned units are deducted (net_fulfilled_featured_apple_unit).",
+     "The request asks which product should lead."
+    ]
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {
+     "ad_09": 22,
+     "ad_11": 25
+    },
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget: one additional $125 block for Target.",
+     "Objective is to maximize contribution from retained eligible units (net_value) while keeping late_gift_fulfillment_rate at or below 6.0%.",
+     "Unit values are signed contribution per qualifying unit, effective 2026-12-15, and already reflect returns and offer credits (do not deduct returns/credits again).",
+     "Qualifying unit: individual featured Apple units that were paid for and fulfilled; canceled or returned units are deducted (net_fulfilled_featured_apple_unit).",
+     "The request asks which product should lead."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1379",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_2372"
+     ],
+     "spend": 1340.64,
+     "outcomes": 280,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      1162,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_2373"
+     ],
+     "spend": 1340.64,
+     "outcomes": 224,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      728,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "unit_values": {
+      "ad_09": 22.0,
+      "ad_11": 25.0
+     },
+     "notes": [
+      "Signed contribution terms effective 2026-12-15: ad_09 $22, ad_11 $25 per unit.",
+      "Budget: one additional $125 block for Target.",
+      "Objective is to maximize contribution from retained eligible units (net_value) while keeping late_gift_fulfillment_rate at or below 6.0%.",
+      "Unit values are signed contribution per qualifying unit, effective 2026-12-15, and already reflect returns and offer credits (do not deduct returns/credits again).",
+      "Qualifying unit: individual featured Apple units that were paid for and fulfilled; canceled or returned units are deducted (net_fulfilled_featured_apple_unit).",
+      "The request asks which product should lead."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope": {
+       "scope_id": "scope_1379"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 8,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apple-watch-series-12-1413050974101019.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 block goes to ad_09 (Apple Watch Series 12) in Twin Cities (scope_1379), so the Watch should lead. ad_11 has the higher signed contribution per unit ($25 vs $22), but ad_09 costs less per confirmed outcome (4.79 vs 5.99), which more than offsets the $3 gap. Both ads are eligible, confirmed, within the cap and under the 6% late-gift limit (3.61% vs 3.85%), so ad_11 is not excluded on compliance. It is simply the weaker use of the dollar and gets nothing. Plan changes if ad_11's cost per outcome narrows materially, if the signed unit values change, or if ad_09's late-gift rate approaches 6%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_09",
+      "action": "keep",
+      "element": "Overall creative and Shop Now CTA",
+      "reference": "Copy line: \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card.\"",
+      "proposed_change": "Run as is for the funded block. No element is credited for the result, since no completed comparison isolated one.",
+      "reason": "Confirmed outcomes at the lowest cost per outcome, with the late-gift rate within the limit. The Watch is named and the offer is stated clearly.",
+      "source_id": "outcome-report_4980"
+     },
+     {
+      "ad_variant_id": "ad_09",
+      "action": "edit",
+      "element": "Ad copy / headline alignment with the image",
+      "reference": "Image headline \"The most accurate heart rate sensing in a wearable.\" and the red \"New\" badge, versus ad copy that never mentions heart rate or that the watch is new",
+      "proposed_change": "Draft an alternate copy line that carries the image's heart-rate headline and \"New\" cue ahead of the Circle Card offer. Keep the Apple study disclaimer wording intact. Treat it as an untested hypothesis for a future randomized comparison, not part of this block.",
+      "reason": "The image leads with a strong product claim that the copy omits, so the two could be aligned. Its effect is unproven until a comparison isolates it.",
+      "source_id": "ad_09"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 9,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "case_id": "case_365",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_365"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-05-06",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary": "featured_bar_substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# Hershey\u2019s \u00b7 Sell the new HERSHEY\u2019S Creme Bars"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_365"
+   },
+   "result": [
+    {
+     "scope_id": "scope_877",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Shoppers browsing both featured Creme Bar flavors",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_878",
+     "region": "Midwest",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Shoppers browsing both featured Creme Bar flavors",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for retained orders containing a featured Creme Bar before the next operating..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counts only if the order is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+     "Funding question is limited to additional spend usable before the next operating cutoff.",
+     "Client secondary limit: featured_bar_substitution_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_127",
+    "scope_id": "scope_877",
+    "limit_id": "ad-limit_297"
+   },
+   "result": {
+    "limit_id": "ad-limit_297",
+    "requirement": "Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.",
+    "played_window_ms": null,
+    "frames_ms": [
+     0,
+     2500,
+     6000
+    ],
+    "verdict": null,
+    "observed": "The frames show a woman on a subway taking a HERSHEY'S bar from her bag, a close-up of her eating it, and another woman holding a wrapped item. The copy says 'Check availability at a participating retailer,' but the requirement is vague ('operations approval for participating retailer stock for featured flavors', 'availability is local and cannot be transferred'). No frame shows a disclaimer or retailer-specific text, and no timestamps or on-screen supers are visible, so I can't tell whether the required language or approval is satisfied.",
+    "reference": "Copy line: 'Check availability at a participating retailer.' (no on-screen text or timestamps visible in the 3 frames)"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_877",
+    "as_of": "2026-05-06"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_1662"
+     ],
+     "spend": 1609.58,
+     "outcomes": 336,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      658,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_877"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_296",
+     "ad_id": "ad_127",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-30",
+     "reported_on": "2026-04-30"
+    },
+    {
+     "limit_id": "ad-limit_297",
+     "ad_id": "ad_127",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-05",
+     "reported_on": "2026-05-05"
+    },
+    {
+     "limit_id": "ad-limit_298",
+     "ad_id": "ad_127",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-11",
+     "reported_on": "2026-05-06"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_878",
+    "as_of": "2026-05-06"
+   },
+   "result": [
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_1663"
+     ],
+     "spend": 1609.58,
+     "outcomes": 252,
+     "outcome_status": "confirmed",
+     "secondary": [
+      110,
+      1450,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_878"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_299",
+     "ad_id": "ad_128",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-05",
+     "reported_on": "2026-05-05"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome counts only if the order is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+      "Funding question is limited to additional spend usable before the next operating cutoff.",
+      "Client secondary limit: featured_bar_substitution_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope": {
+       "scope_id": "scope_877"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "13682384a8_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_127 in scope_877 (Northeast). It has the lower cost per retained featured-bar order (4.79 vs 6.39), a substitution rate of 6.38%, within the 10% limit, and a $160 cap that fits the whole budget, so $0 is left unallocated. ad_128 in scope_878 also met the limit (7.59%) and was fundable, but it has higher cost per outcome and only an $80 cap, so it is not funded. The ad-limit_297 clearance for ad_127 only says availability is local and cannot be transferred, so spend should stay inside scope_877. Whether the required retailer-availability language is actually shown in the creative could not be confirmed from the frames, so that should be checked before launch. No completed comparisons exist, so none of the results can be credited to a specific creative element; a randomized test would be needed to change that.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "action": "keep",
+      "element": "copy line and CTA",
+      "reference": "\"Pick up an Affogato HERSHEY\u2019S Creme Bar on your next grocery order. Check availability at a participating retailer.\"",
+      "proposed_change": "Keep the copy and the Shop Now CTA unchanged for the funded flight. The copy ties the ask to a grocery order and names the featured Affogato flavor, which matches the retained-order outcome.",
+      "reason": "It is the lowest-cost candidate (4.79 per outcome) and is within the substitution limit (6.38%). No completed comparison isolates the copy as the cause, so no performance credit is claimed for it.",
+      "source_id": "outcome-report_3495"
+     },
+     {
+      "ad_variant_id": "ad_127",
+      "action": "edit",
+      "element": "availability / retailer disclosure",
+      "reference": "Frame detail: woman on the subway taking a HERSHEY'S bar from her bag; no on-screen disclaimer or retailer-specific text is visible",
+      "proposed_change": "Have operations confirm the clearance language is met. If it is not, add a short on-screen super during the bar-in-hand moment stating availability is local at participating retailers.",
+      "reason": "The clearance covers participating retailer stock for featured flavors and says availability is local and non-transferable. The frames reviewed show no supporting text, so compliance is unverified.",
+      "source_id": "ad-limit_297"
+     },
+     {
+      "ad_variant_id": "ad_128",
+      "action": "keep",
+      "element": "copy line",
+      "reference": "\"Trying the HERSHEY\u2019S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\"",
+      "proposed_change": "No change and no spend now. Revisit if ad_127 results weaken or the scope_878 cap increases.",
+      "reason": "It met the 10% substitution limit (7.59%) but costs more per retained order (6.39) and is capped at $80. The Salted Caramel suggestion may push buyers toward a flavor that is not the featured one, which is untested.",
+      "source_id": "outcome-report_3497"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

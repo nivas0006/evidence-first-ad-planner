@@ -1,0 +1,272 @@
+{
+ "case_id": "case_366",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-11",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_366"
+   },
+   "result": [
+    {
+     "scope_id": "scope_517",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Households that priced four lines on the plan calculator",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_518",
+     "region": "Houston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households that priced four lines on the plan calculator",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines a..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_28",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. The request gives no settled count, so the condition cannot be confirmed from the text.",
+     "Crediting rule: one eligible household is credited when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+     "Secondary limit: number_transfer_failure_rate must be <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_517",
+    "as_of": "2026-03-11"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1101"
+     ],
+     "spend": 518.6,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      50,
+      635,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_1102"
+     ],
+     "spend": 615.8,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      530,
+      "confirmed"
+     ],
+     "cap": 72.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_517"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_106",
+     "ad_id": "ad_29",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-03-10",
+     "reported_on": "2026-03-10"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_518",
+    "as_of": "2026-03-11"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1103"
+     ],
+     "spend": 259.3,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      292,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_28",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Account note: recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. The request gives no settled count, so the condition cannot be confirmed from the text.",
+      "Crediting rule: one eligible household is credited when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+      "Secondary limit: number_transfer_failure_rate must be <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_517"
+      },
+      "allocation_usd": 72
+     }
+    ],
+    "unallocated": 73
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_28"
+   },
+   "result": {
+    "settled_zero": false
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1e64dc3399_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "We commit $72 to ad_29 in scope_517 (Dallas\u2013Fort Worth), which is its cap. It has confirmed outcomes at a cost per outcome of 10.26, and its transfer failure rate of 7.55% is within the 10% limit. The remaining $73 stays unallocated because no other candidate is fundable. ad_28 in scope_517 has its qualifying outcome still pending at cutoff, and ad_28 in scope_518 (Houston) is not eligible. We are not recommending a follow-up test for ad_28 now. The account note requires a settled count of zero, the request gives no settled count, and the outcome is pending rather than confirmed zero. If outcome-report_2291 settles and confirms a count of zero for the current cohort, a follow-up test for ad_28 could be proposed. Any new fundable candidate would also change the allocation.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_29",
+      "action": "keep",
+      "element": "Opening copy line",
+      "reference": "\"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\"",
+      "proposed_change": "No change for the funded flight. Keep the four-line framing and the unlocked-phone check.",
+      "reason": "This ad is the only fundable candidate, with confirmed outcomes and a failure rate within the limit. No completed comparison isolates a creative element, so we do not credit the copy, the video or the CTA for the result.",
+      "source_id": "outcome-report_2290"
+     },
+     {
+      "ad_variant_id": "ad_28",
+      "action": "keep",
+      "element": "Current copy and CTA, unchanged until the outcome settles",
+      "reference": "\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\" (CTA: Shop Now)",
+      "proposed_change": "Make no edits yet. Revisit once the qualifying outcome is reported and the settled count is known.",
+      "reason": "The qualifying outcome is pending at cutoff, so a revision would rest on incomplete evidence. The creative can't be called disappointing for this scope yet.",
+      "source_id": "outcome-report_2291"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

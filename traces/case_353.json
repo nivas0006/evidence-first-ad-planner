@@ -1,0 +1,325 @@
+{
+ "case_id": "case_353",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_353"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-10-22",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "secondary": "live_mode_misrouting_rate <= 2.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "chars": 692,
+    "title": "# Stripe \u00b7 Get merchants to complete their first Payment Link checkout"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_353"
+   },
+   "result": [
+    {
+     "scope_id": "scope_867",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 70.0,
+     "audience": "Small merchants working through their assigned Payment Link exercise",
+     "os": "Linux",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_868",
+     "region": "US Pacific",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Small merchants working through their assigned Payment Link exercise",
+     "os": "Linux",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for first completed assigned test-mode checkouts. Which version should ..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Funding should use the available room in each approved market, but only where delivery-level results support it.",
+     "A qualifying outcome is the merchant's first completed checkout on the assigned Payment Link in test mode.",
+     "The performance deck credits one creative for these outcomes. The request asks which version to fund, so the deck's attribution should be checked against delivery-level results.",
+     "The client's secondary limit is live_mode_misrouting_rate <= 2.0%.",
+     "The request states no minimum outcome count, caps, unit values, test terms, review date, required creative or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_867",
+    "as_of": "2026-10-22"
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "deliveries": [
+      "delivery_1645"
+     ],
+     "spend": 305.07,
+     "outcomes": 48,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      216,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_1646"
+     ],
+     "spend": 305.07,
+     "outcomes": 30,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      198,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_867"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_290",
+     "ad_id": "ad_107",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-21",
+     "reported_on": "2026-10-21"
+    },
+    {
+     "limit_id": "ad-limit_291",
+     "ad_id": "ad_108",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-21",
+     "reported_on": "2026-10-21"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_868",
+    "as_of": "2026-10-22"
+   },
+   "result": [
+    {
+     "ad": "ad_108",
+     "deliveries": [
+      "delivery_1647"
+     ],
+     "spend": 324.12,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      0,
+      198,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Funding should use the available room in each approved market, but only where delivery-level results support it.",
+      "A qualifying outcome is the merchant's first completed checkout on the assigned Payment Link in test mode.",
+      "The performance deck credits one creative for these outcomes. The request asks which version to fund, so the deck's attribution should be checked against delivery-level results.",
+      "The client's secondary limit is live_mode_misrouting_rate <= 2.0%.",
+      "The request states no minimum outcome count, caps, unit values, test terms, review date, required creative or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope": {
+       "scope_id": "scope_867"
+      },
+      "allocation_usd": 70
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "scope": {
+       "scope_id": "scope_868"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 35
+   }
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_107"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_107 as approved",
+     "B: ad_107 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random; switch to B only if it lowers cost per first completed assigned test-mode checkout and live_mode_misrouting_rate stays <= 2% after both arms settle, otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "b36b10f9f3_0.jpg",
+     "a4d02de75d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_107 in US Eastern (scope_867) at $70, the full cap, and ad_108 in US Pacific (scope_868) at $35, the full cap. ad_107 has the lowest cost per first completed assigned test-mode checkout (6.36 from 48 outcomes, vs 10.17 for ad_108 in the same market), and live-mode misrouting is 0.0% for every funded candidate (within the 2% limit). ad_108 in scope_867 is not funded because that market's room is already used by the stronger ad_107, and ad_108 in scope_868 gets only its cap because no other eligible ad is available there. The remaining $35 is left unallocated because no other eligible candidate has room. No completed comparison exists, so the deck's credit to one creative is not backed by an isolated test, and the gap between ad_107 and ad_108 reflects different videos, copy and delivery rather than one proven element. A completed test showing the rewritten first line lowers cost per outcome with misrouting still within 2% would change the plan.",
+    "findings": {},
+    "proposed_test": {
+     "element": "first line of ad_107 copy",
+     "arms": [
+      "A: ad_107 as approved",
+      "B: ad_107 with one rewritten first line that states the qualifying next step"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "US Eastern audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible US Eastern audience at random; switch to B only if it lowers cost per first completed assigned test-mode checkout and live_mode_misrouting_rate stays <= 2% after both arms settle, otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_107",
+      "action": "edit",
+      "element": "first line of copy",
+      "reference": "\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\"",
+      "proposed_change": "Lead with the qualifying action, e.g. \"Complete your first test checkout on your own Payment Link,\" and keep the rest of the copy, Sign Up CTA and destination unchanged so the test isolates the first line.",
+      "reason": "The outcome counts only the first completed checkout on the assigned link in test mode, so naming that step first may raise completion. This is a hypothesis to test, not a proven driver.",
+      "source_id": "outcome-report_3460"
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "action": "keep",
+      "element": "copy and video as delivered in US Pacific",
+      "reference": "\"Create a link and try a payment in Stripe test mode.\"",
+      "proposed_change": "No change while funded at the $35 cap in scope_868. Watch whether cost per outcome (15.43) improves.",
+      "reason": "It is the only eligible candidate in US Pacific and passes the misrouting limit at 0.0%, though it is costlier than ad_107 in US Eastern.",
+      "source_id": "outcome-report_3464"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

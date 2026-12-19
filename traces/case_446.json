@@ -1,0 +1,304 @@
+{
+ "case_id": "case_446",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result": {
+    "budget": 176.0,
+    "as_of": "2026-07-22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_446"
+   },
+   "result": [
+    {
+     "scope_id": "scope_323",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 86.0,
+     "audience": "adults in participating shops\u2019 pickup areas",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_324",
+     "region": "Orange County",
+     "eligible": 1,
+     "max_spend_usd": 71.0,
+     "audience": "adults in participating shops\u2019 pickup areas",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design..."
+   },
+   "result": {
+    "test_min_per_arm": 27.0,
+    "test_scope_hint": "Los Angeles",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": 27,
+    "test_setup_fee": null,
+    "test_scope_hint": "Los Angeles",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund approved rollout placements in Los Angeles and Orange County first, up to their applicable caps. The request gives no cap amounts or effective dates.",
+     "The Los Angeles test slot is funded only from the balance left after the rollout allocations.",
+     "The test compares a larger product crop against the current crop, with the oolong tiramisu drink pickup order as the outcome.",
+     "The request mentions 'any stated review date' but states none.",
+     "An outcome is a fulfilled paid order for a featured tiramisu drink, and each order ID counts once.",
+     "The client's secondary limit is a paid pickup cancellation rate of 8.0% or lower."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_323",
+    "as_of": "2026-07-22"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_806"
+     ],
+     "spend": 106.0,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      56,
+      "confirmed"
+     ],
+     "cap": 86.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 10.71% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_804"
+     ],
+     "spend": 106.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      2,
+      48,
+      "confirmed"
+     ],
+     "cap": 51.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_323"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_63",
+     "ad_id": "ad_102",
+     "max_spend_usd": 78.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-17",
+     "reported_on": "2026-07-17"
+    },
+    {
+     "limit_id": "ad-limit_64",
+     "ad_id": "ad_102",
+     "max_spend_usd": 51.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-21",
+     "reported_on": "2026-07-21"
+    },
+    {
+     "limit_id": "ad-limit_65",
+     "ad_id": "ad_102",
+     "max_spend_usd": 46.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_324",
+    "as_of": "2026-07-22"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_805"
+     ],
+     "spend": 106.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      45,
+      "confirmed"
+     ],
+     "cap": 71.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 176.0,
+    "constraints": {
+     "test_min_per_arm": 27.0,
+     "test_scope_hint": "Los Angeles",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Fund approved rollout placements in Los Angeles and Orange County first, up to their applicable caps. The request gives no cap amounts or effective dates.",
+      "The Los Angeles test slot is funded only from the balance left after the rollout allocations.",
+      "The test compares a larger product crop against the current crop, with the oolong tiramisu drink pickup order as the outcome.",
+      "The request mentions 'any stated review date' but states none.",
+      "An outcome is a fulfilled paid order for a featured tiramisu drink, and each order ID counts once.",
+      "The client's secondary limit is a paid pickup cancellation rate of 8.0% or lower."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "scope": {
+       "scope_id": "scope_323"
+      },
+      "allocation_usd": 51
+     },
+     {
+      "ad_variant_id": "ad_101",
+      "scope": {
+       "scope_id": "scope_324"
+      },
+      "allocation_usd": 71
+     }
+    ],
+    "unallocated": 54
+   }
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_102"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_102 as approved",
+     "B: ad_102 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Los Angeles audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Los Angeles audience at random. After both arms settle, switch to B only if it lowers cost per fulfilled paid featured tiramisu drink order and paid pickup cancellation rate stays <= 8%; otherwise keep A.",
+    "estimated_cost_usd": 54,
+    "cost_breakdown": {
+     "media_per_arm_usd": 27,
+     "arms": 2,
+     "one_time_fees_usd": 0
+    },
+    "available_for_test_usd": 54,
+    "fits_budget": true
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "tiramisu-teas-1-1714832280077078-01.jpg",
+     "tiramisu-teas-1-1714832280077078-02.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

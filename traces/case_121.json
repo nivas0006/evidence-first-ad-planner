@@ -1,0 +1,319 @@
+{
+ "case_id": "case_121",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": {
+    "budget": 184.0,
+    "as_of": "2026-09-23",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": [
+    {
+     "scope_id": "scope_319",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 91.0,
+     "audience": "eligible Air Monarch IV shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_320",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 70.0,
+     "audience": "eligible Air Monarch IV shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Nike wants more first purchases to stay sold after the returns window. Propose a test that gives buyers a size cue earli..."
+   },
+   "result": {
+    "test_min_per_arm": 27.0,
+    "test_setup_fee": 6.0,
+    "test_scope_hint": "California",
+    "wants_test": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_319",
+    "as_of": "2026-09-23"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_798"
+     ],
+     "spend": 92.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      53,
+      "confirmed"
+     ],
+     "cap": 52.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_800"
+     ],
+     "spend": 92.0,
+     "outcomes": 33,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      61,
+      "confirmed"
+     ],
+     "cap": 91.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 13.11% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_319"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_57",
+     "ad_id": "ad_92",
+     "max_spend_usd": 83.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-18",
+     "reported_on": "2026-09-18"
+    },
+    {
+     "limit_id": "ad-limit_58",
+     "ad_id": "ad_92",
+     "max_spend_usd": 52.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-22",
+     "reported_on": "2026-09-22"
+    },
+    {
+     "limit_id": "ad-limit_59",
+     "ad_id": "ad_92",
+     "max_spend_usd": 47.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-24",
+     "reported_on": "2026-09-24"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_320",
+    "as_of": "2026-09-23"
+   },
+   "result": [
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_799"
+     ],
+     "spend": 92.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      49,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 184.0,
+    "constraints": {
+     "test_min_per_arm": 27.0,
+     "test_setup_fee": 6.0,
+     "test_scope_hint": "California",
+     "wants_test": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_319"
+      },
+      "allocation_usd": 52
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_320"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated": 62
+   }
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_92"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_92 as approved: 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.'",
+     "B: ad_92 with one rewritten first line that leads with the size cue ('See available sizes for the Nike Air Monarch IV') before the trainer line"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA (Shop Now)",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. Switch to B only if it lowers cost per retained eligible Air Monarch IV order and the eligible Air Monarch IV return rate stays at or below 10% after both arms settle; otherwise keep A.",
+    "estimated_cost_usd": 60,
+    "cost_breakdown": {
+     "media_per_arm_usd": 27,
+     "arms": 2,
+     "one_time_fees_usd": 6
+    },
+    "available_for_test_usd": 62,
+    "fits_budget": true
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-on-and-off-field-1362780035846833.jpg",
+     "air-monarch-work-3422506447952881.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The fixed plan funds ad_92 in California (scope_319) at its $52 cap and ad_93 in New York (scope_320) at its $70 cap. Both have confirmed outcomes and return rates within the 10% limit (7.55% and 8.16%). ad_93 in California was rejected: it has the lowest cost per outcome, but its confirmed return rate of 13.11% fails the 10% limit. The remaining $62 covers the proposed California test, which costs $60 ($27 media per arm for two arms plus the $6 setup fee). The request states no review date, so nothing in the pack blocks the timing. If the test shows no gain, or the return rate rises above 10%, keep the approved ad_92 copy.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of ad_92 copy, moved to lead with the size cue",
+     "arms": [
+      "A: ad_92 as approved: 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.'",
+      "B: ad_92 with one rewritten first line that leads with the size cue ('See available sizes for the Nike Air Monarch IV') before the trainer line"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "California audience",
+      "placement",
+      "offer",
+      "CTA (Shop Now)",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible California audience at random. Switch to B only if it lowers cost per retained eligible Air Monarch IV order and the eligible Air Monarch IV return rate stays at or below 10% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_92",
+      "action": "edit",
+      "element": "Copy first line",
+      "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+      "proposed_change": "Lead with the size cue, 'See available sizes for the Nike Air Monarch IV', and follow with the trainer line. Leave the Shop Now CTA unchanged.",
+      "reason": "The size cue currently sits in the second sentence. Moving it first tests whether buyers see it earlier, and only the first line changes, so a result can be credited to that edit.",
+      "source_id": "secondary-report_867"
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "action": "keep",
+      "element": "CTA 'See available sizes' in New York",
+      "reference": "CTA: See available sizes",
+      "proposed_change": "Keep as is in New York. Do not extend to California until its return rate is within the 10% limit.",
+      "reason": "In New York it meets the return limit. In California the same ad failed it. No completed comparison isolates the CTA, so it gets no credit for either result.",
+      "source_id": "secondary-report_868"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

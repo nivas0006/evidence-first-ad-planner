@@ -1,0 +1,306 @@
+{
+ "case_id": "case_426",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result": {
+    "budget": 181.0,
+    "as_of": "2026-12-09",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "secondary": "rejected_eligible_area_claim_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "chars": 1057,
+    "title": "# Cadbury \u00b7 Secret Santa Postal Service"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_426"
+   },
+   "result": [
+    {
+     "scope_id": "scope_297",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 76.0,
+     "audience": "eligible Secret Santa participants",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_298",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 77.0,
+     "audience": "eligible Secret Santa participants",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Secret Santa review is on December 13. After reserving the eligible London and West Midlands placements, can Cadbury..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_297",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "deliveries": [
+      "delivery_765"
+     ],
+     "spend": 112.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      51,
+      "confirmed"
+     ],
+     "cap": 58.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_767"
+     ],
+     "spend": 112.0,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      59,
+      "confirmed"
+     ],
+     "cap": 76.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 10.17% fails <= 8%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_297"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_24",
+     "ad_id": "ad_21",
+     "max_spend_usd": 68.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-04",
+     "reported_on": "2026-12-04"
+    },
+    {
+     "limit_id": "ad-limit_25",
+     "ad_id": "ad_21",
+     "max_spend_usd": 58.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-08",
+     "reported_on": "2026-12-08"
+    },
+    {
+     "limit_id": "ad-limit_26",
+     "ad_id": "ad_21",
+     "max_spend_usd": 53.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-10",
+     "reported_on": "2026-12-10"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_298",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    {
+     "ad": "ad_23",
+     "deliveries": [
+      "delivery_766"
+     ],
+     "spend": 112.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      3,
+      48,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 181.0,
+    "constraints": {
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "scope": {
+       "scope_id": "scope_297"
+      },
+      "allocation_usd": 58
+     },
+     {
+      "ad_variant_id": "ad_23",
+      "scope": {
+       "scope_id": "scope_298"
+      },
+      "allocation_usd": 77
+     }
+    ],
+    "unallocated": 46
+   }
+  },
+  {
+   "step": 10,
+   "tool": "parse_signed_test_quote",
+   "args": {
+    "limit_id": "ad-limit_25"
+   },
+   "result": {
+    "start": "2026-12-11",
+    "media_per_arm": 23.0,
+    "setup_fee": 0.0,
+    "required_per_arm": 19,
+    "available_per_arm": 24,
+    "per_day": 21,
+    "review_days": 2,
+    "source_id": "ad-limit_25"
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_21"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_21 as approved",
+     "B: ad_21 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Greater London audience at random. After both arms settle, switch to B only if it lowers cost per confirmed eligible gift claim and rejected eligible area claim rate stays <= 8%; otherwise keep A.",
+    "estimated_cost_usd": 46,
+    "cost_breakdown": {
+     "media_per_arm_usd": 23,
+     "arms": 2,
+     "one_time_fees_usd": 0
+    },
+    "available_for_test_usd": 46,
+    "fits_budget": true,
+    "signed_quote": {
+     "start": "2026-12-11",
+     "media_per_arm": 23.0,
+     "setup_fee": 0.0,
+     "required_per_arm": 19,
+     "available_per_arm": 24,
+     "per_day": 21,
+     "review_days": 2
+    },
+    "quote_source_id": "ad-limit_25",
+    "sample_per_arm_required": 19,
+    "sample_per_arm_available": 24,
+    "fits_sample": true,
+    "timing": {
+     "start": "2026-12-11",
+     "delivery_days": 1,
+     "review_days": 2,
+     "result_date": "2026-12-14",
+     "deadline": null,
+     "method": "start is day zero; add full delivery days, then review days"
+    }
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "bc260a3dd4_0.jpg",
+     "96d41a017d_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

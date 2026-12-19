@@ -1,0 +1,426 @@
+{
+ "case_id": "case_126",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-02-06",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "post_publish_verification_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1120",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "First-time Lovable users checking whether their starter project works",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_1121",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time Lovable users checking whether their starter project works",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the por..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_198",
+    "scope_id": "scope_1120",
+    "limit_id": "ad-limit_808"
+   },
+   "result": {
+    "limit_id": "ad-limit_808",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     6300,
+     11500
+    ],
+    "frames_ms": [
+     6600,
+     8900,
+     11200
+    ],
+    "verdict": null
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_199",
+    "scope_id": "scope_1120",
+    "limit_id": "ad-limit_807"
+   },
+   "result": {
+    "limit_id": "ad-limit_807",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     0,
+     5200
+    ],
+    "frames_ms": [
+     300,
+     2600,
+     4900
+    ],
+    "verdict": true,
+    "observed": "The first frame shows a group chat (Damson & Rye crew) with shift-swap messages and the headline 'Still sorting shifts in the group chat?', so the group-chat problem is visible before the prompt box 'Create a shared shift schedule with attendance and leave' appears in later frames.",
+    "reference": "First frame (~00:00): group chat UI with 'Anyone take my Thu close?' and the headline; build prompt only appears in later frames"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1120",
+    "as_of": "2026-02-06"
+   },
+   "result": [
+    {
+     "ad": "ad_198",
+     "deliveries": [
+      "delivery_2016"
+     ],
+     "spend": 801.9,
+     "outcomes": 39,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      612,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_199",
+     "deliveries": [
+      "delivery_2015"
+     ],
+     "spend": 801.9,
+     "outcomes": 53,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      558,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1120"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_803",
+     "ad_id": "ad_199",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-03",
+     "reported_on": "2026-02-03"
+    },
+    {
+     "limit_id": "ad-limit_805",
+     "ad_id": "ad_198",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-03",
+     "reported_on": "2026-02-03"
+    },
+    {
+     "limit_id": "ad-limit_807",
+     "ad_id": "ad_199",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-05",
+     "reported_on": "2026-02-05"
+    },
+    {
+     "limit_id": "ad-limit_808",
+     "ad_id": "ad_198",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-05",
+     "reported_on": "2026-02-05"
+    },
+    {
+     "limit_id": "ad-limit_804",
+     "ad_id": "ad_199",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-07",
+     "reported_on": "2026-02-07"
+    },
+    {
+     "limit_id": "ad-limit_806",
+     "ad_id": "ad_198",
+     "max_spend_usd": 145.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-07",
+     "reported_on": "2026-02-07"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1121",
+    "as_of": "2026-02-06"
+   },
+   "result": [
+    {
+     "ad": "ad_116",
+     "deliveries": [
+      "delivery_2017"
+     ],
+     "spend": 906.93,
+     "outcomes": 153,
+     "outcome_status": "confirmed",
+     "secondary": [
+      85,
+      1173,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_199",
+      "scope": {
+       "scope_id": "scope_1120"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_126"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_198"
+     ],
+     "delivery_ids": [
+      "delivery_2016"
+     ],
+     "spend_usd": 801.9,
+     "qualifying_outcomes": 39,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 20.56,
+     "secondary_numerator": 45,
+     "secondary_denominator": 612,
+     "secondary_rate_pct": 7.35,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_199"
+     ],
+     "delivery_ids": [
+      "delivery_2015"
+     ],
+     "spend_usd": 801.9,
+     "qualifying_outcomes": 53,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 15.13,
+     "secondary_numerator": 36,
+     "secondary_denominator": 558,
+     "secondary_rate_pct": 6.45,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2016"
+   },
+   "result": [
+    {
+     "id": "video-segment_543",
+     "window": "00:06.3\u201300:07.963",
+     "cta_per_100": 0.39,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_544",
+     "window": "00:07.963\u201300:09.991",
+     "cta_per_100": 0.82,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_545",
+     "window": "00:09.991\u201300:11.5",
+     "cta_per_100": 0.84,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2015"
+   },
+   "result": [
+    {
+     "id": "video-segment_546",
+     "window": "00:00\u201300:01.663",
+     "cta_per_100": 0.3,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_547",
+     "window": "00:01.663\u201300:03.691",
+     "cta_per_100": 0.64,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_548",
+     "window": "00:03.691\u201300:05.2",
+     "cta_per_100": 0.64,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_199"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_199 as approved",
+     "B: ad_199 with the 00:03.691\u201300:05.2 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per verified first published working project and post publish verification failure rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg",
+     "a246e8ca56_3691.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

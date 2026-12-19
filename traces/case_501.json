@@ -1,0 +1,285 @@
+{
+ "case_id": "case_501",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_501"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-09-18",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "install_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_501"
+   },
+   "result": [
+    {
+     "scope_id": "scope_181",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Eligible adults exploring their first fantasy football app",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_182",
+     "region": "designated area B",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Eligible adults exploring their first fantasy football app",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Counting rule: one eligible first app open following a new install attributed to the ad counts as one outcome.",
+     "Secondary limit: install_eligibility_rejection_rate must stay <= 5.0%.",
+     "The request gives no budget, caps, minimum volumes, test terms, dates or required creative. It asks only what can be claimed from the creative edit and where it could be repeated."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_181",
+    "as_of": "2026-09-18"
+   },
+   "result": [
+    {
+     "ad": "ad_164",
+     "deliveries": [
+      "delivery_606"
+     ],
+     "spend": 516.84,
+     "outcomes": 162,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      321,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_605"
+     ],
+     "spend": 516.84,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      328,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_182",
+    "as_of": "2026-09-18"
+   },
+   "result": [
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_607"
+     ],
+     "spend": 439.32,
+     "outcomes": 192,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      522,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Counting rule: one eligible first app open following a new install attributed to the ad counts as one outcome.",
+      "Secondary limit: install_eligibility_rejection_rate must stay <= 5.0%.",
+      "The request gives no budget, caps, minimum volumes, test terms, dates or required creative. It asks only what can be claimed from the creative edit and where it could be repeated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_164",
+      "scope": {
+       "scope_id": "scope_181"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_501"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_63"
+     ],
+     "delivery_ids": [
+      "delivery_605"
+     ],
+     "spend_usd": 516.84,
+     "qualifying_outcomes": 78,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.63,
+     "secondary_numerator": 12,
+     "secondary_denominator": 328,
+     "secondary_rate_pct": 3.66,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_164"
+     ],
+     "delivery_ids": [
+      "delivery_606"
+     ],
+     "spend_usd": 516.84,
+     "qualifying_outcomes": 162,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.19,
+     "secondary_numerator": 12,
+     "secondary_denominator": 321,
+     "secondary_rate_pct": 3.74,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "battle-royale-app-1697032385453118.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_164 in scope_181 (designated area A): it is eligible and fundable, has a confirmed cost per outcome of $3.19, and its install eligibility rejection rate of 3.74% is within the 5% limit. ad_63 in the same scope also meets the limit (3.66%) but costs $6.63 per outcome, about twice as much, so it receives nothing. ad_64 has the lowest cost per outcome ($2.29) but is rejected because scope_182 (designated area B) is not eligible and has no cap; it cannot be funded or used as evidence for the edit. The plan would change if scope_182 became eligible with a cap, or if a repeat of the opening-line edit gave a different result.",
+    "findings": {
+     "ab-test_501": "The test randomized two arms with audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label and total arm spend held fixed. The only difference was an added opening line. Both arms spent $516.84. Arm_01 (ad_63, no opening line) had 78 confirmed eligible attributed first app opens at $6.63 each, with a rejection rate of 12/328 (3.66%). Arm_02 (ad_164, opening line added) had 162 confirmed outcomes at $3.19 each, with a rejection rate of 12/321 (3.74%). Both arms met the 5% limit. The added opening line can be credited with roughly doubling outcomes and halving cost per outcome in scope_181, with no meaningful change in rejection rate. The claim is limited to this audience, scope and period. The test says nothing about scope_182 or ad_64, whose creative differs in several ways."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_164",
+      "action": "keep",
+      "element": "Opening line added to the body copy",
+      "reference": "Copy line: \"Eligible adults can open the fantasy app to see the Battle Royale format.\"",
+      "proposed_change": "Keep the opening line unchanged in scope_181, the funded placement.",
+      "reason": "The completed randomized comparison isolated this edit: 162 vs 78 outcomes at the same spend, with the rejection rate within the limit (3.74%).",
+      "source_id": "ab-test_501"
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "action": "edit",
+      "element": "Opening line pattern for a repeat in another scope",
+      "reference": "Copy line: \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\"",
+      "proposed_change": "Once scope_182 is eligible and capped, prepend a one-sentence opening line that tells eligible adults to open the app and names the specific thing they will see, mirroring the ad_164 structure. Treat it as a hypothesis, not a proven result.",
+      "reason": "The ad_164 opening line names the Battle Royale format and prompts opening the app. ad_64 has a different image and copy, so the lift is not yet shown to transfer, and scope_182 is currently ineligible."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

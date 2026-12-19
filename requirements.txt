@@ -1,0 +1,3 @@
+# Standard library covers HTTP, SQLite and CSV. These two are only for video frames / durations.
+opencv-python-headless>=4.8
+imageio-ffmpeg>=0.4.9

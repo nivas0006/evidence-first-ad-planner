@@ -1,0 +1,276 @@
+{
+ "case_id": "case_591",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_591"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-18",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_591"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1039",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 77.0,
+     "audience": "Bose shoppers who saved a Coastal Collection color",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1040",
+     "region": "Massachusetts",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Bose shoppers who saved a Coastal Collection color",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for net contribution from retained Coastal Collection orders. Which ver..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: use the available room in each approved market where delivery-level results support it.",
+     "Outcome definition: paid, fulfilled orders for a featured Coastal Collection product, after accounting for returns.",
+     "Client objective is net_value; qualifying outcome is retained_eligible_coastal_collection_order.",
+     "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+     "The request questions the performance deck's credit of net contribution from retained Coastal Collection orders to one creative, so delivery-level results should be used to verify it."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1039",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_1891"
+     ],
+     "spend": 1281.28,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      58,
+      928,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1890"
+     ],
+     "spend": 1281.28,
+     "outcomes": 176,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      486,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1039"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_464",
+     "ad_id": "ad_124",
+     "max_spend_usd": 77.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-17",
+     "reported_on": "2026-06-17"
+    },
+    {
+     "limit_id": "ad-limit_465",
+     "ad_id": "ad_123",
+     "max_spend_usd": 77.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-17",
+     "reported_on": "2026-06-17"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1040",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_1892"
+     ],
+     "spend": 1361.36,
+     "outcomes": 77,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      704,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Account note: use the available room in each approved market where delivery-level results support it.",
+      "Outcome definition: paid, fulfilled orders for a featured Coastal Collection product, after accounting for returns.",
+      "Client objective is net_value; qualifying outcome is retained_eligible_coastal_collection_order.",
+      "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+      "The request questions the performance deck's credit of net contribution from retained Coastal Collection orders to one creative, so delivery-level results should be used to verify it."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_1039"
+      },
+      "allocation_usd": 77
+     },
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_1040"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 43
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "f5d835f72d_0.jpg",
+     "f5d835f72d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_124 in both approved markets: $77 in New York (scope_1039, at its cap) and $35 in Massachusetts (scope_1040, at its cap), $112 in total. ad_124 beat ad_123 in New York on delivery-level results, with 176 retained orders at a $7.28 cost per order against 110 at $11.65, and its return rate of 5.56% is within the 8% limit. The Massachusetts return rate of 4.55% is also within the limit. ad_123 passed every check in New York but is not funded there because the cap is already filled by the stronger ad_124. The remaining $43 is unallocated because both caps are full and no other approved scope exists. The plan would change if a randomized comparison isolated a creative element, or if return rates moved toward 8% after more orders settle.",
+    "findings": {
+     "none": "No comparison had completed by the cutoff. The deck's credit of net contribution to one creative is supported only by delivery-level results, not by an isolated test. In New York, ad_124 had 176 retained orders and 5.56% returns (27/486), while ad_123 had 110 retained orders and 6.25% returns (58/928). Both met the 8% limit. The two ads differ in product (headphones versus open earbuds), format (video versus image), copy and CTA, so no single element can be credited for the gap."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "action": "edit",
+      "element": "Ad copy",
+      "reference": "Exact copy line: \"Limited-edition Coastal Collection. Limited-edition Coastal Collection\"",
+      "proposed_change": "Remove the duplicated sentence and use the space for one concrete line tied to the product, such as the QuietComfort Headphones (2nd Gen) in the Coastal Collection.",
+      "reason": "The repeated line wastes copy space and looks like an error. This is a clean-up and not a claim about performance, since no test has isolated copy.",
+      "source_id": "ad_124"
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "action": "keep",
+      "element": "Product focus and CTA",
+      "reference": "Exact copy line: \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"",
+      "proposed_change": "Hold this ad out of the current allocation and keep it available as a reserve. Do not change it until a test is designed.",
+      "reason": "It is eligible and within the return limit in New York, but it trails ad_124 on cost per order there. The copy says \"Check availability\" while the CTA button says \"Shop Now\", a mismatch worth testing later.",
+      "source_id": "outcome-report_3977"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

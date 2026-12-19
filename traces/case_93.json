@@ -1,0 +1,323 @@
+{
+ "case_id": "case_93",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_93"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-11-06",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary": "invalid_estimate_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "chars": 701,
+    "title": "# Apple \u00b7 Get more shoppers to price a phone trade-in"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_93"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1108",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Android owners looking up which phones qualify for trade-in",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1109",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Android owners looking up which phones qualify for trade-in",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The California trade-in placement needs one existing iPhone render. Check the actual product image against the active in..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1108",
+    "as_of": "2026-11-06"
+   },
+   "result": [
+    {
+     "ad": "ad_214",
+     "deliveries": [
+      "delivery_1998"
+     ],
+     "spend": 703.52,
+     "outcomes": 74,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      504,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_215",
+     "deliveries": [
+      "delivery_1999"
+     ],
+     "spend": 703.52,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      536,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1108"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_899",
+     "ad_id": "ad_214",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-03",
+     "reported_on": "2026-11-03"
+    },
+    {
+     "limit_id": "ad-limit_901",
+     "ad_id": "ad_215",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-03",
+     "reported_on": "2026-11-03"
+    },
+    {
+     "limit_id": "ad-limit_903",
+     "ad_id": "ad_214",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-05",
+     "reported_on": "2026-11-05"
+    },
+    {
+     "limit_id": "ad-limit_904",
+     "ad_id": "ad_215",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-05",
+     "reported_on": "2026-11-05"
+    },
+    {
+     "limit_id": "ad-limit_900",
+     "ad_id": "ad_214",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-07",
+     "reported_on": "2026-11-07"
+    },
+    {
+     "limit_id": "ad-limit_902",
+     "ad_id": "ad_215",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-07",
+     "reported_on": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1109",
+    "as_of": "2026-11-06"
+   },
+   "result": [
+    {
+     "ad": "ad_40",
+     "deliveries": [
+      "delivery_2000"
+     ],
+     "spend": 835.44,
+     "outcomes": 152,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      784,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_215",
+      "scope": {
+       "scope_id": "scope_1108"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_93"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_214"
+     ],
+     "delivery_ids": [
+      "delivery_1998"
+     ],
+     "spend_usd": 703.52,
+     "qualifying_outcomes": 74,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 9.51,
+     "secondary_numerator": 24,
+     "secondary_denominator": 504,
+     "secondary_rate_pct": 4.76,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_215"
+     ],
+     "delivery_ids": [
+      "delivery_1999"
+     ],
+     "spend_usd": 703.52,
+     "qualifying_outcomes": 100,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.04,
+     "secondary_numerator": 32,
+     "secondary_denominator": 536,
+     "secondary_rate_pct": 5.97,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_215"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_215 as approved",
+     "B: ad_215 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. After both arms settle, switch to B only if it lowers cost per first completed eligible trade in estimate and invalid estimate rate stays <= 8%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "iphone-trade-in-1446205074020714.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

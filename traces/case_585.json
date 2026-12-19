@@ -1,0 +1,281 @@
+{
+ "case_id": "case_585",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_585"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-07-15",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary": "eligible_soundgear_clips_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "chars": 622,
+    "title": "# JBL \u00b7 Sell Soundgear Clips for everyday plans"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_585"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1035",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 75.0,
+     "audience": "JBL shoppers who opened the clips fit guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_1036",
+     "region": "Florida",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "JBL shoppers who opened the clips fit guide",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for retained Soundgear Clips orders. Which version should we fund, wher..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Account note: use the available room in each approved market where delivery-level results support it (no specific cap or numbers stated).",
+     "Outcome definition: paid, fulfilled Soundgear Clips orders that customers keep through the return window (retained eligible orders).",
+     "Secondary limit: eligible Soundgear Clips return rate must be <= 10.0%.",
+     "Request says the latest performance deck credits one creative for retained orders, but the request asks to verify with delivery-level results; no ads are explicitly excluded or required."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1035",
+    "as_of": "2026-07-15"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_1886"
+     ],
+     "spend": 838.11,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      55,
+      725,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_1885"
+     ],
+     "spend": 838.11,
+     "outcomes": 234,
+     "outcome_status": "confirmed",
+     "secondary": [
+      22,
+      330,
+      "confirmed"
+     ],
+     "cap": 75.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1035"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_458",
+     "ad_id": "ad_118",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-14",
+     "reported_on": "2026-07-14"
+    },
+    {
+     "limit_id": "ad-limit_459",
+     "ad_id": "ad_117",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-14",
+     "reported_on": "2026-07-14"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1036",
+    "as_of": "2026-07-15"
+   },
+   "result": [
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_1887"
+     ],
+     "spend": 890.5,
+     "outcomes": 117,
+     "outcome_status": "confirmed",
+     "secondary": [
+      55,
+      755,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Account note: use the available room in each approved market where delivery-level results support it (no specific cap or numbers stated).",
+      "Outcome definition: paid, fulfilled Soundgear Clips orders that customers keep through the return window (retained eligible orders).",
+      "Secondary limit: eligible Soundgear Clips return rate must be <= 10.0%.",
+      "Request says the latest performance deck credits one creative for retained orders, but the request asks to verify with delivery-level results; no ads are explicitly excluded or required."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_118",
+      "scope": {
+       "scope_id": "scope_1035"
+      },
+      "allocation_usd": 75
+     },
+     {
+      "ad_variant_id": "ad_118",
+      "scope": {
+       "scope_id": "scope_1036"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 40
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "cc29a79840_0.jpg",
+     "cc29a79840_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_118 in both approved markets, using the available room: $75 in California (scope_1035) and $35 in Florida (scope_1036), $110 in total. Delivery-level results support this. In California ad_118 has a CPO of 3.58 against 5.37 for ad_117, and its return rate is 6.67% against 7.59%. In Florida ad_118 has a CPO of 7.61 and a 7.28% return rate, within the 10% limit. The remaining $40 is unallocated because both scopes are at their caps, and ad_117 in California is fundable but did not rank first for the same capped room. The plan would change if a randomized comparison isolated a single element, or if ad_118's return rate rose toward 10% after more orders settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_118",
+      "action": "keep",
+      "element": "On-screen caption and everyday-use framing",
+      "reference": "Caption on the image: \"Signed up for a 5K with my runner sister... accidentally joined training camp\"; copy: \"Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an everyday setting.\"",
+      "proposed_change": "Keep the caption and the outdoor, in-motion framing unchanged in the funded versions.",
+      "reason": "ad_118 has the lower CPO in California (3.58 vs 5.37) and stays within the return limit in both markets. This is an observed difference between two ads that differ in several ways, so no single element is credited.",
+      "source_id": "outcome-report_3964"
+     },
+     {
+      "ad_variant_id": "ad_118",
+      "action": "edit",
+      "element": "Visibility of the earbud in frame",
+      "reference": "Image detail: the earbud sits small on the ear, beside the hair bun, and the caption covers the mid-frame.",
+      "proposed_change": "Add a brief close-up of the clip on the ear and move the caption off the arm area, leaving the headline wording unchanged.",
+      "reason": "The copy promises to show how the clips sit on the ear, but the product is small in this frame. This is a hypothesis to test, not a result.",
+      "source_id": "secondary-report_1954"
+     },
+     {
+      "ad_variant_id": "ad_117",
+      "action": "keep",
+      "element": "Fit-focused copy",
+      "reference": "Copy: \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"",
+      "proposed_change": "Hold as a reserve ad in California and do not fund it now.",
+      "reason": "It is fundable with a 7.59% return rate, but its CPO is higher than ad_118's in the same market.",
+      "source_id": "outcome-report_3966"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

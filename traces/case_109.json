@@ -1,0 +1,319 @@
+{
+ "case_id": "case_109",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_109"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-04-07",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_109"
+   },
+   "result": [
+    {
+     "scope_id": "scope_366",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Small teams with a launch post saved in their workspace",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_367",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Small teams with a launch post saved in their workspace",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-po..."
+   },
+   "result": {
+    "zero_count_test_ad": "ad_58",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Follow-up creative test for ad_58 is recommended only if the current cohort has a settled count of zero.",
+     "A workspace counts as an outcome once its first announcement is confirmed live on both assigned channels.",
+     "Secondary limit: two_channel_publication_failure_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_366",
+    "as_of": "2026-04-07"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_871"
+     ],
+     "spend": 271.52,
+     "outcomes": 0,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      378,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "zero confirmed qualifying outcomes"
+     ]
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_872"
+     ],
+     "spend": 322.44,
+     "outcomes": 44,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      356,
+      "confirmed"
+     ],
+     "cap": 67.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_366"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_79",
+     "ad_id": "ad_61",
+     "max_spend_usd": 67.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-06",
+     "reported_on": "2026-04-06"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_367",
+    "as_of": "2026-04-07"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_873"
+     ],
+     "spend": 135.76,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      228,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "zero_count_test_ad": "ad_58",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Follow-up creative test for ad_58 is recommended only if the current cohort has a settled count of zero.",
+      "A workspace counts as an outcome once its first announcement is confirmed live on both assigned channels.",
+      "Secondary limit: two_channel_publication_failure_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_61",
+      "scope": {
+       "scope_id": "scope_366"
+      },
+      "allocation_usd": 67
+     }
+    ],
+    "unallocated": 68
+   }
+  },
+  {
+   "step": 10,
+   "tool": "check_zero_count_rule",
+   "args": {
+    "ad": "ad_58"
+   },
+   "result": {
+    "settled_zero": true
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_58"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_58 as approved",
+     "B: ad_58 with one rewritten first line that states the qualifying next step (confirming the first announcement live on both assigned channels)"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first confirmed two-channel cross-post and the two-channel publication failure rate stays within 12% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "We commit the $67 cap to ad_61 in US Eastern (scope_366). It has 44 confirmed first two-channel cross-posts at $7.33 each, and its failure rate of 10.11% (36/356) is inside the 12% limit. The remaining $68 stays unallocated because no other candidate is fundable. ad_58 in US Eastern has zero confirmed outcomes on $271.52 of spend, so it is rejected despite a 10.32% failure rate. ad_58 in US Pacific (scope_367) is not eligible, so its 8 outcomes do not qualify it. Because ad_58's settled count in the current cohort is zero, the account rule allows a follow-up creative test on it. The plan would change if a completed randomized comparison showed a different first line lowering cost per outcome within the failure limit, or if scope_367 became eligible.",
+    "findings": {},
+    "proposed_test": {
+     "element": "First line of ad_58 copy (currently \"Schedule a test post\")",
+     "arms": [
+      "A: ad_58 as approved",
+      "B: ad_58 with one rewritten first line that states the qualifying next step (confirming the first announcement live on both assigned channels)"
+     ],
+     "varied": [
+      "headline / first line of copy"
+     ],
+     "held_fixed": [
+      "US Eastern audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible US Eastern audience at random. Switch to B only if it lowers cost per first confirmed two-channel cross-post and the two-channel publication failure rate stays within 12% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "action": "edit",
+      "element": "First line of copy",
+      "reference": "Copy line: \"Schedule a test post\"",
+      "proposed_change": "In arm B only, replace the first line with one that names the qualifying next step, for example \"Schedule your first post to both channels\". Leave \"Open on the calendar\" and the CTA unchanged.",
+      "reason": "ad_58 has zero confirmed outcomes in US Eastern. \"Schedule a test post\" does not tell the reader the goal is a first announcement live on both channels. A randomized test of the first line alone will show whether that wording matters.",
+      "source_id": "outcome-report_1762"
+     },
+     {
+      "ad_variant_id": "ad_61",
+      "action": "keep",
+      "element": "Current copy and CTA as delivered",
+      "reference": "Copy line: \"Scheduling checklist\"",
+      "proposed_change": "No change. Do not credit the checklist line for ad_61's results, because no completed comparison isolated it.",
+      "reason": "ad_61 is the only fundable candidate, with 44 confirmed outcomes at $7.33 each and a failure rate within the limit. It differs from ad_58 in more than one copy line, so the gap between them cannot be attributed to a single element.",
+      "source_id": "outcome-report_1760"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

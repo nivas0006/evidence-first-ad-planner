@@ -1,0 +1,288 @@
+{
+ "case_id": "case_274",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_274"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-01-31",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary": "kit_eligibility_rejection_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "chars": 644,
+    "title": "# IKEA \u00b7 Get the free wall-anchoring kit"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_274"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1201",
+     "region": "New York City",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households replacing missing IKEA wall anchors",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1202",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Households replacing missing IKEA wall anchors",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1203",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households replacing missing IKEA wall anchors",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2132"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2132 as the reference extract for this review.",
+     "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it.",
+     "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no benchmark figures or rules."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1201",
+    "as_of": "2026-01-31"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_2132"
+     ],
+     "spend": 476.15,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1202",
+    "as_of": "2026-01-31"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_2129"
+     ],
+     "spend": 504.15,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      220,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_2130"
+     ],
+     "spend": 504.15,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      325,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1203",
+    "as_of": "2026-01-31"
+   },
+   "result": [
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_2131"
+     ],
+     "spend": 593.75,
+     "outcomes": 130,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      635,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "reference_delivery": "delivery_2132",
+     "notes": [
+      "Use delivery_2132 as the reference extract for this review.",
+      "Count each eligible wall-anchoring kit request once, and only after fulfillment confirms it.",
+      "The request asks whether a past campaign report that 'looks stronger' is a usable benchmark for this client. It gives no benchmark figures or rules."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope": {
+       "scope_id": "scope_1202"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2132"
+   },
+   "result": "delivery_2132 (IKEA, campaign, ad_01) ran 2025-12-30 in New York City: $476.15, 40165 impressions, 1180 clicks; reports: outbound_click=1180 (Paid outbound clicks. Reporting window 2025-12-24 through 2025-12-30.). Comparable benchmark: no because it reports outbound_click rather than confirmed eligible kit request; its scope (New York City, Households replacing missing IKEA wall anchors) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "free-kit-family-context-1336231831609815.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_01 in scope_1202 (New York City). It has confirmed results of 80 eligible kit requests at a $6.30 cost per outcome, and its 9.09% rejection rate is inside the 12% limit. The scope cap is $120, so the budget fits exactly. ad_05 in scope_1202 also meets the limit but costs more per outcome at $8.40, so it gets nothing. ad_05 in scope_1203 (Chicago) has the lowest cost per outcome at $4.57, but the scope is not eligible, so it cannot be funded. ad_01 in scope_1201 is rejected because the scope is not eligible and its outcome and rejection-rate data were unavailable at cutoff. Nothing is unallocated. This would change if Chicago became eligible, or if a completed randomized comparison showed a creative element drives the gap between the two ads.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_01",
+      "action": "keep",
+      "element": "Eligibility-led copy with a free-kit offer",
+      "reference": "Copy line: \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"",
+      "proposed_change": "Keep the copy and the family-context image as they are in scope_1202. Do not credit either one for the lower cost per outcome, because no comparison isolated any element.",
+      "reason": "It has the lower confirmed cost per outcome ($6.30 vs $8.40) and a rejection rate within the limit. The copy tells people to check their model first, which may screen out ineligible requesters, but this is untested.",
+      "source_id": "outcome-report_4472"
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "action": "edit",
+      "element": "Generic safety headline and stacked copy lines",
+      "reference": "Copy: \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\"; image headline \"Anchoring furniture keeps homes safer\"",
+      "proposed_change": "Replace the three overlapping safety lines with a single eligibility and free-kit line that names the replacement anchor, in the style of ad_01. Keep the image of the woman holding the drill and the toddler playing beside the white dresser.",
+      "reason": "The copy repeats the same safety message and never mentions the free kit or eligibility check. It had the higher cost per outcome in the only scope where both ads ran (scope_1202). Test this edit as a separate randomized comparison before crediting it.",
+      "source_id": "outcome-report_4474"
+     }
+    ],
+    "peer_note": "delivery_2132 is not a fair benchmark: it reports paid outbound clicks (1180) rather than confirmed eligible kit requests, and its scope is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

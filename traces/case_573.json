@@ -1,0 +1,290 @@
+{
+ "case_id": "case_573",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_573"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-02-08",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "secondary": "post_publish_verification_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "chars": 660,
+    "title": "# Lovable \u00b7 Get first-time builders to publish a working project"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_573"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1339",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time builders getting a project ready to publish",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1340",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "First-time builders getting a project ready to publish",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1341",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time builders getting a project ready to publish",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2321"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Reference extract to use for this review is delivery_2321.",
+     "An outcome counts as one first published project per builder, only after its URL and prescribed workflow are verified.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. This is a question about the client's own past report, not a request for a peer benchmark.",
+     "The request does not state any minimum outcome count, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1339",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_2321"
+     ],
+     "spend": 821.28,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1340",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "deliveries": [
+      "delivery_2318"
+     ],
+     "spend": 869.64,
+     "outcomes": 204,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      492,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_2319"
+     ],
+     "spend": 869.64,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      564,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1341",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    {
+     "ad": "ad_114",
+     "deliveries": [
+      "delivery_2320"
+     ],
+     "spend": 1024.2,
+     "outcomes": 324,
+     "outcome_status": "confirmed",
+     "secondary": [
+      108,
+      1380,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "reference_delivery": "delivery_2321",
+     "notes": [
+      "Reference extract to use for this review is delivery_2321.",
+      "An outcome counts as one first published project per builder, only after its URL and prescribed workflow are verified.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. This is a question about the client's own past report, not a request for a peer benchmark.",
+      "The request does not state any minimum outcome count, unit values, shared caps, test terms, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope": {
+       "scope_id": "scope_1340"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2321"
+   },
+   "result": "delivery_2321 (Lovable, campaign, ad_113) ran 2026-01-07 in Northeast: $821.28, 76632 impressions, 2112 clicks; reports: outbound_click=2112 (Paid outbound clicks. Reporting window 2026-01-01 through 2026-01-07.). Comparable benchmark: no because it reports outbound_click rather than verified first published working project; its scope (Northeast, First-time builders getting a project ready to publish) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a246e8ca56_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_113 in scope_1340 (Northeast), the only eligible scope with a confirmed result. It has the lowest confirmed cost per verified first published project among fundable options (4.26 vs 5.57 for ad_114) and a post-publish verification failure rate of 7.32%, inside the 10% limit. ad_114 in scope_1340 also met the limit (6.38%) but costs more per outcome. ad_114 in scope_1341 looks cheapest (3.16) but is not eligible, so it is excluded. ad_113 in scope_1339 is not eligible and has no outcome or secondary data at cutoff. The plan would change if scope_1341 or scope_1339 became bookable or if confirmed results for them arrived. No completed comparison isolated a creative element, so the ad_113 vs ad_114 gap cannot be credited to copy.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_113",
+      "action": "keep",
+      "element": "Ad copy",
+      "reference": "\"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\"",
+      "proposed_change": "Keep the copy as is for the funded run. It mirrors the verification steps that define the qualifying outcome.",
+      "reason": "This ad has the lowest confirmed cost per outcome in the eligible scope with the failure rate inside the limit. The lead cannot be attributed to the copy because no isolated comparison exists.",
+      "source_id": "outcome-report_4869"
+     },
+     {
+      "ad_variant_id": "ad_113",
+      "action": "edit",
+      "element": "Call to action",
+      "reference": "cta=None on ad_113; the video's chat card reads \"Anyone take my Thu close?\", \"Running 10 late\", \"Off Fri\u2013Mon?\" under the headline \"Still\"",
+      "proposed_change": "Add an explicit CTA tied to the first-project step, e.g. \"Build your first project\", so the chat-card scenario leads to an action. Treat this as an untested idea, not a proven lift.",
+      "reason": "The pack shows no CTA on either ad. The on-screen chat scenario (a shift-swap group thread) gives a concrete use case a CTA can build on. No segment-level data is available to say where viewers drop off.",
+      "source_id": "secondary-report_2335"
+     }
+    ],
+    "peer_note": "delivery_2321 is not a fair benchmark: it reports paid outbound clicks (2112) rather than verified first published working projects, and its Northeast scope (scope_1339) is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

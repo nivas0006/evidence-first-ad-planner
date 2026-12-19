@@ -1,0 +1,346 @@
+{
+ "case_id": "case_162",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_162"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-04-24",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "secondary": "dealer_no_show_rate <= 18.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "chars": 661,
+    "title": "# Renault \u00b7 Get small fleets to a Kangoo test drive"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_162"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1146",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Local tradespeople weighing an electric van test drive",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1147",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Local tradespeople weighing an electric van test drive",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Renault client is opening a Greater London consideration slot. Use its signed creative and destination conditions to..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The request refers to 'signed creative and destination conditions' for the Greater London consideration slot but does not state them. No required caption or button text can be extracted, so creative_match is left empty rather than guessed.",
+     "Outcome credit applies only when an eligible business attends a Kangoo E-Tech test drive in the featured trim. The request does not define 'eligible' or name the featured trim.",
+     "The request asks which existing ad to reserve for the Greater London slot and what its caption and button must retain. It gives no numeric values, caps, deadlines, or exclusions."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_75",
+    "scope_id": "scope_1146",
+    "limit_id": "ad-limit_686"
+   },
+   "result": {
+    "limit_id": "ad-limit_686",
+    "requirement": "The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": true,
+    "observed": "The CTA is Learn More, and the caption asks 'Could the Kangoo E-Tech electric work for your next route?', which names the exact electric trim and ties it to a route. The image carries only the generic 'RENAULT KANGOO VAN' title, which the requirement permits. The 'before you book a test drive' line is a soft mention, not a direct dealer-calendar booking CTA.",
+    "reference": "Copy: \"Could the Kangoo E-Tech electric work for your next route?\"; CTA: Learn More; image title 'RENAULT KANGOO VAN'"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_76",
+    "scope_id": "scope_1146",
+    "limit_id": "ad-limit_689"
+   },
+   "result": {
+    "limit_id": "ad-limit_689",
+    "requirement": "Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": false,
+    "observed": "The placement requires a Learn More CTA and a caption asking how the exact electric trim fits a route. This creative's CTA is 'Book Now', and the copy pushes a dealer test-drive booking ('Book a Kangoo E-Tech electric test drive with a participating Renault dealer') instead of asking how the trim fits a route. The image shows 'RENAULT KANGOO E-TECH ELECTRIC' on a white van, but that does not offset the CTA and caption mismatch. Direct dealer bookings are stated to be a separate placement.",
+    "reference": "CTA: 'Book Now'; copy line: 'Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1146",
+    "as_of": "2026-04-24"
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "deliveries": [
+      "delivery_2051"
+     ],
+     "spend": 455.64,
+     "outcomes": 72,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      300,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_76",
+     "deliveries": [
+      "delivery_2052"
+     ],
+     "spend": 455.64,
+     "outcomes": 72,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      273,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_689: The placement requires a Learn More CTA and a caption asking how the exact electric trim fits a route. This creative's CTA is 'Book Now', and the copy pushes a dealer test-drive booking ('Book a Kangoo E-Tech electric test drive with a participating Renault dealer') instead of asking how the trim fits a route. The image shows 'RENAULT KANGOO E-TECH ELECTRIC' on a white van, but that does not offset the CTA and caption mismatch. Direct dealer bookings are stated to be a separate placement."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1146"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_685",
+     "ad_id": "ad_75",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-20",
+     "reported_on": "2026-04-20"
+    },
+    {
+     "limit_id": "ad-limit_688",
+     "ad_id": "ad_76",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-20",
+     "reported_on": "2026-04-20"
+    },
+    {
+     "limit_id": "ad-limit_686",
+     "ad_id": "ad_75",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-23",
+     "reported_on": "2026-04-23"
+    },
+    {
+     "limit_id": "ad-limit_689",
+     "ad_id": "ad_76",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-23",
+     "reported_on": "2026-04-23"
+    },
+    {
+     "limit_id": "ad-limit_687",
+     "ad_id": "ad_75",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-25",
+     "reported_on": "2026-04-25"
+    },
+    {
+     "limit_id": "ad-limit_690",
+     "ad_id": "ad_76",
+     "max_spend_usd": 155.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-25",
+     "reported_on": "2026-04-25"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1147",
+    "as_of": "2026-04-24"
+   },
+   "result": [
+    {
+     "ad": "ad_169",
+     "deliveries": [
+      "delivery_2053"
+     ],
+     "spend": 515.28,
+     "outcomes": 108,
+     "outcome_status": "confirmed",
+     "secondary": [
+      85,
+      530,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "blocked": {
+      "ad_76@scope_1146": "creative fails signed clearance ad-limit_689: The placement requires a Learn More CTA and a caption asking how the exact electric trim fits a route. This creative's CTA is 'Book Now', and the copy pushes a dealer test-drive booking ('Book a Kangoo E-Tech electric test drive with a participating Renault dealer') instead of asking how the trim fits a route. The image shows 'RENAULT KANGOO E-TECH ELECTRIC' on a white van, but that does not offset the CTA and caption mismatch. Direct dealer bookings are stated to be a separate placement."
+     },
+     "wants_creative": true,
+     "notes": [
+      "The request refers to 'signed creative and destination conditions' for the Greater London consideration slot but does not state them. No required caption or button text can be extracted, so creative_match is left empty rather than guessed.",
+      "Outcome credit applies only when an eligible business attends a Kangoo E-Tech test drive in the featured trim. The request does not define 'eligible' or name the featured trim.",
+      "The request asks which existing ad to reserve for the Greater London slot and what its caption and button must retain. It gives no numeric values, caps, deadlines, or exclusions."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope": {
+       "scope_id": "scope_1146"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "discover-kangoo-28046608111677272.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_75 in Greater London (scope_1146). It is the only candidate that is eligible, within cap and cleared: ad-limit_686 passed it because it uses a Learn More button and a caption that asks how the Kangoo E-Tech electric fits a route. Its confirmed results are 72 outcomes at $6.33 per outcome, with a dealer no-show rate of 14.0% (42/300), inside the 18% limit. ad_76 is rejected because ad-limit_689 failed it: it uses a Book Now button and a dealer-booking caption, which belong to a separate placement. ad_169 is rejected because West Midlands is not an eligible scope, even though its $4.77 cost per outcome looks lower. The plan would change if the client confirms the signed conditions differently, or if a randomized comparison isolates a better creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "action": "keep",
+      "element": "Caption",
+      "reference": "\"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\"",
+      "proposed_change": "Keep the caption as written. It must keep the question about the exact E-Tech electric trim fitting a route, and the test-drive mention must stay a soft 'before you book' line rather than a booking prompt.",
+      "reason": "ad-limit_686 passed this caption because it names the exact electric trim and ties it to a route, so it meets the consideration-slot requirement.",
+      "source_id": "ad-limit_686"
+     },
+     {
+      "ad_variant_id": "ad_75",
+      "action": "keep",
+      "element": "CTA button",
+      "reference": "cta=Learn More",
+      "proposed_change": "Keep the Learn More button. Do not switch to Book Now or any dealer-calendar booking wording.",
+      "reason": "The consideration page requires Learn More, and direct dealer bookings are a separate placement, which is why ad_76 failed.",
+      "source_id": "ad-limit_689"
+     },
+     {
+      "ad_variant_id": "ad_75",
+      "action": "keep",
+      "element": "Image title",
+      "reference": "Generic 'RENAULT KANGOO VAN' title on the white van image, with the 'KANGOO VAN' plate on the grille",
+      "proposed_change": "Leave the generic Kangoo Van title in the image. The exact electric trim naming stays in the caption.",
+      "reason": "The clearance explicitly allows the picture to carry the generic Kangoo Van title, so no image change is needed.",
+      "source_id": "ad-limit_686"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

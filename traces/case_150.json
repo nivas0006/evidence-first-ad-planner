@@ -1,0 +1,274 @@
+{
+ "case_id": "case_150",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-17",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_150"
+   },
+   "result": [
+    {
+     "scope_id": "scope_723",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 62.0,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_724",
+     "region": "Midwest",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for net contribution from retained eligible playsets. Which version sho..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Funding should use the available room in each approved market, only where delivery-level results support it.",
+     "Qualifying outcome counts only paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order).",
+     "Client objective is net_value, with a secondary limit of late_gift_delivery_rate <= 8.0%.",
+     "The latest performance deck credits one creative for net contribution from retained eligible playsets; the request asks which version to fund, where, and how much, and does not state any unit values, caps, minimums, or exclusions."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_723",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1414"
+     ],
+     "spend": 589.2,
+     "outcomes": 184,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      544,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1415"
+     ],
+     "spend": 589.2,
+     "outcomes": 136,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      660,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_723"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_184",
+     "ad_id": "ad_50",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    },
+    {
+     "limit_id": "ad-limit_185",
+     "ad_id": "ad_51",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_724",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1416"
+     ],
+     "spend": 626.0,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      903,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Funding should use the available room in each approved market, only where delivery-level results support it.",
+      "Qualifying outcome counts only paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order).",
+      "Client objective is net_value, with a secondary limit of late_gift_delivery_rate <= 8.0%.",
+      "The latest performance deck credits one creative for net contribution from retained eligible playsets; the request asks which version to fund, where, and how much, and does not state any unit values, caps, minimums, or exclusions."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_723"
+      },
+      "allocation_usd": 62
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_724"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 28
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg",
+     "dfa9769907_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_50 in Northeast (scope_723) at $62, its full cap, and ad_51 in Midwest (scope_724) at $35, its full cap. In Northeast, ad_50 has 184 confirmed retained-order outcomes at a $3.2 cost per outcome versus 136 at $4.33 for ad_51, and both are under the 8% late-delivery limit (5.88% vs 5.45%). Ad_51 is the only candidate in Midwest, so it gets that cap. It is under the limit at 5.43%, though at a higher $5.59 cost per outcome. $28 stays unallocated because ad_51 in Northeast (scope_723) is already at the scope cap and no other eligible candidate exists. No completed comparison exists, so the ad_50 advantage reflects delivery-level results, not proof that any single creative element drove it. A randomized test, or a Midwest result for ad_50, could change the plan.",
+    "findings": {
+     "none": "No completed comparison existed at cutoff, so no creative element can be credited. The deck's single-creative credit is not supported by a randomized test, and ad_50 vs ad_51 differs in product (Cozy Cottage vs Country Home), copy and media at once."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "Copy line about checking delivery",
+      "reference": "Copy: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "proposed_change": "Keep as is while it is funded in Northeast. Treat the delivery-check line as a hypothesis for the test, not a credited driver.",
+      "reason": "Ad_50 has the lower cost per outcome ($3.2) and a late-delivery rate of 5.88%, within the 8% limit. The delivery-check wording fits the late-gift limit, but no isolated comparison credits it.",
+      "source_id": "outcome-report_2977"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "edit",
+      "element": "Opening frame and product framing",
+      "reference": "Image detail: the opening frame shows the Country Home with the red roof, balcony and critter family on the lawn under the Calico Critters banner. The vertical cut shows a blurred house shot between snowflake-patterned red bands.",
+      "proposed_change": "In the vertical cut, replace the blurred house shot with a sharp, well-lit frame of the Country Home so the set is recognizable. Keep the \"See what comes in the set\" line.",
+      "reason": "The blurred vertical frame hides the product that the copy asks viewers to look at. Ad_51 has the higher cost per outcome in both scopes ($4.33 in Northeast, $5.59 in Midwest). This is a hypothesis to test, not a credited cause.",
+      "source_id": "outcome-report_2981"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

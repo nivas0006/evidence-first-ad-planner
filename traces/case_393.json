@@ -1,0 +1,283 @@
+{
+ "case_id": "case_393",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_393"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-01-30",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary": "kit_eligibility_rejection_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "chars": 644,
+    "title": "# IKEA \u00b7 Get the free wall-anchoring kit"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_393"
+   },
+   "result": [
+    {
+     "scope_id": "scope_129",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Dresser owners looking up anchoring instructions",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_130",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Dresser owners looking up anchoring instructions",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in verified eligible kit requests. What can we claim..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Count each eligible wall-anchoring kit request only once, and only after fulfillment confirms it (deduplicated, fulfillment-confirmed outcomes).",
+     "The request asks what can be claimed from a single creative edit and where it could be repeated. It sets no budget, cap, minimum, test or placement-creative rule."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_129",
+    "as_of": "2026-01-30"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_526"
+     ],
+     "spend": 464.45,
+     "outcomes": 60,
+     "outcome_status": "confirmed",
+     "secondary": [
+      45,
+      420,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_144",
+     "deliveries": [
+      "delivery_527"
+     ],
+     "spend": 464.45,
+     "outcomes": 130,
+     "outcome_status": "confirmed",
+     "secondary": [
+      55,
+      505,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_130",
+    "as_of": "2026-01-30"
+   },
+   "result": [
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_528"
+     ],
+     "spend": 394.8,
+     "outcomes": 155,
+     "outcome_status": "confirmed",
+     "secondary": [
+      65,
+      600,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Count each eligible wall-anchoring kit request only once, and only after fulfillment confirms it (deduplicated, fulfillment-confirmed outcomes).",
+      "The request asks what can be claimed from a single creative edit and where it could be repeated. It sets no budget, cap, minimum, test or placement-creative rule."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_144",
+      "scope": {
+       "scope_id": "scope_129"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_393"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_01"
+     ],
+     "delivery_ids": [
+      "delivery_526"
+     ],
+     "spend_usd": 464.45,
+     "qualifying_outcomes": 60,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.74,
+     "secondary_numerator": 45,
+     "secondary_denominator": 420,
+     "secondary_rate_pct": 10.71,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_144"
+     ],
+     "delivery_ids": [
+      "delivery_527"
+     ],
+     "spend_usd": 464.45,
+     "qualifying_outcomes": 130,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.57,
+     "secondary_numerator": 55,
+     "secondary_denominator": 505,
+     "secondary_rate_pct": 10.89,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "free-kit-family-context-1336231831609815.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_144 in scope_129 (New York City), which has the lowest confirmed cost per outcome among fundable candidates ($3.57 vs $7.74 for ad_01) and a rejection rate of 10.89%, within the 12% limit. ad_01 is fundable and also within the limit, but it costs more per confirmed request. ad_05 (Chicago) has a lower cost per outcome but is excluded because scope_130 is not eligible, so it cannot be funded or used as evidence. A clean single-element claim would require a new randomized test that changes only the CTA label, with ad copy and everything else held fixed.",
+    "findings": {
+     "ab-test_393": "ad_144 (arm_02) had 130 confirmed eligible kit requests at $3.57 each and a 10.89% rejection rate (55/505). ad_01 (arm_01) had 60 requests at $7.74 each and a 10.71% rejection rate (45/420). Both arms met the 12% limit, and spend was equal at $464.45. The test is flagged as not isolating a single element. The CTA changed from \"Learn More\" to \"See Details\", but the ad_144 copy also added the line \"Check your dresser model before requesting the free anchoring kit.\" (the catalog check lists ad copy as varied too). So the improvement cannot be credited to the CTA edit alone. What we can claim is that the combined ad_144 variant (added model-check line plus \"See Details\") outperformed ad_01 in New York City with the same image, offer and spend. The CTA's individual contribution is unproven."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_144",
+      "action": "keep",
+      "element": "Combined variant: model-check opening line plus \"See Details\" CTA",
+      "reference": "Copy line: \"Check your dresser model before requesting the free anchoring kit.\"; CTA: See Details",
+      "proposed_change": "Keep ad_144 as the funded New York City variant and report the result as a bundle effect (copy line plus CTA), not as a CTA effect.",
+      "reason": "130 confirmed requests at $3.57 each with a 10.89% rejection rate, within the 12% limit, but the two edits are confounded.",
+      "source_id": "ab-test_393"
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "action": "edit",
+      "element": "Generic safety copy and image, only after an eligible scope is available",
+      "reference": "Copy: \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\"; image headline \"Anchoring furniture keeps homes safer\"",
+      "proposed_change": "If Chicago becomes eligible, borrow ad_144's model-check line (\"Check your dresser model before requesting the free anchoring kit.\") and the \"See Details\" CTA, then test the CTA alone against ad_05's current \"Learn More\" with copy held fixed.",
+      "reason": "ad_05 shows a low cost per outcome ($2.55) and a 10.83% rejection rate, but scope_130 is ineligible, so it is unfunded and its evidence is not comparable to the New York City test."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

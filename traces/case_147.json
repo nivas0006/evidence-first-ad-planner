@@ -1,0 +1,243 @@
+{
+ "case_id": "case_147",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_147"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-01-17",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "secondary": "qualified_demo_no_show_rate <= 20.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "chars": 733,
+    "title": "# Ramp \u00b7 Get finance teams to attend a Ramp AI-spend demo"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_147"
+   },
+   "result": [
+    {
+     "scope_id": "scope_391",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Finance leads trying to trace AI charges to teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_392",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Finance leads trying to trace AI charges to teams",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified dem..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Client optimizes for cost per attended qualified demo (attended_qualified_token_spend_demo).",
+     "Secondary limit: qualified demo no-show rate must be at most 20%.",
+     "Count one attended Token Spend Management demo per qualifying company (deduplicate by company).",
+     "The request is to decide which creative receives the next $130."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_391",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_909"
+     ],
+     "spend": 307.44,
+     "outcomes": 76,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      200,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 21.00% fails <= 20%"
+     ]
+    },
+    {
+     "ad": "ad_55",
+     "deliveries": [
+      "delivery_910"
+     ],
+     "spend": 307.44,
+     "outcomes": 56,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      100,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_392",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "deliveries": [
+      "delivery_911"
+     ],
+     "spend": 384.28,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      100,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Client optimizes for cost per attended qualified demo (attended_qualified_token_spend_demo).",
+      "Secondary limit: qualified demo no-show rate must be at most 20%.",
+      "Count one attended Token Spend Management demo per qualifying company (deduplicate by company).",
+      "The request is to decide which creative receives the next $130."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope": {
+       "scope_id": "scope_391"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-spend-visibility-29895819873336825.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_55 in scope_391 (Northeast). It is the only fundable candidate: 56 confirmed outcomes at a $5.49 cost per outcome, and a 18.0% no-show rate (18/100), inside the 20% cap, with scope_391 cap of $130 matching the allocation. ad_54 in scope_391 has a lower cost per outcome ($4.05) but is rejected because its confirmed no-show rate is 21.0% (42/200), above the 20% limit. ad_54 in scope_392 (West Coast) looks best on paper ($3.84, 19.0%) but is rejected because the scope is not eligible. This plan would change if ad_54's no-show rate in scope_391 settled at or below 20%, or if scope_392 became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_55",
+      "action": "keep",
+      "element": "CTA and offer wording",
+      "reference": "Copy line: \"Explore it in a demo.\" with CTA \"Request a demo\"",
+      "proposed_change": "Keep the demo-oriented copy and CTA unchanged while it receives the $130.",
+      "reason": "It is the only variant inside the no-show limit with an eligible scope (18.0%, 18/100). No completed comparison isolated the CTA, so it is not credited as the cause of the result.",
+      "source_id": "outcome-report_1850"
+     },
+     {
+      "ad_variant_id": "ad_54",
+      "action": "edit",
+      "element": "CTA",
+      "reference": "CTA \"Learn More\" with copy \"See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"",
+      "proposed_change": "Consider pairing the ownership-tracing copy with a demo-request CTA, as ad_55 uses, before any future spend, to see whether no-shows fall under 20%. This is a hypothesis only; the two ads differ in several elements and no comparison isolated any.",
+      "reason": "ad_54 has more qualified outcomes at a lower cost per outcome ($4.05) in scope_391 but misses the limit at 21.0% no-show (42/200), so it is not fundable now.",
+      "source_id": "secondary-report_978"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "case_id": "case_72",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_72"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-21",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_72"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1097",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "First-time app shoppers browsing clothes with the welcome offer",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1098",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "First-time app shoppers browsing clothes with the welcome offer",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first..."
+   },
+   "result": {
+    "reference_delivery": "delivery_1984",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1097",
+    "as_of": "2026-11-21"
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_1981"
+     ],
+     "spend": 768.74,
+     "outcomes": 147,
+     "outcome_status": "confirmed",
+     "secondary": [
+      14,
+      224,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_1982"
+     ],
+     "spend": 768.74,
+     "outcomes": 119,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      406,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1098",
+    "as_of": "2026-11-21"
+   },
+   "result": [
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_1983"
+     ],
+     "spend": 905.38,
+     "outcomes": 217,
+     "outcome_status": "confirmed",
+     "secondary": [
+      63,
+      819,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "reference_delivery": "delivery_1984",
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope": {
+       "scope_id": "scope_1097"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_1984"
+   },
+   "result": "delivery_1984 (Meesho, peer, ad_91) ran 2026-11-10 in Hyderabad: $1387.82, 312970 impressions, 7098 clicks; reports: engagement_interaction=7868 (All counted interactions, including clicks and reactions. Reporting window 2026-10-28 through 2026-11-10.); first_paid_delivered_eligible_app_order=154 (Meesho campaign outcome. The first paid app order was delivered to an eligible new shopper.). Comparable benchmark: no because it is a Meesho peer ad; its scope (Hyderabad, First-time app shoppers browsing clothes with the welcome offer) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_85"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_85 as approved",
+     "B: ad_85 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Hyderabad audience at random. After both arms settle, switch to B only if it lowers cost per first paid delivered eligible app order and first order delivery failure rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apparel-first-order-2747340085716616.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

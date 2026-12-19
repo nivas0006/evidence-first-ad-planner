@@ -1,0 +1,285 @@
+{
+ "case_id": "case_318",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_318"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-11-07",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary": "invalid_estimate_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "chars": 701,
+    "title": "# Apple \u00b7 Get more shoppers to price a phone trade-in"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_318"
+   },
+   "result": [
+    {
+     "scope_id": "scope_156",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Phone owners checking an upgrade trade-in estimate",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18-24"
+    },
+    {
+     "scope_id": "scope_157",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Phone owners checking an upgrade trade-in estimate",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18-24"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count only the first completed trade-in estimate for a supported device and condition.",
+     "Request asks what can be claimed from a single creative edit credited with the improvement and where it could be repeated; the request states no test design, budget, caps, or required creative.",
+     "Client secondary limit: invalid_estimate_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_156",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_154",
+     "deliveries": [
+      "delivery_568"
+     ],
+     "spend": 574.98,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      696,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_567"
+     ],
+     "spend": 574.98,
+     "outcomes": 66,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      456,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_157",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_569"
+     ],
+     "spend": 488.7,
+     "outcomes": 180,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      522,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count only the first completed trade-in estimate for a supported device and condition.",
+      "Request asks what can be claimed from a single creative edit credited with the improvement and where it could be repeated; the request states no test design, budget, caps, or required creative.",
+      "Client secondary limit: invalid_estimate_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_154",
+      "scope": {
+       "scope_id": "scope_156"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_318"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_37"
+     ],
+     "delivery_ids": [
+      "delivery_567"
+     ],
+     "spend_usd": 574.98,
+     "qualifying_outcomes": 66,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 8.71,
+     "secondary_numerator": 32,
+     "secondary_denominator": 456,
+     "secondary_rate_pct": 7.02,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_154"
+     ],
+     "delivery_ids": [
+      "delivery_568"
+     ],
+     "spend_usd": 574.98,
+     "qualifying_outcomes": 150,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.83,
+     "secondary_numerator": 48,
+     "secondary_denominator": 696,
+     "secondary_rate_pct": 6.9,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "android-trade-in-1059952120380116.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_154 in scope_156 (California), the only eligible, fundable candidate with a confirmed result. It had 150 confirmed outcomes at $3.83 per outcome and a 6.9% invalid-estimate rate, within the 8% limit, and its cap is $155. ad_37 is also eligible and within the limit, but at $8.71 per outcome it is clearly more expensive than ad_154, so it gets no budget. ad_38 in scope_157 (New York) has the lowest cost per outcome at $2.71, but the scope is not eligible, so it is rejected and its result cannot be used. The plan would change if New York became eligible or if a repeat test did not reproduce the gap between the two arms.",
+    "findings": {
+     "ab-test_318": "In ab-test_318, ad_154 (arm_02) delivered 150 confirmed qualifying outcomes at $3.83 per outcome, with 48 of 696 invalid estimates (6.9%). ad_37 (arm_01) delivered 66 outcomes at $8.71, with 32 of 456 invalid (7.02%). Both arms spent $574.98 and both stayed within the 8% limit. The only difference was the added opening line, \"Check whether your Android model qualifies before starting an estimate.\" Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label and total spend were held fixed. Because this was a completed comparison that isolated one element, the improvement can be credited to the opening line. The claim is limited to this Android-to-iPhone 18 Pro trade-in creative in California (scope_156). The invalid-estimate rate did not worsen: 6.9% against 7.02%."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_154",
+      "action": "keep",
+      "element": "Opening eligibility line in the copy",
+      "reference": "Copy line: \"Check whether your Android model qualifies before starting an estimate.\"",
+      "proposed_change": "Keep the line unchanged as the lead of the ad copy in scope_156.",
+      "reason": "It is the only difference between the arms in ab-test_318, which had 150 outcomes at $3.83 against 66 at $8.71 with the invalid-estimate rate within limit.",
+      "source_id": "ab-test_318"
+     },
+     {
+      "ad_variant_id": "ad_38",
+      "action": "edit",
+      "element": "Opening line on the iPhone trade-in copy, for a later repeat once the scope is eligible",
+      "reference": "Copy line: \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\"",
+      "proposed_change": "Once scope_157 is eligible, test a model-qualification opening line, mirroring ad_154's \"Check whether your ... qualifies before starting an estimate\" line, against the current copy. Treat it as a hypothesis, not a proven result, until a randomized comparison confirms it.",
+      "reason": "The ab-test_318 result comes from the Android creative in California, so it cannot be assumed to transfer to the iPhone creative. ad_38's own results are not usable while scope_157 is ineligible."
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

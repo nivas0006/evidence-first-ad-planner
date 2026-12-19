@@ -1,0 +1,281 @@
+{
+ "case_id": "case_463",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_463"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-09-24",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_463"
+   },
+   "result": [
+    {
+     "scope_id": "scope_940",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 62.0,
+     "audience": "Air Monarch IV visitors who opened the size guide",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_941",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Air Monarch IV visitors who opened the size guide",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fu..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "An Air Monarch IV order counts as an outcome only once it is paid for, fulfilled, and kept through the return window.",
+     "Account note: use the available room in each approved market where delivery-level results support it.",
+     "Secondary limit: eligible Air Monarch IV return rate must be at most 10.0%.",
+     "Request asks which creative version to fund, where, and how much, based on the performance deck's credit for retained eligible orders."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_940",
+    "as_of": "2026-09-24"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_1753"
+     ],
+     "spend": 662.3,
+     "outcomes": 200,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      240,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_1754"
+     ],
+     "spend": 662.3,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      33,
+      440,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_940"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_358",
+     "ad_id": "ad_92",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-23",
+     "reported_on": "2026-09-23"
+    },
+    {
+     "limit_id": "ad-limit_359",
+     "ad_id": "ad_93",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-23",
+     "reported_on": "2026-09-23"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_941",
+    "as_of": "2026-09-24"
+   },
+   "result": [
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_1755"
+     ],
+     "spend": 703.7,
+     "outcomes": 110,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      189,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "An Air Monarch IV order counts as an outcome only once it is paid for, fulfilled, and kept through the return window.",
+      "Account note: use the available room in each approved market where delivery-level results support it.",
+      "Secondary limit: eligible Air Monarch IV return rate must be at most 10.0%.",
+      "Request asks which creative version to fund, where, and how much, based on the performance deck's credit for retained eligible orders."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_92",
+      "scope": {
+       "scope_id": "scope_940"
+      },
+      "allocation_usd": 62
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_941"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 28
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-on-and-off-field-1362780035846833.jpg",
+     "air-monarch-work-3422506447952881.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_92 in California (scope_940) at $62, its full cap, and ad_93 in New York (scope_941) at $35, its full cap; $28 stays unallocated because no other eligible room remains. ad_92 beats ad_93 in California on cost per retained eligible order (3.31 vs 4.73), and both candidates are under the 10% return limit (6.67% and 4.76%). ad_93 in California is not funded because California's cap is already used by the cheaper ad_92, and ad_93 is the only candidate in New York. The deck's credit for one creative is not backed by a completed comparison, so the ad_92 vs ad_93 gap reflects the whole creative (copy, CTA and image all differ) and cannot be credited to any single element. A randomized single-element test, or a change in caps or return rates, would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_92",
+      "action": "keep",
+      "element": "Whole creative as the California lead",
+      "reference": "copy line: \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"",
+      "proposed_change": "Keep unchanged in California while funded. Do not attribute its advantage to the copy, CTA or image alone.",
+      "reason": "Lowest cost per retained eligible order (3.31) with a 6.67% return rate, within the 10% limit. No completed comparison isolates any single element.",
+      "source_id": "outcome-report_3684"
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "action": "keep",
+      "element": "Whole creative as the New York option",
+      "reference": "copy line: \"Get the gear not afraid to put in the work. Nike Air Monarch IV\"",
+      "proposed_change": "Keep unchanged in New York, the only scope where it is funded.",
+      "reason": "Confirmed 110 outcomes at a 4.76% return rate, the lowest return rate among the candidates. Cost per outcome is 6.4 and no New York comparison exists against ad_92.",
+      "source_id": "outcome-report_3688"
+     },
+     {
+      "ad_variant_id": "ad_93",
+      "action": "new",
+      "element": "Image and copy pairing",
+      "reference": "image: all-black Air Monarch IV with black laces and swoosh; copy line \"Get the gear not afraid to put in the work.\"",
+      "proposed_change": "Draft a follow-up variant that keeps the black work-shoe image and copy but swaps the CTA from \"See available sizes\" to \"Shop Now\", so a later randomized test can isolate the CTA.",
+      "reason": "The two ads differ in CTA, copy and image, so nothing is isolated yet. A one-element change gives future budget decisions a credible basis.",
+      "source_id": "outcome-report_3686"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

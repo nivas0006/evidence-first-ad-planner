@@ -1,0 +1,597 @@
+{
+ "case_id": "case_27",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_27"
+   },
+   "result": {
+    "budget": 197.0,
+    "as_of": "2026-06-27",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 7.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_27"
+   },
+   "result": [
+    {
+     "scope_id": "scope_07",
+     "region": "Massachusetts",
+     "eligible": 1,
+     "max_spend_usd": 86.0,
+     "audience": "eligible Coastal Collection shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_120",
+     "region": "Madrid",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "audio shoppers comparing headphones for travel",
+     "os": "iOS",
+     "language": "es-ES",
+     "age_band": "25\u201354"
+    },
+    {
+     "scope_id": "scope_26",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 84.0,
+     "audience": "eligible Coastal Collection shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_49",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible Coastal Collection shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18\u201324"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Bose finance wants the Coastal Collection reservations justified after returns. Pick the funded New York and Massachuset..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The request refers to 'the stated unit value' but gives no number, so no unit values are reported.",
+     "Fund only the New York and Massachusetts variants, and report observed net contribution for each after returns.",
+     "Show the dollar impact of reversing one credited order in each selected historical cohort.",
+     "A qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product that is retained after returns.",
+     "Secondary limit from the client objective: Coastal Collection return rate must be 7.0% or lower."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_07",
+    "as_of": "2026-06-27"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_446"
+     ],
+     "spend": 52.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      15,
+      "confirmed"
+     ],
+     "cap": 86.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_445"
+     ],
+     "spend": 68.0,
+     "outcomes": 18,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      22,
+      "confirmed"
+     ],
+     "cap": 86.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 18.18% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_125",
+     "deliveries": [
+      "delivery_447"
+     ],
+     "spend": 78.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      12,
+      "pending"
+     ],
+     "cap": 86.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_126",
+     "deliveries": [
+      "delivery_448"
+     ],
+     "spend": 74.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      10,
+      "confirmed"
+     ],
+     "cap": 86.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 10.00% fails <= 7%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_120",
+    "as_of": "2026-06-27"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_444"
+     ],
+     "spend": 81.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_441"
+     ],
+     "spend": 64.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.44% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_125",
+     "deliveries": [
+      "delivery_442"
+     ],
+     "spend": 58.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_126",
+     "deliveries": [
+      "delivery_443"
+     ],
+     "spend": 65.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_26",
+    "as_of": "2026-06-27"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_439"
+     ],
+     "spend": 70.0,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      13,
+      "pending"
+     ],
+     "cap": 84.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_438"
+     ],
+     "spend": 52.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      17,
+      "confirmed"
+     ],
+     "cap": 84.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_125",
+     "deliveries": [
+      "delivery_440"
+     ],
+     "spend": 75.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      11,
+      "confirmed"
+     ],
+     "cap": 84.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 9.09% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_126",
+     "deliveries": [
+      "delivery_437"
+     ],
+     "spend": 71.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      23,
+      "confirmed"
+     ],
+     "cap": 84.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.39% fails <= 7%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_49",
+    "as_of": "2026-06-27"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_451"
+     ],
+     "spend": 71.0,
+     "outcomes": 23,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_452"
+     ],
+     "spend": 76.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_125",
+     "deliveries": [
+      "delivery_449"
+     ],
+     "spend": 59.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      33,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.18% fails <= 7%"
+     ]
+    },
+    {
+     "ad": "ad_126",
+     "deliveries": [
+      "delivery_450"
+     ],
+     "spend": 52.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 197.0,
+    "constraints": {
+     "notes": [
+      "The request refers to 'the stated unit value' but gives no number, so no unit values are reported.",
+      "Fund only the New York and Massachusetts variants, and report observed net contribution for each after returns.",
+      "Show the dollar impact of reversing one credited order in each selected historical cohort.",
+      "A qualifying outcome is a paid, fulfilled order for a featured Coastal Collection product that is retained after returns.",
+      "Secondary limit from the client objective: Coastal Collection return rate must be 7.0% or lower."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_26"
+      },
+      "allocation_usd": 84
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_07"
+      },
+      "allocation_usd": 86
+     }
+    ],
+    "unallocated": 27
+   }
+  },
+  {
+   "step": 11,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_445"
+   },
+   "result": [
+    {
+     "id": "video-segment_339",
+     "window": "00:00\u201300:01.7",
+     "cta_per_100": 0.51,
+     "retention": 71.33
+    },
+    {
+     "id": "video-segment_340",
+     "window": "00:01.7\u201300:05.533",
+     "cta_per_100": 0.58,
+     "retention": 57.78
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_448"
+   },
+   "result": [
+    {
+     "id": "video-segment_341",
+     "window": "00:00\u201300:01.7",
+     "cta_per_100": 0.96,
+     "retention": 86.73
+    },
+    {
+     "id": "video-segment_342",
+     "window": "00:01.7\u201300:05.533",
+     "cta_per_100": 0.89,
+     "retention": 61.86
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_438"
+   },
+   "result": [
+    {
+     "id": "video-segment_333",
+     "window": "00:00\u201300:01.7",
+     "cta_per_100": 0.34,
+     "retention": 81.89
+    },
+    {
+     "id": "video-segment_334",
+     "window": "00:01.7\u201300:05.533",
+     "cta_per_100": 0.56,
+     "retention": 61.06
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_437"
+   },
+   "result": [
+    {
+     "id": "video-segment_331",
+     "window": "00:00\u201300:01.7",
+     "cta_per_100": 0.87,
+     "retention": 76.81
+    },
+    {
+     "id": "video-segment_332",
+     "window": "00:01.7\u201300:05.533",
+     "cta_per_100": 1.7,
+     "retention": 58.49
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "coastal-sport-open-earbuds-2400310990780695.jpg",
+     "f5d835f72d_0.jpg",
+     "f5d835f72d_1700.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 16,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

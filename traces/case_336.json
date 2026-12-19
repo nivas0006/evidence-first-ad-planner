@@ -1,0 +1,290 @@
+{
+ "case_id": "case_336",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_336"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-09-19",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "install_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_336"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1245",
+     "region": "designated area A",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Adult football fans checking the fantasy contest format",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1246",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Adult football fans checking the fantasy contest format",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1247",
+     "region": "designated area B",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Adult football fans checking the fantasy contest format",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2191"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Objective is cost per outcome; a qualifying outcome is one eligible first app open following a new install attributed to the ad.",
+     "Secondary limit: install eligibility rejection rate must be at most 5.0%.",
+     "Use delivery_2191 as the reference extract for this review.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1245",
+    "as_of": "2026-09-19"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_2191"
+     ],
+     "spend": 700.38,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1246",
+    "as_of": "2026-09-19"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_2188"
+     ],
+     "spend": 741.6,
+     "outcomes": 171,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      351,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_2189"
+     ],
+     "spend": 741.6,
+     "outcomes": 135,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      432,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1247",
+    "as_of": "2026-09-19"
+   },
+   "result": [
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_2190"
+     ],
+     "spend": 873.45,
+     "outcomes": 261,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      1251,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "reference_delivery": "delivery_2191",
+     "notes": [
+      "Objective is cost per outcome; a qualifying outcome is one eligible first app open following a new install attributed to the ad.",
+      "Secondary limit: install eligibility rejection rate must be at most 5.0%.",
+      "Use delivery_2191 as the reference extract for this review.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "scope": {
+       "scope_id": "scope_1246"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2191"
+   },
+   "result": "delivery_2191 (DraftKings, campaign, ad_63) ran 2026-08-18 in designated area A: $700.38, 73881 impressions, 1791 clicks; reports: landing_engaged_session=450 (Engaged sessions. The final day is a partial export. Reporting window 2026-08-12 through 2026-08-18.); landing_page_session=8703 (Session denominator for this dashboard. The final day is incomplete.). Comparable benchmark: no because it reports landing_engaged_session, landing_page_session rather than eligible attributed first app open; its scope (designated area A, Adult football fans checking the fantasy contest format) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "battle-royale-app-1697032385453118.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_63 in scope_1246, which is eligible and capped at $140. It has the lowest confirmed cost per outcome among fundable options ($4.34 vs $5.49 for ad_64 in the same scope), and its install rejection rate (2.56%) is within the 5% limit. ad_64 in scope_1246 is fundable but costs more per outcome, so it gets nothing. ad_64 in scope_1247 looks cheapest ($3.35) but the scope is not eligible, so it is excluded. ad_63 in scope_1245 is excluded because the scope is not eligible and its outcome and secondary metrics were unavailable at cutoff. The ad_63 vs ad_64 gap is not a completed randomized comparison, so no creative element can be credited. Results from a newly eligible scope, or a completed isolated test, would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_63",
+      "action": "keep",
+      "element": "Ad copy and Battle Royale key art",
+      "reference": "Copy line: \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\"",
+      "proposed_change": "Keep the copy and the Battle Royale title-card image as they are in scope_1246. Do not credit any single element for the lower cost per outcome, because no isolating comparison has been completed.",
+      "reason": "ad_63 has the lowest confirmed cost per outcome among fundable options ($4.34) and its rejection rate (2.56%) is within the limit. The ad names the format and ties the open to the app.",
+      "source_id": "outcome-report_4597"
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "action": "keep",
+      "element": "Copy line aimed at new users, as a possible later test variant",
+      "reference": "Copy line: \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\"",
+      "proposed_change": "Leave ad_64 unfunded for now and hold the copy for a future randomized test against ad_63 if the client asks for one.",
+      "reason": "ad_64 costs more per outcome ($5.49) in the same eligible scope, though its rejection rate (2.08%) is within the limit. The ads differ in both copy and image, so the gap cannot be attributed to either.",
+      "source_id": "outcome-report_4599"
+     }
+    ],
+    "peer_note": "delivery_2191 is not a fair benchmark: it reports landing_engaged_session and landing_page_session rather than eligible attributed first app opens, and its scope (designated area A, scope_1245) is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "case_id": "case_634",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_634"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-11-04",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "secondary": "invalid_estimate_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "chars": 701,
+    "title": "# Apple \u00b7 Get more shoppers to price a phone trade-in"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_634"
+   },
+   "result": [
+    {
+     "scope_id": "scope_653",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "iPhone shoppers who opened a trade-in quote",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before ..."
+   },
+   "result": {
+    "min_outcomes": 8
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 8,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Decision is to commit the last $155 today (cutoff 2026-11-04).",
+     "Plan is wanted before the booking deadline, but no specific date is stated.",
+     "Require at least 8 confirmed outcomes before funding an unproven option.",
+     "Outcome definition: count the first completed trade-in estimate for a supported device and condition.",
+     "Client objective is cost per outcome, with invalid_estimate_rate <= 8.0% as a secondary limit."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_653",
+    "as_of": "2026-11-04"
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "deliveries": [
+      "delivery_1310"
+     ],
+     "spend": 94.36,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      97,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_38",
+     "deliveries": [
+      "delivery_1311"
+     ],
+     "spend": 94.36,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      5,
+      91,
+      "confirmed"
+     ],
+     "cap": 77.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_653"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_129",
+     "ad_id": "ad_38",
+     "max_spend_usd": 77.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-11-03",
+     "reported_on": "2026-11-03"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 155.0,
+    "constraints": {
+     "min_outcomes": 8,
+     "notes": [
+      "Decision is to commit the last $155 today (cutoff 2026-11-04).",
+      "Plan is wanted before the booking deadline, but no specific date is stated.",
+      "Require at least 8 confirmed outcomes before funding an unproven option.",
+      "Outcome definition: count the first completed trade-in estimate for a supported device and condition.",
+      "Client objective is cost per outcome, with invalid_estimate_rate <= 8.0% as a secondary limit."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope": {
+       "scope_id": "scope_653"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "android-trade-in-1059952120380116.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_37 in scope_653 (California). It has 19 confirmed outcomes at $4.97 per outcome, and its invalid-estimate rate is 6.19% (6 of 97), inside the 8% limit. ad_38 in the same scope is also eligible and within the limit (5.49%), but its cost per outcome is $9.44 on 10 confirmed outcomes, roughly double ad_37's, so it gets no budget. Nothing was rejected for limit, pending status, or eligibility; ad_38 loses on cost alone, and its $77 cap would also have limited how much it could absorb. No completed comparison exists, so the gap between the ads is not credited to any single creative element. The plan would change if a randomized test isolated an element, or if ad_37's invalid-estimate rate moved above 8% once more outcomes settled.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_37",
+      "action": "keep",
+      "element": "Copy and CTA pairing",
+      "reference": "copy line: \"Save on a new iPhone 18 Pro by trading in your Android phone.\" with CTA \"Check trade-in value\"",
+      "proposed_change": "Keep the copy, CTA and image unchanged while the budget runs.",
+      "reason": "This is the funded ad, with 19 confirmed outcomes at $4.97 and a 6.19% invalid-estimate rate. The pack has no isolating comparison, so we do not attribute its result to the copy, CTA or image.",
+      "source_id": "outcome-report_2761"
+     },
+     {
+      "ad_variant_id": "ad_38",
+      "action": "edit",
+      "element": "CTA wording",
+      "reference": "CTA \"Shop Now\" against the copy line \"Check the trade-in estimate for your current iPhone based on its model and condition.\"",
+      "proposed_change": "In a future round, test changing the CTA to \"Check trade-in value\" with the copy and image held fixed.",
+      "reason": "The CTA \"Shop Now\" does not match the copy, which asks people to check a trade-in estimate. This is a hypothesis only, since ad_38's $9.44 cost per outcome is not tied to the CTA by any completed comparison.",
+      "source_id": "outcome-report_2759"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

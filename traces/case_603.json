@@ -1,0 +1,313 @@
+{
+ "case_id": "case_603",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_603"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-12-19",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "stock_related_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_603"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1050",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Holiday hosts checking Red Bull multipack availability",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1051",
+     "region": "Greater London",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Holiday hosts checking Red Bull multipack availability",
+     "os": "web",
+     "language": "en-GB",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1052",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Holiday hosts checking Red Bull multipack availability",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? E..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome counting rule: count each paid order for the featured multipack only once it is fulfilled.",
+     "Client secondary limit: stock_related_cancellation_rate must be <= 8.0%.",
+     "The request asks which breakdown matters for explaining where the next spend is most efficient. No specific breakdown is named in the text."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1050",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_1911"
+     ],
+     "spend": 430.25,
+     "outcomes": 85,
+     "outcome_status": "confirmed",
+     "secondary": [
+      50,
+      935,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_1912"
+     ],
+     "spend": 430.25,
+     "outcomes": 45,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      375,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1051",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_1913"
+     ],
+     "spend": 430.25,
+     "outcomes": 40,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      432,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_1914"
+     ],
+     "spend": 430.25,
+     "outcomes": 105,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      465,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1052",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_1915"
+     ],
+     "spend": 1147.35,
+     "outcomes": 100,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      455,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_1916"
+     ],
+     "spend": 812.7,
+     "outcomes": 145,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      690,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "notes": [
+      "Outcome counting rule: count each paid order for the featured multipack only once it is fulfilled.",
+      "Client secondary limit: stock_related_cancellation_rate must be <= 8.0%.",
+      "The request asks which breakdown matters for explaining where the next spend is most efficient. No specific breakdown is named in the text."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_1050"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a93d2c835c_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_67 in scope_1050 (Greater London). It is the only fundable candidate with a confirmed result: 85 fulfilled featured multipack orders at $5.06 per outcome, with stock-related cancellations at 5.35% (50/935), inside the 8% limit. ad_68 in scope_1050 is also eligible and within the limit, but its $9.56 cost per outcome is much higher, so it gets nothing. The other four candidates are rejected because scope_1051 and scope_1052 are not eligible, even though ad_68 shows lower cost per outcome there ($4.10 and $5.60). No completed comparisons exist, so the gap between ad_67 and ad_68 cannot be credited to any single creative element. The breakdown that matters is ad by scope, because the same ad's cost per outcome changes sharply between scopes (ad_67 is $5.06 in scope_1050 and $10.76 in scope_1051). The plan would change if scope_1051 or scope_1052 became eligible, since ad_68 looks cheaper there, or if the cancellation rate in scope_1050 rose toward 8%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\"",
+      "proposed_change": "Run unchanged in scope_1050. No edit is justified because no completed comparison isolated any element.",
+      "reason": "It has the best eligible cost per outcome (5.06) and stays within the stock-cancellation limit (5.35%). Its copy differs from ad_68's, but the pack does not show that the copy caused the gap.",
+      "source_id": "outcome-report_4018"
+     },
+     {
+      "ad_variant_id": "ad_68",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\"",
+      "proposed_change": "Do not fund now. Keep it available in case scope_1051 or scope_1052 become eligible, where it showed lower cost per outcome.",
+      "reason": "In scope_1050 its cost per outcome is 9.56 against 5.06 for ad_67. Its results in the ineligible scopes (outcome-report_4024, outcome-report_4028) cannot be used for allocation today.",
+      "source_id": "outcome-report_4020"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

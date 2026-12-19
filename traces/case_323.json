@@ -1,0 +1,258 @@
+{
+ "case_id": "case_323",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_323"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-01-29",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "secondary": "kit_eligibility_rejection_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "chars": 644,
+    "title": "# IKEA \u00b7 Get the free wall-anchoring kit"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_323"
+   },
+   "result": [
+    {
+     "scope_id": "scope_490",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "eligible dresser owners",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_491",
+     "region": "Toronto",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible dresser owners",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget is $120 remaining for eligible New York City anchoring kit requests.",
+     "Count one eligible request per household within a seven-day window.",
+     "For each delivery, the latest signed seven-day reconciliation available at the 2026-01-29 cutoff replaces earlier signed snapshots.",
+     "The dashboard has a newer result than the eligibility team's signed seven-day reconciliation; the request states no rule that makes the unsigned dashboard figure replace the signed one.",
+     "A dashboard export marked operational can help explain demand, but it is not stated as a source of counts for the plan.",
+     "Count each eligible wall-anchoring kit request once, only after fulfillment confirms it.",
+     "Qualifying outcome is confirmed_eligible_kit_request; the secondary limit is kit_eligibility_rejection_rate <= 12.0%.",
+     "The request asks which creative should get the money and which reported counts support the plan."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_490",
+    "as_of": "2026-01-29"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_1061"
+     ],
+     "spend": 111.83,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      129,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_05",
+     "deliveries": [
+      "delivery_1062"
+     ],
+     "spend": 111.83,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      10,
+      104,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_491",
+    "as_of": "2026-01-29"
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "deliveries": [
+      "delivery_1063"
+     ],
+     "spend": 111.83,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      93,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Budget is $120 remaining for eligible New York City anchoring kit requests.",
+      "Count one eligible request per household within a seven-day window.",
+      "For each delivery, the latest signed seven-day reconciliation available at the 2026-01-29 cutoff replaces earlier signed snapshots.",
+      "The dashboard has a newer result than the eligibility team's signed seven-day reconciliation; the request states no rule that makes the unsigned dashboard figure replace the signed one.",
+      "A dashboard export marked operational can help explain demand, but it is not stated as a source of counts for the plan.",
+      "Count each eligible wall-anchoring kit request once, only after fulfillment confirms it.",
+      "Qualifying outcome is confirmed_eligible_kit_request; the secondary limit is kit_eligibility_rejection_rate <= 12.0%.",
+      "The request asks which creative should get the money and which reported counts support the plan."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_05",
+      "scope": {
+       "scope_id": "scope_490"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_05 in New York City (scope_490, delivery_1062). It has 17 confirmed eligible kit requests at $6.58 per outcome, and 10 of 104 requests were rejected (9.62%), inside the 12% limit. The supporting counts are outcome-report_2199 and secondary-report_1131. Both are confirmed reports, and I did not substitute the newer unsigned dashboard figure. ad_01 in New York City is fundable but costlier at $8.60 per outcome from 13 confirmed requests (outcome-report_2200, secondary-report_1130; 9.3% rejection). ad_01 in Toronto (scope_491) shows 28 outcomes at $3.99, but it is rejected because the scope is not eligible, so those counts do not support this plan. The plan would change if a later signed seven-day reconciliation altered the delivery_1062 or delivery_1061 counts, or if the rejection rate rose above 12%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_05",
+      "action": "edit",
+      "element": "Copy",
+      "reference": "\"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\"",
+      "proposed_change": "Replace the three repeated safety lines with one line that names the action, for example \"Request your free wall-anchoring kit\", and keep the Learn More CTA. Because the copy never mentions a free kit or an eligibility check, confirm the kit offer and who qualifies on the landing page so that rejections stay low.",
+      "reason": "The copy is repetitive and gives no request step. It still produced the lowest cost per confirmed request, 9.62% rejection. No completed comparison isolated copy, so no credit is assigned to it; this is a hypothesis to test later, not a funded change.",
+      "source_id": "outcome-report_2199"
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "action": "keep",
+      "element": "Image",
+      "reference": "Image: white dresser with drawers pulled open and tipping forward, a stuffed toy on top, and a woman in a red cardigan gesturing beside it (wall-anchoring-general image)",
+      "proposed_change": "Keep the tipping-dresser image as is while the plan runs.",
+      "reason": "It shows the tip-over risk concretely. The ad performed well, but the image was not isolated in any comparison, so it is not credited as the cause.",
+      "source_id": "secondary-report_1131"
+     },
+     {
+      "ad_variant_id": "ad_01",
+      "action": "keep",
+      "element": "Copy",
+      "reference": "\"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"",
+      "proposed_change": "Do not fund it now. Retain this line, which states the eligibility check and the free kit, as a candidate for a later controlled copy test against ad_05.",
+      "reason": "It cost more per confirmed request in New York City ($8.60 vs $6.58) with a similar rejection rate (9.3%). The ads differ in both copy and image, so the gap cannot be attributed to either one.",
+      "source_id": "outcome-report_2200"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

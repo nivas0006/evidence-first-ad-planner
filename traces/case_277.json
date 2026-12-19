@@ -1,0 +1,295 @@
+{
+ "case_id": "case_277",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_277"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-11-15",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "secondary": "workflow_verification_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "chars": 752,
+    "title": "# GitHub \u00b7 Get more teams to complete a first GitHub Copilot app workflow"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_277"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1206",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Maintainers trying the assigned workflow in a practice organization",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1207",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Maintainers trying the assigned workflow in a practice organization",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1208",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Maintainers trying the assigned workflow in a practice organization",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2139"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {
+     "ad_139": false,
+     "ad_140": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2139 as the reference extract for this review.",
+     "Count an outcome only if it is the first assigned workflow after an attributed new install and its output matches the expected result.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. It gives no benchmark figures, so none are assumed.",
+     "Secondary limit from the client objective: workflow_verification_failure_rate <= 12.0%.",
+     "The request states no required creative, so creative_match is false for both ads by default."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1206",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_2139"
+     ],
+     "spend": 408.84,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1207",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "deliveries": [
+      "delivery_2136"
+     ],
+     "spend": 432.9,
+     "outcomes": 96,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      228,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_2137"
+     ],
+     "spend": 432.9,
+     "outcomes": 72,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      384,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1208",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    {
+     "ad": "ad_140",
+     "deliveries": [
+      "delivery_2138"
+     ],
+     "spend": 509.94,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      654,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "reference_delivery": "delivery_2139",
+     "notes": [
+      "Use delivery_2139 as the reference extract for this review.",
+      "Count an outcome only if it is the first assigned workflow after an attributed new install and its output matches the expected result.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. It gives no benchmark figures, so none are assumed.",
+      "Secondary limit from the client objective: workflow_verification_failure_rate <= 12.0%.",
+      "The request states no required creative, so creative_match is false for both ads by default."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope": {
+       "scope_id": "scope_1207"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2139"
+   },
+   "result": "delivery_2139 (GitHub, campaign, ad_139) ran 2026-10-14 in Northeast: $408.84, 38466 impressions, 1764 clicks; reports: outbound_click=1764 (Paid outbound clicks. Reporting window 2026-10-08 through 2026-10-14.). Comparable benchmark: no because it reports outbound_click rather than first verified assigned workflow after install; its scope (Northeast, Maintainers trying the assigned workflow in a practice organization) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "95aadc288e_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_139 in scope_1207 (Northeast), which is eligible, has a $130 cap, and has confirmed results: 96 qualifying outcomes at $4.51 per outcome, with a 10.53% verification failure rate (24 of 228), inside the 12% limit. ad_140 in scope_1207 also meets the limit (9.38%) but costs more per outcome at $6.01, so it receives nothing. ad_140 in scope_1208 has the lowest cost per outcome at $3.27 and passes the limit at 9.17%, but the scope is not eligible, so it cannot be funded. ad_139 in scope_1206 is rejected because the scope is not eligible and its outcome and secondary data were unavailable at the cutoff. The plan would change if scope_1208 became eligible, or if a randomized comparison isolated a single creative element, since no comparison has been completed and the ad_139 vs ad_140 gap cannot be credited to any one element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_139",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\" CTA: Download",
+      "proposed_change": "Keep as is for the funded scope. Do not attribute its lower cost per outcome to the release-notes wording, because the ads differ in more than one element and no test isolated any of them.",
+      "reason": "It is the funded ad, with confirmed cost per outcome of $4.51 and a 10.53% failure rate, within the 12% limit.",
+      "source_id": "outcome-report_4486"
+     },
+     {
+      "ad_variant_id": "ad_140",
+      "action": "edit",
+      "element": "Copy: verification step",
+      "reference": "\"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\"",
+      "proposed_change": "Hold this ad back from funding for now. If it is revisited, name the specific workflow in the copy, as ad_139 does with \"the release-notes workflow\", and run that as a controlled comparison rather than assume it helps.",
+      "reason": "It costs $6.01 per outcome in scope_1207 versus $4.51 for ad_139, though it has a lower failure rate (9.38%). The difference is not attributable to any one element without a test.",
+      "source_id": "outcome-report_4488"
+     }
+    ],
+    "peer_note": "delivery_2139 is not a fair benchmark: it reports paid outbound clicks (1764) rather than first verified assigned workflows after install, and its Northeast scope is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

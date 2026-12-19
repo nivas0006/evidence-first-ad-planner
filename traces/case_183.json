@@ -1,0 +1,313 @@
+{
+ "case_id": "case_183",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_183"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-19",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_183"
+   },
+   "result": [
+    {
+     "scope_id": "scope_749",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_750",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_751",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Gift buyers who saved a Calico Critters playset",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligibl..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count only paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+     "Request asks which breakdown matters for allocating the next spend, but names no specific breakdown or numeric rule.",
+     "Client objective is net_value with a secondary limit of late_gift_delivery_rate <= 8.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_749",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1461"
+     ],
+     "spend": 606.42,
+     "outcomes": 132,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      336,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1462"
+     ],
+     "spend": 606.42,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      306,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_750",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1463"
+     ],
+     "spend": 606.42,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      996,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1464"
+     ],
+     "spend": 606.42,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      396,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_751",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_1465"
+     ],
+     "spend": 1617.0,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      390,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_1466"
+     ],
+     "spend": 1145.4,
+     "outcomes": 204,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      258,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "notes": [
+      "Outcome definition: count only paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+      "Request asks which breakdown matters for allocating the next spend, but names no specific breakdown or numeric rule.",
+      "Client objective is net_value with a secondary limit of late_gift_delivery_rate <= 8.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope": {
+       "scope_id": "scope_749"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "06ffbdcf87_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_50 in scope_749 (Northeast). It is the only fundable candidate with the lowest cost per retained order, $4.59 on 132 confirmed outcomes, and its late-gift-delivery rate of 3.57% is inside the 8% limit. ad_51 in scope_749 is also fundable at $7.22 per order and 5.88% late, but it costs more per order, so it gets nothing. Both scope_750 candidates have no spend clearance (cap $0), so they are rejected even though ad_51 there shows $3.89 per order. Both scope_751 (Midwest) candidates are rejected because the scope is not eligible. The breakdown that matters is ad by eligible, cleared scope, since the same ad's cost per order ranges from $4.59 to $10.78 across scopes. Clearance for scope_750 would change the plan. No completed comparison exists, so these differences cannot be credited to any creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "copy: delivery-check line",
+      "reference": "\"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "proposed_change": "Keep the copy unchanged on the funded ad_50 x scope_749 line. Do not credit the delivery line or any other element for the result, because no randomized comparison isolated one.",
+      "reason": "ad_50 in scope_749 has the best cost per retained order ($4.59) and a late-delivery rate of 3.57%, under the 8% limit. The delivery prompt fits the late-gift limit, but this is a hypothesis only.",
+      "source_id": "outcome-report_3074"
+     },
+     {
+      "ad_variant_id": "ad_50",
+      "action": "keep",
+      "element": "opening frame: logo and cottage",
+      "reference": "Opening frame: the Calico Critters logo banner over the red-roofed Cozy Cottage, with the critter family lined up on the lawn in front",
+      "proposed_change": "No change. Keep the cottage and the critter family in frame as the product-identification shot.",
+      "reason": "The frame shows the exact playset the copy names, which supports the eligible-playset outcome definition. This is a consistency check, not a tested lift.",
+      "source_id": "secondary-report_1530"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

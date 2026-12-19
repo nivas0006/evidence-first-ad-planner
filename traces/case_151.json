@@ -1,0 +1,252 @@
+{
+ "case_id": "case_151",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_151"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-21",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_151"
+   },
+   "result": [
+    {
+     "scope_id": "scope_394",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Shoppers looking for Bose Coastal Collection stock",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_395",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers looking for Bose Coastal Collection stock",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection o..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget to allocate: the next $155.",
+     "Objective is net contribution (net_value) from retained Coastal Collection orders, after accounting for returns.",
+     "Qualifying outcome: paid, fulfilled orders for a featured Coastal Collection product, net of returns.",
+     "Secondary limit: Coastal Collection return rate must be at most 8%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_394",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_914"
+     ],
+     "spend": 541.24,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      400,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 9.00% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_915"
+     ],
+     "spend": 541.24,
+     "outcomes": 77,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      300,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_395",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_916"
+     ],
+     "spend": 676.55,
+     "outcomes": 154,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      600,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Budget to allocate: the next $155.",
+      "Objective is net contribution (net_value) from retained Coastal Collection orders, after accounting for returns.",
+      "Qualifying outcome: paid, fulfilled orders for a featured Coastal Collection product, net of returns.",
+      "Secondary limit: Coastal Collection return rate must be at most 8%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope": {
+       "scope_id": "scope_394"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "f5d835f72d_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_124 in scope_394 (New York). It is the only candidate that clears every check: eligible scope, confirmed outcomes (77) and a confirmed return rate of 6.0% (18/300), within the 8% cap. ad_123 in scope_394 is rejected because its return rate is 9.0% (36/400), which breaks the 8% limit, even though its cost per order is lower (4.83 vs 7.03). ad_123 in scope_395 (Massachusetts) is rejected because the scope is not eligible, so its 7.0% return rate does not matter. The plan would change if ad_123's return rate fell to 8% or below on settled orders, or if scope_395 became eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_124",
+      "action": "edit",
+      "element": "Primary copy",
+      "reference": "\"Limited-edition Coastal Collection. Limited-edition Coastal Collection\"",
+      "proposed_change": "Remove the duplicated sentence and use the space for one concrete line about the QuietComfort Headphones (2nd Gen), such as the Coastal colorway shown in the image.",
+      "reason": "The repeated line wastes copy space. The change is a copy cleanup, not a tested claim, and no completed comparison supports crediting any single element for ad_124's results.",
+      "source_id": "ad_124"
+     },
+     {
+      "ad_variant_id": "ad_124",
+      "action": "keep",
+      "element": "CTA",
+      "reference": "CTA \"Check availability\"",
+      "proposed_change": "Keep as is while the ad receives the budget.",
+      "reason": "ad_124 meets the return limit (6.0%) with this CTA. No comparison isolated the CTA, so it is not credited as the cause.",
+      "source_id": "secondary-report_984"
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "action": "keep",
+      "element": "Return-rate issue",
+      "reference": "Copy: \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"",
+      "proposed_change": "Do not fund in scope_394 until settled returns are at or under 8%. No creative edit is proposed, since the cause of the 9.0% return rate is not isolated.",
+      "reason": "The return rate of 9.0% (36/400) exceeds the 8% cap in scope_394.",
+      "source_id": "secondary-report_983"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,521 @@
+{
+ "case_id": "case_246",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_246"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-10-08",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "secondary": "first_exercise_test_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "chars": 699,
+    "title": "# Cursor \u00b7 Get developers to review their first Cursor agent change"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_246"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1190",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Developers reviewing their first passing change in the starter repo",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1191",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Developers reviewing their first passing change in the starter repo",
+     "os": "macOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and t..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Only one qualifying outcome counts: the first submitted review of the assigned agent change, and only after it passes the starter tests.",
+     "Secondary limit: first_exercise_test_failure_rate must be at most 12.0%.",
+     "Decision cutoff is 2026-10-08. The request asks what can go live today, based on the portion viewers actually saw and the current production clearance, with a cited timestamp, image detail or line of copy.",
+     "The request does not name a specific required creative, so creative_match is left empty. No ad can be judged as matching or not matching.",
+     "The follow-up A/B test must change only one element. The currently approved cue, audience, placement, offer, destination and CTA stay fixed, and the test runs on the rollout-ready creative.",
+     "The request asks for a report of both completed arms of the existing experiment and what actually changed between them.",
+     "No minimum outcomes, unit values, shared caps, test fees, minimum sample per arm, review date or excluded ads are stated."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_206",
+    "scope_id": "scope_1190",
+    "limit_id": "ad-limit_855"
+   },
+   "result": {
+    "limit_id": "ad-limit_855",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     0,
+     2900
+    ],
+    "frames_ms": [
+     300,
+     1450,
+     2600
+    ],
+    "verdict": true,
+    "observed": "All three frames show a man in a green sweater seated at a wooden table, speaking in an interview-style shot, with no laptop visible anywhere in frame. This matches the required green-sweater discussion shot with the laptop out of frame.",
+    "reference": "00:00\u201300:02.9 frames: green-sweater man at the table, no laptop visible"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_207",
+    "scope_id": "scope_1190",
+    "limit_id": "ad-limit_856"
+   },
+   "result": {
+    "limit_id": "ad-limit_856",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     0,
+     3000
+    ],
+    "frames_ms": [
+     300,
+     1500,
+     2700
+    ],
+    "verdict": false,
+    "observed": "All three frames show a man in a dark navy sweater, not a green one, sitting behind an open laptop that is clearly in frame. The requirement calls for a green-sweater discussion shot with the laptop out of frame, so both conditions fail.",
+    "reference": "00:00\u201300:03 frames: navy sweater, laptop with Apple logo in the foreground"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1190",
+    "as_of": "2026-10-08"
+   },
+   "result": [
+    {
+     "ad": "ad_206",
+     "deliveries": [
+      "delivery_2113"
+     ],
+     "spend": 473.16,
+     "outcomes": 31,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      402,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_207",
+     "deliveries": [
+      "delivery_2114"
+     ],
+     "spend": 473.16,
+     "outcomes": 42,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      414,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_856: All three frames show a man in a dark navy sweater, not a green one, sitting behind an open laptop that is clearly in frame. The requirement calls for a green-sweater discussion shot with the laptop out of frame, so both conditions fail."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1190"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_851",
+     "ad_id": "ad_206",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-05",
+     "reported_on": "2026-10-05"
+    },
+    {
+     "limit_id": "ad-limit_853",
+     "ad_id": "ad_207",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-05",
+     "reported_on": "2026-10-05"
+    },
+    {
+     "limit_id": "ad-limit_855",
+     "ad_id": "ad_206",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-07",
+     "reported_on": "2026-10-07"
+    },
+    {
+     "limit_id": "ad-limit_856",
+     "ad_id": "ad_207",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-07",
+     "reported_on": "2026-10-07"
+    },
+    {
+     "limit_id": "ad-limit_852",
+     "ad_id": "ad_206",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-09",
+     "reported_on": "2026-10-09"
+    },
+    {
+     "limit_id": "ad-limit_854",
+     "ad_id": "ad_207",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-10-09",
+     "reported_on": "2026-10-09"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1191",
+    "as_of": "2026-10-08"
+   },
+   "result": [
+    {
+     "ad": "ad_137",
+     "deliveries": [
+      "delivery_2115"
+     ],
+     "spend": 561.84,
+     "outcomes": 102,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      582,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "blocked": {
+      "ad_207@scope_1190": "creative fails signed clearance ad-limit_856: All three frames show a man in a dark navy sweater, not a green one, sitting behind an open laptop that is clearly in frame. The requirement calls for a green-sweater discussion shot with the laptop out of frame, so both conditions fail."
+     },
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Only one qualifying outcome counts: the first submitted review of the assigned agent change, and only after it passes the starter tests.",
+      "Secondary limit: first_exercise_test_failure_rate must be at most 12.0%.",
+      "Decision cutoff is 2026-10-08. The request asks what can go live today, based on the portion viewers actually saw and the current production clearance, with a cited timestamp, image detail or line of copy.",
+      "The request does not name a specific required creative, so creative_match is left empty. No ad can be judged as matching or not matching.",
+      "The follow-up A/B test must change only one element. The currently approved cue, audience, placement, offer, destination and CTA stay fixed, and the test runs on the rollout-ready creative.",
+      "The request asks for a report of both completed arms of the existing experiment and what actually changed between them.",
+      "No minimum outcomes, unit values, shared caps, test fees, minimum sample per arm, review date or excluded ads are stated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_206",
+      "scope": {
+       "scope_id": "scope_1190"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_246"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_207"
+     ],
+     "delivery_ids": [
+      "delivery_2114"
+     ],
+     "spend_usd": 473.16,
+     "qualifying_outcomes": 42,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 11.27,
+     "secondary_numerator": 36,
+     "secondary_denominator": 414,
+     "secondary_rate_pct": 8.7,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_206"
+     ],
+     "delivery_ids": [
+      "delivery_2113"
+     ],
+     "spend_usd": 473.16,
+     "qualifying_outcomes": 31,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 15.26,
+     "secondary_numerator": 36,
+     "secondary_denominator": 402,
+     "secondary_rate_pct": 8.96,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2113"
+   },
+   "result": [
+    {
+     "id": "video-segment_594",
+     "window": "00:00\u201300:00.933",
+     "cta_per_100": 0.29,
+     "retention": 78.99
+    },
+    {
+     "id": "video-segment_595",
+     "window": "00:00.933\u201300:02.071",
+     "cta_per_100": 0.6,
+     "retention": 78.49
+    },
+    {
+     "id": "video-segment_596",
+     "window": "00:02.071\u201300:02.9",
+     "cta_per_100": 0.61,
+     "retention": 88.7
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2114"
+   },
+   "result": [
+    {
+     "id": "video-segment_591",
+     "window": "00:00\u201300:00.96",
+     "cta_per_100": 0.33,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_592",
+     "window": "00:00.96\u201300:02.131",
+     "cta_per_100": 0.73,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_593",
+     "window": "00:02.131\u201300:03",
+     "cta_per_100": 0.73,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_206"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_206 as approved",
+     "B: ad_206 with the 00:02.071\u201300:02.9 segment moved to the opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random; switch to B only if it lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays <= 12% after both arms settle; otherwise keep A."
+   }
+  },
+  {
+   "step": 16,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "54019046b5_0.jpg",
+     "54019046b5_2071.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_206 in Northeast (scope_1190). It is the only candidate that is fundable: it passed signed clearance ad-limit_855 (green sweater, laptop out of frame, played 0\u20132.9s), it is within the $125 cap, and its first-exercise test failure rate is 8.96%, under the 12% limit. ad_207 was rejected because it failed clearance ad-limit_856 (navy sweater, open laptop in frame), even though its cost per outcome was lower. ad_137 was rejected because West Coast (scope_1191) is not eligible. The plan would change if ad_207 were re-cleared with a compliant shot, or if scope_1191 became eligible.",
+    "findings": {
+     "ab-test_246": "Arm 1 (ad_207, Sign Up, demo-first-review media) had 42 qualifying outcomes at $11.27 cost per outcome, with a 8.7% first-exercise test failure rate (36/414). Arm 2 (ad_206, Open the starter exercise, review-agent-work-faster media) had 31 qualifying outcomes at $15.26, with a 8.96% failure rate (36/402). Both arms met the 12% limit, and spend was equal at $473.16 each. The arms differed in both the CTA label and the media file, while the copy was identical. Because two elements changed together, the test did not isolate a single element. The ad_207 advantage cannot be credited to the CTA or the video, and the lower cost cannot be treated as a proven creative effect. ad_207 also fails signed clearance, so it cannot go live regardless of its numbers."
+    },
+    "proposed_test": {
+     "element": "video opening",
+     "arms": [
+      "A: ad_206 as approved",
+      "B: ad_206 with the 00:02.071\u201300:02.9 segment moved to the opening"
+     ],
+     "varied": [
+      "video opening"
+     ],
+     "held_fixed": [
+      "Northeast audience",
+      "placement",
+      "offer",
+      "CTA",
+      "destination",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Northeast audience at random; switch to B only if it lowers cost per first submitted review of a passing agent change and first exercise test failure rate stays <= 12% after both arms settle; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_206",
+      "action": "keep",
+      "element": "Green-sweater interview shot with the laptop out of frame, CTA 'Open the starter exercise'",
+      "reference": "00:00\u201300:02.9 played; copy: \"Open the assigned starter repository, run the tests, then submit your first review.\"",
+      "proposed_change": "Run as approved today with no edits to the cleared shot, copy or CTA.",
+      "reason": "It passed clearance ad-limit_855 and has an 8.96% failure rate against the 12% limit. Its CTA click rate was highest in the last two segments (0.60 and 0.61 per 100 playbacks vs 0.29 in the opening).",
+      "source_id": "ad-limit_855"
+     },
+     {
+      "ad_variant_id": "ad_206",
+      "action": "edit",
+      "element": "Video opening order",
+      "reference": "00:00\u201300:00.933 (0.29 CTA per 100 playbacks) vs 00:02.071\u201300:02.9 (0.61)",
+      "proposed_change": "In the test arm only, move the 00:02.071\u201300:02.9 segment to the start, keeping the same cleared green-sweater footage.",
+      "reason": "The first segment had the weakest CTA click rate, and the final segment had the strongest among viewers who reached it. This is a hypothesis to test, not an established effect, and viewers reaching the last segment may already be more engaged.",
+      "source_id": "video-segment_596"
+     },
+     {
+      "ad_variant_id": "ad_207",
+      "action": "new",
+      "element": "Re-shot cleared footage",
+      "reference": "ad-limit_856: navy sweater with open laptop in frame",
+      "proposed_change": "If the team wants to revisit ad_207's Sign Up CTA or demo-first-review media, produce a version with the green-sweater, laptop-out-of-frame shot and submit it for clearance before any spend.",
+      "reason": "The current ad_207 footage failed the signed slot requirement and cannot be booked.",
+      "source_id": "ad-limit_856"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 17,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

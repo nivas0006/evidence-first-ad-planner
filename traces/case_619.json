@@ -1,0 +1,222 @@
+{
+ "case_id": "case_619",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_619"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-01",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_619"
+   },
+   "result": [
+    {
+     "scope_id": "scope_647",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "New grocery customers who opened the delivery postcode checker",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking d..."
+   },
+   "result": {
+    "min_outcomes": 10
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 10,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget to commit: the last $160, to be decided today (cutoff 2026-07-01), ahead of a booking deadline (no date given).",
+     "Funding an unproven option requires at least 10 confirmed outcomes first.",
+     "An outcome is one paid and fulfilled first grocery order per eligible customer, so repeat orders and multiple orders from the same customer do not count.",
+     "Client objective is cost per outcome. The secondary limit is a substitution rate of 10.0% or lower."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_647",
+    "as_of": "2026-07-01"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_1300"
+     ],
+     "spend": 106.89,
+     "outcomes": null,
+     "outcome_status": "pending",
+     "secondary": [
+      9,
+      114,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": false,
+     "why_not": [
+      "qualifying outcome pending at cutoff",
+      "fewer than 10 confirmed outcomes"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_1301"
+     ],
+     "spend": 106.89,
+     "outcomes": 12,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      93,
+      "confirmed"
+     ],
+     "cap": 80.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_647"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_127",
+     "ad_id": "ad_82",
+     "max_spend_usd": 80.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-30",
+     "reported_on": "2026-06-30"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "min_outcomes": 10,
+     "notes": [
+      "Budget to commit: the last $160, to be decided today (cutoff 2026-07-01), ahead of a booking deadline (no date given).",
+      "Funding an unproven option requires at least 10 confirmed outcomes first.",
+      "An outcome is one paid and fulfilled first grocery order per eligible customer, so repeat orders and multiple orders from the same customer do not count.",
+      "Client objective is cost per outcome. The secondary limit is a substitution rate of 10.0% or lower."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope": {
+       "scope_id": "scope_647"
+      },
+      "allocation_usd": 80
+     }
+    ],
+    "unallocated": 80
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "d07ec03fbe_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund $80 to ad_82 in Atlanta (scope_647). It has 12 confirmed fulfilled first grocery orders at a $8.91 cost per outcome, and its substitution rate is 7.53% (7/93), inside the 10% limit. The allocation is capped at $80 for this scope, so the other $80 stays unallocated and is not moved to another option. ad_81 is rejected because its qualifying outcome is still pending at cutoff and it has fewer than 10 confirmed outcomes. Its substitution rate of 7.89% is confirmed but does not make it fundable. If ad_81's outcomes confirm at 10 or more, or if the ad_82 cap is raised, the remaining $80 could be reconsidered.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_82",
+      "action": "keep",
+      "element": "Copy and offer framing",
+      "reference": "\"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\"",
+      "proposed_change": "Keep the copy as is for the funded $80. Do not change it while the spend is live.",
+      "reason": "It has 12 confirmed outcomes and stays within the substitution limit. No completed comparison isolated any element, so the result cannot be credited to the copy, the video or the CTA individually.",
+      "source_id": "outcome-report_2736"
+     },
+     {
+      "ad_variant_id": "ad_81",
+      "action": "keep",
+      "element": "Copy, held until outcomes confirm",
+      "reference": "\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\"",
+      "proposed_change": "Leave unfunded and unchanged until its pending qualifying outcomes confirm.",
+      "reason": "Outcomes are pending and below the 10-outcome minimum for an unproven option. Editing now would also restart its evidence.",
+      "source_id": "outcome-report_2737"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

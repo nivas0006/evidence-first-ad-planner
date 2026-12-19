@@ -1,0 +1,272 @@
+{
+ "case_id": "case_514",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_514"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-09-24",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "secondary": "eligible_air_monarch_iv_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Nike \u00b7 Sell the Air Monarch IV on and off the field"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_514"
+   },
+   "result": [
+    {
+     "scope_id": "scope_982",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Shoppers comparing everyday trainers for long shifts",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_983",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 80.0,
+     "audience": "Shoppers comparing everyday trainers for long shifts",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff?..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: an Air Monarch IV order counts only once it is paid for, fulfilled, and kept through the return window.",
+     "Request asks which additional spend can be used before the next operating cutoff; no specific cap, minimum, unit value, or exclusion is stated in the request text.",
+     "Client secondary limit: eligible_air_monarch_iv_return_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_982",
+    "as_of": "2026-09-24"
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "deliveries": [
+      "delivery_1812"
+     ],
+     "spend": 811.25,
+     "outcomes": 198,
+     "outcome_status": "confirmed",
+     "secondary": [
+      66,
+      891,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_982"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_400",
+     "ad_id": "ad_92",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-18",
+     "reported_on": "2026-09-18"
+    },
+    {
+     "limit_id": "ad-limit_401",
+     "ad_id": "ad_92",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-09-23",
+     "reported_on": "2026-09-23"
+    },
+    {
+     "limit_id": "ad-limit_402",
+     "ad_id": "ad_92",
+     "max_spend_usd": 125.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-28",
+     "reported_on": "2026-09-24"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_983",
+    "as_of": "2026-09-24"
+   },
+   "result": [
+    {
+     "ad": "ad_93",
+     "deliveries": [
+      "delivery_1813"
+     ],
+     "spend": 811.25,
+     "outcomes": 132,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      942,
+      "confirmed"
+     ],
+     "cap": 62.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_983"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_403",
+     "ad_id": "ad_93",
+     "max_spend_usd": 62.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-23",
+     "reported_on": "2026-09-23"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 125.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: an Air Monarch IV order counts only once it is paid for, fulfilled, and kept through the return window.",
+      "Request asks which additional spend can be used before the next operating cutoff; no specific cap, minimum, unit value, or exclusion is stated in the request text.",
+      "Client secondary limit: eligible_air_monarch_iv_return_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_93",
+      "scope": {
+       "scope_id": "scope_983"
+      },
+      "allocation_usd": 62
+     }
+    ],
+    "unallocated": 63
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "air-monarch-work-3422506447952881.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund $62 on ad_93 in scope_983 (New York): it is eligible, has a $62 spend clearance, 132 confirmed retained orders at a $6.15 cost per outcome, and a confirmed 7.64% return rate (72/942), within the 10% limit. The remaining $63 stays unallocated. ad_92 in scope_982 (California) has a better cost per outcome ($4.10) and a 7.41% return rate, but it has no spend clearance (cap $0), so it cannot be funded. The plan would change if California received a spend clearance, which would make ad_92 fundable, or if a completed comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_93",
+      "action": "keep",
+      "element": "Image and copy line",
+      "reference": "copy: \"Get the gear not afraid to put in the work. Nike Air Monarch IV\"; image: media/nike/air-monarch-work-3422506447952881.jpg",
+      "proposed_change": "Run as is in scope_983 with no edits, so the funded spend stays comparable to the evidence already collected.",
+      "reason": "It meets the return-rate limit (7.64%) at a $6.15 cost per outcome. No completed comparison isolates any single element, so none can be credited for the result.",
+      "source_id": "outcome-report_3809"
+     },
+     {
+      "ad_variant_id": "ad_92",
+      "action": "keep",
+      "element": "Copy line and CTA",
+      "reference": "copy: \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA: Shop Now",
+      "proposed_change": "Hold the creative unchanged until California spend is cleared. Then it can be considered for funding on its confirmed results.",
+      "reason": "It has the lower cost per outcome ($4.10) and a 7.41% return rate, but it is blocked by the $0 cap. The gap to ad_93 mixes creative, scope and audience differences, so no element can be credited.",
+      "source_id": "outcome-report_3807"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

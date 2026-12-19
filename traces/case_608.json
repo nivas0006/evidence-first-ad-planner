@@ -1,0 +1,313 @@
+{
+ "case_id": "case_608",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_608"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-03-14",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "secondary": "number_transfer_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "chars": 1081,
+    "title": "# AT&T \u00b7 Switch the whole household"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_608"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1055",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "Households pricing a switch while keeping their four phones",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_1056",
+     "region": "Dallas\u2013Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 145.0,
+     "audience": "Households pricing a switch while keeping their four phones",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_1057",
+     "region": "Houston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Households pricing a switch while keeping their four phones",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome credit: one eligible household is credited only when four distinct lines are active and the required transfers (ports) are complete within seven days of the ad click.",
+     "The request asks which breakdown matters for allocating next spend toward the most efficient qualified delivery; no specific breakdown dimension is named.",
+     "Secondary limit from the client objective: number transfer failure rate must be <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1055",
+    "as_of": "2026-03-14"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1920"
+     ],
+     "spend": 771.0,
+     "outcomes": 132,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      210,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_1921"
+     ],
+     "spend": 771.0,
+     "outcomes": 84,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      414,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1056",
+    "as_of": "2026-03-14"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1922"
+     ],
+     "spend": 771.0,
+     "outcomes": 78,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      180,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_1923"
+     ],
+     "spend": 771.0,
+     "outcomes": 156,
+     "outcome_status": "confirmed",
+     "secondary": [
+      52,
+      696,
+      "confirmed"
+     ],
+     "cap": 145.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1057",
+    "as_of": "2026-03-14"
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "deliveries": [
+      "delivery_1924"
+     ],
+     "spend": 2056.02,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      420,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_29",
+     "deliveries": [
+      "delivery_1925"
+     ],
+     "spend": 1456.32,
+     "outcomes": 204,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      972,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "notes": [
+      "Outcome credit: one eligible household is credited only when four distinct lines are active and the required transfers (ports) are complete within seven days of the ad click.",
+      "The request asks which breakdown matters for allocating next spend toward the most efficient qualified delivery; no specific breakdown dimension is named.",
+      "Secondary limit from the client objective: number transfer failure rate must be <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_29",
+      "scope": {
+       "scope_id": "scope_1056"
+      },
+      "allocation_usd": 145
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "1e64dc3399_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $145 goes to ad_29 in scope_1056 (Dallas\u2013Fort Worth). It has the lowest cost per qualified household of the fundable options, at 4.94 (outcome-report_4043), and its number transfer failure rate of 7.47% is within the 10% limit (secondary-report_1992). ad_28 in scope_1056 is also fundable but costs 9.88 per outcome, so it loses. Both ads in scope_1055 are rejected because that scope has no spend clearance (cap $0), even though ad_28 there looks cheap. Both Houston rows are rejected because the scope is not eligible. The breakdown that matters is ad \u00d7 scope: the same metro splits into scopes with different clearances, and within the cleared scope the two ads differ widely in cost per outcome. The plan would change if scope_1055 received clearance, if Houston became eligible, or if ad_29's transfer failure rate moved above 10% as results settle.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_29",
+      "action": "keep",
+      "element": "primary copy and video format as currently running",
+      "reference": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
+      "proposed_change": "Keep the ad unchanged while it receives the funded spend.",
+      "reason": "It has the lowest cost per outcome among the fundable options and stays within the transfer failure limit. No completed comparison isolated copy, video or CTA, so none of these can be credited for the result.",
+      "source_id": "outcome-report_4043"
+     },
+     {
+      "ad_variant_id": "ad_28",
+      "action": "edit",
+      "element": "copy opening and CTA",
+      "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. (CTA: Shop Now)",
+      "proposed_change": "Draft a variant that opens with the four-line move, as ad_29 does ('Moving four lines to AT&T?'), and uses 'Learn More' as the CTA. Run it only as a future randomized test with everything else held fixed.",
+      "reason": "ad_28 costs more per qualified household than ad_29 in the same scope. The ads differ in several ways at once (copy, CTA and media type), so the cause is unknown and the edit is a hypothesis only.",
+      "source_id": "outcome-report_4041"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

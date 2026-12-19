@@ -1,0 +1,307 @@
+{
+ "case_id": "case_195",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-05-05",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary": "featured_bar_substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# Hershey\u2019s \u00b7 Sell the new HERSHEY\u2019S Creme Bars"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_195"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1390",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Shoppers browsing both featured Creme Bar flavors",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_1391",
+     "region": "Midwest",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Shoppers browsing both featured Creme Bar flavors",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whethe..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Budget to split is $160 across the two approved markets.",
+     "Qualifying outcome counts only a paid and fulfilled order that retains a featured Creme Bar after returns and substitutions.",
+     "Secondary limit: featured_bar_substitution_rate <= 10.0%.",
+     "The proposed creative test (isolated first-flavor shot) is awaiting approval, so it should not change today's spend; the current rollout allocation applies.",
+     "The request asks for a comparison recommendation only if it addresses the draft creative question."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1390",
+    "as_of": "2026-05-05"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_2387"
+     ],
+     "spend": 1593.44,
+     "outcomes": 320,
+     "outcome_status": "confirmed",
+     "secondary": [
+      143,
+      1793,
+      "confirmed"
+     ],
+     "cap": 60.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_129",
+     "deliveries": [
+      "delivery_2389"
+     ],
+     "spend": 1593.44,
+     "outcomes": 448,
+     "outcome_status": "confirmed",
+     "secondary": [
+      194,
+      1261,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 15.38% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1390"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_505",
+     "ad_id": "ad_127",
+     "max_spend_usd": 75.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-04-28",
+     "reported_on": "2026-04-28"
+    },
+    {
+     "limit_id": "ad-limit_506",
+     "ad_id": "ad_127",
+     "max_spend_usd": 60.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-04",
+     "reported_on": "2026-05-04"
+    },
+    {
+     "limit_id": "ad-limit_508",
+     "ad_id": "ad_127",
+     "max_spend_usd": 160.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-10",
+     "reported_on": "2026-05-05"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1391",
+    "as_of": "2026-05-05"
+   },
+   "result": [
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_2388"
+     ],
+     "spend": 1593.44,
+     "outcomes": 208,
+     "outcome_status": "confirmed",
+     "secondary": [
+      136,
+      1785,
+      "confirmed"
+     ],
+     "cap": 90.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1391"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_507",
+     "ad_id": "ad_128",
+     "max_spend_usd": 90.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-04",
+     "reported_on": "2026-05-04"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Budget to split is $160 across the two approved markets.",
+      "Qualifying outcome counts only a paid and fulfilled order that retains a featured Creme Bar after returns and substitutions.",
+      "Secondary limit: featured_bar_substitution_rate <= 10.0%.",
+      "The proposed creative test (isolated first-flavor shot) is awaiting approval, so it should not change today's spend; the current rollout allocation applies.",
+      "The request asks for a comparison recommendation only if it addresses the draft creative question."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope": {
+       "scope_id": "scope_1390"
+      },
+      "allocation_usd": 60
+     },
+     {
+      "ad_variant_id": "ad_128",
+      "scope": {
+       "scope_id": "scope_1391"
+      },
+      "allocation_usd": 90
+     }
+    ],
+    "unallocated": 10
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_127"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_127 as approved",
+     "B: ad_127 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per retained order with featured creme bar and featured bar substitution rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "13682384a8_0.jpg",
+     "91ce4045fd_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,603 @@
+{
+ "case_id": "case_249",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-05",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_249"
+   },
+   "result": [
+    {
+     "scope_id": "scope_792",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "iPhone users who viewed the pickup menu near work",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_793",
+     "region": "Seattle",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone users who viewed the pickup menu near work",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_794",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone users who viewed the pickup menu near work",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the compa..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": "Seattle",
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome credit: one first paid app order after an attributed new install, once a participating store fulfills it.",
+     "Decision cutoff is 2026-06-05; the request asks what can go live today, citing a specific timestamp, image detail, or line of copy.",
+     "Request asks to check what actually played in the placement and the current creative handoff before deciding.",
+     "Request asks to report both completed arms of the prior comparison and what actually changed between them.",
+     "Propose exactly one follow-up A/B test on the rollout-ready creative, changing a single element.",
+     "Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed except for the single proposed change.",
+     "Secondary limit: seven-day uninstall rate must be <= 10.0%.",
+     "The request does not state a minimum outcome count, unit values, shared caps, setup fee, review date, required creative, or excluded ads."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_192",
+    "scope_id": "scope_792",
+    "limit_id": "ad-limit_771"
+   },
+   "result": {
+    "limit_id": "ad-limit_771",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     0,
+     3900
+    ],
+    "frames_ms": [
+     300,
+     1950,
+     3600
+    ],
+    "verdict": true,
+    "observed": "The frames come from a playback window of 00:00\u201300:03.9, which fits within the 4-second maximum slot, and the third frame shows the on-screen message 'Order ahead in the app' with a hand using a phone. The copy and CTA ('Order in the Starbucks app and choose a pickup time', 'Learn More') also support the order-ahead message.",
+    "reference": "Third frame text 'Order ahead in the app'; playback window 00:00\u201300:03.9"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_193",
+    "scope_id": "scope_792",
+    "limit_id": "ad-limit_772"
+   },
+   "result": {
+    "limit_id": "ad-limit_772",
+    "requirement": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.",
+    "played_window_ms": [
+     0,
+     10005
+    ],
+    "frames_ms": [
+     300,
+     5002,
+     9705
+    ],
+    "verdict": false,
+    "observed": "The frames come from a playback window that ran 00:00\u201300:10.005, so the played footage is about 10 seconds against a maximum 4-second slot. The order-ahead pickup-time message appears in the second frame, but it falls outside the 4-second limit.",
+    "reference": "Playback window 00:00\u201300:10.005 (exceeds the 4-second max); 'Pick the time that works for you' frame"
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_792",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    {
+     "ad": "ad_192",
+     "deliveries": [
+      "delivery_1531"
+     ],
+     "spend": 593.44,
+     "outcomes": 28,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      312,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_193",
+     "deliveries": [
+      "delivery_1532"
+     ],
+     "spend": 593.44,
+     "outcomes": 38,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      535,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_772: The frames come from a playback window that ran 00:00\u201300:10.005, so the played footage is about 10 seconds against a maximum 4-second slot. The order-ahead pickup-time message appears in the second frame, but it falls outside the 4-second limit."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_792"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_767",
+     "ad_id": "ad_192",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-02",
+     "reported_on": "2026-06-02"
+    },
+    {
+     "limit_id": "ad-limit_769",
+     "ad_id": "ad_193",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-02",
+     "reported_on": "2026-06-02"
+    },
+    {
+     "limit_id": "ad-limit_771",
+     "ad_id": "ad_192",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-04",
+     "reported_on": "2026-06-04"
+    },
+    {
+     "limit_id": "ad-limit_772",
+     "ad_id": "ad_193",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-04",
+     "reported_on": "2026-06-04"
+    },
+    {
+     "limit_id": "ad-limit_768",
+     "ad_id": "ad_192",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-06",
+     "reported_on": "2026-06-06"
+    },
+    {
+     "limit_id": "ad-limit_770",
+     "ad_id": "ad_193",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-06",
+     "reported_on": "2026-06-06"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_793",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_1534"
+     ],
+     "spend": 593.44,
+     "outcomes": 184,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      462,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_1533"
+     ],
+     "spend": 593.44,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      84,
+      1043,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_794",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_1536"
+     ],
+     "spend": 1121.04,
+     "outcomes": 248,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      400,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_1535"
+     ],
+     "spend": 1582.56,
+     "outcomes": 176,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      760,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "test_scope_hint": "Seattle",
+     "blocked": {
+      "ad_193@scope_792": "creative fails signed clearance ad-limit_772: The frames come from a playback window that ran 00:00\u201300:10.005, so the played footage is about 10 seconds against a maximum 4-second slot. The order-ahead pickup-time message appears in the second frame, but it falls outside the 4-second limit."
+     },
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome credit: one first paid app order after an attributed new install, once a participating store fulfills it.",
+      "Decision cutoff is 2026-06-05; the request asks what can go live today, citing a specific timestamp, image detail, or line of copy.",
+      "Request asks to check what actually played in the placement and the current creative handoff before deciding.",
+      "Request asks to report both completed arms of the prior comparison and what actually changed between them.",
+      "Propose exactly one follow-up A/B test on the rollout-ready creative, changing a single element.",
+      "Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed except for the single proposed change.",
+      "Secondary limit: seven-day uninstall rate must be <= 10.0%.",
+      "The request does not state a minimum outcome count, unit values, shared caps, setup fee, review date, required creative, or excluded ads."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_192",
+      "scope": {
+       "scope_id": "scope_792"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 13,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_249"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_192"
+     ],
+     "delivery_ids": [
+      "delivery_1531"
+     ],
+     "spend_usd": 593.44,
+     "qualifying_outcomes": 28,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 21.19,
+     "secondary_numerator": 16,
+     "secondary_denominator": 312,
+     "secondary_rate_pct": 5.13,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_193"
+     ],
+     "delivery_ids": [
+      "delivery_1532"
+     ],
+     "spend_usd": 593.44,
+     "qualifying_outcomes": 38,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 15.62,
+     "secondary_numerator": 35,
+     "secondary_denominator": 535,
+     "secondary_rate_pct": 6.54,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1531"
+   },
+   "result": [
+    {
+     "id": "video-segment_507",
+     "window": "00:00\u201300:01.247",
+     "cta_per_100": 0.34,
+     "retention": 79.0
+    },
+    {
+     "id": "video-segment_508",
+     "window": "00:01.247\u201300:02.768",
+     "cta_per_100": 0.73,
+     "retention": 78.48
+    },
+    {
+     "id": "video-segment_509",
+     "window": "00:02.768\u201300:03.9",
+     "cta_per_100": 0.73,
+     "retention": 88.71
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1532"
+   },
+   "result": [
+    {
+     "id": "video-segment_510",
+     "window": "00:00\u201300:03.201",
+     "cta_per_100": 0.44,
+     "retention": 78.99
+    },
+    {
+     "id": "video-segment_511",
+     "window": "00:03.201\u201300:07.102",
+     "cta_per_100": 0.94,
+     "retention": 78.49
+    },
+    {
+     "id": "video-segment_512",
+     "window": "00:07.102\u201300:10.005",
+     "cta_per_100": 0.95,
+     "retention": 88.7
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_192"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_192 as approved (00:00\u201300:03.9, opens on the woman holding the green Starbucks cup under the STARBUCKS REWARDS header)",
+     "B: ad_192 with the 00:02.768\u201300:03.9 segment (hand on phone, 'Order ahead in the app') moved to the opening, total length still within 3.9s"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "placement",
+     "offer",
+     "Learn More CTA",
+     "destination",
+     "copy line",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Seattle audience at random. After both arms settle, switch to B only if it lowers cost per first fulfilled attributed app order and seven-day uninstall rate stays within 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 17,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "22122b5677_0.jpg",
+     "22122b5677_2768.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_192 in Seattle scope_792. It is the only candidate that clears eligibility, the cap and the signed 4-second clearance (ad-limit_771: played 00:00\u201300:03.9, 'Order ahead in the app' shown). Its seven-day uninstall rate is 5.13%, within the 10% limit. ad_193 has the lower cost per outcome ($15.62 vs $21.19) but is rejected because it played about 10 seconds against a 4-second slot (ad-limit_772). ad_12 and ad_13 are rejected because scope_793 and scope_794 are not eligible, so their lower costs cannot be used. The plan would change if ad_193 were re-cut to fit 4 seconds and cleared, or if the other scopes became eligible.",
+    "findings": {
+     "ab-test_249": "Arm 1 (ad_192, Learn More, played 00:00\u201300:03.9): $593.44 spend, 28 confirmed first fulfilled attributed app orders, $21.19 per outcome, uninstall rate 16/312 = 5.13%, meets the 10% limit. Arm 2 (ad_193, Install Now, played 00:00\u201300:10.005): $593.44 spend, 38 confirmed orders, $15.62 per outcome, uninstall rate 35/535 = 6.54%, meets the limit. The catalog shows the CTA label changed (Learn More vs Install Now), but the arms also differed in played length (about 3.9s vs about 10s), and the comparison records no held-fixed elements and does not isolate a single element. So the cost gap cannot be credited to the CTA. Arm 2 also fails the 4-second slot clearance, so it cannot go live regardless of its cost."
+    },
+    "proposed_test": {
+     "element": "video opening",
+     "arms": [
+      "A: ad_192 as approved (00:00\u201300:03.9, opens on the woman holding the green Starbucks cup under the STARBUCKS REWARDS header)",
+      "B: ad_192 with the 00:02.768\u201300:03.9 segment (hand on phone, 'Order ahead in the app') moved to the opening, total length still within 3.9s"
+     ],
+     "varied": [
+      "video opening"
+     ],
+     "held_fixed": [
+      "Seattle audience",
+      "placement",
+      "offer",
+      "Learn More CTA",
+      "destination",
+      "copy line",
+      "delivery dates",
+      "media spend per arm",
+      "random assignment"
+     ],
+     "decision_rule": "Split the eligible Seattle audience at random. After both arms settle, switch to B only if it lowers cost per first fulfilled attributed app order and seven-day uninstall rate stays within 10%; otherwise keep A."
+    },
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_192",
+      "action": "keep",
+      "element": "3.9-second cut with the 'Order ahead in the app' overlay",
+      "reference": "00:02.768\u201300:03.9, 'Order ahead in the app' with hand holding phone and keys",
+      "proposed_change": "Run as approved today with the Learn More CTA unchanged.",
+      "reason": "It is the only cut with a signed pass for the 4-second slot (ad-limit_771). Its final segment has the highest CTA rate in the cut (0.73 per 100 playbacks, tied with the previous segment).",
+      "source_id": "ad-limit_771"
+     },
+     {
+      "ad_variant_id": "ad_192",
+      "action": "edit",
+      "element": "video opening",
+      "reference": "00:00\u201300:01.247, woman smiling with green cup, 0.34 CTA clicks per 100 playbacks",
+      "proposed_change": "In the test arm only, move the 00:02.768\u201300:03.9 order-ahead phone segment to the opening.",
+      "reason": "The opening segment has the lowest CTA rate (0.34 vs 0.73 for later segments) and loses about 21% of starts, while the order-ahead message sits at the end.",
+      "source_id": "video-segment_507"
+     },
+     {
+      "ad_variant_id": "ad_193",
+      "action": "new",
+      "element": "4-second re-cut",
+      "reference": "00:03.201\u201300:07.102 segment, CTA rate 0.94 per 100 playbacks",
+      "proposed_change": "Do not run the current 10-second version. If re-cut to 4 seconds or less, resubmit it for clearance before any spend.",
+      "reason": "It failed the 4-second limit (ad-limit_772) and so is not fundable now, though its later segments show higher CTA rates (0.94\u20130.95).",
+      "source_id": "ad-limit_772"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 18,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

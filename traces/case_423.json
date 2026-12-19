@@ -1,0 +1,272 @@
+{
+ "case_id": "case_423",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_423"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-09-16",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "secondary": "install_eligibility_rejection_rate <= 5.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "chars": 667,
+    "title": "# DraftKings \u00b7 Get football fans through their first app session"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_423"
+   },
+   "result": [
+    {
+     "scope_id": "scope_908",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Eligible adults viewing the lineup guide for a first contest",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_909",
+     "region": "designated area B",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Eligible adults viewing the lineup guide for a first contest",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff? Cou..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Outcome definition: count one eligible first app open following a new install attributed to the ad.",
+     "Request asks which additional spend can actually be used before the next operating cutoff, but gives no cutoff date or spend limit.",
+     "Client secondary limit: install_eligibility_rejection_rate <= 5.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_908",
+    "as_of": "2026-09-16"
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "deliveries": [
+      "delivery_1705"
+     ],
+     "spend": 486.0,
+     "outcomes": 126,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      708,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_908"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_334",
+     "ad_id": "ad_63",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-10",
+     "reported_on": "2026-09-10"
+    },
+    {
+     "limit_id": "ad-limit_335",
+     "ad_id": "ad_63",
+     "max_spend_usd": 0.0,
+     "remaining_capacity": 0,
+     "effective_on": "2026-09-15",
+     "reported_on": "2026-09-15"
+    },
+    {
+     "limit_id": "ad-limit_336",
+     "ad_id": "ad_63",
+     "max_spend_usd": 140.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-19",
+     "reported_on": "2026-09-16"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_909",
+    "as_of": "2026-09-16"
+   },
+   "result": [
+    {
+     "ad": "ad_64",
+     "deliveries": [
+      "delivery_1706"
+     ],
+     "spend": 486.0,
+     "outcomes": 90,
+     "outcome_status": "confirmed",
+     "secondary": [
+      12,
+      624,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_909"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_337",
+     "ad_id": "ad_64",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-09-15",
+     "reported_on": "2026-09-15"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Outcome definition: count one eligible first app open following a new install attributed to the ad.",
+      "Request asks which additional spend can actually be used before the next operating cutoff, but gives no cutoff date or spend limit.",
+      "Client secondary limit: install_eligibility_rejection_rate <= 5.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_64",
+      "scope": {
+       "scope_id": "scope_909"
+      },
+      "allocation_usd": 70
+     }
+    ],
+    "unallocated": 70
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "football-season-app-1321092556798997.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $70 cleared for spend goes to ad_64 in scope_909 (designated area B). It has confirmed results of 90 eligible attributed first app opens at $5.40 each, and its install eligibility rejection rate is 1.92% (12/624), inside the 5% limit. ad_63 in scope_908 (designated area A) has a lower cost per outcome ($3.86) and a 2.54% rejection rate, but it has no spend clearance (cap $0), so it cannot be funded. The other $70 stays unallocated because no other candidate is cleared. The plan would change if scope_908 receives a signed spend clearance, or if the request gives a cutoff date and spend limit that allow more to be used.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_64",
+      "action": "keep",
+      "element": "Copy line and Install Now CTA",
+      "reference": "\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\"",
+      "proposed_change": "Keep the copy and CTA unchanged while the $70 runs.",
+      "reason": "It is the only fundable candidate, with confirmed results within the 5% rejection limit. The copy's \"Eligible adults\" wording fits the eligibility limit, but no completed comparison isolated any creative element, so no credit is assigned to it.",
+      "source_id": "outcome-report_3586"
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "action": "edit",
+      "element": "Static image with the winning lineup",
+      "reference": "Image shows the \"THIS PLAYER WON $50,000 WITH ONE $3 LINEUP\" headline and the \"WINNING LINEUP!\" badge",
+      "proposed_change": "Test later a version of the image where the prize claim is replaced with a first-session visual to match the copy's \"see what the first session looks like\".",
+      "reason": "The prize headline and the first-session copy tell different stories. This is only a hypothesis, to be run as a randomized test once there is cleared budget, and it should not be assumed to improve results.",
+      "source_id": "ad_64"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

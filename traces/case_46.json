@@ -1,0 +1,288 @@
+{
+ "case_id": "case_46",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_46"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-04-11",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "secondary": "two_channel_publication_failure_rate <= 12.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "chars": 703,
+    "title": "# Fanout \u00b7 Publish the first cross-post"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_46"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1081",
+     "region": "US Eastern",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New workspaces preparing a first announcement for two channels",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1082",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "New workspaces preparing a first announcement for two channels",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1083",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New workspaces preparing a first announcement for two channels",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_1963"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Use delivery_1963 as the reference extract for this review.",
+     "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+     "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. This is a question about the client's own past report, not a request for a peer benchmark.",
+     "Secondary limit: two_channel_publication_failure_rate <= 12.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1081",
+    "as_of": "2026-04-11"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_1963"
+     ],
+     "spend": 292.9,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1082",
+    "as_of": "2026-04-11"
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "deliveries": [
+      "delivery_1960"
+     ],
+     "spend": 310.15,
+     "outcomes": 75,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      240,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_1961"
+     ],
+     "spend": 310.15,
+     "outcomes": 55,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      255,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1083",
+    "as_of": "2026-04-11"
+   },
+   "result": [
+    {
+     "ad": "ad_61",
+     "deliveries": [
+      "delivery_1962"
+     ],
+     "spend": 365.25,
+     "outcomes": 125,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      254,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "reference_delivery": "delivery_1963",
+     "notes": [
+      "Use delivery_1963 as the reference extract for this review.",
+      "A workspace counts as an outcome only once its first announcement is confirmed live on both assigned channels.",
+      "The request asks whether a past campaign report that looks stronger is a usable benchmark for this client. This is a question about the client's own past report, not a request for a peer benchmark.",
+      "Secondary limit: two_channel_publication_failure_rate <= 12.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_58",
+      "scope": {
+       "scope_id": "scope_1082"
+      },
+      "allocation_usd": 135
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_1963"
+   },
+   "result": "delivery_1963 (Fanout, campaign, ad_58) ran 2026-03-10 in US Eastern: $292.9, 28315 impressions, 1415 clicks; reports: outbound_click=1415 (Paid outbound clicks. Reporting window 2026-03-04 through 2026-03-10.). Comparable benchmark: no because it reports outbound_click rather than first confirmed two channel cross post; its scope (US Eastern, New workspaces preparing a first announcement for two channels) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "The full $135 goes to ad_58 in scope_1082 (US Eastern, eligible, cap $135). It has 75 confirmed outcomes at a cost per outcome of $4.14, and its publication failure rate of 10.42% is within the 12% limit. ad_61 in scope_1082 is also fundable at $5.64 per outcome with a 9.8% failure rate, but it costs more per outcome, so it gets no budget. ad_58 in scope_1081 and ad_61 in scope_1083 are rejected because their scopes are not eligible. For scope_1081 the outcome and secondary data are also unavailable at cutoff. The scope_1083 result of $2.92 per outcome cannot be funded. The plan would change if scope_1083 or scope_1081 became eligible with confirmed data, or if a randomized comparison isolated a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_58",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "Copy line: \"Schedule a test post\" / \"Open on the calendar\"; CTA: Schedule a test post",
+      "proposed_change": "Keep the current copy and CTA unchanged for the funded run.",
+      "reason": "It is the lowest-cost fundable candidate in scope_1082 and stays within the failure limit. No completed comparison isolates any single creative element, so no creative element can be credited for the difference versus ad_61.",
+      "source_id": "outcome-report_4120"
+     },
+     {
+      "ad_variant_id": "ad_61",
+      "action": "keep",
+      "element": "Copy line",
+      "reference": "Copy line: \"Scheduling checklist\" / \"Open on the scheduled post preview\"",
+      "proposed_change": "Do not fund now. If a test is later requested, use this copy as the variant against ad_58's \"Open on the calendar\", with everything else held fixed.",
+      "reason": "ad_61 has a higher cost per outcome in the same scope, but the two ads differ in more than one respect and no comparison has been completed, so the cause of the gap is unknown.",
+      "source_id": "outcome-report_4122"
+     }
+    ],
+    "peer_note": "No: delivery_1963 reports paid outbound clicks (1415) rather than first confirmed two-channel cross-posts, and its US Eastern scope is not bookable for this client, so it is not a fair benchmark."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

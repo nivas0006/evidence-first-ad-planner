@@ -1,0 +1,245 @@
+{
+ "case_id": "case_431",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_431"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-20",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "intended_audience_share_of_delivered_guides >= 84.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_431"
+   },
+   "result": [
+    {
+     "scope_id": "scope_550",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "API architects comparing ways to manage duplicate services",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_551",
+     "region": "Berlin",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "API architects comparing ways to manage duplicate services",
+     "os": "Android",
+     "language": "en-CA",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which Postman guide ad can we reserve against the signed US audience audit today? Rank ads that pass the floor by cost p..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Reservation is against the signed US audience audit, decision cutoff 2026-02-20.",
+     "Ads must pass the floor: audited intended-audience share of delivered guides >= 84%.",
+     "Audited rate = audited successful PDF deliveries to people whose role fits the advertised guide divided by all audited successful PDF deliveries; failed deliveries are excluded from the denominator.",
+     "The audit combines role verification with the guide's audience list.",
+     "Qualifying outcome: the advertised PDF delivered once to an eligible person (unique confirmed intended-guide download); applies to the general and finance guides.",
+     "Rank ads that pass the floor by cost per confirmed intended-guide download."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_550",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_1151"
+     ],
+     "spend": 518.95,
+     "outcomes": 55,
+     "outcome_status": "confirmed",
+     "secondary": [
+      108,
+      126,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_1152"
+     ],
+     "spend": 518.95,
+     "outcomes": 75,
+     "outcome_status": "confirmed",
+     "secondary": [
+      96,
+      122,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 78.69% fails >= 84%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_551",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_1153"
+     ],
+     "spend": 518.95,
+     "outcomes": 130,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "notes": [
+      "Reservation is against the signed US audience audit, decision cutoff 2026-02-20.",
+      "Ads must pass the floor: audited intended-audience share of delivered guides >= 84%.",
+      "Audited rate = audited successful PDF deliveries to people whose role fits the advertised guide divided by all audited successful PDF deliveries; failed deliveries are excluded from the denominator.",
+      "The audit combines role verification with the guide's audience list.",
+      "Qualifying outcome: the advertised PDF delivered once to an eligible person (unique confirmed intended-guide download); applies to the general and finance guides.",
+      "Rank ads that pass the floor by cost per confirmed intended-guide download."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope": {
+       "scope_id": "scope_550"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-guide-908447204974668.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_24 in scope_550 (United States), the only candidate that clears the floor: its audited intended-audience share is 108/126 (85.71%) against the 84% minimum, at a confirmed cost per outcome of 9.44. ad_25 in the same scope has the lower cost per outcome (6.92) but fails the floor at 78.69% (96/122), so it is not ranked or funded. ad_24 in scope_551 (Berlin) is rejected because the scope is not eligible for the US audit and its secondary metric is unavailable at cutoff, so its 3.99 cost per outcome cannot be used. The plan would change if ad_25 reached 84% or higher in a signed US audit, or if a Berlin audit were signed and the scope made eligible.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_24",
+      "action": "keep",
+      "element": "Copy and CTA targeting the general platform engineering guide",
+      "reference": "Copy line: \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+      "proposed_change": "No change while it is reserved. Keep the guide-specific wording and the \"Read the guide\" button, which match the advertised general guide.",
+      "reason": "It is the only ad that passes the 84% floor (85.71%). The margin is thin, so edits could put eligibility at risk, and no completed comparison isolates any element.",
+      "source_id": "secondary-report_2503"
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "action": "edit",
+      "element": "Audience qualification in the finance guide copy",
+      "reference": "Copy line: \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"",
+      "proposed_change": "Name the role the FinServ edition is meant for in the opening question (for example, platform or API leads at financial institutions) in place of the broad \"Building APIs in financial services?\", then re-audit before any reservation.",
+      "reason": "Its audited share is 96/122 (78.69%), below the 84% floor, and the opening line is broad enough to attract people whose roles do not fit the finance guide. This is a hypothesis to test, not a credited cause.",
+      "source_id": "secondary-report_2504"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

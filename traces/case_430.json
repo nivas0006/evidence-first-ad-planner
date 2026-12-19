@@ -1,0 +1,272 @@
+{
+ "case_id": "case_430",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_430"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-12-17",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "secondary": "stock_related_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "chars": 638,
+    "title": "# Red Bull \u00b7 Get Red Bull into the festive shop"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_430"
+   },
+   "result": [
+    {
+     "scope_id": "scope_913",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 72.0,
+     "audience": "Holiday hosts checking Red Bull multipack availability",
+     "os": "iOS",
+     "language": "en-GB",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_914",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 35.0,
+     "audience": "Holiday hosts checking Red Bull multipack availability",
+     "os": "Android",
+     "language": "en-GB",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, ..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Fund only in approved markets, using available room where delivery-level results support it.",
+     "Count a paid order for the featured multipack as an outcome only once it is fulfilled.",
+     "Client's secondary limit: stock_related_cancellation_rate must be <= 8.0%.",
+     "The request asks which creative version to fund, where, and how much; the deck credits one creative, but delivery-level results should drive the decision."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_913",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "deliveries": [
+      "delivery_1713"
+     ],
+     "spend": 1076.18,
+     "outcomes": 224,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      602,
+      "confirmed"
+     ],
+     "cap": 72.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_1714"
+     ],
+     "spend": 1076.18,
+     "outcomes": 140,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      550,
+      "confirmed"
+     ],
+     "cap": 72.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_913"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_338",
+     "ad_id": "ad_67",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    },
+    {
+     "limit_id": "ad-limit_339",
+     "ad_id": "ad_68",
+     "max_spend_usd": 72.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-12-16",
+     "reported_on": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_914",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    {
+     "ad": "ad_68",
+     "deliveries": [
+      "delivery_1715"
+     ],
+     "spend": 1143.38,
+     "outcomes": 98,
+     "outcome_status": "confirmed",
+     "secondary": [
+      39,
+      663,
+      "confirmed"
+     ],
+     "cap": 35.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Fund only in approved markets, using available room where delivery-level results support it.",
+      "Count a paid order for the featured multipack as an outcome only once it is fulfilled.",
+      "Client's secondary limit: stock_related_cancellation_rate must be <= 8.0%.",
+      "The request asks which creative version to fund, where, and how much; the deck credits one creative, but delivery-level results should drive the decision."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope": {
+       "scope_id": "scope_913"
+      },
+      "allocation_usd": 72
+     },
+     {
+      "ad_variant_id": "ad_68",
+      "scope": {
+       "scope_id": "scope_914"
+      },
+      "allocation_usd": 35
+     }
+    ],
+    "unallocated": 38
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "a93d2c835c_0.jpg",
+     "7f5f8374f6_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_67 in Greater London (scope_913) at $72, its full cap, and ad_68 in West Midlands (scope_914) at $35, which is the only creative there. ad_67 delivered 224 fulfilled multipack orders at $4.80 each, against ad_68's 140 at $7.69 in the same market. Its stock-related cancellation rate was 4.65%, inside the 8% limit. ad_68 in Greater London is not funded because it costs more per order and the market cap is already used by ad_67. ad_68 in West Midlands meets the limit at 5.88% but has a higher cost per order ($11.67), so it gets only the $35 of room that market allows. $38 stays unallocated because no other approved, eligible candidate has room. The deck's single-creative credit is not backed by any completed comparison, so this plan rests on delivery-level results. A randomized test with ad_67 in West Midlands, or new delivery data there, would change the plan.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_67",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\"",
+      "proposed_change": "Keep the copy and CTA unchanged while it is funded in Greater London.",
+      "reason": "It has the lowest cost per fulfilled order ($4.80) and a 4.65% stock-related cancellation rate. No completed comparison isolates the copy as the cause, so this is a delivery-level result, not a credited element.",
+      "source_id": "outcome-report_3600"
+     },
+     {
+      "ad_variant_id": "ad_68",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\"",
+      "proposed_change": "Keep it only in West Midlands at the $35 allocation, and do not edit it until a controlled test exists.",
+      "reason": "It is the only candidate in West Midlands and meets the limit (5.88%), though at a higher cost per order ($11.67). Nothing in the pack isolates why it costs more than ad_67.",
+      "source_id": "outcome-report_3604"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

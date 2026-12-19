@@ -1,0 +1,263 @@
+{
+ "case_id": "case_407",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_407"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-18",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_407"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1279",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Adults comparing Cozy Cottage and Country Home as gifts",
+     "os": "iPadOS",
+     "language": "en-US",
+     "age_band": "55+"
+    },
+    {
+     "scope_id": "scope_1280",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Adults comparing Cozy Cottage and Country Home as gifts",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "55+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery prom..."
+   },
+   "result": {
+    "required_creative": "Country Home play-focused creative",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51",
+     "ad_53"
+    ]
+   },
+   "result": {
+    "images": [
+     "06ffbdcf87_0.jpg",
+     "dfa9769907_0.jpg",
+     "dfa9769907_0.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_text",
+   "args": {
+    "requirement": "Country Home play-focused creative"
+   },
+   "result": {
+    "ad_50": false,
+    "ad_51": true,
+    "ad_53": true
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1279",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_2235"
+     ],
+     "spend": 686.49,
+     "outcomes": 77,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      364,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'Country Home play-focused creative'"
+     ]
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_2236"
+     ],
+     "spend": 686.49,
+     "outcomes": 77,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      427,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1280",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_53",
+     "deliveries": [
+      "delivery_2237"
+     ],
+     "spend": 758.31,
+     "outcomes": 119,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      805,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "required_creative": "Country Home play-focused creative",
+     "creative_match": {
+      "ad_50": false,
+      "ad_51": true,
+      "ad_53": true
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_1279"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "dfa9769907_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_51 in scope_1279 (Northeast), the cap. It is the only candidate that is eligible, shows the required Country Home play-focused creative and is within the late-delivery limit (4.92% vs 8%, confirmed in secondary-report_2264). ad_50 matches ad_51 on outcomes (77) and spend, but it promotes the Cozy Cottage, not the Country Home, so it fails placement approval. ad_53 has the best cost per order and shows the Country Home, but scope_1280 (Midwest) is not eligible, so it cannot be funded. Nothing is pending. The plan would change if Midwest became eligible or if the placement requirement changed.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Country Home playset hero shot with the red roof, balcony and front door visible",
+      "reference": "Video frame: red-roofed Country Home centered between the red Calico Critters snowflake borders; copy \"Set the scene for a new story with the Calico Critters Country Home playset.\"",
+      "proposed_change": "Keep the Country Home in frame and the 'Country Home playset' wording in the copy, since this is what meets the placement requirement. Do not swap in another playset.",
+      "reason": "The placement requires Country Home play-focused creative. Only ad_51 and ad_53 match, and ad_51 is the one eligible in a funded scope.",
+      "source_id": "ad_51"
+     },
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Play-focused copy line and CTA",
+      "reference": "\"See what comes in the set at Barnes & Noble.\" with CTA \"Shop Now\"",
+      "proposed_change": "Keep as is. Do not add a delivery-promise callout to this funded ad now.",
+      "reason": "No completed comparison isolated a delivery callout, so there is no evidence it helps late gift shoppers. Late-delivery is already within limit at 4.92% without one. Any callout would also change a creative that is already approved for placement.",
+      "source_id": "secondary-report_2264"
+     },
+     {
+      "ad_variant_id": "ad_50",
+      "action": "edit",
+      "element": "Product shown and named",
+      "reference": "\"Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+      "proposed_change": "Not fundable as is. It would only qualify if the Country Home playset were shown and named, which would make it a new ad.",
+      "reason": "The Cozy Cottage creative fails the Country Home placement requirement. Its delivery wording is also untested, as no comparison isolated it.",
+      "source_id": "ad_50"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

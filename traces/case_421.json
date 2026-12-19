@@ -1,0 +1,217 @@
+{
+ "case_id": "case_421",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_421"
+   },
+   "result": {
+    "budget": 140.0,
+    "as_of": "2026-02-18",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "chars": 1005,
+    "title": "# Postman \u00b7 Get more platform engineering guide downloads"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_421"
+   },
+   "result": [
+    {
+     "scope_id": "scope_546",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0,
+     "audience": "Platform leads building a shortlist for their API catalog",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking de..."
+   },
+   "result": {
+    "min_outcomes": 9
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 9,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request is to commit the last $140 today (decision cutoff 2026-02-18), ahead of a booking deadline whose date is not stated.",
+     "Qualifying outcome is a unique, intended PDF download: one download credited per eligible person, only when delivery of the guide advertised to that person is confirmed.",
+     "Funding an unproven option requires at least 9 confirmed outcomes first."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_546",
+    "as_of": "2026-02-18"
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "deliveries": [
+      "delivery_1144"
+     ],
+     "spend": 107.67,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      120,
+      "confirmed"
+     ],
+     "cap": 140.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_25",
+     "deliveries": [
+      "delivery_1145"
+     ],
+     "spend": 107.67,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      103,
+      "confirmed"
+     ],
+     "cap": 70.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_546"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_110",
+     "ad_id": "ad_25",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-02-17",
+     "reported_on": "2026-02-17"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 140.0,
+    "constraints": {
+     "min_outcomes": 9,
+     "notes": [
+      "Request is to commit the last $140 today (decision cutoff 2026-02-18), ahead of a booking deadline whose date is not stated.",
+      "Qualifying outcome is a unique, intended PDF download: one download credited per eligible person, only when delivery of the guide advertised to that person is confirmed.",
+      "Funding an unproven option requires at least 9 confirmed outcomes first."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope": {
+       "scope_id": "scope_546"
+      },
+      "allocation_usd": 140
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "api-platform-guide-908447204974668.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $140 goes to ad_24 in scope_546 (United States). It has 20 confirmed outcomes at a $5.38 cost per outcome, which is above the 9-outcome minimum. Its failed-delivery rate is 7/120 (5.83%), within the 8% limit, and it has room under its $140 cap. ad_25 was not funded: it also passes the limit (6/103, 5.83%) and clears the 9-outcome minimum with 11 confirmed, but its cost per outcome is $9.79 and its cap is only $70, so the full amount cannot go there. Funding ad_25 would only add cost per download. The plan would change if a completed randomized comparison isolated a different element, or if ad_24's failed-delivery rate rose above 8% after more spend.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_24",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" with CTA \"Download\"",
+      "proposed_change": "Keep the copy and CTA unchanged while the budget runs.",
+      "reason": "This ad has the lowest cost per confirmed download and a failed-delivery rate within the limit. No completed comparison isolates which element drives that, so no single element is credited.",
+      "source_id": "outcome-report_2388"
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "action": "edit",
+      "element": "Copy",
+      "reference": "\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"",
+      "proposed_change": "Test later (not funded now) a version that keeps the FinServ audience callout but opens with the duplicate-work hook from ad_24, \"Teams building the same API twice?\".",
+      "reason": "ad_25 costs more per download ($9.79 vs $5.38), and the two ads differ in several ways (copy, image, guide edition), so the gap cannot be attributed to any one element. A later isolated test would show whether the hook matters.",
+      "source_id": "outcome-report_2386"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

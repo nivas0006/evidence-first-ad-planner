@@ -1,0 +1,602 @@
+[
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 28,
+"output_tokens": 9,
+"purpose": "health_check",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1189,
+"output_tokens": 391,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1105,
+"output_tokens": 762,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 890,
+"output_tokens": 900,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1136,
+"output_tokens": 722,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1209,
+"output_tokens": 900,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1129,
+"output_tokens": 456,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4564,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4891,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1120,
+"output_tokens": 724,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4709,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4814,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1668,
+"output_tokens": 900,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 5592,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1016,
+"output_tokens": 340,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4535,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1149,
+"output_tokens": 436,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1126,
+"output_tokens": 397,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1121,
+"output_tokens": 416,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4843,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1094,
+"output_tokens": 740,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 3672,
+"output_tokens": 1793,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 992,
+"output_tokens": 722,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4126,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1068,
+"output_tokens": 756,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4110,
+"output_tokens": 1070,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1067,
+"output_tokens": 900,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 6417,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 3859,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1089,
+"output_tokens": 776,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1064,
+"output_tokens": 878,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4619,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1147,
+"output_tokens": 403,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4277,
+"output_tokens": 943,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 7246,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1161,
+"output_tokens": 356,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 5870,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 5239,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1036,
+"output_tokens": 368,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 6469,
+"output_tokens": 1726,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1403,
+"output_tokens": 392,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4610,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 5067,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4565,
+"output_tokens": 891,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1018,
+"output_tokens": 304,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1106,
+"output_tokens": 726,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1101,
+"output_tokens": 778,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4118,
+"output_tokens": 968,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 965,
+"output_tokens": 900,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1045,
+"output_tokens": 381,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1095,
+"output_tokens": 757,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 5133,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 5429,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1082,
+"output_tokens": 900,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1069,
+"output_tokens": 865,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 4026,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1055,
+"output_tokens": 365,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 6529,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 938,
+"output_tokens": 873,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 2748,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 857,
+"output_tokens": 900,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1975,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 834,
+"output_tokens": 419,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 1859,
+"output_tokens": 996,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 6035,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 911,
+"output_tokens": 687,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 910,
+"output_tokens": 900,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 2008,
+"output_tokens": 1684,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 926,
+"output_tokens": 403,
+"purpose": "interpret_request",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 6076,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 5880,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 2368,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 2120,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 5826,
+"output_tokens": 1800,
+"purpose": "write_plan",
+"cached": true
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"input_tokens": 5424,
+"output_tokens": 1711,
+"purpose": "write_plan",
+"cached": false
+}
+]

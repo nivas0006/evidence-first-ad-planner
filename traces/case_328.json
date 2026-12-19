@@ -1,0 +1,279 @@
+{
+ "case_id": "case_328",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_328"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-07-14",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary": "eligible_soundgear_clips_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "chars": 622,
+    "title": "# JBL \u00b7 Sell Soundgear Clips for everyday plans"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_328"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1409",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null,
+     "audience": "Open-ear shoppers comparing earbuds for work calls",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1410",
+     "region": "Florida",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "Open-ear shoppers comparing earbuds for work calls",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed c..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1409",
+    "as_of": "2026-07-14"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_2413"
+     ],
+     "spend": 751.77,
+     "outcomes": 198,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      279,
+      "confirmed"
+     ],
+     "cap": 90.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_121",
+     "deliveries": [
+      "delivery_2415"
+     ],
+     "spend": 751.77,
+     "outcomes": 270,
+     "outcome_status": "confirmed",
+     "secondary": [
+      91,
+      609,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "secondary 14.94% fails <= 10%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1409"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_541",
+     "ad_id": "ad_117",
+     "max_spend_usd": 70.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-07",
+     "reported_on": "2026-07-07"
+    },
+    {
+     "limit_id": "ad-limit_542",
+     "ad_id": "ad_117",
+     "max_spend_usd": 90.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-13",
+     "reported_on": "2026-07-13"
+    },
+    {
+     "limit_id": "ad-limit_544",
+     "ad_id": "ad_117",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-18",
+     "reported_on": "2026-07-14"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1410",
+    "as_of": "2026-07-14"
+   },
+   "result": [
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_2414"
+     ],
+     "spend": 751.77,
+     "outcomes": 135,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      405,
+      "confirmed"
+     ],
+     "cap": 85.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1410"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_543",
+     "ad_id": "ad_118",
+     "max_spend_usd": 85.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-13",
+     "reported_on": "2026-07-13"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_117",
+      "scope": {
+       "scope_id": "scope_1409"
+      },
+      "allocation_usd": 90
+     },
+     {
+      "ad_variant_id": "ad_118",
+      "scope": {
+       "scope_id": "scope_1410"
+      },
+      "allocation_usd": 60
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_117"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_117 as approved",
+     "B: ad_117 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible soundgear clips order and eligible soundgear clips return rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7d79869250_0.jpg",
+     "cc29a79840_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

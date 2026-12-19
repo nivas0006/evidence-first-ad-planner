@@ -1,0 +1,299 @@
+{
+ "case_id": "case_285",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_285"
+   },
+   "result": {
+    "budget": 155.0,
+    "as_of": "2026-06-21",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "secondary": "coastal_collection_return_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "chars": 707,
+    "title": "# Bose \u00b7 Sell the Bose Coastal Collection before it sells out"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_285"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1212",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Audio shoppers comparing available Coastal Collection colors",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1213",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0,
+     "audience": "Audio shoppers comparing available Coastal Collection colors",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1214",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Audio shoppers comparing available Coastal Collection colors",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2147"
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Reference extract to use for this review: delivery_2147.",
+     "Qualifying orders must be paid, fulfilled orders for a featured Coastal Collection product, net of returns.",
+     "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+     "Request asks whether a past campaign report is a usable benchmark for this client."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1212",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_2147"
+     ],
+     "spend": 772.2,
+     "outcomes": null,
+     "outcome_status": "unavailable",
+     "secondary": [
+      null,
+      null,
+      "unavailable"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "qualifying outcome unavailable at cutoff",
+      "secondary metric unavailable at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1213",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "deliveries": [
+      "delivery_2144"
+     ],
+     "spend": 817.8,
+     "outcomes": 190,
+     "outcome_status": "confirmed",
+     "secondary": [
+      17,
+      374,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_2145"
+     ],
+     "spend": 817.8,
+     "outcomes": 150,
+     "outcome_status": "confirmed",
+     "secondary": [
+      28,
+      441,
+      "confirmed"
+     ],
+     "cap": 155.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1214",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    {
+     "ad": "ad_124",
+     "deliveries": [
+      "delivery_2146"
+     ],
+     "spend": 963.0,
+     "outcomes": 290,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      856,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 155.0,
+    "constraints": {
+     "reference_delivery": "delivery_2147",
+     "notes": [
+      "Reference extract to use for this review: delivery_2147.",
+      "Qualifying orders must be paid, fulfilled orders for a featured Coastal Collection product, net of returns.",
+      "Secondary limit: coastal_collection_return_rate <= 8.0%.",
+      "Request asks whether a past campaign report is a usable benchmark for this client."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "scope": {
+       "scope_id": "scope_1213"
+      },
+      "allocation_usd": 155
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2147"
+   },
+   "result": "delivery_2147 (Bose, campaign, ad_123) ran 2026-05-20 in New York: $772.2, 77210 impressions, 3360 clicks; reports: outbound_click=3360 (Paid outbound clicks. Reporting window 2026-05-14 through 2026-05-20.). Comparable benchmark: no because it reports outbound_click rather than retained eligible coastal collection order; its scope (New York, Audio shoppers comparing available Coastal Collection colors) is not bookable for this client."
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "coastal-sport-open-earbuds-2400310990780695.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $155 goes to ad_123 in scope_1213, the only eligible scope with confirmed results for it. That scope's cap is $155, and ad_123 shows the lower cost per qualifying order (4.3 vs 5.45) and the lower return rate (4.55% vs 6.35%) than ad_124 there. Both are within the 8% limit, but no completed comparison isolated the creative, so the gap is an observed difference between separate deliveries, not proof that one creative is better. ad_123 in scope_1212 is rejected because the scope is not eligible and its outcome and return data are unavailable at cutoff. ad_124 in scope_1214 has the best cost per order (3.32) and a 5.61% return rate, but the scope is not eligible, so it cannot be funded. The plan would change if scope_1214 or scope_1212 became eligible with confirmed outcomes, or if a completed randomized comparison showed a creative difference.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_123",
+      "action": "edit",
+      "element": "CTA label",
+      "reference": "Copy line: \"Check availability for Bose Sport Open Earbuds in the Coastal Collection.\" with cta=Shop Now",
+      "proposed_change": "Change the CTA from \"Shop Now\" to \"Check availability\" so the button matches the copy's promise. Treat this as an untested change and do not credit any result to it.",
+      "reason": "The copy asks people to check availability but the button says Shop Now, which is a mismatch. The qualifying outcome is a paid, fulfilled order that is kept after returns.",
+      "source_id": "ad_123"
+     },
+     {
+      "ad_variant_id": "ad_123",
+      "action": "edit",
+      "element": "Image overlay text",
+      "reference": "Image headline \"Flex a cool hue\" over the top panel, with \"Sport Open Earbuds\" beside the Bose logo",
+      "proposed_change": "Add \"Coastal Collection\" to the overlay near \"Sport Open Earbuds\", or tie it to the blue earbud close-up in the lower panel.",
+      "reason": "The image never names the Coastal Collection, which only the body copy mentions. Naming it on the image ties the visual to the featured product that qualifies for the outcome.",
+      "source_id": "ad_123"
+     },
+     {
+      "ad_variant_id": "ad_124",
+      "action": "edit",
+      "element": "Body copy",
+      "reference": "Copy line: \"Limited-edition Coastal Collection. Limited-edition Coastal Collection\"",
+      "proposed_change": "Delete the duplicated sentence and use that space for one concrete detail about QuietComfort Headphones (2nd Gen) availability.",
+      "reason": "The repeated line wastes copy space and looks like an error. This is a hygiene fix and is not funded in this plan.",
+      "source_id": "ad_124"
+     }
+    ],
+    "peer_note": "delivery_2147 is not a fair benchmark: it reports paid outbound clicks rather than retained eligible Coastal Collection orders, and its New York audience scope is not bookable for this client."
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

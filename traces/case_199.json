@@ -1,0 +1,238 @@
+{
+ "case_id": "case_199",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_199"
+   },
+   "result": {
+    "budget": 125.0,
+    "as_of": "2026-12-18",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "secondary": "late_gift_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "chars": 810,
+    "title": "# Barnes & Noble \u00b7 Sell Calico Critters playsets through Barnes & Noble"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_199"
+   },
+   "result": [
+    {
+     "scope_id": "scope_419",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "45-54"
+    },
+    {
+     "scope_id": "scope_420",
+     "region": "Toronto",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Parents and relatives checking store stock for the holiday",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "45-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count ..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome counts only paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order), not carts or orders placed.",
+     "Secondary limit: late_gift_delivery_rate must be <= 8.0%.",
+     "Client objective is net_value; the decision concerns where to allocate the next $125.",
+     "Client asks why carts/orders placed and the final result disagree, which is an explanatory question, not a funding rule."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_419",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_952"
+     ],
+     "spend": 909.5,
+     "outcomes": 160,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      786,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_51",
+     "deliveries": [
+      "delivery_953"
+     ],
+     "spend": 909.5,
+     "outcomes": 200,
+     "outcome_status": "confirmed",
+     "secondary": [
+      36,
+      675,
+      "confirmed"
+     ],
+     "cap": 125.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_420",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "deliveries": [
+      "delivery_954"
+     ],
+     "spend": 909.5,
+     "outcomes": 310,
+     "outcome_status": "confirmed",
+     "secondary": [
+      30,
+      546,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "net_value",
+    "budget": 125.0,
+    "constraints": {
+     "notes": [
+      "Qualifying outcome counts only paid, fulfilled orders for eligible playsets that customers keep through the return window (retained_eligible_playset_order), not carts or orders placed.",
+      "Secondary limit: late_gift_delivery_rate must be <= 8.0%.",
+      "Client objective is net_value; the decision concerns where to allocate the next $125.",
+      "Client asks why carts/orders placed and the final result disagree, which is an explanatory question, not a funding rule."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_51",
+      "scope": {
+       "scope_id": "scope_419"
+      },
+      "allocation_usd": 125
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "dfa9769907_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $125 goes to ad_51 in scope_419 (Northeast): it has the lowest cost per retained eligible order among fundable candidates (4.55 vs 5.68 for ad_50), its late_gift_delivery_rate is 5.33% against the 8% limit, and the scope is eligible with a $125 cap. ad_50 in scope_419 also meets the limit but costs more per order, so it gets nothing. ad_50 in scope_420 (Toronto) shows a cheaper 2.93 per order but is rejected because the scope is not eligible, so it cannot be funded. On the client's question: carts and orders placed are not the result; only paid, fulfilled, eligible orders kept through the return window count, so those totals will read higher than this retained figure. No comparison has completed, so the ad_51 vs ad_50 gap reflects different creatives and cannot be credited to any single element. The plan would change if scope_420 became eligible or if a later settled report shows ad_51's late-delivery rate nearing 8%.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_51",
+      "action": "keep",
+      "element": "Copy and CTA",
+      "reference": "\"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\"",
+      "proposed_change": "Keep the copy and the \"Shop Now\" CTA unchanged while it takes the $125.",
+      "reason": "It has the best retained-order cost at 4.55 and is within the late-delivery limit at 5.33%. Without a completed comparison, no single element can be credited for this.",
+      "source_id": "outcome-report_1947"
+     },
+     {
+      "ad_variant_id": "ad_50",
+      "action": "edit",
+      "element": "Copy line on delivery",
+      "reference": "\"check delivery before you order\"",
+      "proposed_change": "Draft a variant that keeps the Cozy Cottage reference but swaps the delivery prompt for a what's-in-the-set line like ad_51's, and run it only as a later randomized test with everything else fixed.",
+      "reason": "ad_50 costs more per retained order (5.68 vs 4.55). The delivery prompt may be a factor but is unproven, since the ads differ in product, copy and media.",
+      "source_id": "outcome-report_1948"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

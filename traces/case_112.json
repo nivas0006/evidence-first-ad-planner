@@ -1,0 +1,290 @@
+{
+ "case_id": "case_112",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_112"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-11-20",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "secondary": "first_order_delivery_failure_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "chars": 653,
+    "title": "# Flipkart \u00b7 Turn a Flipkart app visit into a first order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_112"
+   },
+   "result": [
+    {
+     "scope_id": "scope_204",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "New Flipkart app shoppers checking PIN-code delivery",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_205",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "New Flipkart app shoppers checking PIN-code delivery",
+     "os": "Android",
+     "language": "en-IN",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What ca..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {
+     "ad_172": false,
+     "ad_85": false,
+     "ad_86": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Qualifying outcome: a first app order after an attributed ad click counts only if the order is paid, delivered, and eligible.",
+     "The account team credits a single creative edit for the improvement; the request asks what can be claimed and where it could be repeated, but states no test design, budget, cap, or deadline.",
+     "Secondary limit from the client objective: first_order_delivery_failure_rate <= 10.0%."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_204",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    {
+     "ad": "ad_172",
+     "deliveries": [
+      "delivery_641"
+     ],
+     "spend": 863.12,
+     "outcomes": 224,
+     "outcome_status": "confirmed",
+     "secondary": [
+      80,
+      904,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_85",
+     "deliveries": [
+      "delivery_640"
+     ],
+     "spend": 863.12,
+     "outcomes": 112,
+     "outcome_status": "confirmed",
+     "secondary": [
+      55,
+      605,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_205",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    {
+     "ad": "ad_86",
+     "deliveries": [
+      "delivery_642"
+     ],
+     "spend": 733.6,
+     "outcomes": 264,
+     "outcome_status": "confirmed",
+     "secondary": [
+      72,
+      776,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "Qualifying outcome: a first app order after an attributed ad click counts only if the order is paid, delivered, and eligible.",
+      "The account team credits a single creative edit for the improvement; the request asks what can be claimed and where it could be repeated, but states no test design, budget, cap, or deadline.",
+      "Secondary limit from the client objective: first_order_delivery_failure_rate <= 10.0%."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_172",
+      "scope": {
+       "scope_id": "scope_204"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_112"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_85"
+     ],
+     "delivery_ids": [
+      "delivery_640"
+     ],
+     "spend_usd": 863.12,
+     "qualifying_outcomes": 112,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 7.71,
+     "secondary_numerator": 55,
+     "secondary_denominator": 605,
+     "secondary_rate_pct": 9.09,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_172"
+     ],
+     "delivery_ids": [
+      "delivery_641"
+     ],
+     "spend_usd": 863.12,
+     "qualifying_outcomes": 224,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.85,
+     "secondary_numerator": 80,
+     "secondary_denominator": 904,
+     "secondary_rate_pct": 8.85,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apparel-first-order-2747340085716616.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $120 goes to ad_172 in scope_204 (Hyderabad), which is exactly that scope's cap. It had the lower cost per outcome (3.85 vs 7.71 for ad_85), and its delivery failure rate of 8.85% is within the 10% limit. ad_85 is also eligible but costs more per outcome, and the cap is already used up. ad_86 (Pune, scope_205) looks cheaper at 2.78, but scope_205 is not eligible, so it cannot be funded. The plan would change if a cleaner comparison were run, or if scope_205 became eligible.",
+    "findings": {
+     "ab-test_112": "ad_85 (Shop Now, original copy) had 112 confirmed qualifying outcomes at 7.71 cost per outcome and a 9.09% delivery failure rate (55/605). ad_172 (Learn More plus an added opening line) had 224 confirmed outcomes at 3.85 and 8.85% (80/904). Both arms met the 10% limit, with equal spend of $863.12. ad_172 is clearly better on cost per outcome. But the test is flagged as not isolating a single element: the CTA changed from \"Shop Now\" to \"Learn More\" and the ad copy also changed, because ad_172 adds the line \"Check delivery for your PIN code before browsing the first-order offer.\" So the improvement cannot be credited to the CTA edit alone. What can be claimed is that the ad_172 bundle (new copy line plus Learn More CTA) beat ad_85 in Hyderabad on this test."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_172",
+      "action": "keep",
+      "element": "Combined copy opener and CTA",
+      "reference": "Copy line: \"Check delivery for your PIN code before browsing the first-order offer.\"; CTA \"Learn More\"",
+      "proposed_change": "Run ad_172 unchanged in scope_204 and describe the result as the combined effect of the new opening line and the Learn More CTA.",
+      "reason": "It had the lower cost per outcome (3.85 vs 7.71) and stayed within the delivery failure limit (8.85%). The test cannot say which of the two changes drove this.",
+      "source_id": "ab-test_112"
+     },
+     {
+      "ad_variant_id": null,
+      "action": "new",
+      "element": "CTA label, tested on its own",
+      "reference": "Shared media: black polo with the small white swoosh on the chest, plain white background; body line \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"",
+      "proposed_change": "Before crediting or repeating the CTA elsewhere, run a separate comparison that changes only \"Shop Now\" vs \"Learn More\" and keeps the copy identical. Do the same for the PIN-code opener. This is not funded or scheduled in this plan.",
+      "reason": "The completed test changed copy and CTA together, so neither can be credited or reliably repeated in other scopes yet.",
+      "source_id": "ab-test_112"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

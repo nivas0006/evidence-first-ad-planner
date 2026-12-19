@@ -1,0 +1,319 @@
+{
+ "case_id": "case_251",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_251"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-05-08",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "secondary": "featured_bar_substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# Hershey\u2019s \u00b7 Sell the new HERSHEY\u2019S Creme Bars"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_251"
+   },
+   "result": [
+    {
+     "scope_id": "scope_235",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Shoppers looking for Creme Bars at participating retailers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_236",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers looking for Creme Bars at participating retailers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Counting rule: an order counts only if it is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+     "Secondary limit from the client objective: featured_bar_substitution_rate must be <= 10.0%.",
+     "The request asks to review the existing A/B report and decide whether to apply the proposed creative edit in Northeast before the next flight. It does not ask for a new test. Northeast is where the edit would apply, not a separate test slot.",
+     "The request gives no minimum outcomes, unit values, shared caps, review date, required creative or excluded ads, so none are reported."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_235",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "deliveries": [
+      "delivery_687"
+     ],
+     "spend": 596.4,
+     "outcomes": 98,
+     "outcome_status": "confirmed",
+     "secondary": [
+      40,
+      455,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_183",
+     "deliveries": [
+      "delivery_688"
+     ],
+     "spend": 596.4,
+     "outcomes": 161,
+     "outcome_status": "confirmed",
+     "secondary": [
+      35,
+      399,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_236",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    {
+     "ad": "ad_128",
+     "deliveries": [
+      "delivery_689"
+     ],
+     "spend": 506.94,
+     "outcomes": 196,
+     "outcome_status": "confirmed",
+     "secondary": [
+      56,
+      595,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Counting rule: an order counts only if it is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions.",
+      "Secondary limit from the client objective: featured_bar_substitution_rate must be <= 10.0%.",
+      "The request asks to review the existing A/B report and decide whether to apply the proposed creative edit in Northeast before the next flight. It does not ask for a new test. Northeast is where the edit would apply, not a separate test slot.",
+      "The request gives no minimum outcomes, unit values, shared caps, review date, required creative or excluded ads, so none are reported."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_183",
+      "scope": {
+       "scope_id": "scope_235"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_251"
+   },
+   "result": [
+    {
+     "arm_id": "arm_01",
+     "ad_ids": [
+      "ad_127"
+     ],
+     "delivery_ids": [
+      "delivery_687"
+     ],
+     "spend_usd": 596.4,
+     "qualifying_outcomes": 98,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 6.09,
+     "secondary_numerator": 40,
+     "secondary_denominator": 455,
+     "secondary_rate_pct": 8.79,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    },
+    {
+     "arm_id": "arm_02",
+     "ad_ids": [
+      "ad_183"
+     ],
+     "delivery_ids": [
+      "delivery_688"
+     ],
+     "spend_usd": 596.4,
+     "qualifying_outcomes": 161,
+     "outcome_status": "confirmed",
+     "cost_per_outcome": 3.7,
+     "secondary_numerator": 35,
+     "secondary_denominator": 399,
+     "secondary_rate_pct": 8.77,
+     "secondary_status": "confirmed",
+     "meets_limit": true
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_183"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_183 as approved",
+     "B: ad_183 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Northeast audience at random. After both arms settle, switch to B only if it lowers cost per retained order with featured creme bar and featured bar substitution rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "13682384a8_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_183 in Northeast (scope_235), which is at the cap. The completed A/B test isolated the added opening line, and the version with it had the lower cost per retained featured-Creme-Bar order (3.70 vs 6.09) while staying under the 10% substitution limit. So the edit can be applied in Northeast before the next flight. ad_127 passes the limit but is the weaker arm and gets no budget. ad_128 (Midwest) shows a lower cost per outcome, but it is rejected because scope_236 is not eligible. If a later report showed ad_183's substitution rate above 10% or its outcomes no longer confirmed, the plan would need to be revisited. The same applies if Midwest became eligible.",
+    "findings": {
+     "ab-test_251": "Only one element differed: an opening line added to the existing copy. Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label and total arm spend (both $596.4) were held fixed. Arm_01 (ad_127, without the opening line) produced 98 confirmed retained orders with a featured Creme Bar, at 6.09 per outcome, with a substitution rate of 40/455 (8.79%). Arm_02 (ad_183, with the opening line) produced 161 confirmed outcomes, at 3.7 per outcome, with a substitution rate of 35/399 (8.77%). Both arms met the 10% limit, and the substitution rate was essentially unchanged. Because the comparison isolates a single element, the improvement in cost per retained order can be credited to the added opening line."
+    },
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_183",
+      "action": "keep",
+      "element": "Opening line of the copy",
+      "reference": "\"Look for the Affogato Creme Bar in your retailer\u2019s current stock.\"",
+      "proposed_change": "Apply the version with this opening line in Northeast as is, leaving the body copy, Shop Now CTA and 15s media asset unchanged.",
+      "reason": "The isolated comparison showed this line lowering cost per retained featured-bar order (3.7 vs 6.09) without raising substitutions beyond the limit (8.77% vs 8.79%).",
+      "source_id": "ab-test_251"
+     },
+     {
+      "ad_variant_id": "ad_127",
+      "action": "keep",
+      "element": "Body copy (unchanged)",
+      "reference": "\"Pick up an Affogato HERSHEY\u2019S Creme Bar on your next grocery order. Check availability at a participating retailer.\"",
+      "proposed_change": "No change. This body copy is already retained inside ad_183, so ad_127 does not need separate budget.",
+      "reason": "ad_127 is the control arm with the higher cost per outcome; the body copy is carried forward in the winning ad.",
+      "source_id": "ab-test_251"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

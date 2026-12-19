@@ -1,0 +1,259 @@
+{
+ "case_id": "case_106",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_106"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-07-18",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "secondary": "eligible_soundgear_clips_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "chars": 622,
+    "title": "# JBL \u00b7 Sell Soundgear Clips for everyday plans"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_106"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1118",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "Earbud shoppers looking at how Soundgear Clips fit",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_1119",
+     "region": "Florida",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Earbud shoppers looking at how Soundgear Clips fit",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense ..."
+   },
+   "result": {
+    "reference_delivery": "delivery_2014",
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": true,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": true,
+    "notes": [
+     "Use delivery_2014 as the reference extract for this review.",
+     "Qualifying outcome is a paid, fulfilled Soundgear Clips order that the customer keeps through the return window.",
+     "Secondary limit: eligible Soundgear Clips return rate must be at most 10.0%.",
+     "The request asks for one creative idea from the peer creative (Anker soundcore), citing the detail that inspired it.",
+     "The request asks whether Anker soundcore can be used to set an engagement target for the next creative test."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1118",
+    "as_of": "2026-07-18"
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "deliveries": [
+      "delivery_2011"
+     ],
+     "spend": 1003.99,
+     "outcomes": 195,
+     "outcome_status": "confirmed",
+     "secondary": [
+      29,
+      348,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_2012"
+     ],
+     "spend": 1003.99,
+     "outcomes": 143,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      252,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1119",
+    "as_of": "2026-07-18"
+   },
+   "result": [
+    {
+     "ad": "ad_118",
+     "deliveries": [
+      "delivery_2013"
+     ],
+     "spend": 1182.48,
+     "outcomes": 325,
+     "outcome_status": "confirmed",
+     "secondary": [
+      49,
+      644,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "reference_delivery": "delivery_2014",
+     "wants_test": true,
+     "wants_creative": true,
+     "notes": [
+      "Use delivery_2014 as the reference extract for this review.",
+      "Qualifying outcome is a paid, fulfilled Soundgear Clips order that the customer keeps through the return window.",
+      "Secondary limit: eligible Soundgear Clips return rate must be at most 10.0%.",
+      "The request asks for one creative idea from the peer creative (Anker soundcore), citing the detail that inspired it.",
+      "The request asks whether Anker soundcore can be used to set an engagement target for the next creative test."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_117",
+      "scope": {
+       "scope_id": "scope_1118"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "get_peer_reference",
+   "args": {
+    "delivery_id": "delivery_2014"
+   },
+   "result": "delivery_2014 (Anker soundcore, peer, ad_122) ran 2026-07-07 in California: $338.36, 32484 impressions, 1104 clicks; reports: outbound_click=1104 (Paid outbound clicks. Reporting window 2026-07-01 through 2026-07-07.); retained_aeroclip_order=32 (Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window.). Comparable benchmark: no because it is a Anker soundcore peer ad; it reports outbound_click, retained_aeroclip_order rather than retained eligible soundgear clips order; its scope (California, Earbud shoppers looking at how Soundgear Clips fit) is not bookable for this client."
+  },
+  {
+   "step": 10,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_117"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_117 as approved",
+     "B: ad_117 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible California audience at random. After both arms settle, switch to B only if it lowers cost per retained eligible soundgear clips order and eligible soundgear clips return rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7d79869250_0.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

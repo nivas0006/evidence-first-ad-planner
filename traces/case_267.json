@@ -1,0 +1,294 @@
+{
+ "case_id": "case_267",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_267"
+   },
+   "result": {
+    "budget": 120.0,
+    "as_of": "2026-08-21",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "secondary": "failed_guide_delivery_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "chars": 688,
+    "title": "# NVIDIA \u00b7 Get infrastructure teams to download the AI factory guide"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_267"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1194",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0,
+     "audience": "Engineering teams comparing enterprise AI infrastructure",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-44"
+    },
+    {
+     "scope_id": "scope_1195",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Engineering teams comparing enterprise AI infrastructure",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing gui..."
+   },
+   "result": {
+    "required_creative": "cost and capacity sizing guide message",
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "inspect_creative",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47",
+     "ad_49"
+    ]
+   },
+   "result": {
+    "images": [
+     "ai-factory-build-1713723466935127.jpg",
+     "ai-factory-roi-1124811817134233.jpg",
+     "ai-factory-build-1713723466935127.jpg"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": "cost and capacity sizing guide message",
+    "creative_match": {
+     "ad_46": false,
+     "ad_47": true,
+     "ad_49": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Placement approval requires the shipped creative to use the cost and capacity sizing guide message; only ad_47's copy (cost and capacity considerations for infrastructure teams) matches. ad_46 is a general systems/infrastructure overview and ad_49 is a product-build message.",
+     "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+     "Objective is cost_per_outcome on unique_confirmed_ai_factory_guide_download, with failed_guide_delivery_rate <= 8.0% as a secondary limit.",
+     "The request asks whether the sizing guide should show its audience more explicitly and what should stay visible; ad_47's copy already addresses an infrastructure team, and the image (ai-factory-roi) shows a data center with server racks, no explicit audience cue beyond that. No numeric budget, cap, or outcome minimum is stated."
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "tool": "match_required_creative_vlm",
+   "args": {
+    "requirement": "cost and capacity sizing guide message"
+   },
+   "result": {
+    "ad_46": false,
+    "ad_47": true,
+    "ad_49": false
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1194",
+    "as_of": "2026-08-21"
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "deliveries": [
+      "delivery_2119"
+     ],
+     "spend": 174.39,
+     "outcomes": 45,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      180,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": false,
+     "why_not": [
+      "creative does not show the required 'cost and capacity sizing guide message'"
+     ]
+    },
+    {
+     "ad": "ad_47",
+     "deliveries": [
+      "delivery_2120"
+     ],
+     "spend": 174.39,
+     "outcomes": 45,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      147,
+      "confirmed"
+     ],
+     "cap": 120.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1195",
+    "as_of": "2026-08-21"
+   },
+   "result": [
+    {
+     "ad": "ad_49",
+     "deliveries": [
+      "delivery_2121"
+     ],
+     "spend": 197.22,
+     "outcomes": 63,
+     "outcome_status": "confirmed",
+     "secondary": [
+      13,
+      221,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "creative does not show the required 'cost and capacity sizing guide message'"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 120.0,
+    "constraints": {
+     "required_creative": "cost and capacity sizing guide message",
+     "creative_match": {
+      "ad_46": false,
+      "ad_47": true,
+      "ad_49": false
+     },
+     "wants_creative": true,
+     "notes": [
+      "Placement approval requires the shipped creative to use the cost and capacity sizing guide message; only ad_47's copy (cost and capacity considerations for infrastructure teams) matches. ad_46 is a general systems/infrastructure overview and ad_49 is a product-build message.",
+      "Attribution rule: credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+      "Objective is cost_per_outcome on unique_confirmed_ai_factory_guide_download, with failed_guide_delivery_rate <= 8.0% as a secondary limit.",
+      "The request asks whether the sizing guide should show its audience more explicitly and what should stay visible; ad_47's copy already addresses an infrastructure team, and the image (ai-factory-roi) shows a data center with server racks, no explicit audience cue beyond that. No numeric budget, cap, or outcome minimum is stated."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_47",
+      "scope": {
+       "scope_id": "scope_1194"
+      },
+      "allocation_usd": 120
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "ai-factory-roi-1124811817134233.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "Fund ad_47 in scope_1194 (Northeast) with the full $120, which is the cap. It is the only ad whose copy carries the required cost and capacity sizing guide message. It has 45 confirmed outcomes at a cost per outcome of 3.88, and its failed delivery rate of 6.12% (9/147) is within the 8% limit. ad_46 is rejected because its copy is a general systems overview and does not carry the required message, even though its numbers match ad_47's. ad_49 is rejected because West Coast (scope_1195) is not eligible and its copy is a product-build message. No completed comparison exists, so no creative element gets credit for performance. The plan would change if placement rules changed or if a randomized test showed a more explicit audience cue lowers cost per outcome while failed delivery stays within the limit.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_47",
+      "action": "keep",
+      "element": "Cost and capacity sizing message in the copy",
+      "reference": "Copy: \"Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"",
+      "proposed_change": "Keep this line visible and unchanged. It is the message placement approval requires.",
+      "reason": "It is the only copy that matches the placement requirement, and the ad is fundable on cost per outcome and the failed delivery limit. No test isolated this line, so its performance is not credited to it.",
+      "source_id": "ad_47"
+     },
+     {
+      "ad_variant_id": "ad_47",
+      "action": "keep",
+      "element": "Download CTA and data-center image",
+      "reference": "CTA \"Download\"; image ai-factory-roi shows a data-center aisle with server racks",
+      "proposed_change": "Keep both as shipped.",
+      "reason": "The CTA matches the guide-download outcome, and the image fits the infrastructure sizing topic. Neither has been isolated in a comparison, so no lift is claimed.",
+      "source_id": "ad_47"
+     },
+     {
+      "ad_variant_id": "ad_47",
+      "action": "keep",
+      "element": "Audience cue",
+      "reference": "Copy: \"Sizing your next AI deployment? ... for your infrastructure team.\"",
+      "proposed_change": "Do not add a more explicit audience callout now. The copy already names the infrastructure team, and the image has no further audience cue. Revisit it only as a separate randomized test after this placement is approved.",
+      "reason": "The audience is already stated in the copy. Changing the creative under placement review risks the approved message, and no evidence shows an explicit audience cue helps.",
+      "source_id": "ad_47"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

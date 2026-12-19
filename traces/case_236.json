@@ -1,0 +1,350 @@
+{
+ "case_id": "case_236",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-04",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1179",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "iPhone users looking for coffee they can order ahead",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1180",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone users looking for coffee they can order ahead",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip i..."
+   },
+   "result": {
+    "wants_test": true,
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_12",
+    "scope_id": "scope_1179",
+    "limit_id": "ad-limit_629"
+   },
+   "result": {
+    "limit_id": "ad-limit_629",
+    "requirement": "Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null,
+    "observed": "No video frames or images were attached (0 views, media=text only), so it cannot be verified whether the video shows a working pickup-time choice; the copy mentions choosing a pickup time in the app, but the requirement is for it to be shown in the video itself, and there is no baseline caption/destination to compare for 'unchanged'.",
+    "reference": "Copy line: \"Order in the Starbucks app and choose a pickup time at a participating store.\" (text only, no visual evidence)"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_13",
+    "scope_id": "scope_1179",
+    "limit_id": "ad-limit_626"
+   },
+   "result": {
+    "limit_id": "ad-limit_626",
+    "requirement": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+    "played_window_ms": [
+     0,
+     10005
+    ],
+    "frames_ms": [
+     300,
+     5002,
+     9705
+    ],
+    "verdict": null
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1179",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_2098"
+     ],
+     "spend": 666.32,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      368,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_2097"
+     ],
+     "spend": 666.32,
+     "outcomes": 104,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      408,
+      "confirmed"
+     ],
+     "cap": 105.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1179"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_625",
+     "ad_id": "ad_13",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-31",
+     "reported_on": "2026-05-31"
+    },
+    {
+     "limit_id": "ad-limit_628",
+     "ad_id": "ad_12",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-31",
+     "reported_on": "2026-05-31"
+    },
+    {
+     "limit_id": "ad-limit_626",
+     "ad_id": "ad_13",
+     "max_spend_usd": 105.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    },
+    {
+     "limit_id": "ad-limit_629",
+     "ad_id": "ad_12",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-03",
+     "reported_on": "2026-06-03"
+    },
+    {
+     "limit_id": "ad-limit_627",
+     "ad_id": "ad_13",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-05",
+     "reported_on": "2026-06-05"
+    },
+    {
+     "limit_id": "ad-limit_630",
+     "ad_id": "ad_12",
+     "max_spend_usd": 130.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-05",
+     "reported_on": "2026-06-05"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1180",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    {
+     "ad": "ad_146",
+     "deliveries": [
+      "delivery_2099"
+     ],
+     "spend": 753.52,
+     "outcomes": 152,
+     "outcome_status": "confirmed",
+     "secondary": [
+      55,
+      750,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "wants_test": true,
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "scope": {
+       "scope_id": "scope_1179"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2097"
+   },
+   "result": [
+    {
+     "id": "video-segment_449",
+     "window": "00:00\u201300:03",
+     "cta_per_100": 0.9,
+     "retention": 60.76
+    },
+    {
+     "id": "video-segment_450",
+     "window": "00:03\u201300:04",
+     "cta_per_100": 0.9,
+     "retention": 87.5
+    },
+    {
+     "id": "video-segment_451",
+     "window": "00:04\u201300:07.8",
+     "cta_per_100": 3.6,
+     "retention": 73.69
+    },
+    {
+     "id": "video-segment_475",
+     "window": "00:07.8\u201300:10.005",
+     "cta_per_100": 0.94,
+     "retention": 75.53
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "tool": "design_test",
+   "args": {
+    "base_ad": "ad_12"
+   },
+   "result": {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "A: ad_12 as approved",
+     "B: ad_12 with one rewritten first line that states the qualifying next step"
+    ],
+    "varied": [
+     "headline / first line of copy"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "placement",
+     "offer",
+     "CTA",
+     "destination",
+     "delivery dates",
+     "media spend per arm",
+     "random assignment"
+    ],
+    "decision_rule": "Split the eligible Seattle audience at random. After both arms settle, switch to B only if it lowers cost per first fulfilled attributed app order and seven day uninstall rate stays <= 10%; otherwise keep A."
+   }
+  },
+  {
+   "step": 14,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": null
+  },
+  {
+   "step": 15,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

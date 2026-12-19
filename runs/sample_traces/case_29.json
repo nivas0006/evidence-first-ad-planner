@@ -1,0 +1,514 @@
+{
+ "case_id": "case_29",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_29"
+   },
+   "result": {
+    "budget": 145.0,
+    "as_of": "2026-09-08",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "secondary": "sandbox_publish_verification_rate >= 90.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "chars": 678,
+    "title": "# LinkedIn \u00b7 Get B2B marketers to launch their first LinkedIn ad"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_29"
+   },
+   "result": [
+    {
+     "scope_id": "scope_47",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "eligible first-time advertiser organizations",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_55",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 96.0,
+     "audience": "eligible first-time advertiser organizations",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_80",
+     "region": "Dublin",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "B2B marketers at recruitment and professional services firms",
+     "os": "web",
+     "language": "en-IE",
+     "age_band": "25\u201354"
+    },
+    {
+     "scope_id": "scope_95",
+     "region": "Mexico City",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "event and trade association teams planning a first B2B campaign",
+     "os": "web",
+     "language": "es-MX",
+     "age_band": "25\u201354"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "LinkedIn's account team wants to use an overseas signup report to justify the Texas sandbox buy. Identify the highest ve..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {
+     "ad_131": false,
+     "ad_132": false,
+     "ad_133": false,
+     "ad_134": false
+    },
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Counting rule: each eligible organization counts once, when its first campaign is verified as published in the sandbox (deduplicated by organization).",
+     "The overseas signup report cannot justify the Texas sandbox buy; its scope is not eligible for this money, even though it holds the highest verified-publish count in the archive.",
+     "Funding should go only to Texas delivery that both earns qualifying outcomes and can take the next reservation. The request does not name which delivery that is.",
+     "Secondary limit: sandbox_publish_verification_rate >= 90.0%.",
+     "The request states no required creative, so creative_match is false for every ad by default."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_47",
+    "as_of": "2026-09-08"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_480"
+     ],
+     "spend": 61.0,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      8,
+      9,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 88.89% fails >= 90%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_478"
+     ],
+     "spend": 51.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      16,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_133",
+     "deliveries": [
+      "delivery_479"
+     ],
+     "spend": 56.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      12,
+      "pending"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_134",
+     "deliveries": [
+      "delivery_477"
+     ],
+     "spend": 80.0,
+     "outcomes": 16,
+     "outcome_status": "confirmed",
+     "secondary": [
+      16,
+      20,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 80.00% fails >= 90%",
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_55",
+    "as_of": "2026-09-08"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_471"
+     ],
+     "spend": 52.0,
+     "outcomes": 10,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      11,
+      "pending"
+     ],
+     "cap": 96.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_470"
+     ],
+     "spend": 60.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      15,
+      16,
+      "confirmed"
+     ],
+     "cap": 96.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_133",
+     "deliveries": [
+      "delivery_469"
+     ],
+     "spend": 51.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      17,
+      21,
+      "confirmed"
+     ],
+     "cap": 96.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 80.95% fails >= 90%"
+     ]
+    },
+    {
+     "ad": "ad_134",
+     "deliveries": [
+      "delivery_472"
+     ],
+     "spend": 73.0,
+     "outcomes": 7,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      8,
+      "confirmed"
+     ],
+     "cap": 96.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 87.50% fails >= 90%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_80",
+    "as_of": "2026-09-08"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_475"
+     ],
+     "spend": 79.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      20,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_473"
+     ],
+     "spend": 69.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      26,
+      32,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 81.25% fails >= 90%"
+     ]
+    },
+    {
+     "ad": "ad_133",
+     "deliveries": [
+      "delivery_476"
+     ],
+     "spend": 58.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      17,
+      18,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_134",
+     "deliveries": [
+      "delivery_474"
+     ],
+     "spend": 59.0,
+     "outcomes": 25,
+     "outcome_status": "confirmed",
+     "secondary": [
+      25,
+      26,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_95",
+    "as_of": "2026-09-08"
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "deliveries": [
+      "delivery_484"
+     ],
+     "spend": 77.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      19,
+      20,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_132",
+     "deliveries": [
+      "delivery_483"
+     ],
+     "spend": 75.0,
+     "outcomes": 21,
+     "outcome_status": "confirmed",
+     "secondary": [
+      21,
+      22,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_133",
+     "deliveries": [
+      "delivery_481"
+     ],
+     "spend": 55.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      27,
+      33,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 81.82% fails >= 90%"
+     ]
+    },
+    {
+     "ad": "ad_134",
+     "deliveries": [
+      "delivery_482"
+     ],
+     "spend": 56.0,
+     "outcomes": 24,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      25,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 145.0,
+    "constraints": {
+     "notes": [
+      "Counting rule: each eligible organization counts once, when its first campaign is verified as published in the sandbox (deduplicated by organization).",
+      "The overseas signup report cannot justify the Texas sandbox buy; its scope is not eligible for this money, even though it holds the highest verified-publish count in the archive.",
+      "Funding should go only to Texas delivery that both earns qualifying outcomes and can take the next reservation. The request does not name which delivery that is.",
+      "Secondary limit: sandbox_publish_verification_rate >= 90.0%.",
+      "The request states no required creative, so creative_match is false for every ad by default."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope": {
+       "scope_id": "scope_55"
+      },
+      "allocation_usd": 96
+     }
+    ],
+    "unallocated": 49
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "views-without-conversions-1132163459198338.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

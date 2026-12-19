@@ -1,0 +1,313 @@
+{
+ "case_id": "case_387",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_387"
+   },
+   "result": {
+    "budget": 160.0,
+    "as_of": "2026-07-04",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "secondary": "substitution_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "chars": 637,
+    "title": "# Amazon \u00b7 Win the first Amazon Grocery basket"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_387"
+   },
+   "result": [
+    {
+     "scope_id": "scope_892",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0,
+     "audience": "Shoppers checking available slots for a first grocery order",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_893",
+     "region": "Atlanta",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers checking available slots for a first grocery order",
+     "os": "web",
+     "language": "en-US",
+     "age_band": "35-54"
+    },
+    {
+     "scope_id": "scope_894",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Shoppers checking available slots for a first grocery order",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "35-54"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders? Explai..."
+   },
+   "result": {}
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Count one paid and fulfilled first grocery order per eligible customer (deduplicate outcomes per customer).",
+     "Secondary limit: substitution_rate <= 10.0%.",
+     "Request asks which breakdown matters for allocating the next spend, based on efficient qualified delivery (cost per fulfilled eligible first grocery order)."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_892",
+    "as_of": "2026-07-04"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_1681"
+     ],
+     "spend": 694.16,
+     "outcomes": 152,
+     "outcome_status": "confirmed",
+     "secondary": [
+      48,
+      660,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_1682"
+     ],
+     "spend": 694.16,
+     "outcomes": 88,
+     "outcome_status": "confirmed",
+     "secondary": [
+      60,
+      756,
+      "confirmed"
+     ],
+     "cap": 160.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_893",
+    "as_of": "2026-07-04"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_1683"
+     ],
+     "spend": 694.16,
+     "outcomes": 80,
+     "outcome_status": "confirmed",
+     "secondary": [
+      24,
+      328,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_1684"
+     ],
+     "spend": 694.16,
+     "outcomes": 184,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      424,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_894",
+    "as_of": "2026-07-04"
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "deliveries": [
+      "delivery_1685"
+     ],
+     "spend": 1851.28,
+     "outcomes": 176,
+     "outcome_status": "confirmed",
+     "secondary": [
+      96,
+      1240,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_82",
+     "deliveries": [
+      "delivery_1686"
+     ],
+     "spend": 1311.28,
+     "outcomes": 248,
+     "outcome_status": "confirmed",
+     "secondary": [
+      88,
+      1136,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 160.0,
+    "constraints": {
+     "notes": [
+      "Count one paid and fulfilled first grocery order per eligible customer (deduplicate outcomes per customer).",
+      "Secondary limit: substitution_rate <= 10.0%.",
+      "Request asks which breakdown matters for allocating the next spend, based on efficient qualified delivery (cost per fulfilled eligible first grocery order)."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope": {
+       "scope_id": "scope_892"
+      },
+      "allocation_usd": 160
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 10,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "7383d45c4e_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $160 goes to ad_81 in scope_892 (Atlanta), the only fundable candidate with a cap. It has 152 confirmed fulfilled eligible first orders at $4.57 per outcome, and its substitution rate is 7.27%, within the 10% limit. ad_82 in scope_892 is also eligible and within the limit (7.94%) but costs $7.89 per outcome, so it gets no budget. The four scope_893 and scope_894 candidates are rejected because those scopes are not eligible, even though ad_82 in scope_893 shows $3.77 per outcome and ad_82 in scope_894 shows $5.29. The breakdown that matters is the eligible scope crossed with the ad, because eligibility decides what can be funded and cost per outcome ranks the ads within it. This would change if scope_893 or scope_894 become eligible, or if a controlled comparison isolates a creative element.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_81",
+      "action": "keep",
+      "element": "copy",
+      "reference": "\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\"",
+      "proposed_change": "Keep the copy and CTA unchanged while the $160 runs in scope_892.",
+      "reason": "This ad leads the eligible candidates at $4.57 per outcome with 7.27% substitution. No completed comparison isolated the copy, so the result cannot be credited to the copy line.",
+      "source_id": "outcome-report_3534"
+     },
+     {
+      "ad_variant_id": "ad_82",
+      "action": "edit",
+      "element": "copy",
+      "reference": "\"See which grocery staples are available for delivery where you live.\"",
+      "proposed_change": "If ad_82 is reconsidered later, test a version of this line that sets out the first-order action as plainly as ad_81's \"Build your first Amazon Grocery basket\".",
+      "reason": "ad_82 cost $7.89 per outcome in scope_892 versus $4.57 for ad_81. The two ads differ in several ways at once, so this is a hypothesis to test, not a cause.",
+      "source_id": "outcome-report_3536"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 11,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

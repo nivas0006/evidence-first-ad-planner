@@ -1,0 +1,314 @@
+{
+ "case_id": "case_513",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_513"
+   },
+   "result": {
+    "budget": 135.0,
+    "as_of": "2026-07-24",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "secondary": "paid_pickup_cancellation_rate <= 8.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "chars": 677,
+    "title": "# CHAGEE \u00b7 Sell the new tiramisu teas"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_513"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1323",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0,
+     "audience": "Local tea shoppers checking what they can order for pickup",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "25-34"
+    },
+    {
+     "scope_id": "scope_1324",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "Local tea shoppers checking what they can order for pickup",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "25-34"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the l..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_101",
+    "scope_id": "scope_1323",
+    "limit_id": "ad-limit_656"
+   },
+   "result": {
+    "limit_id": "ad-limit_656",
+    "requirement": "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": true,
+    "observed": "The image shows both matcha presentations side by side: cup 1, the tea'ramisu Matcha Latte with a green matcha-topped lid-less cup, and cup 2, the tea'ramisu Matcha Latte with Cap, which has a brown silky cap. It is matcha artwork, not single-serve oolong artwork. The copy mentions oolong as an option, but the visual shows only matcha drinks, so the oolong exclusion is not triggered.",
+    "reference": "Polaroid frame showing cup \u2460 with green matcha top and cup \u2461 with brown cap, labeled 'tea'ramisu Matcha Latte' and 'tea'ramisu Matcha Latte with Cap'"
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_102",
+    "scope_id": "scope_1323",
+    "limit_id": "ad-limit_659"
+   },
+   "result": {
+    "limit_id": "ad-limit_659",
+    "requirement": "Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": false,
+    "observed": "The image shows only the Da Hong Pao oolong tiramisu tea (cocoa-dusted cap, Da Hong Pao swatch, 'tea'ramisu Da Hong Pao Milk tea with Cap' title). No matcha cup, green-topped or otherwise, appears, so both matcha presentations are not shown together. The copy mentions matcha, but the visual does not.",
+    "reference": "Single cup with brown cocoa cap and the caption 'tea'ramisu Da Hong Pao Milk tea with Cap'; no green-topped cup anywhere in the frame."
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1323",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "deliveries": [
+      "delivery_2296"
+     ],
+     "spend": 736.08,
+     "outcomes": 138,
+     "outcome_status": "confirmed",
+     "secondary": [
+      31,
+      348,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 8.91% fails <= 8%"
+     ]
+    },
+    {
+     "ad": "ad_102",
+     "deliveries": [
+      "delivery_2295"
+     ],
+     "spend": 736.08,
+     "outcomes": 138,
+     "outcome_status": "confirmed",
+     "secondary": [
+      18,
+      306,
+      "confirmed"
+     ],
+     "cap": 135.0,
+     "fundable": false,
+     "why_not": [
+      "creative fails signed clearance ad-limit_659: The image shows only the Da Hong Pao oolong tiramisu tea (cocoa-dusted cap, Da Hong Pao swatch, 'tea'ramisu Da Hong Pao Milk tea with Cap' title). No matcha cup, green-topped or otherwise, appears, so both matcha presentations are not shown together. The copy mentions matcha, but the visual does not."
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1323"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_655",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-20",
+     "reported_on": "2026-07-20"
+    },
+    {
+     "limit_id": "ad-limit_658",
+     "ad_id": "ad_102",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-20",
+     "reported_on": "2026-07-20"
+    },
+    {
+     "limit_id": "ad-limit_656",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    },
+    {
+     "limit_id": "ad-limit_659",
+     "ad_id": "ad_102",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-23",
+     "reported_on": "2026-07-23"
+    },
+    {
+     "limit_id": "ad-limit_657",
+     "ad_id": "ad_101",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-25",
+     "reported_on": "2026-07-25"
+    },
+    {
+     "limit_id": "ad-limit_660",
+     "ad_id": "ad_102",
+     "max_spend_usd": 135.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-07-25",
+     "reported_on": "2026-07-25"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1324",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    {
+     "ad": "ad_106",
+     "deliveries": [
+      "delivery_2297"
+     ],
+     "spend": 874.14,
+     "outcomes": 174,
+     "outcome_status": "confirmed",
+     "secondary": [
+      42,
+      768,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 135.0,
+    "constraints": {
+     "blocked": {
+      "ad_102@scope_1323": "creative fails signed clearance ad-limit_659: The image shows only the Da Hong Pao oolong tiramisu tea (cocoa-dusted cap, Da Hong Pao swatch, 'tea'ramisu Da Hong Pao Milk tea with Cap' title). No matcha cup, green-topped or otherwise, appears, so both matcha presentations are not shown together. The copy mentions matcha, but the visual does not."
+     },
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [],
+    "unallocated": 135
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": {
+    "rationale": "Nothing is reserved today; the full $135 stays unallocated. The only approved placement match is ad_101 in Los Angeles (ad-limit_656 shows both matcha presentations), but its latest closed cancellation cohort is 31/348 (8.91%), which fails the 8% limit. ad_102 (5.88% cancellations) is rejected because its image shows only the Da Hong Pao oolong tea and fails ad-limit_659. ad_106 is rejected because Orange County is not eligible. The plan would change if a later approved run of the matcha card brings cancellations to 8% or below in Los Angeles.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "action": "keep",
+      "element": "Matcha pair visual: tea'ramisu Matcha Latte with green matcha-topped lid-less cup beside the Matcha Latte with Cap (brown silky cap)",
+      "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg, both matcha cups shown side by side",
+      "proposed_change": "Preserve the side-by-side layout with the green-topped cup and the capped cup both visible, so the card still meets ad-limit_656 in a later approved run.",
+      "reason": "This is the image that cleared the placement sign-off. No completed comparison isolated any element, so none can be credited for performance.",
+      "source_id": "ad-limit_656"
+     },
+     {
+      "ad_variant_id": "ad_101",
+      "action": "keep",
+      "element": "Headline copy line",
+      "reference": "\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"",
+      "proposed_change": "Keep the copy line as written. The clearance verdict noted the oolong mention in copy does not trigger the oolong exclusion, because the visual is matcha only.",
+      "reason": "Copy passed clearance alongside the approved image, so it is safe to carry forward unchanged.",
+      "source_id": "ad-limit_656"
+     },
+     {
+      "ad_variant_id": "ad_102",
+      "action": "edit",
+      "element": "Oolong-only image",
+      "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg, Da Hong Pao swatch and 'tea'ramisu Da Hong Pao Milk tea with Cap' title",
+      "proposed_change": "Do not use this image for the pickup card. If this ad is revisited, the designer must swap in the matcha pair artwork rather than reuse the oolong single-serve visual.",
+      "reason": "The image shows no matcha cup, so it fails the both-matcha-presentations requirement even though its copy mentions matcha.",
+      "source_id": "ad-limit_659"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

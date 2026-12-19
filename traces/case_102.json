@@ -1,0 +1,217 @@
+{
+ "case_id": "case_102",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_102"
+   },
+   "result": {
+    "budget": 130.0,
+    "as_of": "2026-06-02",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "secondary": "seven_day_uninstall_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "chars": 1080,
+    "title": "# Starbucks \u00b7 From ad click to first app order"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_102"
+   },
+   "result": [
+    {
+     "scope_id": "scope_361",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0,
+     "audience": "iPhone users who viewed the pickup menu near work",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline...."
+   },
+   "result": {
+    "min_outcomes": 11
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": 11,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": false,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "Request asks whether the last $130 can be committed today (cutoff 2026-06-02), ahead of a booking deadline for which no date is given.",
+     "Require at least 11 confirmed outcomes before funding an unproven option.",
+     "Outcome definition: one first paid app order per new customer after an ad-attributed install, counted once a participating store fulfills it."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_361",
+    "as_of": "2026-06-02"
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "deliveries": [
+      "delivery_864"
+     ],
+     "spend": 73.99,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      51,
+      "confirmed"
+     ],
+     "cap": 65.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_13",
+     "deliveries": [
+      "delivery_863"
+     ],
+     "spend": 73.99,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      9,
+      122,
+      "confirmed"
+     ],
+     "cap": 130.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_361"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_78",
+     "ad_id": "ad_12",
+     "max_spend_usd": 65.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-06-01",
+     "reported_on": "2026-06-01"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 130.0,
+    "constraints": {
+     "min_outcomes": 11,
+     "notes": [
+      "Request asks whether the last $130 can be committed today (cutoff 2026-06-02), ahead of a booking deadline for which no date is given.",
+      "Require at least 11 confirmed outcomes before funding an unproven option.",
+      "Outcome definition: one first paid app order per new customer after an ad-attributed install, counted once a participating store fulfills it."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "scope": {
+       "scope_id": "scope_361"
+      },
+      "allocation_usd": 130
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 9,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "22122b5677_0.jpg"
+    ]
+   },
+   "result": {
+    "rationale": "The full $130 goes to ad_13 in Seattle (scope_361). It has 22 confirmed outcomes, above the 11 required, at $3.36 per outcome, and its seven-day uninstall rate is 7.38%, within the 10% limit. The $130 equals its cap, so nothing is left unallocated. ad_12 in the same scope is also fundable (13 confirmed outcomes, $5.69 per outcome, 7.84% uninstall), but it costs more per outcome and has a lower cap of $65, so it gets no budget. The plan would change if ad_13's outcomes were revised downward or its uninstall rate moved above 10% after further settlement.",
+    "findings": {},
+    "proposed_test": null,
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "action": "keep",
+      "element": "Ad copy and video together",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "proposed_change": "Keep the copy and the scheduled-pickup video as they are for the committed spend.",
+      "reason": "ad_13 leads on cost per outcome ($3.36 vs $5.69) and stays within the uninstall limit (7.38%). The only difference from ad_12 is the video, but no completed comparison isolated it, so the gap cannot be credited to the video.",
+      "source_id": "outcome-report_1744"
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "action": "keep",
+      "element": "Text-only version with the same copy",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "proposed_change": "Do not fund it now. Keep it as a text-only fallback and do not edit it.",
+      "reason": "It meets the outcome threshold (13 confirmed) and the uninstall limit (7.84%), but its cost per outcome is higher and its cap is lower than ad_13's.",
+      "source_id": "outcome-report_1742"
+     }
+    ],
+    "peer_note": null
+   }
+  },
+  {
+   "step": 10,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

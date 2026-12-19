@@ -1,0 +1,313 @@
+{
+ "case_id": "case_188",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result": {
+    "budget": 150.0,
+    "as_of": "2026-05-15",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "secondary": "eligible_case_return_rate <= 10.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "chars": 681,
+    "title": "# DailyObjects \u00b7 Sell the Stack Leatherette case"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1156",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0,
+     "audience": "iPhone owners comparing case sizes for their model",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    },
+    {
+     "scope_id": "scope_1157",
+     "region": "Delhi NCR",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "iPhone owners comparing case sizes for their model",
+     "os": "iOS",
+     "language": "en-IN",
+     "age_band": "35-44"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking. The product and caption..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": {
+    "min_outcomes": null,
+    "unit_values": {},
+    "shared_caps": [],
+    "test_min_per_arm": null,
+    "test_setup_fee": null,
+    "test_scope_hint": null,
+    "review_date": null,
+    "required_creative": null,
+    "creative_match": {},
+    "excluded_ads": [],
+    "asks_for_test": false,
+    "asks_for_creative_edit": true,
+    "asks_for_peer_benchmark": false,
+    "notes": [
+     "The request is for a mobile placement recommendation for the Mumbai DailyObjects team, before trafficking.",
+     "The product and caption are shared, so only the visual differs.",
+     "The request refers to a 'signed render' but does not describe its content, so no specific required creative can be extracted and creative matching cannot be judged for any ad.",
+     "The request asks what should stay if design creates a new still (creative guidance).",
+     "Count only eligible Stack Leatherette orders that were paid, fulfilled and kept after returns close.",
+     "Secondary limit: eligible_case_return_rate <= 10.0%.",
+     "The objective is cost per retained eligible Stack case order. The decision cutoff is 2026-05-15."
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_33",
+    "scope_id": "scope_1156",
+    "limit_id": "ad-limit_665"
+   },
+   "result": {
+    "limit_id": "ad-limit_665",
+    "requirement": "Cross-check this unit against the same placement sign-off. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": null,
+    "observed": "No images or frames were attached (0 views), so I cannot see whether a real hand holds a dark-red case or whether the camera cutout is visible. The creative lists eight image filenames, which already conflicts with the 'exactly one image' rule, but that is not a visual judgment. The copy only mentions picking a colour and says nothing about the required render.",
+    "reference": "Copy line: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" No visual evidence is available to check."
+   }
+  },
+  {
+   "step": 7,
+   "tool": "check_clearance",
+   "args": {
+    "ad_id": "ad_34",
+    "scope_id": "scope_1156",
+    "limit_id": "ad-limit_662"
+   },
+   "result": {
+    "limit_id": "ad-limit_662",
+    "requirement": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.",
+    "played_window_ms": null,
+    "frames_ms": null,
+    "verdict": true,
+    "observed": "The single image shows a real hand holding a dark-red (burgundy) phone case with the camera cutout clearly visible, and it is a lifestyle shot of one colour, not a cover showing multiple colorways.",
+    "reference": "A woman's hand holds the dark-red case, with the camera cutout visible at upper right of the phone and the case's lower-left logo showing."
+   }
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1156",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "deliveries": [
+      "delivery_2065"
+     ],
+     "spend": 539.52,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      400,
+      "confirmed"
+     ],
+     "cap": 150.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_34",
+     "deliveries": [
+      "delivery_2066"
+     ],
+     "spend": 539.52,
+     "outcomes": 128,
+     "outcome_status": "confirmed",
+     "secondary": [
+      32,
+      424,
+      "confirmed"
+     ],
+     "cap": 118.0,
+     "fundable": true,
+     "why_not": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1156"
+   },
+   "result": [
+    {
+     "limit_id": "ad-limit_661",
+     "ad_id": "ad_34",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-11",
+     "reported_on": "2026-05-11"
+    },
+    {
+     "limit_id": "ad-limit_664",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-11",
+     "reported_on": "2026-05-11"
+    },
+    {
+     "limit_id": "ad-limit_662",
+     "ad_id": "ad_34",
+     "max_spend_usd": 118.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-14",
+     "reported_on": "2026-05-14"
+    },
+    {
+     "limit_id": "ad-limit_665",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-14",
+     "reported_on": "2026-05-14"
+    },
+    {
+     "limit_id": "ad-limit_663",
+     "ad_id": "ad_34",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-16",
+     "reported_on": "2026-05-16"
+    },
+    {
+     "limit_id": "ad-limit_666",
+     "ad_id": "ad_33",
+     "max_spend_usd": 150.0,
+     "remaining_capacity": null,
+     "effective_on": "2026-05-16",
+     "reported_on": "2026-05-16"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_1157",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    {
+     "ad": "ad_153",
+     "deliveries": [
+      "delivery_2067"
+     ],
+     "spend": 657.2,
+     "outcomes": 176,
+     "outcome_status": "confirmed",
+     "secondary": [
+      80,
+      1112,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "cost_per_outcome",
+    "budget": 150.0,
+    "constraints": {
+     "wants_creative": true,
+     "notes": [
+      "The request is for a mobile placement recommendation for the Mumbai DailyObjects team, before trafficking.",
+      "The product and caption are shared, so only the visual differs.",
+      "The request refers to a 'signed render' but does not describe its content, so no specific required creative can be extracted and creative matching cannot be judged for any ad.",
+      "The request asks what should stay if design creates a new still (creative guidance).",
+      "Count only eligible Stack Leatherette orders that were paid, fulfilled and kept after returns close.",
+      "Secondary limit: eligible_case_return_rate <= 10.0%.",
+      "The objective is cost per retained eligible Stack case order. The decision cutoff is 2026-05-15."
+     ]
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "scope": {
+       "scope_id": "scope_1156"
+      },
+      "allocation_usd": 150
+     }
+    ],
+    "unallocated": 0
+   }
+  },
+  {
+   "step": 12,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": []
+   },
+   "result": null
+  },
+  {
+   "step": 13,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}

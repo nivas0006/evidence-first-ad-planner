@@ -1,0 +1,563 @@
+{
+ "case_id": "case_03",
+ "steps": [
+  {
+   "step": 1,
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_03"
+   },
+   "result": {
+    "budget": 185.0,
+    "as_of": "2026-12-11",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "secondary": "late_gift_fulfillment_rate <= 6.0"
+   }
+  },
+  {
+   "step": 2,
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "chars": 904,
+    "title": "# Target \u00b7 Sell more Apple gifts"
+   }
+  },
+  {
+   "step": 3,
+   "tool": "get_scopes",
+   "args": {
+    "case_id": "case_03"
+   },
+   "result": [
+    {
+     "scope_id": "scope_111",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible holiday gift shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_115",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 0.0,
+     "audience": "eligible holiday gift shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_50",
+     "region": "Twin Cities",
+     "eligible": 0,
+     "max_spend_usd": null,
+     "audience": "eligible holiday gift shoppers",
+     "os": "iOS",
+     "language": "en-US",
+     "age_band": "18+"
+    },
+    {
+     "scope_id": "scope_76",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 73.0,
+     "audience": "eligible holiday gift shoppers",
+     "os": "Android",
+     "language": "en-US",
+     "age_band": "18+"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "tool": "parse_request_rules",
+   "args": {
+    "question": "Target has a Chicago holiday pickup slot open. The Chicago creative with the most eligible fulfilled units also logged l..."
+   },
+   "result": {
+    "wants_creative": true
+   }
+  },
+  {
+   "step": 5,
+   "tool": "interpret_request_llm",
+   "args": {
+    "model": "claude-sonnet-5-5"
+   },
+   "result": null
+  },
+  {
+   "step": 6,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_111",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_06",
+     "deliveries": [
+      "delivery_44"
+     ],
+     "spend": 64.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      16,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 6.25% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_07",
+     "deliveries": [
+      "delivery_43"
+     ],
+     "spend": 64.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      20,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_08",
+     "deliveries": [
+      "delivery_42"
+     ],
+     "spend": 64.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_41"
+     ],
+     "spend": 64.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_40"
+     ],
+     "spend": 64.0,
+     "outcomes": 27,
+     "outcome_status": "confirmed",
+     "secondary": [
+      6,
+      33,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 18.18% fails <= 6%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_115",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_06",
+     "deliveries": [
+      "delivery_26"
+     ],
+     "spend": 64.0,
+     "outcomes": 14,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      15,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 6.67% fails <= 6%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_07",
+     "deliveries": [
+      "delivery_29"
+     ],
+     "spend": 64.0,
+     "outcomes": 6,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      7,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 14.29% fails <= 6%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_08",
+     "deliveries": [
+      "delivery_25"
+     ],
+     "spend": 64.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      21,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 19.05% fails <= 6%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_28"
+     ],
+     "spend": 64.0,
+     "outcomes": 8,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      9,
+      "confirmed"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 11.11% fails <= 6%",
+      "no spend clearance (cap $0)"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_27"
+     ],
+     "spend": 64.0,
+     "outcomes": 11,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      12,
+      "pending"
+     ],
+     "cap": 0.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff",
+      "no spend clearance (cap $0)"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_50",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_06",
+     "deliveries": [
+      "delivery_33"
+     ],
+     "spend": 64.0,
+     "outcomes": 20,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      21,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_07",
+     "deliveries": [
+      "delivery_34"
+     ],
+     "spend": 64.0,
+     "outcomes": 17,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      18,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_08",
+     "deliveries": [
+      "delivery_31"
+     ],
+     "spend": 64.0,
+     "outcomes": 26,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      27,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_32"
+     ],
+     "spend": 64.0,
+     "outcomes": 22,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      23,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_30"
+     ],
+     "spend": 64.0,
+     "outcomes": 29,
+     "outcome_status": "confirmed",
+     "secondary": [
+      7,
+      36,
+      "confirmed"
+     ],
+     "cap": null,
+     "fundable": false,
+     "why_not": [
+      "scope not eligible",
+      "secondary 19.44% fails <= 6%"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tool": "query_performance",
+   "args": {
+    "scope_id": "scope_76",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    {
+     "ad": "ad_06",
+     "deliveries": [
+      "delivery_36"
+     ],
+     "spend": 64.0,
+     "outcomes": 15,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      24,
+      "confirmed"
+     ],
+     "cap": 73.0,
+     "fundable": true,
+     "why_not": []
+    },
+    {
+     "ad": "ad_07",
+     "deliveries": [
+      "delivery_39"
+     ],
+     "spend": 64.0,
+     "outcomes": 5,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      6,
+      "confirmed"
+     ],
+     "cap": 73.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 16.67% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_08",
+     "deliveries": [
+      "delivery_35"
+     ],
+     "spend": 64.0,
+     "outcomes": 19,
+     "outcome_status": "confirmed",
+     "secondary": [
+      4,
+      23,
+      "confirmed"
+     ],
+     "cap": 73.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 17.39% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_09",
+     "deliveries": [
+      "delivery_38"
+     ],
+     "spend": 64.0,
+     "outcomes": 9,
+     "outcome_status": "confirmed",
+     "secondary": [
+      1,
+      10,
+      "confirmed"
+     ],
+     "cap": 73.0,
+     "fundable": false,
+     "why_not": [
+      "secondary 10.00% fails <= 6%"
+     ]
+    },
+    {
+     "ad": "ad_11",
+     "deliveries": [
+      "delivery_37"
+     ],
+     "spend": 64.0,
+     "outcomes": 13,
+     "outcome_status": "confirmed",
+     "secondary": [
+      null,
+      14,
+      "pending"
+     ],
+     "cap": 73.0,
+     "fundable": false,
+     "why_not": [
+      "secondary metric pending at cutoff"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tool": "plan_allocation",
+   "args": {
+    "objective": "max_confirmed_outcomes",
+    "budget": 185.0,
+    "constraints": {
+     "wants_creative": true
+    }
+   },
+   "result": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_06",
+      "scope": {
+       "scope_id": "scope_76"
+      },
+      "allocation_usd": 73
+     }
+    ],
+    "unallocated": 112
+   }
+  },
+  {
+   "step": 11,
+   "tool": "write_plan_llm",
+   "args": {
+    "model": "claude-sonnet-5-5",
+    "images": [
+     "apple-holiday-assortment-1332346628909092.jpg"
+    ]
+   },
+   "result": null
+  },
+  {
+   "step": 12,
+   "tool": "validate_row",
+   "args": {},
+   "result": "ok"
+  }
+ ]
+}
